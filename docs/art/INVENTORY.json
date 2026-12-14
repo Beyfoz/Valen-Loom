@@ -1,12 +1,12 @@
 {
   "summary": {
     "scenes": 105,
-    "readyFiles": 50,
+    "readyFiles": 54,
     "sharedScenes": 2,
     "uniqueFallbacks": 14,
     "itemFiles": 5,
-    "rasterFiles": 66,
-    "rasterBytes": 29819780,
+    "rasterFiles": 70,
+    "rasterBytes": 31894126,
     "cgScenes": 2,
     "reusedCg": 0
   },
@@ -90,6 +90,16 @@
     }
   ],
   "scenePlates": [
+    {
+      "file": "/scenes/astral_admiral_ambush.webp",
+      "bytes": 423856,
+      "sha256": "8475ef4bd4ac4100721dce9b0e2be13e4eb9ae92c018c2e08573af7af08de85c",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "version": 1
+    },
     {
       "file": "/scenes/astral_admiral_final.webp",
       "bytes": 419002,
@@ -451,6 +461,26 @@
       "version": 1
     },
     {
+      "file": "/scenes/v_sentinel_combat.webp",
+      "bytes": 615222,
+      "sha256": "f527fb8b95e24d1b19d50813042b6fc4f1b712b08204efda7261d8b6ab242adb",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/v_sera_confession.webp",
+      "bytes": 437622,
+      "sha256": "3dc37df7ad88ed5906ef2b36ea7b2c4ad57f26c1dad30dde3285dce92f896ee8",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
       "file": "/scenes/v_sluice_antechamber.webp",
       "bytes": 480722,
       "sha256": "659a89a48e0eb51e5c52ddb519574d32fd3461d5b309016fc5ff2c591be78186",
@@ -554,6 +584,16 @@
       "file": "/scenes/vesp_inquisitor_chamber.webp",
       "bytes": 548478,
       "sha256": "424573150d375fc2c5d0edffbddeffcd09e2352097c83d6b808c72ecd71d79b4",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/vesp_inquisitor_whistle.webp",
+      "bytes": 597646,
+      "sha256": "8d7235d853f8cbbf7474384c8524c9978f07e8b4402fa61e711aa2a4dcf96493",
       "dimensions": [
         1600,
         1000
@@ -790,7 +830,7 @@
           "id": "v_sentinel_combat",
           "location": "Мост перед Вратами Бездны",
           "fallback": "/images/preset_world_eldoria_1791453485261.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/v_sentinel_combat.webp",
           "priority": "sequence"
         },
         {
@@ -945,7 +985,7 @@
           "id": "v_sera_confession",
           "location": "Скрипторий — Уединённый Свод",
           "fallback": "/images/preset_world_eldoria_1791453485261.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/v_sera_confession.webp",
           "priority": "sequence"
         },
         {
@@ -1087,7 +1127,7 @@
           "id": "vesp_inquisitor_whistle",
           "location": "Галерея над Маятником · 23:42",
           "fallback": "/images/preset_world_neoverse_1791453496951.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/vesp_inquisitor_whistle.webp",
           "priority": "sequence"
         },
         {
@@ -1327,7 +1367,7 @@
           "id": "astral_admiral_ambush",
           "location": "Выход из пролива, борт «Алкиона»",
           "fallback": "/images/preset_world_astral_1791455452771.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/astral_admiral_ambush.webp",
           "priority": "sequence"
         },
         {
