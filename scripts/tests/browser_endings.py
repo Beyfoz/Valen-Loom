@@ -5,6 +5,7 @@ Prerequisites: see browser_smoke.py. Python 3.10+; from the project root:
   python scripts/tests/browser_endings.py --worlds vaelen --size 390x844
   python scripts/tests/browser_endings.py --defeat
   python scripts/tests/browser_endings.py --zero-hour
+  python scripts/tests/browser_endings.py --check-plates
 
 A normal playthrough reaches the final fork in each world. Subsequent branches
 start in fresh contexts with a copy of that browser's actual saved slot; the
@@ -165,6 +166,32 @@ def walk(game, world, steps):
                   "peaceful resolution should unlock the Marshal's badge")
 
 
+def check_hidden_hall(game):
+    page = game.page
+    settings = game.button("Настройки")
+    if not settings.is_visible():
+        game.activate(game.button("Дополнительное меню"))
+    game.activate(settings)
+    game.activate(game.button("Все концовки"))
+    hall = page.get_by_role("dialog", name="Зал Судеб и Концовок:", exact=False)
+    close = hall.get_by_role("button", name="Закрыть зал концовок")
+    assert close.evaluate("(button) => document.activeElement === button")
+    assert hall.locator("p").count() == 1, "An unexplored ending exposed a route hint"
+    assert hall.locator("img").count() == 0, "An unexplored ending displayed art"
+    page.keyboard.press("Tab")
+    region = hall.get_by_role("region", name="Список концовок")
+    assert region.evaluate("(panel) => document.activeElement === panel")
+    page.keyboard.press("Shift+Tab")
+    assert close.evaluate("(button) => document.activeElement === button")
+    page.keyboard.press("Escape")
+    hall.wait_for(state="hidden")
+    all_endings = game.button("Все концовки")
+    if all_endings.is_visible():
+        page.keyboard.press("Escape")
+        all_endings.wait_for(state="hidden")
+    game.report["checks"].append("Locked ending hall: no art or hints, keyboard stays in dialog, Esc returns")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dist", type=Path, default=Path("dist"))
@@ -175,6 +202,8 @@ def main():
     mode.add_argument("--defeat", action="store_true", help="only the separate defeat routes")
     mode.add_argument("--zero-hour", action="store_true", help="Vespera's alternate sabotage resolution")
     parser.add_argument("--size", default="1366x768")
+    parser.add_argument("--check-plates", action="store_true",
+                        help="check ending illustrations only load after the matching ending (worker blocked)")
     args = parser.parse_args()
     branches = DEFEATS if args.defeat else ZERO_HOUR if args.zero_hour else BRANCHES
     worlds = args.worlds or list(branches)
@@ -187,6 +216,14 @@ def main():
             args.out = Path("test-results/zero-hour")
     if not (args.dist / "index.html").is_file():
         parser.error("build the app first (npm run build) or specify --dist")
+    illustrations = {}
+    if args.check_plates:
+        manifest = args.dist / "scenes" / "manifest.json"
+        illustrations = {
+            sid: f"/scenes/{sid}.webp"
+            for sid in json.loads(manifest.read_text(encoding="utf-8"))["scenes"]
+            if "_ending_" in sid
+        }
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=args.chromium, headless=True,
                                      args=["--disable-background-networking", "--disable-dev-shm-usage", "--disable-gpu"])
@@ -202,14 +239,30 @@ def main():
                         game.open(world=world)
                         game.snapshot(world + "-intro")
                         if not args.defeat:
+                            if args.check_plates:
+                                check_hidden_hall(game)
                             walk(game, world, ROUTES[world])
                             checkpoint = game.context.storage_state()
                     else:
                         game.page.goto(URL, wait_until="load")
                         game.scene(ROUTES[world][-1][1], world)
+                    if args.check_plates:
+                        premature = set(illustrations.values()) & set(game.report["assets"])
+                        check(not premature, f"unselected ending plates requested before choice: {sorted(premature)}")
                     walk(game, world, branch)
                     game.advance(ending=True)
                     check(game.save(world)["unlockedEndings"].count(ending) == 1, f"not unlocked: {ending}")
+                    if ending in illustrations:
+                        game.page.wait_for_function(
+                            """(src) => [...document.querySelectorAll('.loom-backdrop img')]
+                             .some(img => new URL(img.src).pathname === src && img.complete && img.naturalWidth > 0)""",
+                            arg=illustrations[ending],
+                        )
+                    if args.check_plates:
+                        loaded = set(illustrations.values()) & set(game.report["assets"])
+                        expected = {illustrations[ending]} if ending in illustrations else set()
+                        check(loaded == expected, f"ending art isolation: loaded {sorted(loaded)}, expected {sorted(expected)}")
+                        game.report["checks"].append({"endingArt": sorted(loaded), "unselectedPrefetch": False})
                     game.snapshot(ending)
                     game.reload(ending, world)
                     check(ending in game.save(world)["unlockedEndings"], f"ending lost: {ending}")

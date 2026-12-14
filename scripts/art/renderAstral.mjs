@@ -1,5 +1,6 @@
-// Rebuild the manually authored Astral scene plates. Uses local Inkscape
-// and the normal project Sharp runtime. Never makes a network request.
+// Rebuild the manually authored SVG plates. With no arguments, rebuild the
+// Astral set; sluices and apple opt into the Velen engravings. Uses local
+// Inkscape and the normal Sharp runtime. Never makes a network request.
 import { mkdtemp, mkdir, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -9,14 +10,17 @@ import sharp from 'sharp';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const temp = await mkdtemp(resolve(tmpdir(), 'vaelen-art-'));
-const scenes = {
-  harbor: 'astral_prologue_harbor',
-  beacon: 'astral_beacon_ascent',
-  whale: 'astral_whale_song',
-  reef: 'astral_gates_leviathan',
-  carvings: 'astral_beacon_dais',
-  chartroom: 'astral_prologue_crew',
-  common_harbor: 'astral_ending_beacon',
+const originals = {
+  harbor: ['astral_harbor', 'astral_prologue_harbor'],
+  beacon: ['astral_beacon', 'astral_beacon_ascent'],
+  whale: ['astral_whale', 'astral_whale_song'],
+  reef: ['astral_reef', 'astral_gates_leviathan'],
+  carvings: ['astral_carvings', 'astral_beacon_dais'],
+  chartroom: ['astral_chartroom', 'astral_prologue_crew'],
+  common_harbor: ['astral_common_harbor', 'astral_ending_beacon'],
+  balcony: ['astral_balcony', 'astral_orion_confession'],
+  sluices: ['velen_sluices', 'v_sluice_antechamber'],
+  apple: ['velen_apple', 'v_ending_return'],
 };
 async function dryInk(png, seed) {
   const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -54,13 +58,15 @@ async function dryInk(png, seed) {
 try {
   const out = process.env.PLATE_DIR || resolve(root, 'public/scenes');
   await mkdir(out, { recursive: true });
-  const selection = new Set(process.argv.slice(2));
-  const originals = { ...scenes };
-  if (selection.has('sluices')) originals.sluices = 'v_sluice_antechamber';
-  for (const [source, id] of Object.entries(originals)) {
-    if (selection.size && !selection.has(source)) continue;
+  const requested = process.argv.slice(2);
+  const selection = new Set(requested.length ? requested :
+    Object.keys(originals).filter(key => originals[key][0].startsWith('astral_')));
+  const invalid = [...selection].filter(key => !Object.hasOwn(originals, key));
+  if (invalid.length) throw new Error(`Unknown plate: ${invalid.join(', ')}. Available: ${Object.keys(originals).join(', ')}.`);
+  for (const key of selection) {
+    const [source, id] = originals[key];
     const png = resolve(temp, id + '.png');
-    execFileSync('inkscape', [resolve(root, `artwork/${source === 'sluices' ? 'velen' : 'astral'}_${source}.svg`),
+    execFileSync('inkscape', [resolve(root, `artwork/${source}.svg`),
       `--export-filename=${png}`], {
       env: { ...process.env, XDG_CONFIG_HOME: temp }, stdio: 'pipe',
     });

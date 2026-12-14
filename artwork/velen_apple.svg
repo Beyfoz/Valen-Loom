@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>Утро в лазарете. Две ладони и яблоко</title>
+<defs>
+ <linearGradient id="stone" x2="1" y2="1"><stop stop-color="#14282e"/><stop offset=".54" stop-color="#2a3b3e"/><stop offset="1" stop-color="#50655e"/></linearGradient>
+ <linearGradient id="window" x2="0" y2="1"><stop stop-color="#435b69"/><stop offset=".56" stop-color="#a1b6ab"/><stop offset="1" stop-color="#f0c797"/></linearGradient>
+ <linearGradient id="wood" x2=".22" y2="1"><stop stop-color="#7c6f56"/><stop offset=".22" stop-color="#4f4b39"/><stop offset=".51" stop-color="#756757"/><stop offset="1" stop-color="#302f32"/></linearGradient>
+ <linearGradient id="bed" x2=".45" y2="1"><stop stop-color="#adb9a6"/><stop offset=".29" stop-color="#7b968c"/><stop offset=".63" stop-color="#536c65"/><stop offset="1" stop-color="#303e43"/></linearGradient>
+ <linearGradient id="skin" x2=".55" y2="1"><stop stop-color="#d6af87"/><stop offset=".27" stop-color="#a8876e"/><stop offset=".64" stop-color="#836755"/><stop offset="1" stop-color="#4e4b46"/></linearGradient>
+ <linearGradient id="steel" x2=".54" y2="1"><stop stop-color="#2b373d"/><stop offset=".31" stop-color="#586b68"/><stop offset=".49" stop-color="#84968c"/><stop offset=".73" stop-color="#536260"/><stop offset="1" stop-color="#2c3b42"/></linearGradient>
+ <linearGradient id="cloak" x2=".34" y2="1"><stop stop-color="#3d5554"/><stop offset=".5" stop-color="#344848"/><stop offset="1" stop-color="#222c35"/></linearGradient>
+ <linearGradient id="apple" x2=".34" y2="1"><stop stop-color="#eeb274"/><stop offset=".22" stop-color="#bd7256"/><stop offset=".71" stop-color="#815347"/><stop offset="1" stop-color="#503e3a"/></linearGradient>
+ <radialGradient id="day"><stop stop-color="#e3c28c" stop-opacity=".85"/><stop offset="1" stop-color="#e3c28c" stop-opacity="0"/></radialGradient>
+ <pattern id="brick" width="176" height="85" patternUnits="userSpaceOnUse"><path d="M0 1h176M0 45h176M63 1v42m79 5v37" fill="none" stroke="#8e9984" stroke-width="1.5" opacity=".22"/><path d="M0 42h176m0 40H0M66 3v36m80 10v32" fill="none" stroke="#081c23" opacity=".6"/></pattern>
+ <pattern id="fabric" width="13" height="11" patternUnits="userSpaceOnUse"><path d="M1 1h8M3 5h9M1 9h6" stroke="#d7ccaa" fill="none" stroke-width=".58" opacity=".38"/><path d="M2 3h6m-2 5h6" stroke="#4d665e" stroke-width=".7" opacity=".4"/></pattern>
+ <clipPath id="light"><path d="M648 73q164 2 239 174l12 336-404 9 23-341Q545 122 648 73z"/></clipPath>
+</defs>
+<path d="M0 0h1600v1000H0z" fill="url(#stone)"/>
+<path d="M0 0h1620v707H0z" fill="url(#brick)"/>
+<path d="M0 680L1610 561v439H0z" fill="#1e3538"/>
+<path d="M0 799l1480-138m-881-19-297 358m693-409 156 409M174 673 0 772m1412-154 188 155" fill="none" stroke="#74847a" opacity=".27" stroke-width="4"/>
+<path d="M450 614l39-369Q502 97 651 38q177 5 270 177l27 372z" fill="#182f39" stroke="#293b3e" stroke-width="42"/>
+<path d="M471 598l29-355Q537 77 653 55q166 13 243 177l25 350z" fill="#5c6e66" stroke="#7d8979" stroke-width="7"/>
+<path d="M648 73q164 2 239 174l12 336-404 9 23-341Q545 122 648 73z" fill="url(#window)" stroke="#223b45" stroke-width="8"/>
+<g clip-path="url(#light)">
+ <ellipse cx="693" cy="441" rx="342" ry="206" fill="url(#day)" opacity=".74"/>
+ <path d="M479 454q186-48 455 10M474 483q202-54 475 9" stroke="#daccad" fill="none" stroke-width="3" opacity=".66"/>
+ <path d="M483 538l58-33 51 9 28-14 40 22 107-32 174 38 6 42-454 25z" fill="#556e66"/>
+ <path d="M606 560q61-27 188-34l165 26v28l-431 10z" fill="#28474f"/>
+ <path d="M482 565q114-1 214-13m26 20q112-15 177-12m-189-22 172-1" fill="none" stroke="#b3baa0" opacity=".75" stroke-width="3"/>
+ <path d="M646 82l9 507m-131-252 370-1" stroke="#3b5357" stroke-width="8" opacity=".58"/>
+ <path d="M652 87l9 497m-133-244 365-2" stroke="#eee0ac" stroke-width="2.1" opacity=".46"/>
+</g>
+<path d="M465 586l451-16 62 24-513 25-32-14z" fill="url(#wood)" stroke="#253d41" stroke-width="6"/>
+<path d="M451 596l504-27m-500 38 507-29" stroke="#a9a188" opacity=".68" stroke-width="3.1"/>
+<path d="M1 658Q195 539 487 582m434-343 86-25m-562 26-67 7m550 103 55-2m-503 35-77 12" fill="none" stroke="#6b7b70" stroke-width="3" opacity=".48"/>
+<path d="M1361 629v-397q22-130 110-189 99 30 130 102v544z" fill="#142b30" stroke="#78827a" stroke-width="7"/>
+<path d="M1382 644l6-408q20-100 88-149 67 22 124 90v522z" fill="#263d3f" stroke="#142c32" stroke-width="15"/>
+<path d="M1481 168v470m36-400v407m39-380v393" stroke="#728279" opacity=".5" stroke-width="3"/>
+<path d="M1487 407l44-4 4 25-46 6z" fill="#7f7964" stroke="#515b55" stroke-width="4"/>
+<path d="M1503 413h21v6h-21z" fill="#344b4d"/>
+<g opacity=".83">
+ <path d="M0 262l159-23 74 105-4 146-89 55L0 540z" fill="#183238" stroke="#3c5451" stroke-width="8"/>
+ <path d="M0 348l157-22 56 18-174 24zM12 456l145-24 47 20-153 25z" fill="url(#wood)"/>
+ <path d="M60 345l5-54 29-20 27 16 7 52zm85-11 0-50 24-5 12 13 4 38zM42 451l7-57 44-7 11 52zm88-13 3-44 20 9 14 31z" fill="#708271" stroke="#3c514d" stroke-width="4"/>
+ <path d="M51 310l69-15m-4 113 55-14" stroke="#a99b78" opacity=".5" stroke-width="2.6"/>
+</g>
+<!-- The returned knight is not posed for a portrait. His face is outside the light. -->
+<path d="M930 868l-7-139 46-126 43-73 83-94 72-24 139 33 90 104 39 134 16 317H924z" fill="url(#cloak)" stroke="#263b3d" stroke-width="7"/>
+<path d="M1037 455q-30-102 21-168 44-36 99-17 69 36 71 135l-35 77-75 29-69-27z" fill="#23363a" stroke="#5d6e63" stroke-width="6"/>
+<path d="M1034 403q-5-8-2-29l14-51 49-41q-36 3-57 33-27 34-28 91l11 85 43 26 21-20-27-23-16-37z" fill="#50645f" stroke="#394a47" stroke-width="4"/>
+<path d="M1041 391l7-10 12 3 2 18 14 6-7 13-27 8-7-15z" fill="#6c6659"/>
+<path d="M1023 491q46-14 86 41l-26 80-44 71-91-6 7-103z" fill="url(#steel)" stroke="#293937" stroke-width="6"/>
+<path d="M951 579l52-60 61 19 24 33m-139 29 60-47 62 27m-106 48 48-49 57 16m-77 48 66-15" fill="none" stroke="#9eaa96" opacity=".67" stroke-width="2.8"/>
+<path d="M982 579l19-14 15 3 15-18-4 30 23 10-26 0-13 24-13 2 7-11-3-13-25 5 10-13z" fill="#baa57b" stroke="#70694f" stroke-width="2"/>
+<path d="M1041 582l-12-5-7 4 7 11 19 2z" fill="#62746a" stroke="#304145" stroke-width="2.1"/><path d="M1029 555l-2 13-5 4 4 4m-28 30 2-8m19-7 8-8" fill="none" stroke="#323f40" stroke-width="3"/>
+<path d="M1227 567l43 49 51 172-6 160m-39-304-53 77-62 112-84 23m-40-225 52 45 12 110m235-60 22 112" fill="none" stroke="#647568" stroke-width="3.6" opacity=".68"/>
+<path d="M963 783q104-42 183-16 108 38 171 105l14 128H869z" fill="#425653" stroke="#344344" stroke-width="5"/>
+<path d="M950 834l92-28 91 5 119 62-5 69-195 35-173-54 15-62z" fill="url(#bed)" stroke="#364b48" stroke-width="6"/>
+<path d="M950 834l92-28 91 5 119 62-5 69-195 35-173-54 15-62z" fill="url(#fabric)" opacity=".8"/>
+<path d="M905 860l168-27 153 38m-324 14 140-29 92 3m-93 31 182-12m-294 23 105 13 160-20" fill="none" stroke="#cad0b2" opacity=".48" stroke-width="3.2"/>
+<!-- The cloth across the lap, not a medical record. -->
+<path d="M756 760l242-75 123 61 26 107-294 7-148-24z" fill="#b3ad8b" stroke="#65736a" stroke-width="5"/>
+<path d="M756 760l242-75 123 61 26 107-294 7-148-24z" fill="url(#fabric)" opacity=".82"/>
+<path d="M763 766l105 38 77-17 112-18 83 63m-420 4 143 11 236-10m-248-32-21 25m116-46 12 26 24 20" fill="none" stroke="#6c796d" opacity=".61" stroke-width="2.6"/>
+<!-- Hands, blade, and the unbroken peel form one quiet gesture. -->
+<path d="M1037 701l-97-6-94 24-51-4-31 6-12 17 13 14 31 1 32 12 51 3 62-18 83 11 24-24z" fill="url(#skin)" stroke="#584f43" stroke-width="5"/>
+<path d="M786 725l-17 7-2 8 12 6 31 2 47 7m-44-30 20 1 21 11m12 13 59-13 50 8" fill="none" stroke="#c39b77" opacity=".82" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M730 684q10-26 45-23 10 2 22 13 32-19 53 5 22 32-19 65-19 9-40 1-30 6-50-14-17-24-11-47z" fill="url(#apple)" stroke="#67473f" stroke-width="5.3"/>
+<path d="M745 679q24-11 49 7 17 10 42 3 10 10 0 22-12 15-35 12l-29-7-30-18z" fill="#ead7ad"/>
+<path d="M749 687q32 16 46 20 14 9 35-2m-76-11q16 4 35 17" stroke="#9e916f" opacity=".63" stroke-width="1.6" fill="none"/>
+<path d="M794 678q-1-12 7-22m-8 17 4-9 13-7" fill="none" stroke="#6c5744" stroke-width="4.3" stroke-linecap="round"/>
+<path d="M1026 710l37 0-2 49-36 17-70-17-23-18 16-28 31 3z" fill="url(#cloak)" stroke="#344542" stroke-width="5"/><path d="M940 721l-5 18 23 10m35-28 37-1 16-6" fill="none" stroke="#8b9278" stroke-width="3"/>
+<path d="M754 734q-14-12-10-25 3-8 9-4 4 3 2 10l7 7 8 18zm14 7q-6-9-5-16 4-6 8-5l7 12 9 10-6 9z" fill="url(#skin)" stroke="#715846" stroke-width="3"/>
+<path d="M749 706q-2 6 2 11l5 4m13 1 5 10 5 4" stroke="#d7a981" opacity=".8" stroke-width="2.2" fill="none"/>
+<path d="M889 645l-44 32-22 25-45 8 36 7 49-9 53-30-1-20z" fill="url(#steel)" stroke="#4b584e" stroke-width="3"/>
+<path d="M790 709l47-8 20-9 20-23" stroke="#dbd6b8" fill="none" stroke-width="2.6"/>
+<path d="M874 691l38-37 33 1 4 16-33 34-27 8z" fill="url(#wood)" stroke="#404245" stroke-width="4"/>
+<path d="M1025 613l-86 26-40 6-27 16-8 14 7 10 12-4 12-9 27-6 31 10 13-10 53 6z" fill="url(#skin)" stroke="#624e44" stroke-width="4"/>
+<path d="M894 648l-12 11 2 12m14-24 7 9-5 11m18-21 7 8-9 6m36-13-10 9 4 13" fill="none" stroke="#d2a27a" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M813 716c35 30-7 44-67 46-73 3-86 39-30 53 66 16 113-20 152-10 43 12 14 43-22 43-41 0-37-23-15-22" fill="none" stroke="#604a42" stroke-width="18" stroke-linecap="round"/>
+<path d="M813 716c35 30-7 44-67 46-73 3-86 39-30 53 66 16 113-20 152-10 43 12 14 43-22 43-41 0-37-23-15-22" fill="none" stroke="#c88761" stroke-width="13" stroke-linecap="round"/>
+<path d="M809 717q38 34-54 49c-69 7-88 38-41 49m23 2q57 4 98-10m52 11q8 20-31 25" fill="none" stroke="#e4b78b" stroke-width="2.7" stroke-linecap="round"/>
+<!-- The patient's washed linen is the point of view, not a second portrait. -->
+<path d="M0 792q155-123 330-34l263 92 217 150H0z" fill="url(#bed)" stroke="#334d50" stroke-width="7"/>
+<path d="M0 792q155-123 330-34l263 92 217 150H0z" fill="url(#fabric)" opacity=".65"/>
+<path d="M58 827q115-71 230-58l215 91m-464 14q151-73 292-46l266 88m-577 19q165-67 288-45l310 82" fill="none" stroke="#adbba5" opacity=".72" stroke-width="6"/>
+<path d="M73 846q128-81 278-32m-317 93q97-63 249-46l176 43m112-20 112 69" fill="none" stroke="#445d59" opacity=".72" stroke-width="2.6"/>
+<path d="M24 654l286-26 16 20-286 38m8 19 279-35m-287 12-9 170m281-190 24 122" fill="url(#wood)" stroke="#273d3f" stroke-width="5"/>
+<path d="M52 671l249-23m11 32 13 92M46 716l3 111" stroke="#a59975" stroke-width="2.7" opacity=".68"/>
+<path d="M562 457q77 128 226 174l-64 91Q556 654 493 587z" fill="url(#day)" opacity=".14"/>
+</svg>

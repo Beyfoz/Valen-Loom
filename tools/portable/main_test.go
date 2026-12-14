@@ -1,13 +1,16 @@
 package main
 
 import (
+	"context"
 	"embed"
 	"io/fs"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 	"testing/fstest"
+	"time"
 )
 
 func TestOfflineRoutes(t *testing.T) {
@@ -76,5 +79,42 @@ func TestEmbeddedBuildContainsGame(t *testing.T) {
 		if _, err := fs.Stat(root, name); err != nil {
 			t.Fatal(err)
 		}
+	}
+}
+
+func TestShutdownDropsAnIdleBrowserPreconnect(t *testing.T) {
+	listener, err := net.Listen("tcp4", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	accepted := make(chan struct{}, 1)
+	server := &http.Server{ConnState: func(_ net.Conn, state http.ConnState) {
+		if state == http.StateNew {
+			accepted <- struct{}{}
+		}
+	}}
+	defer server.Close()
+	go server.Serve(listener)
+	socket, err := net.Dial("tcp4", listener.Addr().String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer socket.Close()
+	select {
+	case <-accepted:
+	case <-time.After(time.Second):
+		t.Fatal("server did not accept preconnect")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Millisecond)
+	defer cancel()
+	if err := finishShutdown(ctx, server); err != nil {
+		t.Fatal(err)
+	}
+	socket.SetReadDeadline(time.Now().Add(time.Second))
+	buffer := make([]byte, 1)
+	if _, err := socket.Read(buffer); err == nil {
+		t.Fatal("preconnect still served after shutdown")
+	} else if networkError, ok := err.(net.Error); ok && networkError.Timeout() {
+		t.Fatal("preconnect stayed open until the test timed out")
 	}
 }

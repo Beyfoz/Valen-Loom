@@ -251,7 +251,7 @@
 .loom-gallery footer { display: grid; gap: .35rem; padding: 1rem 0 0; text-align: center; }
 .loom-gallery footer > p { font: clamp(1.3rem, 3vw, 2rem)/1.1 var(--font-heading); }
 .loom-gallery footer span { color: var(--etched); font: .8rem/1.3 var(--utility); }
-.loom-gallery[data-full=true] { padding: 0; }
+.loom-gallery[data-full=true] { padding: 0; background: #070d11; }
 .loom-gallery[data-full=true] header { position: absolute; right: 0; top: 0; z-index: 5; background: #070d11c9; }
 .loom-gallery[data-full=true] h2 { display: none; }
 .loom-gallery[data-full=true] .loom-gallery-image { cursor: zoom-out !important; }
@@ -281,6 +281,18 @@
   .loom-gallery { padding-inline: .5rem; }
   .loom-gallery-view { grid-template-columns: 30px 1fr 30px; }
   .loom-gallery-view > button:not(.loom-gallery-image) { max-width: 30px; }
+  .loom-gallery[data-full=true] .loom-gallery-view { grid-template-columns: minmax(0, 1fr); }
+  .loom-gallery[data-full=true] .loom-gallery-view > button:not(.loom-gallery-image) {
+    position: absolute;
+    z-index: 1;
+    bottom: max(.5rem, env(safe-area-inset-bottom));
+    width: 44px;
+    max-width: none;
+    background: #0e171c;
+    border: 1px solid #73644b;
+  }
+  .loom-gallery[data-full=true] .loom-gallery-view > button:first-child { left: max(.5rem, env(safe-area-inset-left)); }
+  .loom-gallery[data-full=true] .loom-gallery-view > button:last-child { right: max(.5rem, env(safe-area-inset-right)); }
 }
 @media (max-width: 365px) {
   .loom-imprint { font-size: .92rem; }
@@ -745,3 +757,82 @@
   object-fit: cover;
   object-position: 50% 62%;
 }
+
+.loom-backdrop[data-scene="astral_orion_confession"]:has(> img[src*="/scenes/astral_orion_confession.webp"]) {
+  position: relative;
+  grid-area: 2 / 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background: radial-gradient(ellipse at 50% 68%, #473b53, #141a32 82%);
+}
+.loom-backdrop[data-scene="astral_orion_confession"]:has(> img[src*="/scenes/astral_orion_confession.webp"])::after {
+  opacity: .14;
+}
+.loom-backdrop[data-scene="astral_orion_confession"] > img[src*="/scenes/astral_orion_confession.webp"] {
+  max-width: 315cqh;
+  max-height: 98cqw;
+  object-fit: cover;
+  object-position: 54% 72%;
+}
+.loom-backdrop[data-scene="v_ending_return"]:has(> img[src*="/scenes/v_ending_return.webp"]) {
+  position: relative;
+  grid-area: 2 / 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background: radial-gradient(ellipse at 50% 69%, #3b4b42, #14262d 81%);
+}
+.loom-backdrop[data-scene="v_ending_return"]:has(> img[src*="/scenes/v_ending_return.webp"])::after {
+  opacity: .14;
+}
+.loom-backdrop[data-scene="v_ending_return"] > img[src*="/scenes/v_ending_return.webp"] {
+  max-width: 290cqh;
+  max-height: 86cqw;
+  object-fit: cover;
+  object-position: 54% 76%;
+}
+@media (min-width:500px) and (max-height:430px) and (orientation:landscape) {
+  .loom-backdrop[data-scene="astral_orion_confession"] ~ .loom-toast {
+    justify-self: start;
+    margin-inline: max(.375rem, env(safe-area-inset-left)) 0;
+    max-width: min(32vw, 22rem);
+    overflow-wrap: anywhere;
+  }
+  .loom-backdrop[data-scene="astral_orion_confession"] ~ .loom-toast > div { padding: .15rem 2.4rem .15rem .5rem; gap:0; }
+  .loom-backdrop[data-scene="astral_orion_confession"] ~ .loom-toast button:not(.loom-toast-close) svg { display: none; }
+}
+
+
+/* Wide illustrations on shallow phones need the middle track. Keep at most
+   three compact labeled controls on the right, and discovery toasts on the
+   left; four-button toolbars retain their standard layout. */
+@media (min-width: 500px) and (max-height: 430px) and (orientation: landscape) {
+  .loom-backdrop:is([data-scene="astral_orion_confession"], [data-scene="v_ending_return"]):has(> img[src*="/scenes/"]) ~ .loom-dialogue .loom-reader-tools:not(:has(> button:nth-child(4))) {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    margin: 0 0 .4rem;
+  }
+  .loom-backdrop[data-scene="v_ending_return"]:has(> img[src*="/scenes/"]) ~ .loom-dialogue .loom-reader-tools:not(:has(> button:nth-child(4))) {
+    margin-bottom: 1rem;
+  }
+  .loom-backdrop:is([data-scene="astral_orion_confession"], [data-scene="v_ending_return"]) ~ .loom-dialogue .loom-reader-tools > button {
+    padding: .45rem;
+    min-width: 38px;
+  }
+  .loom-backdrop:is([data-scene="astral_orion_confession"], [data-scene="v_ending_return"]) ~ .loom-dialogue .loom-reader-tools > button span { display: none; }
+  .loom-backdrop:is([data-scene="astral_orion_confession"], [data-scene="v_ending_return"]) ~ .loom-toast {
+    justify-self: start;
+    margin-inline: max(.375rem, env(safe-area-inset-left)) 0;
+    max-width: min(32vw, 22rem);
+    overflow-wrap: anywhere;
+  }
+  .loom-backdrop:is([data-scene="astral_orion_confession"], [data-scene="v_ending_return"]) ~ .loom-toast > div { padding: .15rem 2.4rem .15rem .5rem; gap: 0; }
+  .loom-backdrop:is([data-scene="astral_orion_confession"], [data-scene="v_ending_return"]) ~ .loom-toast button:not(.loom-toast-close) svg { display: none; }
+}
+
+/* The legacy dialog lives in the dialogue layer; it must cover the HUD. */
+.loom-dialogue:has([aria-labelledby="legacy-cycle-title"]) { z-index: 60; }

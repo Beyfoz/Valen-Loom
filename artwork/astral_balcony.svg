@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>Балкон Шпиля. Орион распускает кольцо</title>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#161931"/><stop offset=".6" stop-color="#3a3756"/><stop offset="1" stop-color="#8f666d"/></linearGradient>
+ <linearGradient id="opal" x2=".95" y2=".6"><stop stop-color="#efc1a8"/><stop offset=".35" stop-color="#c1a4ae"/><stop offset="1" stop-color="#625979"/></linearGradient>
+ <linearGradient id="skin" x2=".8" y2=".6"><stop stop-color="#cf9484"/><stop offset=".5" stop-color="#995f70"/><stop offset="1" stop-color="#52334d"/></linearGradient>
+ <linearGradient id="silk" x2=".2" y2="1"><stop stop-color="#f2dbcb"/><stop offset=".36" stop-color="#c1b6c4"/><stop offset="1" stop-color="#666988"/></linearGradient>
+ <linearGradient id="dark" x2=".31" y2="1"><stop stop-color="#575370"/><stop offset=".42" stop-color="#343951"/><stop offset="1" stop-color="#25243f"/></linearGradient>
+ <linearGradient id="coat" x2=".38" y2="1"><stop stop-color="#53617e"/><stop offset=".48" stop-color="#314361"/><stop offset="1" stop-color="#19263c"/></linearGradient>
+ <linearGradient id="rail" x2="0" y2="1"><stop stop-color="#8f7e82"/><stop offset=".26" stop-color="#484355"/><stop offset=".75" stop-color="#2e3449"/><stop offset="1" stop-color="#857181"/></linearGradient>
+ <linearGradient id="brass" x2="1" y2=".3"><stop stop-color="#9a6d60"/><stop offset=".38" stop-color="#eac98c"/><stop offset=".7" stop-color="#ffc783"/><stop offset="1" stop-color="#8c635e"/></linearGradient>
+ <radialGradient id="mist"><stop stop-color="#f0bd9f"/><stop offset="1" stop-color="#b98f9c" stop-opacity="0"/></radialGradient>
+ <radialGradient id="edge"><stop offset=".46" stop-color="#080c21" stop-opacity="0"/><stop offset="1" stop-color="#080c21" stop-opacity=".55"/></radialGradient>
+ <pattern id="stipple" width="43" height="26" patternUnits="userSpaceOnUse"><path d="M1 6h3m8 9h5m8-11h4m2 17h3m3-12h5m-38 15h2" stroke="#d1ab93" stroke-width=".8" opacity=".31"/></pattern>
+</defs>
+<path d="M0 0h1600v900H0z" fill="url(#sky)"/>
+<ellipse cx="805" cy="621" rx="769" ry="324" fill="url(#mist)" opacity=".34"/>
+<path d="M0 584q144-41 273-34 124 6 236 28 150-31 283-32 165 0 312 19 232-72 496-59v154H0z" fill="#b494a2" opacity=".15"/>
+<path d="M0 535q168-17 281 2 172-10 294 11 236-28 433-13 219-56 592-65" fill="none" stroke="#caadb0" opacity=".38" stroke-width="1.5"/>
+<path d="M117 497q109-19 289 3 222-31 325-27 223 4 355-22 187-37 457-25M139 580q120-21 227-14m758-85q190-39 346-39" fill="none" stroke="#d1a1a0" opacity=".38" stroke-width="1.7"/>
+<g fill="#e1cfc8" opacity=".72"><circle cx="376" cy="104" r="1.4"/><circle cx="392" cy="109" r="1"/><circle cx="454" cy="86" r="1"/><circle cx="507" cy="138" r="1.7"/><circle cx="582" cy="82" r="1.5"/><circle cx="638" cy="117" r="1.6"/><circle cx="779" cy="97" r="1"/><circle cx="833" cy="75" r="1.8"/><circle cx="963" cy="102" r="1"/><circle cx="1128" cy="120" r="1.3"/><circle cx="1219" cy="154" r="1"/><circle cx="1228" cy="159" r="1.4"/></g>
+<!-- The far wing of the Observatory, with windows but no letters. -->
+<path d="M0 0h325v65q-123 33-168 153l-33 158v358L0 784z" fill="#201e34"/>
+<path d="M0 0h324v32Q164 77 103 262L86 400v336L0 765z" fill="#464059"/>
+<path d="M0 26h213Q78 117 58 338L37 768 0 782z" fill="#2b2940"/>
+<path d="M329 0v34Q180 91 127 242L99 397v334M281 0v32Q113 108 70 336l-16 394" fill="none" stroke="#7f6a82" stroke-width="3" opacity=".78"/>
+<path d="M1295 0h305v900h-110V408q-13-254-206-364z" fill="#24223a"/>
+<path d="M1357 0h243v900h-54V413q-21-255-169-354l-53-30z" fill="#37354e"/>
+<path d="M1344 51q207 102 225 390m-223-390 30-45m-49 57q183 137 193 337m-35 247 80-30m-83 43 84-26m-86 49 89-29" fill="none" stroke="#908091" stroke-width="3" opacity=".58"/>
+<path d="M31 706l-4-201 38-41 20 33V711zm1511-252 29-8 29 18v229l-56-26z" fill="#1e243b" stroke="#71687f" stroke-width="4"/>
+<path d="M47 529l20-13v179l-20 8zm1515-51 20 8-1 178-20-10z" fill="#b8857d" opacity=".43"/>
+<!-- Below the handrail the hanging garden brushes the stone. -->
+<path d="M65 693q88-109 260-57 63-103 179-66 89-42 121 18 98-59 175 10 82-58 168 17 89-35 172-12 94-105 214-45 47-49 166-48v250H65z" fill="#2d3d50"/>
+<path d="M108 696q207-81 376-103m-224 90q14-46 60-67 58-26 114-20m702 111q94-128 259-137m-148 147q9-61 66-91 46-25 98-29" fill="none" stroke="#887987" opacity=".47" stroke-width="7"/>
+<path d="M345 647q-36-54-95-47 20 44 95 47zm70-24q-20-51-72-45 23 43 72 45zm-122 53q-42-10-66 32 48 7 66-32zm198-63q22-52 81-53-19 38-81 53zm709 37q-27-48-72-32 18 37 72 32zm42-61q-9-56-78-47 28 43 78 47zm60-19q21-63 81-56-24 34-81 56zm53 9q69-41 111-8-56 44-111 8z" fill="#607075" opacity=".66"/>
+<path d="M190 653q-19-20-63-22m1012-12q31 2 69 44m-900-99 21 22m26-16 21 23m65-23 23 20m702-14 32 17m129-67-18 25" stroke="#aa8f8b" fill="none" opacity=".50" stroke-width="2"/>
+<path d="M78 599L1497 542l68 34-1461 70z" fill="url(#rail)" stroke="#464052" stroke-width="6"/>
+<path d="M87 628l1343-66 59 12M104 643l1390-65" fill="none" stroke="#b09a97" stroke-width="3" opacity=".7"/>
+<path d="M112 649l13 148 24 6 7-160m122-6-4 188 28 9 14-198m138-1 17 146 31 16 6-165m167-9 12 141 34 8 10-150m167-11 13 147 34 13 11-162m144-2 12 154 29 13 5-171m170-6 7 143 26 9 20-158m115-3 5 124 26 6 13-145" fill="url(#rail)" stroke="#2a293c" stroke-width="5"/>
+<path d="M81 797l1403-58 116 40v121H0z" fill="#342c46"/>
+<path d="M59 840l1394-51M0 881l1514-50m-1228-47-57 116m220-123-45 123m751-157 57 157" stroke="#806c83" opacity=".39" stroke-width="3"/>
+<path d="M0 804L1600 751v149H0z" fill="url(#stipple)" opacity=".6"/>
+<!-- Lyra, her back to the garden and her hand off the sword. -->
+<path d="M378 830l20-140 55-66 83-69 99-2 77 30 55 56 33 155-28 87H401z" fill="url(#coat)" stroke="#29253c" stroke-width="5"/>
+<path d="M460 641q-27 41-24 122l2 55m37-185-16 81 13 137m209-267 36 42 17 161m-217-63 20 111m95-162 32 129" fill="none" stroke="#81808f" stroke-width="2.8" opacity=".57"/>
+<path d="M492 564l55-28 84 21 38 60-47 37-99-9-61-21z" fill="#a16678" stroke="#ad8a91" stroke-width="4"/>
+<path d="M469 608l-33 43-59 16 43 4-24 24 64-14 70-41m-64-23q92 58 185-8m-119-43q32 29 77 27" fill="#995d72" stroke="#c2959e" stroke-width="2.3" opacity=".9"/>
+<path d="M560 481l68-6 14 112-48 21-48-15 16-61z" fill="url(#skin)" stroke="#6b4c66" stroke-width="3"/>
+<path d="M487 418q5-74 67-103 73-25 128 21 37 22 33 70l-12 76-73 54-91 6-40-29z" fill="#302b45" stroke="#75627c" stroke-width="4"/>
+<path d="M545 408q35-51 103-53 53 5 61 48l-4 28 19 33-21 14-4 27-16 20-55 21-52-28-29-39z" fill="url(#skin)" stroke="#775166" stroke-width="3.3"/>
+<path d="M515 420q9-40 48-72 47-34 119-16-30-31-79-27-67 5-101 55l-18 58 24 51 24-37z" fill="#34334d" stroke="#80687c" stroke-width="4"/>
+<path d="M504 402q32-56 107-78m-96 67q40-43 122-61m-119 84q55-55 147-71m-119 45q42-31 89-29" fill="none" stroke="#997c88" stroke-width="2.1" opacity=".58"/>
+<path d="M532 449q-38 22-49 64-14 48 5 82l35-8-5-40 7-51 19-25z" fill="#2f2941" stroke="#84667b" stroke-width="3.1"/>
+<path d="M501 548q9-55 31-81m-36 115 24-1m-21-70 12 28-14 24 13 22" fill="none" stroke="#9e7a89" stroke-width="2" opacity=".61"/>
+<path d="M656 420q20-9 38-3m-33 12q14-7 32-2m-11 70 14-4-16-4" fill="none" stroke="#52384e" stroke-linecap="round" stroke-width="3"/>
+<path d="M668 432l20-3-7 5z" fill="#ddb9a9"/><ellipse cx="682" cy="431" rx="4" ry="3" fill="#486574"/>
+<path d="M553 457q-26-16-23 8 2 19 21 21l8-10m1 101 29 9m-85 73 35 33 25 86m125-139-43 59-2 88" fill="none" stroke="#b8897c" opacity=".66" stroke-width="3"/>
+<!-- Orion: stitched hood, narrow diadem, weathered pearl silk. -->
+<path d="M939 835l12-178 55-83 95-42 67 5 83 63 65 93 37 207H946z" fill="url(#silk)" stroke="#696683" stroke-width="5"/>
+<path d="M986 652l45 2 20 110-23 136h-87l28-141z" fill="#8d7f9b"/>
+<path d="M1128 571l-63-51-37-64 4-93q31-83 118-74 73 6 111 68l17 91-37 103-35 39z" fill="url(#silk)" stroke="#ab9db1" stroke-width="4.3"/>
+<path d="M1066 474q-18-53 12-106 36-49 89-35 61 17 67 77 9 57-43 128l-39 10z" fill="url(#dark)" stroke="#8e82a0" stroke-width="3.3"/>
+<path d="M1096 488l78 4-4 93-43 33-49-32z" fill="url(#opal)" stroke="#8e798f" stroke-width="3.2"/>
+<path d="M1092 376q44-39 89-7 39 29 24 90l-32 64-25 18-56-14-35-44 11-25-5-31z" fill="url(#opal)" stroke="#806a87" stroke-width="3.2"/>
+<path d="M1084 429l-24 43 14 9 13-5m6 22 30-3m-25 11 19 2" fill="none" stroke="#8f687b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M1071 418q61-34 111-18m-113 30q53-27 102-23" fill="none" stroke="url(#brass)" stroke-width="4.2"/>
+<circle cx="1126" cy="405" r="14" fill="url(#brass)" stroke="#ebba85" stroke-width="2.5"/><circle cx="1126" cy="405" r="9" fill="#62617b"/>
+<path d="M1126 398v14m-7-7h14m-12-5 10 9" stroke="#debf92"/>
+<path d="M1080 440q21-8 40-7m-40 17q20-7 35-5" fill="none" stroke="#73637c" stroke-width="3.2" stroke-linecap="round"/>
+<ellipse cx="1096" cy="447" rx="4.6" ry="2.8" fill="#5b617c"/>
+<path d="M1179 438q16-10 17 8-4 21-18 18m-129-74q33-74 102-85m-107 93q-4 46 15 79m152-131q44 75-14 173m-6-191q79 68 20 199" fill="none" stroke="#e0c3c0" stroke-width="2.3" opacity=".59"/>
+<path d="M1078 576l-16-23 63 54 62-59 18 25-43 58-38 36-34-18-50-47z" fill="#887b98" stroke="#d2b2c2" stroke-width="3.6"/>
+<path d="M1262 638l-76 21-53 85 1 124m153-186-78 147-45 59m-13-251 16 27m-80-41 42 42 36 18m-200 70 31 17 34-9" fill="none" stroke="#7f718d" stroke-width="5"/>
+<path d="M1173 698q40-12 73-37m-84 51q44-9 65-19m-230 131-52 5m263-40 26-9 16-36" fill="none" stroke="#e5c4ad" stroke-width="1.9" opacity=".72"/>
+<!-- In the center the ring has begun to lift. These are hands before the decision. -->
+<path d="M749 716l45-37q19-15 40-10l26 7 12-9 20-6 21 3 8 10-7 10-15-1-18 10-9 13-30 4-38 19-42 7z" fill="url(#skin)" stroke="#62485f" stroke-width="3.8"/>
+<path d="M790 722l28-9 22-12 27-3m-39-22 27 9 26-6m-20 9 16-3 7-6m7-8 17-1 7 4" fill="none" stroke="#bc827f" stroke-width="2" stroke-linecap="round"/>
+<path d="M955 651l-35-3-28-13-15-19-18-6-16 6 1 10 16 6 14 15-27-2-29-10-22 3-2 9 13 6 28 9 26 7 20 16 39 6 31 3z" fill="url(#opal)" stroke="#79667d" stroke-width="3.6"/>
+<path d="M827 645l26 9 21 1 15 11 20 7m-66-52 14 1 13 7 12 14m-80 2 8-1 31 11m29 17 21 12 24 6" fill="none" stroke="#ad8693" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M920 644l36 6 38 29-13 27-57-6-20-18z" fill="url(#silk)" stroke="#8d8099" stroke-width="4"/>
+<path d="M932 653l-13 31m33-22-12 29m18-27-16 23" stroke="#b69cb0" fill="none" stroke-width="2.3"/>
+<path d="M843 646q3 7-1 12m-5-12q13-9 17 4 1 5-6 8 8 1 14 5m-9-14c28-12 36 5 30 15-6 8-16 8-21-1-19-17 34-8 33 10-2 12-24 11-25-1 0-14 36-10 31 10-2 8-13 8-18 1" fill="none" stroke="#41314a" stroke-width="5.6" stroke-linecap="round"/>
+<path d="M843 646q3 7-1 12m-5-12q13-9 17 4 1 5-6 8 8 1 14 5m-9-14c28-12 36 5 30 15-6 8-16 8-21-1-19-17 34-8 33 10-2 12-24 11-25-1 0-14 36-10 31 10-2 8-13 8-18 1" fill="none" stroke="url(#brass)" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M443 890l92-24 115 14m303 9 132-30 110 9" stroke="#a3898c" fill="none" opacity=".36" stroke-width="2.8"/>
+<path d="M0 0h1600v900H0z" fill="url(#edge)" pointer-events="none"/>
+</svg>

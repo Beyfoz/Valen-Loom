@@ -50,6 +50,7 @@ export const WorldSelect: React.FC<WorldSelectProps> = ({ onClose, isInitialScre
   const [panel, setPanel] = useState<'gallery' | 'saves' | 'restart' | null>(null);
   const [slots, setSlots] = useState(() => WORLD_LIST.map(w => loadSaveSlot(w.id)));
   const startButton = useRef<HTMLButtonElement>(null);
+  const galleryButton = useRef<HTMLButtonElement>(null);
   const isCovered = activeDrawer !== 'none' || showChapterChronicle || showEndings || showBacklog || showGallery;
   const world = getWorld(picked);
   const cover = COVERS[world.id];
@@ -108,7 +109,7 @@ export const WorldSelect: React.FC<WorldSelectProps> = ({ onClose, isInitialScre
             <button type="button" aria-label="Сохранения" title="Сохранения" onClick={() => setPanel('saves')}>
               <BookMarked /><span>Сохранения</span>
             </button>
-            <button type="button" aria-label="Галерея" title="Галерея" onClick={() => setPanel('gallery')}>
+            <button ref={galleryButton} type="button" aria-label="Галерея" title="Галерея" onClick={() => setPanel('gallery')}>
               <Images /><span>Галерея</span>
             </button>
             <button type="button" aria-label="Настройки" title="Настройки" onClick={() => openDrawer('settings')}>
@@ -158,6 +159,8 @@ export const WorldSelect: React.FC<WorldSelectProps> = ({ onClose, isInitialScre
           world={world}
           visitedSceneIds={progress ? [...progress.history, progress.currentSceneId] : []}
           unlockedCGs={progress?.unlockedCGs || []}
+          unlockedEndings={progress?.unlockedEndings || []}
+          returnFocusRef={galleryButton}
           onClose={() => setPanel(null)}
         />
       )}

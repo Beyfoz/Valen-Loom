@@ -87,7 +87,7 @@ export const vesperaWorld: WorldModule = {
   initialAttributes: { strength: 11, intellect: 15, perception: 14, charisma: 12 },
   endingsList: [
     {
-      id: 'vesp_ending_justice', title: justice, endingType: 'victory', cgUrl: workshop,
+      id: 'vesp_ending_justice', title: justice, endingType: 'victory', cgUrl: '/scenes/vesp_ending_justice.webp',
       description: 'Показания ушли во все окружные суды. Теперь город знает цену тёплой воды.',
       hint: 'Оставьте уликам больше одного адресата.',
     },
@@ -718,8 +718,8 @@ export const vesperaWorld: WorldModule = {
     vesp_ending_justice: {
       id: 'vesp_ending_justice', chapterTitle: 'Финал: Копия для города',
       location: 'Окружной суд Нижнего Часа · 06:12', isEnding: true, endingType: 'victory',
-      endingTitle: justice, localImage: workshop,
-      visualPrompt: 'Morning in a Victorian district courthouse with many wet coats drying on the rail, papers copied in longhand, a brass automaton glimpsed through frosted glass.',
+      endingTitle: justice, localImage: '/scenes/vesp_ending_justice.webp',
+      visualPrompt: 'Dawn in a Victorian district court; ordinary residents copy a public case on the backs of tram tickets and menus. Wet coats along the rail, duty judge at the far bench, warm wick light under a cold tall window. No branch-specific witnesses.',
       actionFocus: 'Жители Нижнего Часа переписывают дело Вейна от руки.',
       narrative: [
         'В полночь телеграфист выстукивает последнее слово показаний Хэйла. К часу ночи из каждого суда приходит расписка. К двум у комиссара уже нет ключа от Собора.',

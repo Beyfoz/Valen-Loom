@@ -7,15 +7,17 @@ import { getSceneArtUrl, hasReadySceneArt, subscribeToSceneArtManifest } from '.
 interface GalleryModalProps {
   world: WorldModule;
   unlockedCGs: string[];
+  unlockedEndings: string[];
   visitedSceneIds?: string[];
+  returnFocusRef?: React.RefObject<HTMLElement | null>;
   onClose: () => void;
 }
 
 type Frame = { url: string; caption: string; title: string };
 
-// The manifest describes installed assets, not discoveries. Only the cover and a
-// player's own visited scenes are visible. Reused fallback plates appear once.
-export const GalleryModal: React.FC<GalleryModalProps> = ({ world, unlockedCGs, visitedSceneIds, onClose }) => {
+// The manifest describes installed assets, not discoveries. Only the cover,
+// visited scenes and earned art are visible. Reused fallback plates appear once.
+export const GalleryModal: React.FC<GalleryModalProps> = ({ world, unlockedCGs, unlockedEndings, visitedSceneIds, returnFocusRef, onClose }) => {
   const { unlockedSceneArts, state } = useGameStore();
   const visited = new Set(visitedSceneIds ?? [...state.history, state.currentSceneId]);
   const pictures = new Map<string, Frame>();
@@ -36,23 +38,52 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ world, unlockedCGs, 
     const cg = scene.cgIllustration;
     if (cg && unlockedCGs.includes(cg.id)) add(cg.url, cg.title, cg.subtitle, true);
   }
+  for (const ending of world.endingsList ?? []) {
+    if (!unlockedEndings.includes(ending.id) || !ending.cgUrl?.startsWith('/scenes/')) continue;
+    const scene = world.scenes[ending.id];
+    add(hasReadySceneArt(ending.id) ? getSceneArtUrl(scene, world) : ending.cgUrl,
+      ending.title, 'Завершённый путь');
+  }
   const frames = Array.from(pictures.values());
   const [index, setIndex] = useState(0);
   const [full, setFull] = useState(false);
   const [unavailable, setUnavailable] = useState<string>();
   const [, refreshManifest] = useState(0);
   const previous = useRef<HTMLElement | null>(null);
+  const dialog = useRef<HTMLElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const count = frames.length;
   const frame = frames[index] || frames[0];
   const move = (step: number) => setIndex(i => (i + step + count) % count);
 
   useEffect(() => subscribeToSceneArtManifest(() => refreshManifest(i => i + 1)), []);
   useEffect(() => {
-    previous.current = document.activeElement as HTMLElement | null;
-    return () => { previous.current?.focus({ preventScroll: true }); };
-  }, []);
+    previous.current = returnFocusRef?.current ?? document.activeElement as HTMLElement | null;
+    closeButton.current?.focus({ preventScroll: true });
+    const opener = previous.current;
+    return () => {
+      requestAnimationFrame(() => {
+        if (opener?.isConnected && !document.querySelector('.loom-gallery')) {
+          opener.focus({ preventScroll: true });
+        }
+      });
+    };
+  }, [returnFocusRef]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Tab') {
+        const controls = Array.from(dialog.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])') || [])
+          .filter(button => button.getClientRects().length && getComputedStyle(button).visibility !== 'hidden');
+        if (controls.length) {
+          const current = controls.indexOf(document.activeElement as HTMLButtonElement);
+          if (current < 0 || (event.shiftKey ? current === 0 : current === controls.length - 1)) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            (event.shiftKey ? controls.at(-1) : controls[0])?.focus();
+          }
+        }
+        return;
+      }
       if (event.key === 'Escape') {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -70,10 +101,10 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ world, unlockedCGs, 
   }, [full, onClose, count]);
 
   return (
-    <section role="dialog" aria-modal="true" aria-label="Галерея иллюстраций" data-full={full} className="loom-gallery">
+    <section ref={dialog} role="dialog" aria-modal="true" aria-label="Галерея иллюстраций" data-full={full} className="loom-gallery">
       <header>
         <h2>Галерея</h2>
-        <button type="button" className="loom-close" autoFocus aria-label={full ? 'К описанию' : 'Закрыть галерею'} onClick={() => full ? setFull(false) : onClose()}>
+        <button ref={closeButton} type="button" className="loom-close" aria-label={full ? 'К описанию' : 'Закрыть галерею'} onClick={() => full ? setFull(false) : onClose()}>
           {full ? <ArrowLeft /> : <X />}
         </button>
       </header>

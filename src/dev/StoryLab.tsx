@@ -43,6 +43,7 @@ function Lab({ world, switchWorld }: { world: WorldModule; switchWorld: (id: str
     return param && Object.hasOwn(world.scenes, param) ? param : state.currentSceneId;
   });
   const scene = world.scenes[selected];
+  const endingHint = scene.isEnding ? world.endingsList?.find(ending => ending.id === selected)?.hint : undefined;
   const live = selected === state.currentSceneId;
   const [panel, setPanel] = useState<'list'|'story'|'inspector'>('story');
   const [tab, setTab] = useState<'scene'|'graph'|'trace'>('scene');
@@ -194,6 +195,12 @@ function Lab({ world, switchWorld }: { world: WorldModule; switchWorld: (id: str
             <h1>{tab === 'trace' ? panelTitle : scene.endingTitle || scene.location}</h1>
             <code>{tab === 'trace' ? state.currentSceneId : selected}</code>
           </div>
+          {tab === 'scene' && endingHint && (
+            <details>
+              <summary>Условия финала · служебная подсказка</summary>
+              <p>{endingHint}</p>
+            </details>
+          )}
           {tab === 'trace' ? <>
             <Slots world={world} run={run} restore={r => apply(r, r.trace, 'Тестовый сеанс загружен')} notify={setNotice}/>
             <h3>История переходов</h3>

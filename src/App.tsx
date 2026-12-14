@@ -101,13 +101,11 @@ export default function App() {
     return unsubscribe;
   }, []);
 
-  // 2. Preload frames of scenes pointed to by choices of the current scene (only ready files)
+  // 2. Preload ready neighboring scenes, but leave ending art until a choice
+  // actually opens that ending. The offline worker still caches the full book.
   useEffect(() => {
-    if (currentScene?.choices) {
-      const targetIds = currentScene.choices.map((c) => c.targetSceneId).filter(Boolean);
-      preloadReadySceneArts(targetIds);
-    }
-  }, [currentScene?.id]);
+    preloadReadySceneArts(world, currentScene);
+  }, [currentScene, world]);
 
   useEffect(() => {
     const handleGlobalEsc = (e: KeyboardEvent) => {
@@ -318,6 +316,7 @@ export default function App() {
           <GalleryModal
             world={world}
             unlockedCGs={state.unlockedCGs || []}
+            unlockedEndings={state.unlockedEndings || []}
             onClose={() => setShowGallery(false)}
           />
         </ErrorBoundary>

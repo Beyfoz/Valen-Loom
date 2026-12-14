@@ -118,7 +118,7 @@ func run() error {
 		return fmt.Errorf("Порт %d занят или недоступен. Закройте предыдущую версию игры или другую программу на этом порту", *port)
 	}
 	server := &http.Server{
-		Handler: offlineHandler(dist, marker), ReadHeaderTimeout: 5 * time.Second,
+		Handler: offlineHandler(dist, marker), ReadHeaderTimeout: 2 * time.Second,
 		IdleTimeout: 20 * time.Second, MaxHeaderBytes: 32 << 10,
 	}
 	done := make(chan error, 1)
@@ -148,7 +148,18 @@ func run() error {
 	}
 	shutdown, cancel := context.WithTimeout(context.Background(), 4*time.Second)
 	defer cancel()
-	return server.Shutdown(shutdown)
+	return finishShutdown(shutdown, server)
+}
+
+func finishShutdown(ctx context.Context, server *http.Server) error {
+	err := server.Shutdown(ctx)
+	if errors.Is(err, context.DeadlineExceeded) {
+		// Browser preconnects may hold a socket in StateNew. After the drain
+		// deadline free the port and close those sockets rather than treating a
+		// successful user-initiated stop as a launch error.
+		return server.Close()
+	}
+	return err
 }
 
 func main() {

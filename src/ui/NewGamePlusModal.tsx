@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { X, Sparkles, Check } from 'lucide-react';
 import { Item, WorldModule } from '../types';
 import { SoundManager } from './SoundManager';
@@ -29,6 +29,7 @@ export const NewGamePlusModal: React.FC<NewGamePlusModalProps> = ({
   const [selectedId, setSelectedId] = useState<string>(
     effectivePool[0]?.id || ''
   );
+  const dialog = useRef<HTMLDivElement>(null);
 
   const selectedItem =
     effectivePool.find((i) => i.id === selectedId) ||
@@ -41,31 +42,45 @@ export const NewGamePlusModal: React.FC<NewGamePlusModalProps> = ({
     onClose();
   };
 
-  // Keyboard accessibility: Escape to close, Enter to confirm
+  // Focus the dialog rather than an immediately destructive action. Enter and
+  // Space operate only the focused button, not a global new-cycle shortcut.
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.code === 'Escape') {
-        e.preventDefault();
-        onClose();
-      } else if (e.code === 'Enter' && selectedId) {
-        e.preventDefault();
-        handleConfirm();
-      }
+    const previous = document.activeElement;
+    dialog.current?.focus();
+    return () => {
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true });
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedId, onClose]);
+  }, []);
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-50 pointer-events-auto flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
       onClick={onClose}
     >
       {/* Obsidian & Brass Artifact Frame */}
       <div
+        ref={dialog}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="legacy-cycle-title"
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-xl bg-[#121016]/95 border border-[#8A6B3A]/60 shadow-2xl flex flex-col overflow-hidden text-left"
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            onClose();
+          } else if (e.key === 'Tab') {
+            const buttons = Array.from(dialog.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])') || []);
+            if (!buttons.length) return;
+            const active = buttons.indexOf(document.activeElement as HTMLButtonElement);
+            if (active < 0 || (e.shiftKey ? active === 0 : active === buttons.length - 1)) {
+              e.preventDefault();
+              (e.shiftKey ? buttons.at(-1) : buttons[0])?.focus();
+            }
+          }
+        }}
+        className="relative w-full max-w-xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] bg-[#121016] border border-[#8A6B3A]/60 shadow-2xl flex flex-col overflow-y-auto overscroll-contain text-left"
         style={{
           boxShadow: 'inset 0 0 0 1px #3A2E1D, 0 24px 64px rgba(0, 0, 0, 0.95)',
         }}
@@ -77,11 +92,11 @@ export const NewGamePlusModal: React.FC<NewGamePlusModalProps> = ({
         <div className="absolute bottom-1 right-1 w-2.5 h-2.5 border-b border-r border-[#8A6B3A] pointer-events-none z-10" />
 
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-[#3A2E1D] flex items-center justify-between bg-[#0B0A0D]/90">
+        <div className="p-4 sm:p-5 border-b border-[#3A2E1D] flex shrink-0 items-center justify-between bg-[#0B0A0D]/90">
           <div className="flex items-center gap-2.5">
             <Sparkles className="w-5 h-5 text-[#C9A55C]" />
             <div>
-              <h3 className="text-base sm:text-lg font-heading text-[#EDE3CB] tracking-wide">
+              <h3 id="legacy-cycle-title" className="text-base sm:text-lg font-heading text-[#EDE3CB] tracking-wide">
                 Новая игра+ · Наследие Реликвий
               </h3>
               <p className="text-xs font-prose italic text-[#8A6B3A]">
@@ -91,6 +106,7 @@ export const NewGamePlusModal: React.FC<NewGamePlusModalProps> = ({
           </div>
           <button
             type="button"
+            aria-label="Закрыть новую игру плюс"
             onClick={onClose}
             className="p-1.5 text-[#8A6B3A] hover:text-[#EDE3CB] hover:bg-[#1A1622] border border-transparent hover:border-[#3A2E1D] transition-colors cursor-pointer"
             title="Закрыть"
@@ -100,11 +116,12 @@ export const NewGamePlusModal: React.FC<NewGamePlusModalProps> = ({
         </div>
 
         {/* Narrative Description Banner */}
-        <div className="p-4 sm:p-5 space-y-4">
+        <div className="p-4 sm:p-5 space-y-4 shrink-0">
           <div className="p-3 bg-[#0D0B0E]/90 border border-[#3A2E1D] text-xs font-prose leading-relaxed text-[#BAAC93]">
             <p>
-              Вы завершили круг бытия. Начните новую хронологию с накопленным опытом: выберите{' '}
-              <strong className="text-[#E8CF8A] font-semibold">одну реликвию</strong>, которая перейдёт с вами в новый цикл с полностью восстановленными зарядами. Все открытые финалы и древний кодекс сохранятся в летописи.
+              Выберите <strong className="text-[#E8CF8A] font-semibold">один предмет</strong> для нового прохождения.
+              Если у него есть заряды, они восстановятся. Открытые финалы и заработанные иллюстрации к ним останутся.
+              Записи Кодекса нужно будет открыть заново.
             </p>
           </div>
 
@@ -121,6 +138,7 @@ export const NewGamePlusModal: React.FC<NewGamePlusModalProps> = ({
                   <button
                     key={item.id}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => {
                       SoundManager.playClick();
                       setSelectedId(item.id);
@@ -187,7 +205,7 @@ export const NewGamePlusModal: React.FC<NewGamePlusModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 border-t border-[#3A2E1D] flex items-center justify-end gap-2.5 bg-[#0B0A0D]/90">
+        <div className="p-4 border-t border-[#3A2E1D] flex shrink-0 items-center justify-end gap-2.5 bg-[#0B0A0D]/90">
           <button
             type="button"
             onClick={onClose}

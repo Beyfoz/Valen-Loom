@@ -17,6 +17,9 @@
     "v_causeway_entrance": 1,
     "v_sluice_antechamber": 2,
     "vesp_inquisitor_chamber": 1,
-    "v_cloister_mara": 1
+    "v_cloister_mara": 1,
+    "astral_orion_confession": 1,
+    "v_ending_return": 2,
+    "vesp_ending_justice": 1
   }
 }

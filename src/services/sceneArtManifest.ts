@@ -1,4 +1,5 @@
 // Service for checking, caching, and versioning ready scene artwork from /scenes/manifest.json
+import type { SceneNode, WorldModule } from '../types';
 
 let manifestLoaded = false;
 let readySceneVersions = new Map<string, number>();
@@ -127,12 +128,15 @@ export function getSceneArtUrl(
 }
 
 /**
- * Preload scene frames for choices (only ready files, through new Image())
+ * Preload ready neighboring frames through new Image(). Keep ending art out
+ * of speculative requests; selecting an ending loads its real scene frame.
+ * The offline installation may still cache all assets cohesively.
  */
-export function preloadReadySceneArts(sceneIds: string[]): void {
+export function preloadReadySceneArts(world: Pick<WorldModule, 'scenes'>, scene?: Pick<SceneNode, 'choices'>): void {
   if (typeof window === 'undefined') return;
-  for (const id of sceneIds) {
-    if (id && hasReadySceneArt(id)) {
+  for (const id of new Set((scene?.choices ?? []).map(choice => choice.targetSceneId))) {
+    const target = world.scenes[id];
+    if (target && !target.isEnding && hasReadySceneArt(id)) {
       const version = readySceneVersions.get(id) || 1;
       const img = new Image();
       img.src = `/scenes/${id}.webp?v=${version}`;

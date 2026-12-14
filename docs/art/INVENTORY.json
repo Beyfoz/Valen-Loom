@@ -1,11 +1,11 @@
 {
   "summary": {
     "scenes": 105,
-    "readyFiles": 18,
-    "uniqueFallbacks": 7,
+    "readyFiles": 21,
+    "uniqueFallbacks": 9,
     "itemFiles": 2,
-    "rasterFiles": 28,
-    "rasterBytes": 11547446,
+    "rasterFiles": 31,
+    "rasterBytes": 13016972,
     "cgScenes": 2,
     "reusedCg": 0
   },
@@ -50,7 +50,7 @@
       "bytes": 215444,
       "sha256": "b799a7680bf4c5acac3d2452e8a126e848598073a690b1a745d5778affeb21d9",
       "mirror": "src/assets/images/preset_world_eldoria_1791455431121.webp",
-      "referencedAsFallback": 12
+      "referencedAsFallback": 11
     },
     {
       "file": "/images/preset_world_neoverse_1791453496951.webp",
@@ -64,7 +64,7 @@
       "bytes": 244748,
       "sha256": "0dfee38178858b578b5ab2305bf3c40c625be447f43bd5fbc6e7e29bcc7fa37b",
       "mirror": "src/assets/images/preset_world_neoverse_1791455441242.webp",
-      "referencedAsFallback": 6
+      "referencedAsFallback": 5
     }
   ],
   "scenePlates": [
@@ -102,6 +102,16 @@
       "file": "/scenes/astral_gates_leviathan.webp",
       "bytes": 423226,
       "sha256": "5b95f8366a2ceaeeacd027de55b2f22b434c0047f29ee2bbb13207e5a74a5e3d",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/astral_orion_confession.webp",
+      "bytes": 391548,
+      "sha256": "ce7bb6350cce793371e65f5e518355a6a9b019eaf4ea2448ff7be880d5cc0df4",
       "dimensions": [
         1600,
         900
@@ -179,6 +189,16 @@
       "version": 1
     },
     {
+      "file": "/scenes/v_ending_return.webp",
+      "bytes": 469130,
+      "sha256": "0654169ce5adab3122c50c811bbe424f6cd8705420dae3d353a0a195ce3c4a99",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 2
+    },
+    {
       "file": "/scenes/v_gate_echo_oyvin.webp",
       "bytes": 639858,
       "sha256": "577656a404ded081d99c8379332a9191c9b9dba91b0fab2373c3fe971ce57741",
@@ -222,6 +242,16 @@
       "file": "/scenes/vesp_cathedral_dais.webp",
       "bytes": 528820,
       "sha256": "558643b10b7d1315bdf42a423689dcaf4b52164342b00aaaa1632dacc0769573",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/vesp_ending_justice.webp",
+      "bytes": 608848,
+      "sha256": "cb4e641715237ddd571da3575beb5a2aa889c03b1fce1808e76fa845432d6df7",
       "dimensions": [
         1600,
         1000
@@ -624,8 +654,8 @@
         {
           "id": "v_ending_return",
           "location": "Возрождённый Велен — Рассвет над Морем",
-          "fallback": "/images/preset_world_eldoria_1791455431121.webp",
-          "dedicated": null,
+          "fallback": "/scenes/v_ending_return.webp",
+          "dedicated": "/scenes/v_ending_return.webp",
           "priority": "ending"
         },
         {
@@ -737,8 +767,8 @@
         {
           "id": "vesp_ending_justice",
           "location": "Окружной суд Нижнего Часа · 06:12",
-          "fallback": "/images/preset_world_neoverse_1791455441242.webp",
-          "dedicated": null,
+          "fallback": "/scenes/vesp_ending_justice.webp",
+          "dedicated": "/scenes/vesp_ending_justice.webp",
           "priority": "ending"
         },
         {
@@ -977,7 +1007,7 @@
           "id": "astral_orion_confession",
           "location": "Балкон Шпиля",
           "fallback": "/images/preset_world_astral_1791453508871.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/astral_orion_confession.webp",
           "priority": "sequence"
         },
         {

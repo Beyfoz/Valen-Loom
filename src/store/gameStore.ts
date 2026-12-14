@@ -399,7 +399,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     const scene = world.scenes[existingSave.currentSceneId] || world.scenes[world.startSceneId];
 
     if (scene?.choices) {
-      preloadReadySceneArts(scene.choices.map((c) => c.targetSceneId).filter(Boolean));
+      preloadReadySceneArts(world, scene);
     }
 
     set((s) => ({
@@ -461,7 +461,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     const startScene = world.scenes[fresh.currentSceneId];
 
     if (startScene?.choices) {
-      preloadReadySceneArts(startScene.choices.map((c) => c.targetSceneId).filter(Boolean));
+      preloadReadySceneArts(world, startScene);
     }
 
     set((s) => ({
@@ -527,7 +527,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     const startScene = world.scenes[fresh.currentSceneId];
 
     if (startScene?.choices) {
-      preloadReadySceneArts(startScene.choices.map((c) => c.targetSceneId).filter(Boolean));
+      preloadReadySceneArts(world, startScene);
     }
 
     writeSaveSlot(fresh);
@@ -878,7 +878,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     const readyArtUrl = getSceneArtUrl(nextScene, world);
 
     if (nextScene?.choices) {
-      preloadReadySceneArts(nextScene.choices.map((c) => c.targetSceneId).filter(Boolean));
+      preloadReadySceneArts(world, nextScene);
     }
 
     if (hasReadyArt) {
@@ -1010,7 +1010,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
 
     writeSaveSlot(rewindState);
     if (scene?.choices) {
-      preloadReadySceneArts(scene.choices.map((c) => c.targetSceneId).filter(Boolean));
+      preloadReadySceneArts(world, scene);
     }
     set((s) => ({
       state: rewindState,
@@ -1090,7 +1090,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
 
     if (nextState.currentSceneId !== state.currentSceneId) {
       if (currentScene?.choices) {
-        preloadReadySceneArts(currentScene.choices.map((c) => c.targetSceneId).filter(Boolean));
+        preloadReadySceneArts(world, currentScene);
       }
       set((s) => ({
         dialogueChunkIndex: 0,
@@ -1316,7 +1316,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     SoundManager.playClick();
 
     if (nextScene?.choices) {
-      preloadReadySceneArts(nextScene.choices.map((c) => c.targetSceneId).filter(Boolean));
+      preloadReadySceneArts(world, nextScene);
     }
 
     set((s) => ({
@@ -1479,7 +1479,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
 
     writeSaveSlot(initializedSave);
     if (scene?.choices) {
-      preloadReadySceneArts(scene.choices.map((c) => c.targetSceneId).filter(Boolean));
+      preloadReadySceneArts(world, scene);
     }
     set((s) => ({
       worldId: initializedSave.worldId,

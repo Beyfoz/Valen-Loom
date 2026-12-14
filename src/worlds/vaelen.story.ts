@@ -1575,10 +1575,10 @@ export const vaelenStory: StoryPack = {
       endingTitle: 'Возвращённая Память',
       endingEpilogue:
         'У берега появился остров Эльтар. В лазарете два брата заново знакомятся друг с другом.',
-      localImage: '/images/preset_world_eldoria_1791455431121.webp',
+      localImage: '/scenes/v_ending_return.webp',
       visualPrompt:
-        'magnificent golden dawn over flooded gothic city rising from ocean, smiling young female scholar with tears looking at resurrected people, gentle knight standing beside tall brother holding a blossoming apple branch',
-      actionFocus: 'Истинный триумф: соляные кристаллы тают, возрождая павших жителей Велена',
+        'A cold stone infirmary at dawn. A cloaked man in an old shoulder plate peels an apple above linen, making one continuous ribbon, and the new island is visible through a narrow window',
+      actionFocus: 'Утром в лазарете гость держит яблоко над разложенным платком. Нож ведёт одну длинную ленту кожуры',
       narrative: [
         'Первый осколок встаёт в паз со звуком колыбельной. Второй отзывается голосом Вальдемара. Третий ты прижимаешь большим пальцем. Сера повисает на противовесе.',
         'Кольца идут вспять. С ладони исчезает одна линия. За ней ещё одна. Ты не знаешь, кто эта девушка, зачем она плачет и почему ты должен держать руку на холодном ободе.',
@@ -1927,7 +1927,7 @@ export const vaelenStory: StoryPack = {
       description: 'Кейлен отдаёт своё прошлое. Велен просыпается и вместе удерживает Эльтар.',
       hint: 'Собери осколки Колыбельной, Присяги и Имени. Выслушай короля. Доверие Серы должно быть не ниже 3.',
       endingType: 'victory',
-      cgUrl: '/images/preset_world_eldoria_1791455431121.webp',
+      cgUrl: '/scenes/v_ending_return.webp',
     },
     {
       id: 'v_ending_new_sentinel',
