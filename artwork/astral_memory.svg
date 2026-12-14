@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>Обсерваторный Шпиль. Тень на карте</title>
+<defs>
+ <linearGradient id="stone" x2=".28" y2="1"><stop stop-color="#23263f"/><stop offset=".54" stop-color="#3e3a58"/><stop offset="1" stop-color="#574962"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#514b66"/><stop offset="1" stop-color="#302d48"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#151a37"/><stop offset=".67" stop-color="#625977"/><stop offset="1" stop-color="#b48382"/></linearGradient>
+ <linearGradient id="paper" x2=".45" y2="1"><stop stop-color="#c1a790"/><stop offset=".44" stop-color="#b69d91"/><stop offset="1" stop-color="#796c84"/></linearGradient>
+ <linearGradient id="robe" x2=".42" y2="1"><stop stop-color="#eaded2"/><stop offset=".54" stop-color="#aaa0b9"/><stop offset="1" stop-color="#625c80"/></linearGradient>
+ <linearGradient id="plum" x2=".4" y2="1"><stop stop-color="#5a516d"/><stop offset="1" stop-color="#303449"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2=".51"><stop stop-color="#71515d"/><stop offset=".38" stop-color="#e0b47c"/><stop offset=".65" stop-color="#a67f6c"/><stop offset="1" stop-color="#4f435f"/></linearGradient>
+ <radialGradient id="fire"><stop stop-color="#fff5c3"/><stop offset=".19" stop-color="#f6ce8f" stop-opacity=".85"/><stop offset=".62" stop-color="#d89a77" stop-opacity=".23"/><stop offset="1" stop-color="#ce977d" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="112" height="72" patternUnits="userSpaceOnUse"><path d="M1 0h111M1 36h111M28 0v36m55 0v36" stroke="#b09a96" stroke-opacity=".23" fill="none" stroke-width="1"/><path d="M1 33h111m0 36H1M26 2v31m55 5v31" stroke="#202340" stroke-opacity=".36" fill="none"/></pattern>
+</defs>
+<path d="M0 0h1600v900H0z" fill="url(#stone)"/>
+<path d="M0 0h1600v626H0z" fill="url(#grid)"/>
+<path d="M505 549V246Q555 106 779 36 997 81 1109 236v309z" fill="#222744" stroke="#20243d" stroke-width="36"/>
+<path d="M524 553V249q58-138 251-196 196 42 310 193v306z" fill="url(#sky)" stroke="#837689" stroke-width="7"/>
+<path d="M526 403q155-49 280-20 162 25 278-22v197H526z" fill="#c1999d" opacity=".3"/>
+<path d="M527 461q154-36 254-24 143 26 301 1m-539 32q148-22 212-13m66-46 118 1 144-17" stroke="#d4aeab" opacity=".53" fill="none" stroke-width="2.5"/>
+<g fill="#e1c4b8" opacity=".72"><circle cx="613" cy="210" r="1.7"/><circle cx="658" cy="153" r="1.7"/><circle cx="695" cy="160" r="1"/><circle cx="711" cy="183" r="1.4"/><circle cx="757" cy="124" r="1.3"/><circle cx="775" cy="117" r="2"/><circle cx="880" cy="161" r="1.4"/><circle cx="982" cy="182" r="1.5"/><circle cx="997" cy="209" r="1"/><circle cx="1043" cy="273" r="1.4"/></g>
+<path d="M575 574V247q55-97 201-165m260 488V247Q960 144 778 82m-98 495V174m107 408V90m109 470V143" fill="none" stroke="#4e4e6a" stroke-width="5" opacity=".67"/>
+<path d="M533 353l552-2m-550 26h552m-550 26h550m-550 29h550" stroke="#807180" opacity=".55" fill="none" stroke-width="1.6"/>
+<path d="M516 537l575-34 34 31v37l-596 30-45-24z" fill="url(#plum)" stroke="#5d546b" stroke-width="4"/>
+<path d="M522 548l569-31M527 569l577-32" fill="none" stroke="#c6a691" opacity=".52" stroke-width="2.7"/>
+<path d="M187 541V269q4-103 91-208 123 119 117 207v304l-185-4z" fill="#1e243d" stroke="#4f4661" stroke-width="15"/>
+<path d="M183 541h199M191 570h216M171 542V262q24-128 113-202m111 471V261q-18-117-111-201" stroke="#7b6f80" opacity=".62" fill="none" stroke-width="4"/>
+<path d="M18 604V330h149v248z" fill="#3c354e" stroke="#685768" stroke-width="9"/>
+<path d="M24 365h139M22 425h139M22 476h140M24 530h135m-114-172v236m44-230v227m40-231v220" fill="none" stroke="#897584" opacity=".7" stroke-width="4"/>
+<path d="M32 390l24-10 15 15-6 34h-31zm61 36 13-21 25 8v22zm-51 64 29-8 12 10-10 19-28 4zm61 81 39-12 9 10-12 16z" fill="#756381"/>
+<path d="M1190 498V218q19-116 132-171 102 66 124 179v311z" fill="#22253f" stroke="#79697d" stroke-width="9"/>
+<path d="M1212 511V228q13-107 109-168 78 52 106 169v288z" fill="#36314e" stroke="#564963" stroke-width="3.5"/>
+<path d="M1219 242l209 0m-209 52 207-1m-205 57 208-4m-208 49 208-4m-208 55 206-1" fill="none" stroke="#7e6a81" stroke-width="4.3"/>
+<path d="M1233 295h146v39h-146zM1245 350h165v33h-165zM1238 408h162v35h-162zM1245 459h144v32h-144z" fill="#4d4159" stroke="#817084" stroke-width="3"/>
+<path d="M1286 322h22m28-2h15m-62 52h59m-68 53h65m-61 52h65" stroke="#b38b72" fill="none" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M1119 483l344-7 130 62-77 115-434-58z" fill="#372f48" stroke="#635168" stroke-width="5"/>
+<path d="M1120 482l351-1 116 52-424 63-81-23z" fill="#6a5366" stroke="#45384c" stroke-width="6"/>
+<path d="M1142 495l260-7 110 21m-354 25 168-11m30-13 110 22m-83 32 111-21" fill="none" stroke="#b49680" opacity=".57" stroke-width="3.1"/>
+<path d="M0 571l542-35 260 40 488-13 310-43v380H0z" fill="url(#floor)"/>
+<path d="M0 646l1600-47m-1600 97 1600-51m-1600 103 1600-57m-1600 116 1600-64M268 589 10 900m599-325-81 325m364-326 115 326m228-341 340 324" stroke="#9e8493" opacity=".38" stroke-width="2.3" fill="none"/>
+<!-- The floor map, old creases and no legible written order. -->
+<path d="M298 658l137-79 440-67 227 70 150 107-372 142-375-22-195-84z" fill="#302d47" stroke="#5b4f68" stroke-width="10"/>
+<path d="M325 651l115-65 429-65 206 62 151 105-353 128-362-16-177-81z" fill="url(#paper)" stroke="#d3b39c" stroke-width="4"/>
+<path d="M345 655l109-60 389-58 209 58 147 91-326 110-332-12-196-83z" fill="none" stroke="#e5c4a4" stroke-width="2" opacity=".6"/>
+<path d="M464 595l67 186m208-228 98 242m146-209 160 101m-815-17 332-44 170-22 266 65M403 726l228-26 245 48 271-58" fill="none" stroke="#7b657d" stroke-width="2" opacity=".53"/>
+<path d="M509 615l68-7 23 14 67 5 41 22-43 26-67 0-48-15-36 9-27-15zm230 2 72-21 47 11 44 38-79 32-52-4-31-13zm222 72 57-29 31 11 21 21-55 27-66-8-16-16zm-287 51 71-32 84 11 32 22-35 13-93 9-52-5z" fill="#818394" opacity=".69" stroke="#645c78" stroke-width="2.6"/>
+<path d="M484 624q62 7 110 8m38 20 57 6m80-34 102 22m-126-36 46 7m183 77 69-14m-309 59 59-4m-221 34 104 8m84-197 56-3" stroke="#ead1ba" fill="none" stroke-width="1.6" opacity=".66"/>
+<path d="M513 789l-12-18m553-187 12 23m-412-62 8 25m474 146-24-9" stroke="#765c72" fill="none" stroke-width="4"/>
+<!-- The silhouette has the rounded head and flipper of a calf, not the adult Leviathan. -->
+<path d="M823 544q-73-14-141 21-62 23-98 60-50 37-77 84-26 5-78-7 16 21 75 29-52 20-53 53 24 0 69-42 55 5 123-1 78-8 136-48 54-41 74-82 14-32-3-54z" fill="#292942" opacity=".67"/>
+<path d="M676 702q-5 65-48 99 34 13 89-58l13-42z" fill="#2b2944" opacity=".63"/>
+<path d="M665 596q13-19 25-38 0 26 6 36" fill="#2c2947" opacity=".65"/>
+<path d="M808 585q18 2 39 15m-226 123q54 0 108-33" stroke="#e1b09a" opacity=".30" stroke-width="1.6" fill="none"/>
+<!-- A brass desk lamp. Light is behind the standing shrouded navigator. -->
+<path d="M1072 525l35-17 48 12-10 22-39 17-28-9z" fill="url(#gold)" stroke="#554250" stroke-width="3.3"/>
+<path d="M1122 529l-1-105 45-42" fill="none" stroke="url(#gold)" stroke-width="11"/>
+<path d="M1161 367l40 6 8 21-57 14-26-8 17-25z" fill="url(#gold)" stroke="#5c4a60" stroke-width="4"/>
+<path d="M1154 400l52-10-9 10-43 13-16-6z" fill="#efcb9d"/>
+<ellipse cx="1156" cy="404" rx="125" ry="101" fill="url(#fire)" opacity=".8"/>
+<path d="M1085 504L749 730l404-83 33-244z" fill="#edb785" opacity=".10"/>
+<!-- Orion: matter-of-fact silhouette standing under the ordinary brass lamp. -->
+<path d="M915 649l20-122 5-112 60-78 56-11 60 41 9 93-26 126 26 61-28 43-107 21-81-19z" fill="url(#robe)" stroke="#7f7593" stroke-width="4.8"/>
+<path d="M968 377q-29-53-4-112 27-60 84-51 62 6 79 73 18 52-25 91l-52 22z" fill="url(#robe)" stroke="#aea3b9" stroke-width="4"/>
+<path d="M992 361l-22-55 23-48 42-19 55 22 17 51-32 52-44 21z" fill="#3e395a" stroke="#998ba6" stroke-width="3.2"/>
+<path d="M1009 285q32-31 63-11l19 35-5 45-37 25-32-15-15-41z" fill="#b5a2ad" stroke="#817388" stroke-width="3"/>
+<path d="M1006 297q49-17 77 6m-76 6 68-3m-51 45q16 4 25-1" stroke="url(#gold)" stroke-width="3" fill="none"/>
+<path d="M995 378l48 46 63-59 13 28-45 54-18 17-47-21-26-40z" fill="#7b6e92" stroke="#b5a3bf" stroke-width="3"/>
+<path d="M997 438l-8 72-17 85-16 58m140-196-22 100 8 101m-40-194 4 74-16 143" stroke="#716785" fill="none" stroke-width="4"/>
+<path d="M948 580l27 70-32 14-18-28m158 23 33-18 21 15-18 14m-97-187 30 39 6 99" stroke="#e0bcc0" fill="none" opacity=".53" stroke-width="2"/>
+<path d="M925 660l20 7 25 17-21 12-31-6-21-12zM1072 666l38-5 31 23-21 14-46-5-23-15z" fill="#26263f" stroke="#635b7b" stroke-width="4"/>
+<!-- Fael's copper plates, drawer key and receipt. No text can be read from the illustration. -->
+<path d="M1314 523q-15-58 5-102 18-21 37-24l8-47 28 31 38-1 29-25 1 54q18 31 8 66l-40 54-72 20z" fill="url(#gold)" stroke="#5e4d68" stroke-width="6"/>
+<path d="M1323 452l34 26-6 45-30-9-13-41zm120 2q-6 32-44 60l9 23 31-4 26-49 3-32z" fill="#98735f" stroke="#6b576f" stroke-width="4"/>
+<path d="M1374 422q-25-3-29 15 0 19 24 25 24 0 28-22 0-16-23-18zm46-1q-17 1-22 21 0 19 21 20 19-2 23-20 3-16-22-21z" fill="#d2a775" stroke="#68546a" stroke-width="4"/>
+<circle cx="1372" cy="441" r="9" fill="#5c505d" stroke="#e5c194" stroke-width="2.5"/><circle cx="1420" cy="440" r="8" fill="#5c505d" stroke="#e5c194" stroke-width="2.5"/>
+<path d="M1380 452l43 5-18 22-19-7z" fill="url(#gold)" stroke="#655064" stroke-width="4"/>
+<path d="M1378 472l-47 20-6 14 48 18 55-13 4-23z" fill="#bca88f" stroke="#665674" stroke-width="4"/>
+<path d="M1339 493l56-3m-50 9 67-6m-46 19 42-7" stroke="#7d6a80" stroke-width="1.3" opacity=".7"/>
+<path d="M1340 523l-4 16-14 3m95-15-6 19-12 2" stroke="#a27e68" fill="none" stroke-width="5" stroke-linecap="round"/>
+<path d="M0 823l137-104 112-2 159 32 65 151H0z" fill="#242b45" stroke="#42445d" stroke-width="6"/>
+<path d="M70 834l94-78 99-2 127 31m-258 14 94-27 92 14" stroke="#857486" fill="none" stroke-width="2.8" opacity=".49"/>
+</svg>

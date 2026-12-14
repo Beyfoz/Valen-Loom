@@ -97,7 +97,7 @@ export const vesperaWorld: WorldModule = {
       hint: 'Чтобы взять управление на себя, сохраните ясность рассудка.',
     },
     {
-      id: 'vesp_ending_sabotage', title: stop, endingType: 'destruction', cgUrl: workshop,
+      id: 'vesp_ending_sabotage', title: stop, endingType: 'destruction', cgUrl: '/scenes/vesp_ending_sabotage.webp',
       description: 'Башня больше не назначает Нижнему Часу цену за тепло. Какой ценой далась остановка, помнят на набережной.',
       hint: 'Послушайте, чего хочет Вивьен. У спешки есть своя цена.',
     },
@@ -766,7 +766,7 @@ export const vesperaWorld: WorldModule = {
     vesp_ending_sabotage: {
       id: 'vesp_ending_sabotage', chapterTitle: 'Финал: Остановка Большого Маятника',
       location: 'Набережная Нижнего Часа · 00:02', isEnding: true, endingType: 'destruction',
-      endingTitle: stop, localImage: workshop,
+      endingTitle: stop, localImage: '/scenes/vesp_ending_sabotage.webp',
       visualPrompt: 'Stopped tower clock seen from the lower quay, workers gathering with storm lanterns, a tired man and mechanic looking across the rain-bright river.',
       actionFocus: 'Уличные часы замолчали. Люди на набережной прислушиваются к башне.',
       narrative: [

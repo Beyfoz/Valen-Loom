@@ -19,7 +19,7 @@ from pathlib import Path
 from time import perf_counter
 from urllib.parse import unquote, urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as BrowserTimeout, sync_playwright
 
 URL = "http://localhost:4999/"
 START = {
@@ -135,7 +135,13 @@ class Playthrough:
             has_text=re.compile(r"Глава|Пролог|Эпилог|Ночь|Финал|Поражение", re.I))
         if heading.first.is_visible():
             if self.touch:
-                heading.first.tap()
+                try:
+                    heading.first.tap(timeout=1300)
+                except BrowserTimeout:
+                    # The game's timer can remove the title while Playwright
+                    # is preparing the tap. A still-open title is a failure.
+                    if heading.first.is_visible():
+                        raise
             else:
                 self.page.keyboard.press("Space")
             heading.first.wait_for(state="hidden")
