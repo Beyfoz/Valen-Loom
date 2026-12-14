@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>Кассиан Вор и Фаэль Хутто. Лист постановки Звёздных островов</title>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#151b32"/><stop offset="1" stop-color="#332d48"/></linearGradient>
+ <linearGradient id="nav" x2="1" y2=".35"><stop stop-color="#252a42"/><stop offset=".43" stop-color="#687285"/><stop offset=".63" stop-color="#42485e"/><stop offset="1" stop-color="#202439"/></linearGradient>
+ <linearGradient id="skin" x2=".95" y2=".5"><stop stop-color="#ba9c90"/><stop offset=".58" stop-color="#938a91"/><stop offset="1" stop-color="#594d64"/></linearGradient>
+ <linearGradient id="copper" x2="1" y2=".52"><stop stop-color="#473242"/><stop offset=".23" stop-color="#a56c55"/><stop offset=".47" stop-color="#d5aa75"/><stop offset=".7" stop-color="#a66954"/><stop offset="1" stop-color="#4d465b"/></linearGradient>
+ <linearGradient id="wing" x2=".43" y2="1"><stop stop-color="#c59a75"/><stop offset=".34" stop-color="#81594e"/><stop offset="1" stop-color="#4e4e67"/></linearGradient>
+ <radialGradient id="brass"><stop stop-color="#e8ce95"/><stop offset=".5" stop-color="#a77c5e"/><stop offset="1" stop-color="#594757"/></radialGradient>
+ <g id="face">
+  <path d="M22 248q15-34 34-51l29-21 7-25 43-9 24 48 48 17 42 45-9 43H19Z" fill="url(#nav)" stroke="#26263b" stroke-width="4"/>
+  <path d="m88 168 5 35 39 15 34-26-18-22-5-40-47-5Z" fill="#6d606d"/>
+  <path d="M84 67q11-34 43-40l46 15 17 33-5 34 15 20-16 7-4 23-19 21-23 1-27-14-12-34-18-18Z" fill="url(#skin)" stroke="#443c53" stroke-width="3"/>
+  <path d="M83 117q-11-7-11-35 3-53 53-63 37-6 59 20l9 23-9 18-12-27-27-9-35 14-14 40 4 25-8 9Z" fill="#a5a4b1"/>
+  <path d="M82 84q12-43 50-53 20-5 43 12M93 70q24-34 61-28m-63 57 12-29M99 117l-12-12" fill="none" stroke="#cbc0b5" stroke-width="3" opacity=".8"/>
+  <path d="m116 100 19-9 20 8m5 3 19-5m-8 6 9 23 10 5m-31 13 19 2m-30 13 16 6m-50-47 15 9-4 18m10-38 10-1m24 3 8-2" stroke="#514354" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M123 105q7-4 17 0m25 3 9-3m-45 19 17 7m-2 17 8 2m-23 3 13 6" stroke="#e0bfa5" stroke-width="2" fill="none" opacity=".75"/>
+  <path d="m89 190 43 25-21 26-30-28zm43 25 27-27 21 24-29 28z" fill="#303247" stroke="#958d9f" stroke-width="3"/>
+  <path d="m135 231 7 63m-90-61-12 40m164-49 14 46" stroke="#9d9ca5" stroke-width="2" fill="none"/>
+  <path d="m54 220 35 6m-39 1 36 7m-41 0 38 8" stroke="#c3a277" stroke-width="3" fill="none"/>
+ </g>
+ <g id="owlEye">
+  <circle r="49" fill="#43384d" stroke="#d7a977" stroke-width="3"/>
+  <circle r="37" fill="url(#brass)" stroke="#734f54" stroke-width="4"/>
+  <circle r="29" fill="#302b3d" stroke="#dbba88" stroke-width="2"/>
+  <circle r="18" fill="#6d5e60" stroke="#ba8c64" stroke-width="4"/>
+  <circle r="11" fill="#222538"/>
+  <path d="M-19-24l8-5M21 21l-5 6" stroke="#f0d7a3" stroke-width="2" fill="none"/>
+  <circle cx="-6" cy="-7" r="4" fill="#f3d9a1"/>
+ </g>
+ <g id="feather">
+  <path d="M-2 83q-24-25-27-53 2-23 25-50 37 38 26 65-10 22-24 38z" fill="url(#wing)" stroke="#533f50" stroke-width="3"/>
+  <path d="m-4-10 2 103m-2-75-18-4m18 18-16-5m16 15-12-1m13-24 17-11m-17 24 16-11m-16 25 12-6" fill="none" stroke="#d3a87e" stroke-width="2"/>
+ </g>
+</defs>
+<path d="M0 0h1600v1000H0Z" fill="url(#bg)"/>
+<path d="M45 42h1510v916H45zM804 139V913M77 130h1446" fill="none" stroke="#b09a83" stroke-width="2" opacity=".62"/>
+<path d="M70 150h707v738H70zm752 0h709v738H822z" fill="#27273e" stroke="#655d72" stroke-width="2"/>
+<path d="M75 797l310-106 391 59m48-16 321-58 386 97" fill="none" stroke="#74667d" opacity=".55"/>
+<g fill="#e1ccac" font-family="serif"><text x="69" y="105" font-size="39" letter-spacing="3">ЗВЁЗДНЫЕ ОСТРОВА</text><text x="1515" y="101" font-size="28" text-anchor="end">Лист второстепенных героев</text>
+ <text x="91" y="200" font-size="35">Кассиан Вор</text><text x="844" y="200" font-size="35">Фаэль Хутто</text>
+ <text x="94" y="243" font-size="21">Адмирал Серебряного Флота</text><text x="846" y="243" font-size="21">Смотритель Сада звёздных имён</text>
+ <text x="105" y="934" font-size="22">Мундир · список мест · уголь и латунь</text><text x="853" y="934" font-size="22">Полированная медь · сменные перья · шарнир</text>
+</g>
+<!-- Full-length silhouette from the front. -->
+<g transform="translate(85 303)">
+ <path d="M56 415q96-14 237 3l-5 20-227 3z" fill="#171c2f"/>
+ <path d="M133 248l24 166H119l-5-33-19-91 4-46zm55-3 21 3 4 123 18 42-46 5-12-36-8-94z" fill="#30374c" stroke="#1b2034" stroke-width="4"/>
+ <path d="m120 400 36 0 14 27h-56l-7-12zm67-4 32 0 22 17-3 13h-55l-4-14z" fill="#1e2238" stroke="#7d727d" stroke-width="2"/>
+ <path d="m110 77 19-14 61 6 41 21 24 90-26 57-28-12-42 32-76-9-10-25-15-2-13-34 25-88Z" fill="url(#nav)" stroke="#272b41" stroke-width="5"/>
+ <path d="m91 216 0 78 46 12 22-40 28 40 45-13-16-77z" fill="#30364c" stroke="#6b687c" stroke-width="3"/>
+ <path d="M124 40q8-30 36-32 31 4 32 36l-9 31-23 17-27-18z" fill="url(#skin)" stroke="#3c354c" stroke-width="4"/>
+ <path d="M125 49q-8-36 18-45 24-10 46 11l4 24-18-21-26 1-14 26z" fill="#a8a4b2"/>
+ <path d="m140 43 12-4 8 4 14-4 9 2m-23 4-2 13 8 1m-15 8 19 0" fill="none" stroke="#584956" stroke-width="2" stroke-linecap="round"/>
+ <path d="m132 74 28 17 28-18 17 23-24 25-20-19-19 20-27-26z" fill="#292b42" stroke="#8a8496" stroke-width="3"/>
+ <path d="M159 120v156m-59-142-12 82m125-83 12 67" stroke="#83859a" stroke-width="3" fill="none"/>
+ <path d="m74 103 34 9m-37-4 39 11m102-6 22 10m-21-5 24 12" stroke="#b9a489" stroke-width="3" fill="none"/>
+ <path d="m68 210 9 27-4 17-11-2-11-19 4-18z" fill="url(#skin)"/>
+ <path d="m228 210 4 27-14 15-11-4 1-14 8-17z" fill="url(#skin)"/>
+ <path d="m231 215 36-24 28 41-53 48-31-30z" fill="#b9a384" stroke="#5a4e61" stroke-width="3"/>
+ <path d="m237 226 31-24m-26 32 34-24m-30 32 32-25m-29 34 33-23" stroke="#69505d" stroke-width="2" fill="none"/>
+ <g fill="#d2af80"><circle cx="164" cy="142" r="3"/><circle cx="164" cy="166" r="3"/><circle cx="164" cy="190" r="3"/><circle cx="164" cy="214" r="3"/></g>
+</g>
+<g transform="translate(429 285) scale(1.05)"><use href="#face"/></g>
+<path d="M440 681l177-41 90 43-91 100-175-23z" fill="#af967e" stroke="#412f46" stroke-width="5"/>
+<path d="m460 693 157-35m-151 47 153-36m-153 47 169-39m-165 52 146-37m-116 41 100-25m-139 42 51-12" stroke="#745665" stroke-width="3" fill="none"/>
+<g><path d="M106 828h179v24H106Z" fill="#6d788c"/><path d="M285 828h179v24H285Z" fill="#353c55"/><path d="M464 828h179v24H464Z" fill="#a5a1b0"/><path d="M643 828h87v24H643Z" fill="#c3a277"/></g>
+<!-- Assembled owl closed posture; visible hinge, not an organic bird. -->
+<g transform="translate(835 299)">
+ <path d="M45 409l52-19 250 10 21 26H45Z" fill="#555068" stroke="#221f32" stroke-width="5"/>
+ <path d="M96 165q-9-59 31-94l18-38 28 34 58-3 36-31 14 44q41 44 31 99l-22 33-32 140-29 43-82-9-55-39-22-119z" fill="url(#copper)" stroke="#41374a" stroke-width="5"/>
+ <path d="M107 202q-53 15-68 81l25 104 45-34 39-40-14-71zM291 200q43 11 67 70l-4 83-42 25-33-33-23-76z" fill="url(#wing)" stroke="#58444f" stroke-width="5"/>
+ <path d="M114 200q17 24 72 22l63-22 33 36-9 63-33 47-80 20-51-53-16-67z" fill="url(#copper)" stroke="#695160" stroke-width="4"/>
+ <path d="m189 220 40 6-14 39-30 19-27-23 2-33z" fill="#594f64" stroke="#ba946f" stroke-width="3"/>
+ <path d="M186 294q-36 0-51 26m60-16-27 24m39-20 27-13m35-56-24 12m-183 55 38 20m-29-41 40 18m-43-32 48 17m204-16-50 27m54-11-46 32m-3 11 46-22" fill="none" stroke="#e6b783" stroke-width="3" opacity=".67"/>
+ <g transform="translate(153 163) scale(.8)"><use href="#owlEye"/></g>
+ <g transform="translate(237 159) scale(.8)"><use href="#owlEye"/></g>
+ <path d="m188 177 25 0-13 37-15-16z" fill="#c89d6d" stroke="#524257" stroke-width="4"/>
+ <path d="m151 366-18 26-27 7m43-8-10 21m100-27 3 22 29-8m-11 0 19 11" fill="none" stroke="#b19672" stroke-width="7" stroke-linecap="round"/>
+ <path d="M103 219l-36 32-15 32m247-64 45 39m-88 61-26 34m-82-19 23 18" fill="none" stroke="#dbb78a" stroke-width="3"/>
+</g>
+<!-- Face and mechanism studies. -->
+<g transform="translate(1183 285)">
+ <path d="m20 110 18-84 50 42 94-5 43-43 18 84-17 99-92 47-89-44z" fill="url(#copper)" stroke="#534252" stroke-width="5"/>
+ <path d="m50 86 55-16 31 20 42-21 42 13m-89 126 78-24m-159 1 71 29" fill="none" stroke="#eed1a1" stroke-width="5"/>
+ <g transform="translate(86 132)"><use href="#owlEye"/></g>
+ <g transform="translate(182 132)"><use href="#owlEye"/></g>
+ <path d="m129 141 24 0-11 37-16 1-8-21z" fill="#deba81" stroke="#574658" stroke-width="4"/>
+</g>
+<g transform="translate(1261 674) rotate(-21)"><use href="#feather"/></g>
+<g transform="translate(1370 698) rotate(28) scale(.7)"><use href="#feather"/></g>
+<path d="M1442 640l47 6 6 42-34 26-42-10-11-33z" fill="#7f6070" stroke="#d3a678" stroke-width="4"/>
+<circle cx="1452" cy="679" r="22" fill="url(#brass)" stroke="#4c3b50" stroke-width="4"/>
+<circle cx="1452" cy="679" r="8" fill="#47374a"/>
+<g><path d="M856 828h179v24H856Z" fill="#d5aa75"/><path d="M1035 828h179v24h-179Z" fill="#a56c55"/><path d="M1214 828h179v24h-179Z" fill="#594757"/><path d="M1393 828h87v24h-87Z" fill="#e8ce95"/></g>
+</svg>
