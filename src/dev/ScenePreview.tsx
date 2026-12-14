@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Check, Dices, LockKeyhole, X } from 'lucide-react';
 import { canMakeChoice } from '../engine/gameEngine';
 import { canInspectHotspot } from '../engine/hotspotAvailability';
-import { getScenePages, isReactivePageActive } from '../engine/pages';
+import { getReactivePageBlock, getScenePages, type ReactivePageBlock } from '../engine/pages';
 import { passesCheck, resolveSkillChoice } from '../engine/skillCheck';
 import { getSceneArtUrl, initSceneArtManifest } from '../services/sceneArtManifest';
 import { ATTRIBUTE_NAMES } from '../ui/tags';
@@ -70,12 +70,25 @@ function CheckLabel({ check }: { check: Pick<SkillCheck, 'attribute' | 'dc'> }) 
   return <small className="lab-inline"><Dices size={16}/> d20 · {ATTRIBUTE_NAMES[check.attribute].ru} · КС {check.dc}</small>;
 }
 
-export function ScenePreview({ world, state, live, execute, select }: {
+function reactiveBlockLabel(block: ReactivePageBlock): string {
+  switch (block.kind) {
+    case 'requiredFlag': return 'Не выставлен флаг: ' + block.id;
+    case 'forbiddenFlag': return 'Уже выставлен флаг: ' + block.id;
+    case 'item': return 'Нет предмета: ' + block.id;
+    case 'anyFlag': return 'Нужен хотя бы один флаг: ' + block.ids.join(', ');
+    case 'minRelationship': return `Доверие ${block.actual}; нужно не меньше ${block.target}`;
+    case 'maxRelationship': return `Доверие ${block.actual}; нужно не больше ${block.target}`;
+  }
+}
+
+export function ScenePreview({ world, state, live, execute, select, reactiveOpen, setReactiveOpen }: {
   world: WorldModule;
   state: GameSaveState;
   live: boolean;
   execute: (step: Step) => void;
   select: (id: string) => void;
+  reactiveOpen: boolean;
+  setReactiveOpen: (open: boolean) => void;
 }) {
   const scene: SceneNode = world.scenes[state.currentSceneId];
   const pages = getScenePages(scene, state);
@@ -95,12 +108,18 @@ export function ScenePreview({ world, state, live, execute, select }: {
       </p>)}
       {scene.endingEpilogue && <p>{scene.endingEpilogue}</p>}
     </div>
-    {!!scene.reactivePages?.length && <details>
+    {!!scene.reactivePages?.length && <details open={reactiveOpen} onToggle={event => {
+      if (event.currentTarget.open !== reactiveOpen) setReactiveOpen(event.currentTarget.open);
+    }}>
       <summary>Условные реплики · {scene.reactivePages.length}</summary>
-      {scene.reactivePages.map(({text, ...rule}, i) => <div key={i}>
-        <b>{isReactivePageActive({ text, ...rule }, state) ? 'Показано' : 'Скрыто'}</b> {text}
-        <pre>{JSON.stringify(rule, null, 2)}</pre>
-      </div>)}
+      {scene.reactivePages.map(({text, ...rule}, i) => {
+        const block = getReactivePageBlock({ text, ...rule }, state);
+        return <div key={i} data-reactive-page={i}>
+          <p><b>{block ? 'Скрыто' : 'Показано'}</b> {text}</p>
+          {block && <p className="lab-warn">{reactiveBlockLabel(block)}</p>}
+          <details><summary>Условие целиком</summary><pre>{JSON.stringify(rule, null, 2)}</pre></details>
+        </div>;
+      })}
     </details>}
     {scene.isEnding && <h3>Финал · {scene.endingTitle || scene.location}</h3>}
     {!scene.isEnding && !steps.some(s => s.kind === 'choice') && <p className="lab-warn">

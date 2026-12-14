@@ -20,6 +20,7 @@ const originals = {
   common_harbor: ['astral_common_harbor', 'astral_ending_beacon'],
   balcony: ['astral_balcony', 'astral_orion_confession'],
   memory: ['astral_memory', 'astral_observatory_truth'],
+  song_dawn: ['astral_song_dawn', 'astral_ending_return'],
   sluices: ['velen_sluices', 'v_sluice_antechamber'],
   apple: ['velen_apple', 'v_ending_return'],
   cover: ['astral_cover', 'cover_astral', 'images'],

@@ -92,7 +92,7 @@ export const vesperaWorld: WorldModule = {
       hint: 'Оставьте уликам больше одного адресата.',
     },
     {
-      id: 'vesp_ending_architect', title: architect, endingType: 'victory', cgUrl: underground,
+      id: 'vesp_ending_architect', title: architect, endingType: 'victory', cgUrl: '/scenes/vesp_ending_architect.webp',
       description: 'Власть перешла от Часовой Ложи к одному человеку. Временный приказ всё ещё действует.',
       hint: 'Чтобы взять управление на себя, сохраните ясность рассудка.',
     },
@@ -744,7 +744,7 @@ export const vesperaWorld: WorldModule = {
     vesp_ending_architect: {
       id: 'vesp_ending_architect', chapterTitle: 'Финал: Подпись Стерлинга',
       location: 'Кабинет над циферблатом · 00:01', isEnding: true, endingType: 'victory',
-      endingTitle: architect, localImage: underground,
+      endingTitle: architect, localImage: '/scenes/vesp_ending_architect.webp',
       visualPrompt: 'Inspector alone at an inherited dark desk high above the wet city, two chipped teacups, a pen suspended over the last page, amber lamps below.',
       actionFocus: 'Джулиан пробует подписаться на месте комиссара.',
       narrative: [

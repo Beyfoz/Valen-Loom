@@ -1,11 +1,11 @@
 {
   "summary": {
     "scenes": 105,
-    "readyFiles": 24,
-    "uniqueFallbacks": 10,
+    "readyFiles": 27,
+    "uniqueFallbacks": 13,
     "itemFiles": 2,
-    "rasterFiles": 37,
-    "rasterBytes": 16397542,
+    "rasterFiles": 40,
+    "rasterBytes": 17938752,
     "cgScenes": 2,
     "reusedCg": 0
   },
@@ -50,7 +50,7 @@
       "bytes": 234330,
       "sha256": "c2a28ac9db0930ddc92560fdedede2fd0902bf7af05b4ef0664e0bd4948f7756",
       "mirror": "src/assets/images/preset_world_astral_1791453508871.webp",
-      "referencedAsFallback": 27
+      "referencedAsFallback": 26
     },
     {
       "file": "/images/preset_world_astral_1791455452771.webp",
@@ -64,7 +64,7 @@
       "bytes": 232902,
       "sha256": "da2729cad763c05d47d890a0cce012e9aa27a51c315cf99ea8ad5cffadf90370",
       "mirror": "src/assets/images/preset_world_eldoria_1791453485261.webp",
-      "referencedAsFallback": 39
+      "referencedAsFallback": 38
     },
     {
       "file": "/images/preset_world_eldoria_1791455431121.webp",
@@ -78,7 +78,7 @@
       "bytes": 212136,
       "sha256": "b9624939fa53429e440e9d9008d7bbe55a5e92d26e6290aa375c55ba50eb72d3",
       "mirror": "src/assets/images/preset_world_neoverse_1791453496951.webp",
-      "referencedAsFallback": 12
+      "referencedAsFallback": 11
     },
     {
       "file": "/images/preset_world_neoverse_1791455441242.webp",
@@ -113,6 +113,16 @@
       "file": "/scenes/astral_ending_beacon.webp",
       "bytes": 440212,
       "sha256": "8e61b35c544fe938f90028f8cb420af592377866754970216c69fcab2c28909f",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/astral_ending_return.webp",
+      "bytes": 443810,
+      "sha256": "81a1b4a41baa4a937d18639d299f2fe4fd885b05fc99ad399e659253e9cfa6ce",
       "dimensions": [
         1600,
         900
@@ -220,6 +230,16 @@
       "version": 1
     },
     {
+      "file": "/scenes/v_ending_new_sentinel.webp",
+      "bytes": 554972,
+      "sha256": "11c1d9a426b9d08dcf8defbd270153248a1d7fe27fcbd928c28e2eed3bf359ea",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
       "file": "/scenes/v_ending_return.webp",
       "bytes": 469130,
       "sha256": "0654169ce5adab3122c50c811bbe424f6cd8705420dae3d353a0a195ce3c4a99",
@@ -283,6 +303,16 @@
       "file": "/scenes/vesp_cathedral_dais.webp",
       "bytes": 528820,
       "sha256": "558643b10b7d1315bdf42a423689dcaf4b52164342b00aaaa1632dacc0769573",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/vesp_ending_architect.webp",
+      "bytes": 542428,
+      "sha256": "2f4668a9c595cfa034a05e660e8377f0df0111f8381778f906698fbf744998f3",
       "dimensions": [
         1600,
         1000
@@ -712,8 +742,8 @@
         {
           "id": "v_ending_new_sentinel",
           "location": "Мост Врат Бездны — Вечный Пост",
-          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
-          "dedicated": null,
+          "fallback": "/scenes/v_ending_new_sentinel.webp",
+          "dedicated": "/scenes/v_ending_new_sentinel.webp",
           "priority": "ending"
         }
       ]
@@ -825,8 +855,8 @@
         {
           "id": "vesp_ending_architect",
           "location": "Кабинет над циферблатом · 00:01",
-          "fallback": "/images/preset_world_neoverse_1791453496951.webp",
-          "dedicated": null,
+          "fallback": "/scenes/vesp_ending_architect.webp",
+          "dedicated": "/scenes/vesp_ending_architect.webp",
           "priority": "ending"
         },
         {
@@ -1092,8 +1122,8 @@
         {
           "id": "astral_ending_return",
           "location": "Колыбель, на рассвете",
-          "fallback": "/images/preset_world_astral_1791453508871.webp",
-          "dedicated": null,
+          "fallback": "/scenes/astral_ending_return.webp",
+          "dedicated": "/scenes/astral_ending_return.webp",
           "priority": "ending"
         },
         {

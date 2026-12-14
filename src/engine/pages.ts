@@ -51,57 +51,64 @@ export function parseSpeakerTag(
   };
 }
 
-/**
- * Evaluates whether a reactive page condition is satisfied
- */
-export function isReactivePageActive(
+export type ReactivePageBlock =
+  | { kind: 'requiredFlag' | 'forbiddenFlag' | 'item'; id: string }
+  | { kind: 'anyFlag'; ids: string[] }
+  | { kind: 'minRelationship' | 'maxRelationship'; actual: number; target: number };
+
+/** Find the first blocker without exposing debug strings in the player UI. */
+export function getReactivePageBlock(
   page: ReactivePage,
   state: GameSaveState
-): boolean {
+): ReactivePageBlock | undefined {
   // Required flags
   if (page.requiredFlags && page.requiredFlags.length > 0) {
     for (const flag of page.requiredFlags) {
-      if (!state.flags[flag]) return false;
+      if (!state.flags[flag]) return { kind: 'requiredFlag', id: flag };
     }
   }
 
   // Any flags (at least one must be true)
   if (page.anyFlags && page.anyFlags.length > 0) {
     const hasAny = page.anyFlags.some((f) => !!state.flags[f]);
-    if (!hasAny) return false;
+    if (!hasAny) return { kind: 'anyFlag', ids: page.anyFlags };
   }
 
   // Forbidden flags
   if (page.forbiddenFlags && page.forbiddenFlags.length > 0) {
     for (const flag of page.forbiddenFlags) {
-      if (state.flags[flag]) return false;
+      if (state.flags[flag]) return { kind: 'forbiddenFlag', id: flag };
     }
   }
 
   // Single item requirement
   if (page.hasItem) {
     const has = state.inventory.some((i) => i.id === page.hasItem && i.quantity > 0);
-    if (!has) return false;
+    if (!has) return { kind: 'item', id: page.hasItem };
   }
 
   // Multiple items requirement
   if (page.hasItemsAll && page.hasItemsAll.length > 0) {
     for (const id of page.hasItemsAll) {
       const has = state.inventory.some((i) => i.id === id && i.quantity > 0);
-      if (!has) return false;
+      if (!has) return { kind: 'item', id };
     }
   }
 
   // Companion relationship checks
   const rel = state.companionRelationship ?? 0;
   if (page.minRelationship !== undefined && rel < page.minRelationship) {
-    return false;
+    return { kind: 'minRelationship', actual: rel, target: page.minRelationship };
   }
   if (page.maxRelationship !== undefined && rel > page.maxRelationship) {
-    return false;
+    return { kind: 'maxRelationship', actual: rel, target: page.maxRelationship };
   }
 
-  return true;
+  return undefined;
+}
+
+export function isReactivePageActive(page: ReactivePage, state: GameSaveState): boolean {
+  return getReactivePageBlock(page, state) === undefined;
 }
 
 /**

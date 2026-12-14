@@ -47,6 +47,7 @@ function Lab({ world, switchWorld }: { world: WorldModule; switchWorld: (id: str
   const live = selected === state.currentSceneId;
   const [panel, setPanel] = useState<'list'|'story'|'inspector'>('story');
   const [tab, setTab] = useState<'scene'|'graph'|'trace'>('scene');
+  const [disclosures, setDisclosures] = useState<Record<string, boolean>>({});
   const [term, setTerm] = useState('');
   const [part, setPart] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
@@ -244,7 +245,9 @@ function Lab({ world, switchWorld }: { world: WorldModule; switchWorld: (id: str
               <p>Выберите шаг пути, чтобы воспроизвести его до этого места. Остальные шаги можно пройти кнопкой «Вперёд».</p>
               <Trace world={world} steps={route} cursor={-1} move={n => launch(route, n)} />
             </details>}
-            {tab === 'scene' && <ScenePreview key={selected} world={world} state={preview.state} live={live} execute={execute} select={select}/>}
+            {tab === 'scene' && <ScenePreview key={selected} world={world} state={preview.state} live={live}
+              execute={execute} select={select} reactiveOpen={!!disclosures[selected]}
+              setReactiveOpen={open => setDisclosures(saved => ({ ...saved, [selected]: open }))}/>}
           </>}
         </div>
         <div className="lab-footer">

@@ -1637,7 +1637,7 @@ export const vaelenStory: StoryPack = {
       endingTitle: 'Вахта Вэнсов',
       endingEpilogue:
         'На мосту сменился часовой. У Серы печать Ордена и год на поиски ответа.',
-      localImage: '/images/preset_world_eldoria_1791453485261.webp',
+      localImage: '/scenes/v_ending_new_sentinel.webp',
       visualPrompt:
         'melancholic twilight scene on cyclopean bridge, young knight donning the heavy salt guardian armor while older brother leaves into the dawn with tears, sad brave heroine looking back from rowboat',
       actionFocus: 'Кейлен занимает мост вместо брата, принимая вечную вахту над пучиной',
@@ -1935,7 +1935,7 @@ export const vaelenStory: StoryPack = {
       description: 'Кейлен встаёт на мост, принимая соляные доспехи Полого Стража, чтобы старший брат Эйрик мог наконец уйти на покой.',
       hint: 'Помоги брату вспомнить себя на мосту и предложи сменить его на посту.',
       endingType: 'sacrifice',
-      cgUrl: '/images/preset_world_eldoria_1791453485261.webp',
+      cgUrl: '/scenes/v_ending_new_sentinel.webp',
     },
   ],
 };

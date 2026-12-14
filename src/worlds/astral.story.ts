@@ -1379,7 +1379,7 @@ export const astralStory: StoryPack = {
       endingType: 'victory',
       chapterTitle: 'Эпилог. Песнь Возвращения',
       location: 'Колыбель, на рассвете',
-      localImage: '/images/preset_world_astral_1791453508871.webp',
+      localImage: '/scenes/astral_ending_return.webp',
       visualPrompt: 'A blue whale calf rolls onto its side just beyond the lighthouse rail at dawn. The empty coat and pocket watch of the navigator lie on weathered stone steps among loose strands of gold',
       actionFocus: 'Из-за перил Маяка показывается плавник китёнка. На ступенях остались куртка и часы.',
       narrative: [
@@ -1462,7 +1462,7 @@ export const astralStory: StoryPack = {
       description: 'Вьярэль снова поёт. Сиэль вернулся к стае, а капитан «Алкиона» научилась узнавать его в любом небе.',
       hint: 'Прислушайся к паузам у Кладбища. В саду не торопись уходить.',
       endingType: 'victory',
-      cgUrl: '/images/preset_world_astral_1791453508871.webp',
+      cgUrl: '/scenes/astral_ending_return.webp',
     },
     {
       id: 'astral_ending_fleet',
