@@ -19,18 +19,30 @@ SIZES = ["320x568", "390x844", "568x320", "844x390", "1280x720", "1366x768", "19
 def run(game, release):
     page = game.page
     page.goto(URL)
+    width, height = map(int, game.report["viewport"].split("x"))
+    compact = width <= 620 or (width <= 960 and height <= 480)
     for world, path in COVERS.items():
         tab = page.locator(f'[data-world-id="{world}"]')
         game.activate(tab)
         page.wait_for_function(
-            """src => [...document.querySelectorAll('.loom-catalogue-plate img')].some(i =>
-                i.complete && !!i.alt && i.naturalWidth >= 1600 && new URL(i.src).pathname === src)""",
-            arg=path,
+            """({src, width}) => [...document.querySelectorAll('.loom-catalogue-plate img')].some(i =>
+                i.complete && !!i.alt && i.naturalWidth >= width && new URL(i.currentSrc).pathname === src)""",
+            arg={"src": path.replace("/images/", "/images/previews/") if compact else path,
+                 "width": 800 if compact else 1600},
         )
         check(tab.get_attribute('aria-pressed') == 'true', 'the wrong world is highlighted')
         button = game.control('start-world')
         check(button.is_enabled(), f'{world} cannot be started')
         game.snapshot(f'cover-{world}')
+        if game.report["viewport"] == "390x844":
+            game.activate(page.locator('.loom-masthead').get_by_role('button', name='Галерея'))
+            page.wait_for_function(
+                """src => [...document.querySelectorAll('.loom-gallery-image img')].some(i =>
+                    i.complete && i.naturalWidth >= 1600 && new URL(i.currentSrc).pathname === src)""",
+                arg=path,
+            )
+            page.keyboard.press('Escape')
+            page.locator('.loom-gallery').wait_for(state='hidden')
     # Keyboard switches from the third to the second book without launching it.
     page.keyboard.press('ArrowLeft')
     check(page.locator('[data-world-id="vespera"]').get_attribute('aria-pressed') == 'true',

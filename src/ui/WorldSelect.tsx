@@ -100,7 +100,11 @@ export const WorldSelect: React.FC<WorldSelectProps> = ({ onClose, isInitialScre
   return (
     <div className="loom-catalogue" data-world={world.id} inert={isCovered}>
       <div className="loom-catalogue-plate">
-        <img key={world.id} src={world.coverImage} alt={cover.alt} fetchPriority="high" />
+        <picture key={world.id}>
+          <source media="(max-width: 620px), (max-width: 960px) and (max-height: 480px)"
+            srcSet={world.coverImage.replace('/images/', '/images/previews/')} />
+          <img src={world.coverImage} alt={cover.alt} fetchPriority="high" />
+        </picture>
       </div>
       <div className="loom-catalogue-inner" inert={!!panel}>
         <header className="loom-masthead">

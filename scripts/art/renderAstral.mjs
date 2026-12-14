@@ -22,6 +22,7 @@ const originals = {
   memory: ['astral_memory', 'astral_observatory_truth'],
   song_dawn: ['astral_song_dawn', 'astral_ending_return'],
   graveyard: ['astral_graveyard', 'astral_whale_graveyard'],
+  vector_chart: ['astral_vector_chart', 'astral_admiral_final'],
   sluices: ['velen_sluices', 'v_sluice_antechamber'],
   apple: ['velen_apple', 'v_ending_return'],
   cover: ['astral_cover', 'cover_astral', 'images'],

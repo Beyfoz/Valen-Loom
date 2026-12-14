@@ -38,3 +38,7 @@ Inkscape и зависимостями проекта. Следите за чи�
 `astral_graveyard.svg`: кладбище китов до решения. Рёбра, сигнальный ящик и дальняя Селестия видны между костями. Экспорт: `node scripts/art/renderAstral.mjs graveyard`.
 
 Свинцовый Реестр и шахта Весперы: исходники `scripts/art/velenRegister.cjs` и `scripts/art/vesperaVent.cjs`; две точки Реестра согласованы с изображением.
+
+`astral_vector_chart.svg`: встреча в рубке «Вектора» до ответа Лиры. Карта, отдельный лист условий и ожидающие суда. Экспорт: `node scripts/art/renderAstral.mjs vector_chart`.
+
+Соляная часовня и разводной мост: исходники `scripts/art/velenChapel.cjs` и `scripts/art/vesperaBridge.cjs`. Обложки для узкого каталога пересобираются через `node scripts/art/coverPreviews.mjs`, без подмены оригиналов.

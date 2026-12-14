@@ -1,12 +1,12 @@
 {
   "summary": {
     "scenes": 105,
-    "readyFiles": 30,
+    "readyFiles": 33,
     "sharedScenes": 2,
     "uniqueFallbacks": 13,
     "itemFiles": 2,
-    "rasterFiles": 43,
-    "rasterBytes": 19559932,
+    "rasterFiles": 46,
+    "rasterBytes": 21111204,
     "cgScenes": 2,
     "reusedCg": 0
   },
@@ -90,6 +90,16 @@
     }
   ],
   "scenePlates": [
+    {
+      "file": "/scenes/astral_admiral_final.webp",
+      "bytes": 419002,
+      "sha256": "e4bceb48f3e60dfe830f295df3a39db45a5f984670d8f3219b515d8de9164857",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
     {
       "file": "/scenes/astral_beacon_ascent.webp",
       "bytes": 405718,
@@ -291,6 +301,16 @@
       "version": 2
     },
     {
+      "file": "/scenes/v_salt_chapel.webp",
+      "bytes": 597626,
+      "sha256": "1dac57df1398c48429a2026d3c19436a2fbd95e1310fed749fa65ee0b2146d93",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
       "file": "/scenes/v_scriptorium_archives.webp",
       "bytes": 653142,
       "sha256": "ed8dc7e362df919ebace7da128de7e9ef01d7ba517f945d2ffa04713c3f0b60a",
@@ -364,6 +384,16 @@
       "file": "/scenes/vesp_inquisitor_chamber.webp",
       "bytes": 548478,
       "sha256": "424573150d375fc2c5d0edffbddeffcd09e2352097c83d6b808c72ecd71d79b4",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/vesp_steam_valve_puzzle.webp",
+      "bytes": 534644,
+      "sha256": "925c879ab2e0cd70d7541dc96aa639809d60d8ac72223a1096d77f0097979d2b",
       "dimensions": [
         1600,
         1000
@@ -492,7 +522,7 @@
           "id": "v_salt_chapel",
           "location": "Часовня Соляных Сестёр",
           "fallback": "/images/preset_world_eldoria_1791453485261.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/v_salt_chapel.webp",
           "priority": "sequence"
         },
         {
@@ -832,7 +862,7 @@
           "id": "vesp_steam_valve_puzzle",
           "location": "Пост разводного моста · 22:16",
           "fallback": "/images/preset_world_neoverse_1791453496951.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/vesp_steam_valve_puzzle.webp",
           "priority": "sequence"
         },
         {
@@ -1142,7 +1172,7 @@
           "id": "astral_admiral_final",
           "location": "Штурманская рубка «Вектора»",
           "fallback": "/images/preset_world_astral_1791453508871.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/astral_admiral_final.webp",
           "priority": "sequence"
         },
         {
