@@ -1,11 +1,11 @@
 {
   "summary": {
     "scenes": 105,
-    "readyFiles": 9,
+    "readyFiles": 11,
     "uniqueFallbacks": 6,
     "itemFiles": 2,
-    "rasterFiles": 19,
-    "rasterBytes": 6826116,
+    "rasterFiles": 21,
+    "rasterBytes": 7993738,
     "cgScenes": 2,
     "reusedCg": 0
   },
@@ -120,8 +120,18 @@
     },
     {
       "file": "/scenes/v_astrolabe_dais.webp",
-      "bytes": 626600,
-      "sha256": "884ca7fff4609411b7d1d68fc73be767c19e0cbf4616e7456f487f547938020e",
+      "bytes": 625544,
+      "sha256": "e880d7e5cf914c26955fe7ec1d757c7a0432dff414e9eb08a4f3e852e47e9558",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 2
+    },
+    {
+      "file": "/scenes/v_gate_echo_oyvin.webp",
+      "bytes": 639858,
+      "sha256": "577656a404ded081d99c8379332a9191c9b9dba91b0fab2373c3fe971ce57741",
       "dimensions": [
         1600,
         1000
@@ -147,6 +157,16 @@
         1000
       ],
       "version": 2
+    },
+    {
+      "file": "/scenes/vesp_cathedral_dais.webp",
+      "bytes": 528820,
+      "sha256": "558643b10b7d1315bdf42a423689dcaf4b52164342b00aaaa1632dacc0769573",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
     },
     {
       "file": "/scenes/vesp_workshop_scene.webp",
@@ -430,7 +450,7 @@
           "id": "v_gate_echo_oyvin",
           "location": "Внешние Ворота Волнолома — Ниша Привратника",
           "fallback": "/images/preset_world_eldoria_1791455431121.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/v_gate_echo_oyvin.webp",
           "priority": "first"
         },
         {
@@ -641,7 +661,7 @@
           "id": "vesp_cathedral_dais",
           "location": "За циферблатом Собора Шестерён · 23:58",
           "fallback": "/images/preset_world_neoverse_1791455441242.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/vesp_cathedral_dais.webp",
           "priority": "first"
         },
         {

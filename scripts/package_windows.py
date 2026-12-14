@@ -35,9 +35,12 @@ def main():
         parser.error("Build dist first with npm run build.")
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    windows_notes = (ROOT / "docs" / "production" / "WINDOWS.md", "ПРОЧТИ_МЕНЯ.md")
     with tempfile.TemporaryDirectory(prefix="vaelen-portable-") as work:
         staging = Path(work)
+        guide = staging / "ПРОЧТИ_МЕНЯ.txt"
+        notes = (ROOT / "docs" / "production" / "WINDOWS.md").read_text(encoding="utf-8")
+        guide.write_text(notes.replace("`", "").replace("**", ""), encoding="utf-8-sig")
+        windows_notes = (guide, guide.name)
         for path in (ROOT / "tools" / "portable").glob("*.go"):
             shutil.copyfile(path, staging / path.name)
         shutil.copyfile(ROOT / "tools" / "portable" / "go.mod", staging / "go.mod")

@@ -392,6 +392,19 @@ function plate(which){
     }
     S('M-167 133L-190 125L-199 127',dark,5.1);
     S('M-167 133L-190 125L-199 127','#c6ab77',2.5);
+    // The other sleeve and the resting wrist curve back towards his lap.
+    P('M79 25Q103 44 108 80L116 117L98 137L68 125L58 88Z',
+      G(66,78,109,66,'#341d27','#753533','#301927'),dark,1.8);
+    S('M62 102L91 117L112 100M87 49L79 83','#bd8a52',2.2);
+    S('M87 133L68 167L47 184M99 134L74 168L51 190','#201922',7);
+    S('M87 133L68 167L47 184M99 134L74 168L51 190','#bba779',2.5);
+    P('M52 181L37 179L21 187L33 197L54 194Z','#bba779',dark,2);
+    for(let i=0;i<4;i++){
+      const n=189+i*4;
+      S('M33 '+n+'l-10 5-11 0-3 5',dark,4.2);
+      S('M33 '+n+'l-10 5-11 0-3 5','#c6b787',2);
+    }
+    S('M47 186L35 178L21 180','#c7b686',2.5);
     // Crown and skull set in a narrow shaft of reflected light.
     group(()=>{
       P('M-36-40Q-31-68 1-71Q38-66 41-42L38-19L33-6L28 4L24 22L5 28L-18 25L-24 13L-31 2L-30-13L-37-22Z',
@@ -428,7 +441,7 @@ function plate(which){
         for(let i=0;i<marks;i++){
           const a=begin+PI*i/marks, u=cos(a),v=sin(a),z=i%7?1:2.5;
           L((rx+w*.23)*u,(ry+w*.23)*v,(rx+w*(.23-z*.2))*u,(ry+w*(.23-z*.2))*v,'#452e25',i%7?1:2.3);
-          if(i%21===0)rivet(rx*u,ry*v,w*.164);
+          if(i%21===0 && (front || i>0) && !(front && w===61 && abs(u+.4)<.12))rivet(rx*u,ry*v,w*.164);
         }
       }
     },x,y,angle);
@@ -437,13 +450,13 @@ function plate(which){
   function print(d){
     // Worn palm print, not a clickable hand, and letters remain illegible.
     group(()=>{
-      P('M-13 17L-24-3L-33-15Q-34-20-29-20L-18-11L-21-35Q-20-40-16-38L-11-18L-9-45Q-7-51-3-47L-2-19L4-42Q9-47 10-40L7-14L16-32Q21-36 21-30L17-9L14 12L9 19Z','#302023c7','#342525',.86);
+      P('M-13 17L-24-3L-33-15Q-34-20-29-20L-18-11L-21-35Q-20-40-16-38L-11-18L-9-45Q-7-51-3-47L-2-19L4-42Q9-47 10-40L7-14L16-32Q21-36 21-30L17-9L14 12L9 19Z','#1b1622d7','#dcaa65',1.8);
       S('M-12-6Q5-3 8 4M-20-7L-9 12M-12-12L5-9','#b7945a85',1.6);
       for(let j=0;j<73;j++){
         let a=r(-21,17),v=r(-23,16);
         E(a,v,r(.3,1.1),r(.3,1.4),'#d0a26069');
       }
-    },829+d*107,559,-d*.13,.91*d,.84);
+    },829+d*107,604,-d*.13,.83*d,.76);
   }
   function drop(x,y,z){
     group(()=>{
@@ -516,9 +529,9 @@ function plate(which){
     for(const front of [false,true]){
       orbit(828,415,351,351,0,42,front,168);
       orbit(828,415,309,309,0,10,front,0);
-      orbit(828,416,423,162,-.31,24,front,91);
-      orbit(828,416,416,151,.37,21,front,91);
-      orbit(828,427,267,155,.013,61,front,98);
+      orbit(828,416,423,213,-.31,24,front,91);
+      orbit(828,416,416,207,.37,21,front,91);
+      orbit(828,403,267,217,.013,61,front,98);
     }
     for(let j=0;j<12;j++){
       const a=j*PI/6,x=828+351*cos(a),y=415+351*sin(a);
@@ -546,6 +559,8 @@ function plate(which){
     S('M1177 419L1281 581L1297 861M483 417L344 557L303 792','#d5a862',1.55);
     P('M1242 580L1280 520L1318 580L1332 727L1282 766L1237 721Z',brass(1232,621,1334,625),dark,3);
     S('M1269 571L1258 704L1282 731L1302 698L1294 587M1247 592H1310M1240 673H1322','#3f302c',4);
+    P('M266 721L275 642L306 583L337 644L349 721L311 756Z',brass(264,644,349,729),dark,3);
+    S('M277 663H336M273 716H345M305 609L309 741','#422d24',3);
     // The barely perceptible mouth on the outer edge is not a written clue.
     group(()=>{
       P('M-39 1Q-16-16-3-9Q13-14 40-2Q22 12-8 9Z','#735039',dark,1);
@@ -554,7 +569,7 @@ function plate(which){
     },1115,214,.9,.82);
     for(const [x,y,z] of [[637,362,1.6],[558,241,.76],[931,209,.74],[1062,378,1.3],[1166,630,1.6],[369,691,1.3],[1138,677,.72],[478,501,.88],[1072,494,.63],[1039,312,.89],[686,606,.84],[739,753,1.72],[1017,560,.62],[914,809,1.51]])drop(x,y,z);
     B(0,0,1600,1000,R(829,450,907,'#05091a00',[.45,'#05091a00'],[.82,'#03091668'],'#030716ab'));
-    finish('v_astrolabe_dais',.82);
+    finish('v_astrolabe_dais',.81);
   }
   if(which==='sentinel')sentinel();
   if(which==='astrolabe')astrolabe();

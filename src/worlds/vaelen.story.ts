@@ -98,7 +98,7 @@ export const vaelenStory: StoryPack = {
           name: 'Обломки паломнической бригантины',
           description:
             'Вдоль борта тянется оборванная верёвка. На конце покачивается запечатанная трубка для писем.',
-          position: { x: 35, y: 75 },
+          position: { x: 33.7, y: 73.2 },
           check: {
             attribute: 'perception',
             dc: 11,
