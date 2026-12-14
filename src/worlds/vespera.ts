@@ -60,7 +60,7 @@ export const vesperaWorld: WorldModule = {
   title: 'Медный заговор Новой Весперы',
   subtitle: 'Часовой детектив под газовыми фонарями',
   genre: 'Clockwork Steampunk / Gaslight Noir',
-  coverImage: workshop,
+  coverImage: '/images/cover_vespera.webp',
   artStyleName: 'Гуашь и тушь газового света',
   artStylePrompt:
     'Victorian clockwork noir in opaque gouache and ink, warm amber gaslight through cold rainy soot fog, brass gears, charcoal wool and wet copper, dramatic restrained shadows',

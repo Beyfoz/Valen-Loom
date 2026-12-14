@@ -509,20 +509,24 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     freshRaw.unlockedCGs = Array.from(new Set([...(state.unlockedCGs || [])]));
     const keptItem = state.inventory.find((i) => i.id === keptRelicId);
     if (keptItem) {
+      const restored = {
+        ...keptItem,
+        quantity: keptItem.category === 'Consumable' ? keptItem.quantity : 1,
+        charges: keptItem.maxCharges ?? keptItem.charges,
+      };
       const idx = freshRaw.inventory.findIndex((i) => i.id === keptItem.id);
       if (idx >= 0) {
-        freshRaw.inventory[idx] = {
-          ...keptItem,
-          charges: keptItem.maxCharges || keptItem.charges,
-        };
+        freshRaw.inventory[idx] = restored;
       } else {
-        freshRaw.inventory.push({
-          ...keptItem,
-          charges: keptItem.maxCharges || keptItem.charges,
-        });
+        freshRaw.inventory.push(restored);
       }
     }
-    freshRaw.newGamePlusRelicId = keptRelicId;
+    freshRaw.newGamePlusRelicId = keptItem?.id;
+    for (const snapshot of Object.values(freshRaw.chapterSnapshots ?? {})) {
+      if (snapshot.sceneId === freshRaw.currentSceneId) {
+        snapshot.inventory = freshRaw.inventory.map(item => ({ ...item }));
+      }
+    }
     const fresh = ensureCodexTrackingInitialized(worldId, freshRaw);
     const startScene = world.scenes[fresh.currentSceneId];
 

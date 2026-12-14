@@ -21,6 +21,7 @@ const originals = {
   balcony: ['astral_balcony', 'astral_orion_confession'],
   sluices: ['velen_sluices', 'v_sluice_antechamber'],
   apple: ['velen_apple', 'v_ending_return'],
+  cover: ['astral_cover', 'cover_astral', 'images'],
 };
 async function dryInk(png, seed) {
   const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -56,15 +57,15 @@ async function dryInk(png, seed) {
 }
 
 try {
-  const out = process.env.PLATE_DIR || resolve(root, 'public/scenes');
-  await mkdir(out, { recursive: true });
   const requested = process.argv.slice(2);
   const selection = new Set(requested.length ? requested :
-    Object.keys(originals).filter(key => originals[key][0].startsWith('astral_')));
+    Object.keys(originals).filter(key => originals[key][0].startsWith('astral_') && !originals[key][2]));
   const invalid = [...selection].filter(key => !Object.hasOwn(originals, key));
   if (invalid.length) throw new Error(`Unknown plate: ${invalid.join(', ')}. Available: ${Object.keys(originals).join(', ')}.`);
   for (const key of selection) {
-    const [source, id] = originals[key];
+    const [source, id, directory = 'scenes'] = originals[key];
+    const out = process.env.PLATE_DIR || resolve(root, 'public', directory);
+    await mkdir(out, { recursive: true });
     const png = resolve(temp, id + '.png');
     execFileSync('inkscape', [resolve(root, `artwork/${source}.svg`),
       `--export-filename=${png}`], {

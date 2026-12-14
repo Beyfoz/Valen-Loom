@@ -6,7 +6,7 @@ export const vaelenWorld: WorldModule = {
   title: 'Затопленная цитадель Велена',
   subtitle: 'Готическое фэнтези морских глубин',
   genre: 'Dark Fantasy / Eldritch Depths',
-  coverImage: '/images/preset_world_eldoria_1791455431121.webp',
+  coverImage: '/images/cover_vaelen.webp',
   artStyleName: 'Кьяроскуро: чернила и масло гримуара',
   artStylePrompt:
     'masterpiece dark fantasy oil and ink grimoire illustration, heavy chiaroscuro, volumetric gloomy candle and bioluminescent brine glow, intricate gothic filigree, wet black stone, tenebrism, hyperdetailed textures',

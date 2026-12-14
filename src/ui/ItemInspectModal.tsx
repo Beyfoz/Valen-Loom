@@ -1,4 +1,5 @@
 import { useOptionalFeatures } from './useOptionalFeatures';
+import { ITEM_CATEGORY_LABEL, ITEM_RARITY_LABEL } from './itemLabels';
 import React from 'react';
 import { X, Zap, MapPin, AlertCircle, Sparkles, Scroll } from 'lucide-react';
 import { Item } from '../types';
@@ -70,10 +71,10 @@ export const ItemInspectModal: React.FC<ItemInspectModalProps> = ({
                     : 'text-[#A89F91]'
                 }`}
               >
-                {rarity === 'relic' ? 'Древняя Реликвия' : rarity === 'rare' ? 'Редкий артефакт' : 'Обычный предмет'}
+                {ITEM_RARITY_LABEL[rarity]}
               </span>
               <span className="text-[#5A4F3E]">·</span>
-              <span className="text-[#CDBF9F] uppercase">{item.category}</span>
+              <span className="text-[#CDBF9F] uppercase">{ITEM_CATEGORY_LABEL[item.category] || 'Предмет'}</span>
             </div>
           </div>
           <button

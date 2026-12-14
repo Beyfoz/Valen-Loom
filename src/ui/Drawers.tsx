@@ -1,4 +1,5 @@
 import { useOptionalFeatures } from './useOptionalFeatures';
+import { GAME_RELEASE } from '../gameRelease';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   X,
@@ -675,6 +676,7 @@ export const Drawers: React.FC = () => {
           {activeDrawer === 'settings' && (
             <div className="loom-settings space-y-4">
               <PWAInstallButton />
+              <p className="text-xs text-[#b8afa0]" data-game-release={GAME_RELEASE}>Vaelen Loom · Сборка {GAME_RELEASE}</p>
 
               <Pick label="Размер текста" value={fontSize} setValue={setFontSize}
                 choices={[['sm', 'Мелкий'], ['base', 'Обычный'], ['lg', 'Крупный']]} />

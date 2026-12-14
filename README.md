@@ -1,17 +1,23 @@
-# Vaelen Loom — Infinite Adventure Engine
+# Vaelen Loom
 
-Интерактивная нарративная RPG-новелла («бесконечный нарративный движок»), объединяющая классический текстовый квест, визуальную новеллу и настольную ролевую игру.
+Интерактивная RPG-новелла в трёх книгах: затопленная цитадель, часовой детектив
+и небесная одиссея. Решения, исследование и d20 меняют ход истории.
+Основная игра работает локально, без ключей и подключения к ИИ.
+
+**R1.3**: три новые обложки, 21 отдельный игровой лист и два предметных
+рисунка. Точный объём сделанного и оставшегося приведён
+в [сверке с ТЗ](docs/production/REQUIREMENTS.md).
 
 ## Технологический стек
 - **Frontend**: React 19 + TypeScript + Vite + Tailwind CSS v4
 - **State Management**: Zustand (с персистентным хранилищем в `localStorage`)
-- **Visuals**: 100% фоновые иллюстрации с виньетированием, процедурный Canvas-генератор атмосферы для офлайна
-- **AI Core**: Google Gemini API (`gemini-3.1-pro-preview`, `gemini-3.5-flash`, `gemini-3.1-flash-lite`, `gemini-3.8-flash`)
+- **Графика**: готовые оригинальные WebP, локальные шрифты; общий вид мира там, где отдельного листа пока нет
+- **Подсказки Оракула**: необязательный серверный Gemini; отключён по умолчанию и недоступен в готовом автономном архиве
 - **PWA**: Web App Manifest (`manifest.json`) + Service Worker (`sw.js`)
 
 ---
 
-## 3 мира мультивселенной
+## Три мира
 
 1. **«Затопленная цитадель Велена»**
    - *Жанр*: Готическое глубинное тёмное фэнтези.
@@ -40,10 +46,14 @@
 
 ### Запустить готовую сборку
 
-Из распакованной папки с `dist` запустите `python preview_build.py --open`.
-Нужен установленный Python 3, зависимостей и ключей нет. Игра открывается на
-`http://127.0.0.1:4173`. Не открывайте `index.html` напрямую: сохранения и
-офлайн-кэш работают по HTTP на локальном адресе.
+На Windows распакуйте портативный архив и дважды нажмите `VaelenLoom.exe`.
+Устанавливать Node.js или Python не нужно. Если выбрали архив с
+`START_GAME.bat`, он проверит уже установленный Python 3.10+ и откроет игру.
+Оба способа используют `http://127.0.0.1:4173`; не открывайте
+`index.html` напрямую. Подробнее об остановке и сохранениях
+в [инструкции для Windows](docs/production/WINDOWS.md).
+
+Для проверки игры без спойлеров начните с [маршрута на 20–25 минут](docs/production/PLAYTEST.md).
 
 ### Из исходников
 
@@ -79,7 +89,7 @@ npm start
    - `initialStats`: здоровье и рассудок (100/100).
    - `initialInventory`: реликвии, оружие, расходники с действиями `useAction`.
    - `initialQuests`: главное задание и подзадачи.
-   - `scenes`: граф сцен (минимум 25-30 узлов) с проверками условий (`hasItem`, `minHealth`, `minSanity`, `flags`) и эффектами (`healthDelta`, `sanityDelta`, `itemsAdded`, `questUpdate`).
+   - `scenes`: граф сцен с проверками условий (`hasItem`, `minHealth`, `minSanity`, `flags`) и эффектами (`healthDelta`, `sanityDelta`, `itemsAdded`, `questUpdate`).
 3. Зарегистрируйте мир в `/src/worlds/index.ts`:
 ```typescript
 import { myWorld } from './my_world';
@@ -93,38 +103,8 @@ export const WORLDS = {
 
 ---
 
-## Сборка мобильного приложения (Android APK через Capacitor)
+## Мобильный экран
 
-Приложение полностью адаптировано под мобильные устройства и Capacitor:
-
-1. Установите зависимости Capacitor:
-```bash
-npm install @capacitor/core
-npm install -D @capacitor/cli @capacitor/android
-```
-
-2. Инициализируйте проект:
-```bash
-npx cap init "Vaelen Loom" "com.vaelenloom.rpg" --web-dir dist
-```
-
-3. Соберите проект Vite:
-```bash
-npm run build
-```
-
-4. Добавьте платформу Android:
-```bash
-npx cap add android
-```
-
-5. Синхронизируйте веб-сборку с нативным проектом:
-```bash
-npx cap sync
-```
-
-6. Откройте проект в Android Studio и соберите APK:
-```bash
-npx cap open android
-```
-В Android Studio: **Build > Build Bundle(s) / APK(s) > Build APK(s)**. Готовый `.apk` файл появится в папке `android/app/build/outputs/apk/debug/app-debug.apk`.
+Игра работает как веб-приложение. Узкие и альбомные размеры проверены
+в Chromium с эмуляцией сенсорного ввода. Отдельный APK не входит
+в этот выпуск; физические телефоны и мобильные браузеры не проверялись.

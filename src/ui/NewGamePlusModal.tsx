@@ -4,6 +4,8 @@ import { Item, WorldModule } from '../types';
 import { SoundManager } from './SoundManager';
 import { getItemIllustration } from './itemIllustrations';
 
+import { ITEM_CATEGORY_LABEL } from './itemLabels';
+
 interface NewGamePlusModalProps {
   world: WorldModule;
   inventory: Item[];
@@ -165,7 +167,7 @@ export const NewGamePlusModal: React.FC<NewGamePlusModalProps> = ({
                             {item.name}
                           </span>
                           <span className="text-[10px] font-prose italic text-[#7D7362]">
-                            {item.category || 'Реликвия'}
+                            {ITEM_CATEGORY_LABEL[item.category] || 'Предмет'}
                           </span>
                         </div>
                       </div>

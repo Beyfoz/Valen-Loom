@@ -1,4 +1,5 @@
 import { useOptionalFeatures } from './useOptionalFeatures';
+import { ITEM_CATEGORY_LABEL, ITEM_RARITY_LABEL } from './itemLabels';
 import React, { useEffect, useRef } from 'react';
 import {
   X,
@@ -473,14 +474,10 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                         : 'text-[#CDBF9F]'
                     }`}
                   >
-                    {activeItem.rarity === 'relic' || activeItem.category === 'Relic'
-                      ? 'Древняя Реликвия'
-                      : activeItem.rarity === 'rare'
-                      ? 'Редкий артефакт'
-                      : 'Обычный предмет'}
+                    {ITEM_RARITY_LABEL[activeItem.rarity ?? (activeItem.category === 'Relic' ? 'relic' : 'common')]}
                   </span>
                   <span className="text-[#8A7E6C]">·</span>
-                  <span className="text-[#CDBF9F] uppercase">{activeItem.category}</span>
+                  <span className="text-[#CDBF9F] uppercase">{ITEM_CATEGORY_LABEL[activeItem.category] || 'Предмет'}</span>
                   {activeItem.quantity > 1 && (
                     <>
                       <span className="text-[#8A7E6C]">·</span>

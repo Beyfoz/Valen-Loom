@@ -18,6 +18,23 @@ const chronicleTime = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute
 
 export const SAVE_SCHEMA_VERSION = 3;
 
+// A carried keepsake is the same object encountered in the next cycle, not
+// another copy. This does not change ordinary inventory stacking or charges.
+function grantInventoryItem(inventory: Item[], item: Item, keepsakeId?: string): boolean {
+  const index = inventory.findIndex(existing => existing.id === item.id);
+  if (index < 0) {
+    inventory.push({ ...item });
+    return true;
+  }
+  const existing = inventory[index];
+  if (keepsakeId === item.id && item.category !== 'Consumable') {
+    if (existing.quantity !== 1) inventory[index] = { ...existing, quantity: 1 };
+    return false;
+  }
+  inventory[index] = { ...existing, quantity: existing.quantity + (item.quantity || 1) };
+  return true;
+}
+
 export interface ChoiceAvailability {
   allowed: boolean;
   reason?: string;
@@ -315,17 +332,10 @@ export function applyChoice(
     // Items added
     if (effect.itemsAdded && effect.itemsAdded.length > 0) {
       for (const added of effect.itemsAdded) {
-        const existingIdx = newInventory.findIndex((i) => i.id === added.id);
-        if (existingIdx >= 0) {
-          newInventory[existingIdx] = {
-            ...newInventory[existingIdx],
-            quantity: newInventory[existingIdx].quantity + (added.quantity || 1),
-          };
-        } else {
-          newInventory.push({ ...added });
+        if (grantInventoryItem(newInventory, added, currentState.newGamePlusRelicId)) {
+          itemsAcquired.push({ ...added });
+          notifications.push(`Получен предмет: ${added.name}`);
         }
-        itemsAcquired.push({ ...added });
-        notifications.push(`Получен предмет: ${added.name}`);
       }
     }
 
@@ -702,17 +712,9 @@ export function inspectSceneHotspot(
     }
   }
 
-  // Grant rewards
-  if (hotspot.rewardItem) {
-    const existing = newInventory.find((i) => i.id === hotspot.rewardItem!.id);
-    if (existing) {
-      newInventory = newInventory.map((i) =>
-        i.id === hotspot.rewardItem!.id ? { ...i, quantity: i.quantity + (hotspot.rewardItem!.quantity || 1) } : i
-      );
-    } else {
-      newInventory.push({ ...hotspot.rewardItem });
-    }
-  }
+  const itemAlreadyCarried = hotspot.rewardItem
+    ? !grantInventoryItem(newInventory, hotspot.rewardItem, currentState.newGamePlusRelicId)
+    : false;
 
   if (hotspot.rewardFlag) {
     newFlags[hotspot.rewardFlag] = true;
@@ -740,7 +742,7 @@ export function inspectSceneHotspot(
   return {
     nextState,
     success: true,
-    message: hotspot.foundText,
+    message: itemAlreadyCarried ? `«${hotspot.rewardItem?.name}» уже с тобой из прошлого прохождения.` : hotspot.foundText,
   };
 }
 

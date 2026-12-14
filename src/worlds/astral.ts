@@ -8,7 +8,7 @@ export const astralWorld: WorldModule = {
   title: 'Странствие звёздных островов',
   subtitle: 'Семь ночей до падения островов',
   genre: 'Mythic Astral Odyssey / Floating Isles',
-  coverImage: '/images/preset_world_astral_1791455452771.webp',
+  coverImage: '/images/cover_astral.webp',
   artStyleName: 'Иллюминированный небесный миф',
   artStylePrompt: 'masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration',
   theme: {

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>Обложка «Звёздных островов». Алкион над нижними доками</title>
+<defs>
+ <linearGradient id="sky" x2=".8" y2="1"><stop stop-color="#12192f"/><stop offset=".46" stop-color="#283552"/><stop offset=".77" stop-color="#6c5970"/><stop offset="1" stop-color="#9d6d73"/></linearGradient>
+ <linearGradient id="cloud" x2=".24" y2="1"><stop stop-color="#d5aa9a"/><stop offset=".32" stop-color="#a58695"/><stop offset=".61" stop-color="#665775"/><stop offset="1" stop-color="#303b57"/></linearGradient>
+ <linearGradient id="stone" x2=".63" y2="1"><stop stop-color="#967a80"/><stop offset=".23" stop-color="#756a7e"/><stop offset=".53" stop-color="#4f4b65"/><stop offset="1" stop-color="#242b49"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2=".43"><stop stop-color="#8f6556"/><stop offset=".36" stop-color="#dfbc83"/><stop offset=".75" stop-color="#aa8268"/><stop offset="1" stop-color="#624a56"/></linearGradient>
+ <linearGradient id="canvas" x2=".78" y2="1"><stop stop-color="#fff3d4"/><stop offset=".19" stop-color="#e6c6b0"/><stop offset=".52" stop-color="#b39ea9"/><stop offset="1" stop-color="#746b87"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#dfbaa0" stop-opacity=".8"/><stop offset=".55" stop-color="#bf8d99" stop-opacity=".32"/><stop offset="1" stop-color="#b68e9d" stop-opacity="0"/></radialGradient>
+ <pattern id="brick" width="103" height="52" patternUnits="userSpaceOnUse"><path d="M1 0h102M1 26h102M25 1v25m51 0v26" fill="none" stroke="#d4b8aa" stroke-width=".8" opacity=".27"/><path d="M1 24h102M1 51h102M23 1v23m51 4v23" stroke="#383b56" fill="none" stroke-width=".9" opacity=".4"/></pattern>
+ <clipPath id="sailcloth"><path d="M613 517l142-24q8 57 51 91l-149 53q-24-19-37-64zM807 458l169-34q32 71 71 106l-187 63q-35-35-45-72z"/></clipPath>
+ <pattern id="sail-weft" width="9" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)"><path d="M0 1h9m0 4H0m0 4h9" fill="none" stroke="#dac2ab" stroke-width=".55" opacity=".59"/><path d="M0 7h9m0 5H0" fill="none" stroke="#68647c" stroke-width=".52" opacity=".45"/></pattern>
+ <g id="lit"><path d="M-9 13V0Q-7-8 0-13 9-7 9 0v13z" fill="#6c5158" stroke="#514053" stroke-width="2.2"/><path d="M-6 10V1Q-5-6 0-9 6-5 6 1v9z" fill="#d9b685"/><path d="M0-7V9m-5-1H5" stroke="#776271" stroke-width="1"/></g>
+ <g id="sailstar"><path d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1z" fill="#f3d9b8"/></g>
+ <g id="arch"><path d="M0 39V13Q4 4 12 0q11 6 12 13v26z" fill="#514862" stroke="#a18587" stroke-width="2"/><path d="M4 35V14q3-6 8-9 6 4 8 9v21z" fill="#3c465e"/><path d="M11 8v28" opacity=".6" stroke="#c4b5a2"/></g>
+</defs>
+<path d="M0 0h1600v1000H0z" fill="url(#sky)"/>
+<ellipse cx="1160" cy="650" rx="612" ry="388" fill="url(#glow)"/>
+<!-- The six lit stars hang around the one marked, but empty, point of the wing. -->
+<g transform="translate(62)">
+<path d="M489 205l72-53 77-46 97 40 77 19 75-31m-326 18 42 74 35-120" fill="none" stroke="#c7b698" stroke-width="1.25" opacity=".38"/>
+<g><use xlink:href="#sailstar" transform="translate(489 205)"/><use xlink:href="#sailstar" transform="translate(561 152) scale(1.65)"/><use xlink:href="#sailstar" transform="translate(638 106)"/><use xlink:href="#sailstar" transform="translate(735 146) scale(1.12)"/><use xlink:href="#sailstar" transform="translate(812 165) scale(.8)"/><use xlink:href="#sailstar" transform="translate(603 226) scale(.85)"/></g>
+<circle cx="887" cy="134" r="4.3" fill="none" stroke="#ad9d9a" stroke-dasharray="2 2" stroke-width="1.15"/>
+</g>
+<g fill="#e1cbb1" opacity=".53"><circle cx="300" cy="91" r="1.7"/><circle cx="412" cy="169" r="1.12"/><circle cx="412" cy="174" r=".75"/><circle cx="356" cy="201" r="1"/><circle cx="302" cy="218" r="1.4"/><circle cx="213" cy="131" r="1.5"/><circle cx="486" cy="84" r="1"/><circle cx="945" cy="85" r="1"/><circle cx="996" cy="157" r="1.5"/><circle cx="1052" cy="40" r=".85"/><circle cx="1396" cy="133" r="1.4"/><circle cx="1408" cy="137" r="1"/><circle cx="1513" cy="263" r="1.2"/><circle cx="1490" cy="183" r="1.3"/></g>
+<path d="M0 522q144-64 263-40 144 32 274 34 162 0 276-45l91-25 146-1 84-32 84 1 136-46 82 22 164-12v310H0z" fill="#948198" opacity=".35"/>
+<path d="M0 665q138-82 312-61 152 33 295 12 229-43 472-37 233 10 521-134v555H0z" fill="url(#cloud)" opacity=".55"/>
+<path d="M0 839q135-89 340-46 132 28 280-3 114-43 267-35 380 36 713-152v397H0z" fill="#7f6579" opacity=".45"/>
+<g fill="none" stroke="#d2a8a0" stroke-linecap="round">
+ <path d="M0 673q141-69 272-59 92 19 229 28m-421 49q128-40 253-21m671-112q201-3 373-64m-170 99q112-17 211-67 106-53 182-53m-276 235q95-51 191-64m-527 202q106 23 254 3l179-52" stroke-width="3" opacity=".64"/>
+ <path d="M8 835q146-81 225-65 38 7 172 10m181-8q116-22 212-13m75 107q122 12 168 39m402-80q90-53 157-58m-51-82l51-23m-1231 98 144-6" stroke-width="1.55" opacity=".47"/>
+</g>
+<path d="M130 668l65-30 139-13 91 17 42 25-92 32-35 81-109-43-48-47z" fill="#2c3a55" stroke="#4b4d65" stroke-width="2.2"/>
+<path d="M173 649l92-20 97 10 60 17-44 15-125 2z" fill="#7d777a" opacity=".72"/>
+<path d="M1402 504l44-23 134-28 20 9v93l-80 31-87-34z" fill="#6e5970"/>
+<path d="M1415 501l53-23 116-17 16 1v15l-92 31z" fill="#aa8792"/>
+<path d="M466 405l48-21 94-1 46 12-34 25-40 36-72-18z" fill="#53536a"/>
+<path d="M505 392l75-10 55 10-28 8-61 1z" fill="#998283"/>
+<!-- Hanging foundations: slate shelves, mineral seams and a chain below the docks. -->
+<path d="M596 574l69-55 163-36 254 17 167-27 192 44 61 47-111 72-76 114-124 74-73 93-64 68-87-52-43-86-132-54-14-86-152-33-71-41z" fill="url(#stone)" stroke="#403e5a" stroke-width="5"/>
+<path d="M651 555l151-62 262 21 180-34 180 38 50 54-121 26-75 34-147-4-115 35-206-29-177-30z" fill="#9a8588" stroke="#5d546b" stroke-width="4"/>
+<path d="M655 575l122 28 241 39 110-25 141 0 94-37 98-18m-750 56 210 40 135 38 166-48 103 11 124-37m-683 42 188 52 156 27 92-26 131-39m-470 58 124 55 143 7 114-43m-260 63 178 23 70-56m-183 88 122-22" fill="none" stroke="#ceb19d" opacity=".62" stroke-width="3.1"/>
+<path d="M842 525l31 57 59 43 46 125 71 60 25 123m-308-383 34 89 73 66 8 103m393-284-29 86-42 33-37 92-83 86m307-269-55 64-14 40-109 48m-249 12 21 31 52 36 35 83" fill="none" stroke="#363c58" opacity=".85" stroke-width="10"/>
+<path d="M893 664l144 68 33 56 89-3m-244-26 116 38m70 55 99-41m-138 108 81-100m-325-98 45 38 61 23" fill="none" stroke="#b09a91" opacity=".49" stroke-width="2.6"/>
+<path d="M904 736q11 14 29 10l10 24q-6 12-22 8zm20 42q10 14 27 11l10 24q-7 10-22 7zm19 42q11 12 27 11l8 24q-9 10-23 6zm17 41q9 15 25 13l6 23q-6 9-19 6zm16 41q10 14 23 12l6 24q-8 9-19 2zm14 40q9 14 22 12l7 24q-7 11-18 5z" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<path d="M1176 762q30 82-6 153-17 34-43 68" fill="none" stroke="#c29971" stroke-dasharray="11 4" stroke-width="3" opacity=".75"/>
+<!-- Quays in perspective. Shelters each use independent door and roof silhouettes. -->
+<path d="M657 525l127-74 80 37 168-11 110-76 161 36 89 66-123 79-225-9-112 32-119-20z" fill="#60586b" stroke="#423e57" stroke-width="6"/>
+<path d="M682 529l117-53 70 33 150-3 128-78 147 25 84 52-113 61-216-1-112 26-117-13z" fill="url(#brick)" stroke="#ba998d" stroke-width="3"/>
+<path d="M785 522l280 30m-333-4 202 33 330-27m-136-44 136 29m-614 26 166 32 119 11 165-35m-422 14 117 20 125 12 156-37" fill="none" stroke="#a99188" opacity=".61" stroke-width="2.7"/>
+<path d="M798 519V391l70-51 67 25v161l-54 26z" fill="url(#stone)" stroke="#565169" stroke-width="4"/>
+<path d="M795 399l30-61 54-48 59 74 10 29-78-11-46 9z" fill="#383f5d" stroke="#a68586" stroke-width="3.3"/>
+<path d="M830 380l55-70 44 59m-70 48v108m-60-42 129 25" stroke="#b08c86" fill="none" opacity=".59" stroke-width="2"/>
+<use xlink:href="#lit" transform="translate(824 435) scale(.9)"/><use xlink:href="#lit" transform="translate(882 444) scale(1.1)"/><use xlink:href="#arch" transform="translate(899 473) scale(.7)"/>
+<path d="M1102 467V291l34-53 32-9 59 47v164l-63 56z" fill="url(#stone)" stroke="#514c66" stroke-width="4"/>
+<path d="M1087 304l31-44 35-122 21 2 28 99 39 52-69-30z" fill="#504964" stroke="#ad9092" stroke-width="3.5"/>
+<path d="M1142 242l21-88 30 88m-52 37 20-16 31 14m-66 16v163m44-170v185" stroke="#c9aa97" stroke-width="2.5" opacity=".69" fill="none"/>
+<path d="M1145 141l13-29 13 3 12 29-19-4z" fill="url(#gold)"/>
+<use xlink:href="#lit" transform="translate(1145 338) scale(1.25)"/><use xlink:href="#lit" transform="translate(1188 329) scale(.78)"/><use xlink:href="#lit" transform="translate(1187 394)"/><use xlink:href="#arch" transform="translate(1135 407)"/>
+<path d="M1262 491v-84l51-27 68 14 18 59-42 35z" fill="url(#stone)" stroke="#57546b" stroke-width="4"/>
+<path d="M1247 407l45-40 56-23 51 25 15 26-50-8-51 13z" fill="#4a4560" stroke="#ae898e" stroke-width="3"/>
+<use xlink:href="#lit" transform="translate(1309 436) scale(.9)"/><use xlink:href="#lit" transform="translate(1346 427) scale(.66)"/>
+<path d="M960 507l-1-61 35-61 34-7 46 28v111l-43 24zM1374 535l-14-36 54-28 46 16 15 24-37 39z" fill="#6b6379" stroke="#494963" stroke-width="4"/>
+<path d="M944 453l24-42 39-74 33 28 41 13 15 35-39-5-67 9zM1353 501l31-20 26-24 47 14 26 20-34-4-45 19z" fill="#4b4561" stroke="#9d838f" stroke-width="3"/>
+<use xlink:href="#lit" transform="translate(988 461) scale(.69)"/><use xlink:href="#lit" transform="translate(1036 449) scale(.92)"/><use xlink:href="#lit" transform="translate(1422 514) scale(.65)"/>
+<!-- Tall mooring poles and a lower service jetty. -->
+<path d="M1054 590l-2-30m53 24 6-39m112 18 6-39m70 19 5-35m-548 62-2-53m45 63-4-46m-97 21-4-31m621 74 35-49" fill="none" stroke="#4c3e55" stroke-width="6"/>
+<path d="M694 526q50 29 61-4 7 41 45 15m257 23q25 22 54-12m118-24q46 30 78-15" fill="none" stroke="#dab98c" stroke-width="2.1"/>
+<path d="M539 651l213-62 51 13-162 53-75 12z" fill="url(#gold)" stroke="#685165" stroke-width="4"/>
+<path d="M562 666l14 23 79-21 148-51-1-15m-222 56 17 67m31-78 16 61m35-69 14 52m48-69 13 47m-169 5 163-55" stroke="#58495e" fill="none" stroke-width="3"/>
+<!-- Corvet Alkion in the foreground: two masts, reefed upper sails, shadow beneath the keel. -->
+<path d="M493 767q180-17 373-36 170-2 196 31-112 46-354 62-111 4-215-18z" fill="#6b5b79" opacity=".48"/>
+<path d="M485 697q108 7 181-21l194-55 137-4 91 9-79 110-103 40-221 35-88-29-64-41z" fill="#383c56" stroke="#5e526a" stroke-width="7"/>
+<path d="M505 703l67 20 144-12 75-30 115-27 162-11-83 76-128 36-191 26-43-21-83-29z" fill="url(#gold)" stroke="#655464" stroke-width="4"/>
+<path d="M548 732l94 22 190-33 86-30 88-19m-387 88 88 7 142-28 154-50m-409 95 120 3 212-43" stroke="#ead1a0" opacity=".67" fill="none" stroke-width="2.3"/>
+<path d="M842 697l76-20m-159 44 49-13m-115 24 32-7m-90 12 33-1" stroke="#222e49" stroke-width="5.6" stroke-linecap="round"/>
+<path d="M502 696l-48-24 67 6 22 14m481-68 116-35-11 10-57 43m-455 50 292-60" stroke="url(#gold)" fill="none" stroke-width="6"/>
+<path d="M678 716l3-255 3-81m202 279 1-265 2-87" stroke="#755768" fill="none" stroke-width="8"/>
+<path d="M680 713l2-332m205 272 5-343" stroke="#dbc395" fill="none" stroke-width="2.7"/>
+<path d="M680 390l59-1 6 16-64-8zm212-71 83-6-12 17-72-3z" fill="#936a7c"/>
+<path d="M594 512l165-27 19 4-185 28zm197-55 188-43 23 4-206 45z" fill="url(#gold)" stroke="#82616c" stroke-width="4"/>
+<path d="M613 517l142-24q8 57 51 91l-149 53q-24-19-37-64z" fill="url(#canvas)" stroke="#ab8d91" stroke-width="4"/>
+<path d="M807 458l169-34q32 71 71 106l-187 63q-35-35-45-72z" fill="url(#canvas)" stroke="#b39297" stroke-width="4"/>
+<g clip-path="url(#sailcloth)">
+ <path d="M602 480h478v182H602z" fill="url(#sail-weft)" opacity=".8"/>
+ <path d="M619 524l31 90 43 23-45 18-51-115zm202-58 26 82 61 47-42 17-64-113zm103-31 31 51 22 17-41-61z" fill="#6c6682" opacity=".21"/>
+ <path d="M632 519q19 68 51 105m19-111q28 43 45 93m79-151q18 79 60 128m20-132q29 59 64 107m20-112q19 37 40 56" fill="none" stroke="#f1debd" stroke-width="1.25" opacity=".66"/>
+ <path d="M656 632q76-32 145-51m63 7 175-62m-411 60q76-24 139-45m65-26 174-49" fill="none" stroke="#606181" stroke-width="1.5" stroke-dasharray="2.8 1.8" opacity=".72"/>
+</g>
+<path d="M640 513q19 83 57 112m-16-113q29 61 52 102m36-37-65 26m-67-11 117-43m100-97q32 86 55 121m0-130q38 91 64 108m-94-18 118-47m-150 89 169-53" fill="none" stroke="#8c7e89" stroke-width="1.9" opacity=".76"/>
+<path d="M570 718l113-338 206-73 142 347m-435-136 79 175m82-207 61 184m145-260 58 223m-364 3 33 52m170-96 30 62m-64-253 98 264" fill="none" stroke="#d0b38b" opacity=".62" stroke-width="1.7"/>
+<path d="M678 464l144-28m46-62 102-34-79-18m-217 180-79 23" fill="none" stroke="#ac8d82" stroke-width="2"/>
+<!-- A deckhand at the rail gives scale without identifying a choice-dependent crew. -->
+<path d="M808 654q0-9 5-11 5-3 10 2l2 8-7 6 6 5-3 14-13 4-2-11-8 7-5-3 12-15 4-1z" fill="#2c344f" stroke="#807180" stroke-width="1.2"/>
+<path d="M811 648l8-2 2 3-10 5m-8 20 7-10 8 2m-7 11 8-5" fill="none" stroke="#ccb294" stroke-width="1.15"/>
+<path d="M959 623l19-16 25 3 28 14-50 13z" fill="#473f58" stroke="#9f798a" stroke-width="2.6"/>
+<path d="M970 624l11-8 14 5-12 5z" fill="#e2bb79"/>
+<g fill="#e8c994"><circle cx="661" cy="744" r="3.1"/><circle cx="730" cy="732" r="2.5"/><circle cx="803" cy="710" r="2.4"/><circle cx="890" cy="689" r="3"/><circle cx="927" cy="674" r="2.1"/></g>
+<path d="M554 818q120 22 293-11 108-17 260-56m-459 121q186-3 326-43m-494-11 39 4m511-20 103-27m-211 110q152-43 251-70" stroke="#d6aca3" opacity=".49" stroke-width="2.1" fill="none"/>
+</svg>

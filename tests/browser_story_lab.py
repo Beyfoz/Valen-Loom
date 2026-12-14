@@ -164,6 +164,8 @@ try:
         choose("v_prologue_crossing")
         page.locator(".lab-primary").click()
         choose("v_ending_new_sentinel")
+        page.get_by_text("Условия финала · служебная подсказка", exact=True).click()
+        expect(page.get_by_text("Помоги брату вспомнить себя на мосту", exact=False)).to_be_visible()
         btn("Напрямую · искусственно").click()
         expect(mode).to_have_text("Искусственное состояние")
         assert active() == "v_ending_new_sentinel"

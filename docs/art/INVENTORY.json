@@ -4,12 +4,33 @@
     "readyFiles": 21,
     "uniqueFallbacks": 9,
     "itemFiles": 2,
-    "rasterFiles": 31,
-    "rasterBytes": 13016972,
+    "rasterFiles": 34,
+    "rasterBytes": 14890558,
     "cgScenes": 2,
     "reusedCg": 0
   },
   "plates": [
+    {
+      "file": "/images/cover_astral.webp",
+      "bytes": 484074,
+      "sha256": "ec06babc6b62b243e01e6eff44f4194fd42c2495776fe603438ea0b047701341",
+      "mirror": null,
+      "referencedAsFallback": 0
+    },
+    {
+      "file": "/images/cover_vaelen.webp",
+      "bytes": 763540,
+      "sha256": "502e105087737a658f5b85cc487171957568b86ce62e30ce0227af445ed14c8b",
+      "mirror": null,
+      "referencedAsFallback": 0
+    },
+    {
+      "file": "/images/cover_vespera.webp",
+      "bytes": 625972,
+      "sha256": "60d5dd43fad3d040b558af1a6b177cf4c0fc399f77c5c3f078a4f8d0d0fc73c2",
+      "mirror": null,
+      "referencedAsFallback": 0
+    },
     {
       "file": "/images/hero_title_backdrop_1791453466499.webp",
       "bytes": 217698,
@@ -303,7 +324,7 @@
     {
       "id": "vaelen",
       "start": "v_prologue_salt_vault",
-      "cover": "/images/preset_world_eldoria_1791455431121.webp",
+      "cover": "/images/cover_vaelen.webp",
       "sceneCount": 51,
       "scenes": [
         {
@@ -670,7 +691,7 @@
     {
       "id": "vespera",
       "start": "vesp_workshop_scene",
-      "cover": "/images/preset_world_neoverse_1791455441242.webp",
+      "cover": "/images/cover_vespera.webp",
       "sceneCount": 18,
       "scenes": [
         {
@@ -804,7 +825,7 @@
     {
       "id": "astral",
       "start": "astral_prologue_harbor",
-      "cover": "/images/preset_world_astral_1791455452771.webp",
+      "cover": "/images/cover_astral.webp",
       "sceneCount": 36,
       "scenes": [
         {
