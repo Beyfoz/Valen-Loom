@@ -44,3 +44,5 @@ Inkscape и зависимостями проекта. Следите за чи�
 Соляная часовня и разводной мост: исходники `scripts/art/velenChapel.cjs` и `scripts/art/vesperaBridge.cjs`. Обложки для узкого каталога пересобираются через `node scripts/art/coverPreviews.mjs`, без подмены оригиналов.
 
 Семь авторских финалов R1.8: `node scripts/art/renderAstral.mjs tide_lord song_merge constellations` для SVG карты и двух астральных развязок; `node scripts/art/velenFinales.cjs` для сгиба спицы и печати; `node scripts/art/astralFleet.cjs` и `node scripts/art/astralFreeSky.cjs` для первого подъёма двора и школьного острова.
+
+Студийные проекции главных героев в полный рост: [Кейлен и Сера](velen_turnaround.md), [Джулиан и Вивьен](vespera_turnaround.md), [Лира и Орион](astral_turnaround.md). Они дополняют крупные портретные листы, но не открываются в игровой галерее.
