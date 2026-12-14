@@ -21,6 +21,7 @@ const originals = {
   balcony: ['astral_balcony', 'astral_orion_confession'],
   memory: ['astral_memory', 'astral_observatory_truth'],
   song_dawn: ['astral_song_dawn', 'astral_ending_return'],
+  graveyard: ['astral_graveyard', 'astral_whale_graveyard'],
   sluices: ['velen_sluices', 'v_sluice_antechamber'],
   apple: ['velen_apple', 'v_ending_return'],
   cover: ['astral_cover', 'cover_astral', 'images'],

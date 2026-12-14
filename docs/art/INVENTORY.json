@@ -1,11 +1,12 @@
 {
   "summary": {
     "scenes": 105,
-    "readyFiles": 27,
+    "readyFiles": 30,
+    "sharedScenes": 2,
     "uniqueFallbacks": 13,
     "itemFiles": 2,
-    "rasterFiles": 40,
-    "rasterBytes": 17938752,
+    "rasterFiles": 43,
+    "rasterBytes": 19559932,
     "cgScenes": 2,
     "reusedCg": 0
   },
@@ -180,6 +181,16 @@
       "version": 5
     },
     {
+      "file": "/scenes/astral_whale_graveyard.webp",
+      "bytes": 438512,
+      "sha256": "71f858b47aaa2f931c890dce6767f08b3d4f5f68118edf9b1a6eea4a64d7f32d",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "version": 1
+    },
+    {
       "file": "/scenes/astral_whale_song.webp",
       "bytes": 418500,
       "sha256": "5d3d8bd37f9099bd0f69d78727335c80326ddb224099d84e7d748bd323c567cf",
@@ -280,6 +291,16 @@
       "version": 2
     },
     {
+      "file": "/scenes/v_scriptorium_archives.webp",
+      "bytes": 653142,
+      "sha256": "ed8dc7e362df919ebace7da128de7e9ef01d7ba517f945d2ffa04713c3f0b60a",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
       "file": "/scenes/v_sluice_antechamber.webp",
       "bytes": 480722,
       "sha256": "659a89a48e0eb51e5c52ddb519574d32fd3461d5b309016fc5ff2c591be78186",
@@ -343,6 +364,16 @@
       "file": "/scenes/vesp_inquisitor_chamber.webp",
       "bytes": 548478,
       "sha256": "424573150d375fc2c5d0edffbddeffcd09e2352097c83d6b808c72ecd71d79b4",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/vesp_vent_trail.webp",
+      "bytes": 529526,
+      "sha256": "4cee340f72699286092ce7fcc1de12ea0a9aa98a34f4ef789e6754026f9f0be8",
       "dimensions": [
         1600,
         1000
@@ -694,7 +725,7 @@
           "id": "v_scriptorium_archives",
           "location": "Тайный Архив Скриптория — Свинцовый Реестр",
           "fallback": "/images/preset_world_eldoria_1791453485261.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/v_scriptorium_archives.webp",
           "priority": "sequence"
         },
         {
@@ -766,13 +797,14 @@
           "location": "У верстака Вейна · 20:29",
           "fallback": "/images/preset_world_neoverse_1791455441242.webp",
           "dedicated": null,
+          "shared": "/scenes/vesp_workshop_scene.webp",
           "priority": "sequence"
         },
         {
           "id": "vesp_vent_trail",
           "location": "Служебная шахта · 20:40",
           "fallback": "/images/preset_world_neoverse_1791453496951.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/vesp_vent_trail.webp",
           "priority": "sequence"
         },
         {
@@ -899,7 +931,7 @@
           "id": "astral_whale_graveyard",
           "location": "Кладбище звёздных китов",
           "fallback": "/images/preset_world_astral_1791453508871.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/astral_whale_graveyard.webp",
           "priority": "sequence"
         },
         {
@@ -949,6 +981,7 @@
           "location": "У основания Врат",
           "fallback": "/images/preset_world_astral_1791453508871.webp",
           "dedicated": null,
+          "shared": "/scenes/astral_gates_leviathan.webp",
           "priority": "sequence"
         },
         {

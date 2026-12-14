@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { WORLD_LIST } from '../src/worlds';
 import { ITEM_ILLUSTRATIONS } from '../src/ui/itemIllustrations';
+import { SHARED_SCENE_ART } from '../src/services/sceneArtManifest';
 
 const inventoryPath = 'docs/art/INVENTORY.json';
 const digest = (data: Buffer) => createHash('sha256').update(data).digest('hex');
@@ -25,12 +26,14 @@ const worlds = WORLD_LIST.map(world => {
     if (!plate || !existsSync('public' + plate)) issues.push('Missing plate: ' + scene.id);
     const path = '/scenes/' + scene.id + '.webp';
     const available = ready.has(scene.id) && existsSync('public' + path);
+    const shared = SHARED_SCENE_ART[scene.id];
     if (ready.has(scene.id) && !available) issues.push('Manifest has no file: ' + path);
     const cg = scene.cgIllustration?.url;
     if (cg?.startsWith('/') && !existsSync('public' + cg)) issues.push('Missing gallery image: ' + scene.id);
     return {
       id: scene.id, location: scene.location, fallback: plate, cg,
       dedicated: available ? path : null,
+      shared: !available && shared ? '/scenes/' + shared + '.webp' : undefined,
       priority: firstPlates.has(scene.id) ? 'first' : scene.isEnding ? 'ending' : 'sequence',
     };
   });
@@ -38,6 +41,10 @@ const worlds = WORLD_LIST.map(world => {
 });
 
 for (const key of ready) if (!sceneIds.has(key)) issues.push('Unused manifest entry: ' + key);
+for (const [consumer, source] of Object.entries(SHARED_SCENE_ART)) {
+  if (!sceneIds.has(consumer) || !ready.has(source) || !existsSync('public/scenes/' + source + '.webp'))
+    issues.push('Missing shared plate source: ' + consumer + ' -> ' + source);
+}
 const plates = readdirSync('public/images').filter(f => f.endsWith('.webp')).sort().map(file => {
   const name = '/images/' + file;
   const bytes = readFileSync('public' + name);
@@ -79,6 +86,7 @@ if (distinct.size !== allRaster.length)
   issues.push('Duplicate illustration. Share a reference rather than copying the same file.');
 const summary = {
   scenes: pages.length, readyFiles: pages.filter(s => s.dedicated).length,
+  sharedScenes: pages.filter(s => s.shared).length,
   uniqueFallbacks: new Set(pages.map(s => s.fallback)).size,
   itemFiles: itemPlates.length, rasterFiles: allRaster.length, rasterBytes: allRaster.reduce((n, p) => n + p.bytes, 0),
   cgScenes: pages.filter(s => s.cg).length, reusedCg: pages.filter(s => s.cg && s.cg === s.fallback).length,

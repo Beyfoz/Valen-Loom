@@ -1049,7 +1049,7 @@ export const vaelenStory: StoryPack = {
           name: 'Свинцовая плита рода Вэнсов',
           description:
             'На отогнутом краю свинцового листа ещё одна строчка. Её почти стёрли пальцами.',
-          position: { x: 50, y: 55 },
+          position: { x: 47.5, y: 76 },
           check: {
             attribute: 'intellect',
             dc: 11,
@@ -1063,7 +1063,7 @@ export const vaelenStory: StoryPack = {
           id: 'hotspot-ledger-valve',
           name: 'Дневник главного инженера дамбы',
           description: 'Из-под края клеёнчатой обложки выглядывает уголок сложенного вчетверо чертежа.',
-          position: { x: 75, y: 70 },
+          position: { x: 75, y: 73 },
           check: {
             attribute: 'perception',
             dc: 11,

@@ -34,3 +34,7 @@ Inkscape и зависимостями проекта. Следите за чи�
 `astral_memory.svg`: площадка Обсерваторного Шпиля, лампа, карта и тень китёнка. Фаэль держит пластинку, надпись не вынесена в картинку. Экспорт: `node scripts/art/renderAstral.mjs memory`.
 
 `astral_song_dawn.svg`: утро у перил Колыбели. Куртка и часы лежат на ступенях; за перилами синий китёнок и поднимающаяся стая. Только в «Песни Возвращения». Экспорт: `node scripts/art/renderAstral.mjs song_dawn`.
+
+`astral_graveyard.svg`: кладбище китов до решения. Рёбра, сигнальный ящик и дальняя Селестия видны между костями. Экспорт: `node scripts/art/renderAstral.mjs graveyard`.
+
+Свинцовый Реестр и шахта Весперы: исходники `scripts/art/velenRegister.cjs` и `scripts/art/vesperaVent.cjs`; две точки Реестра согласованы с изображением.

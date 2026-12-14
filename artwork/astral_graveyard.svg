@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>Кладбище звёздных китов – белый фарватер</title>
+<defs>
+ <linearGradient id="sky" x2=".28" y2="1"><stop stop-color="#131a37"/><stop offset=".45" stop-color="#2a3a5b"/><stop offset=".77" stop-color="#696983"/><stop offset="1" stop-color="#a07886"/></linearGradient>
+ <linearGradient id="bone" x2=".48" y2="1"><stop stop-color="#ded0bf"/><stop offset=".32" stop-color="#bbb4b3"/><stop offset=".56" stop-color="#8f91a6"/><stop offset="1" stop-color="#505b7b"/></linearGradient>
+ <linearGradient id="far" x2=".6" y2="1"><stop stop-color="#b2afb5"/><stop offset=".43" stop-color="#81869e"/><stop offset="1" stop-color="#525e7e"/></linearGradient>
+ <linearGradient id="cavity" x2=".7" y2="1"><stop stop-color="#232c49"/><stop offset=".48" stop-color="#596482"/><stop offset="1" stop-color="#917a8e"/></linearGradient>
+ <linearGradient id="canvas" x2=".86" y2="1"><stop stop-color="#ead8bf"/><stop offset=".48" stop-color="#ad9eac"/><stop offset="1" stop-color="#726c8d"/></linearGradient>
+ <linearGradient id="metal" x2=".95" y2=".31"><stop stop-color="#6e5967"/><stop offset=".44" stop-color="#d9b786"/><stop offset="1" stop-color="#886a75"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#f0c190"/><stop offset=".27" stop-color="#c59f8b" stop-opacity=".38"/><stop offset="1" stop-color="#c59f8b" stop-opacity="0"/></radialGradient>
+ <pattern id="scratches" width="137" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)"><path d="M1 4h13m6 11h29m42-5h11m19 21h7m-126-7h23m37 8h13m13 7h33M15 54h17m31 8h33" stroke="#e0caba" stroke-width=".66" opacity=".35" fill="none"/></pattern>
+</defs>
+<path d="M0 0h1600v900H0z" fill="url(#sky)"/>
+<g fill="#e2c9c4" opacity=".57"><circle cx="181" cy="147" r="1.5"/><circle cx="191" cy="158" r=".83"/><circle cx="294" cy="97" r="1.2"/><circle cx="286" cy="108" r=".8"/><circle cx="378" cy="88" r="1.4"/><circle cx="464" cy="156" r="1"/><circle cx="618" cy="91" r="1.2"/><circle cx="688" cy="163" r="1.5"/><circle cx="753" cy="70" r="1.24"/><circle cx="929" cy="118" r="1.8"/><circle cx="1134" cy="59" r=".75"/><circle cx="1356" cy="89" r="1.3"/><circle cx="1482" cy="177" r="1.5"/></g>
+<path d="M0 475q112-42 284-17 230 27 375-27 155-33 341-2 245-14 600-106v312H0z" fill="#9b869b" opacity=".36"/>
+<path d="M0 572q193-53 380-39 251 8 345-24 173-48 322-18 205 33 553-77v486H0z" fill="#938093" opacity=".52"/>
+<path d="M0 670q160-81 376-56 230 23 363-13t351-36q231 35 510-94v429H0z" fill="#8f829c" opacity=".28"/>
+<g fill="none" stroke="#d4b0af" stroke-linecap="round">
+ <path d="M0 499q166-42 319-28m158-9q157 9 271-35m97 10 174 19 186-6m140-23q178-49 256-57m-1526 245q135-46 233-36m406 18q171-36 289-37m97 11 141-1 116-19" stroke-width="2.6" opacity=".54"/>
+ <path d="M12 637q111-42 199-33m235-31 114 1m129-6 164-37 172 10m254-55 227-72m-668 244q197-33 330-25m169-16 229-87m-1041 218 159-17" stroke-width="1.4" opacity=".47"/>
+</g>
+<!-- Distant ribs are fixed on one level, with Celestia below their line. -->
+<g fill="none" stroke="url(#far)" stroke-linecap="round">
+ <path d="M299 556q-71-157 44-273 86-79 197-49 126 36 167 190l13 55" stroke-width="36" opacity=".68"/>
+ <path d="M382 541q-63-168 44-261 94-84 216-26 83 40 122 149l20 58" stroke-width="29" opacity=".57"/>
+ <path d="M466 526q-60-144 34-221 91-75 201-20 62 34 116 141" stroke-width="23" opacity=".57"/>
+</g>
+<path d="M314 544q-73-164 40-258 85-65 177-40m-131 288q-61-158 43-248 66-57 157-35m-121 269q-49-151 30-214 67-56 135-29" fill="none" stroke="#c3bcc2" stroke-width="3.1" opacity=".55"/>
+<path d="M54 480q139 24 253-3 188-48 344-49" fill="none" stroke="#615c76" stroke-width="19" opacity=".6"/>
+<!-- Skull; actual irregular cavity is a window onto a distant stone harbor. -->
+<path d="M766 322q36-88 132-123 161-55 305-7 121 32 196 144l107 98 37 63-31 47-148 16-69-6-137-33-157-16-166-16-92-31-54-56z"
+ fill="url(#bone)" stroke="#6b6f93" stroke-width="7"/>
+<path d="M811 303q102-101 246-100 176 5 279 119m-524 3q110-83 216-80 126-8 218 46m-144-75 123 31 80 46m-98-55 106 39 73 58"
+ fill="none" stroke="#ebe1d3" opacity=".64" stroke-width="3.1"/>
+<path d="M1262 340q85 10 142 47l57 53 51 35-41 18-118-6-69-28-63-14-29-47z" fill="#a2a3b2" stroke="#7f7e99" stroke-width="4.3"/>
+<path d="M1202 384l112 22 119 61 67 15m-280-37 93 23 95 22m-108 1 4 28 45 14m-72-47-21 25" fill="none" stroke="#c9bdbe" opacity=".65" stroke-width="3"/>
+<path d="M848 376q47-81 132-80 84-17 145 35 63 48 30 95-28 29-112 47-100 26-165-8-44-31-30-89z" fill="url(#cavity)" stroke="#d0c0b9" stroke-width="7"/>
+<path d="M890 394q75-48 131-36 68 2 137 28l-8 40-78 48-129 1-65-57z" fill="#a38495" opacity=".32"/>
+<path d="M895 442q72-24 126-39 70 6 127 17l-15 17-120 26-99 4z" fill="#56617e"/>
+<path d="M941 438l33-32 19 2 19-16 23 7 28-29 12 3 8 20 24 17-60 25-64 4z" fill="#46566f" stroke="#ab8b8b" stroke-width="1.8"/>
+<path d="M1006 430v-16l8-5 8 10v12m12-1v-8l9-10 5 12v4m13-3v-14l5-6 5 14m-103 18 2-17 6-5 5 13v6" stroke="#d9b684" fill="none" stroke-width="1.9" opacity=".8"/>
+<path d="M903 448q82-10 142-18m-103 20 102-11m-81 21 128-17m-53 17 61-16" fill="none" stroke="#e4bfb0" opacity=".62" stroke-width="1.6"/>
+<path d="M843 366q67-87 167-83 109-15 166 75m-334 41q-2 88 122 82 110 0 178-50m-364 14 95 53 179 6m93-12 165 27 137 12" fill="none" stroke="#f0dfc8" opacity=".52" stroke-width="3"/>
+<path d="M766 322q36-88 132-123 161-55 305-7 121 32 196 144l107 98 37 63-31 47-148 16-69-6-137-33-157-16-166-16-92-31-54-56z" fill="url(#scratches)" opacity=".8"/>
+<!-- The near rib reads like a bleached arch but holds a mechanical signal box. -->
+<path d="M0 725q92-114 80-249 5-192 127-342 101-121 257-132 176-8 297 124l98 117-53 38-42-68Q671 76 555 47 405 30 291 141 180 250 176 394q-5 274-94 458L0 890z"
+ fill="url(#bone)" stroke="#6a7390" stroke-width="7"/>
+<path d="M1 792q143-206 123-405 19-185 153-299 119-97 279-67m-464 648q38-140 44-259 20-182 130-272m44-59q113-93 241-57 68 5 132 48m-179-32q114-9 204 72l82 104"
+ fill="none" stroke="#eaded1" opacity=".66" stroke-width="3.1"/>
+<path d="M0 725q92-114 80-249 5-192 127-342 101-121 257-132 176-8 297 124l98 117-53 38-42-68Q671 76 555 47 405 30 291 141 180 250 176 394q-5 274-94 458L0 890z" fill="url(#scratches)" opacity=".68"/>
+<path d="M155 416l115-33 13 43-23 23-110 43z" fill="#5c5b74" stroke="#c0acaa" stroke-width="4.5"/>
+<path d="M178 427l82-19 6 15-87 27zm6 20l-5 19m57-37 8 20m-66 16 31-4" fill="url(#metal)" stroke="#6d6478" stroke-width="3"/>
+<circle cx="231" cy="432" r="34" fill="url(#glow)" opacity=".85"/><circle cx="231" cy="432" r="4.2" fill="#f3d09d"/>
+<path d="M260 418l20-11 24 18m-22-17 17-31" fill="none" stroke="#dec4a6" stroke-width="2"/>
+<!-- Lower vertebrae are points of navigation, not loot or diving clues. -->
+<path d="M1119 620l66-39 121 48-8 48-118 27zm175 43 87-54 101 27 17 41-89 55-84-19zm169 62 77-37 60 15v81l-72 18z" fill="url(#far)" stroke="#6e6f8d" stroke-width="5"/>
+<path d="M1171 629l47-33 36 15 21 36-49 22-52-13zm185 24 49-26 45 18-13 30-33 13-38-11zm158 72 48-26 38 11v38l-73 16z" fill="#68708c" stroke="#b3a5b2" stroke-width="3"/>
+<!-- Corvet: small, two masts, starboard rigging; neither skiff launched nor course selected. -->
+<path d="M477 675l104-5 72-20 121-42 133 1-57 62-77 31-167 30-72-17z" fill="#4a4b67" stroke="#5d546b" stroke-width="5"/>
+<path d="M499 676l60 20 127-22 60-25 71-22 76-3-52 35-79 30-156 30-65-17z" fill="url(#metal)" stroke="#7e6a76" stroke-width="3.3"/>
+<path d="M552 702l120-20 142-45m-255 71 116-16 158-49" stroke="#e6c19a" opacity=".59" fill="none" stroke-width="1.8"/>
+<path d="M613 689l-1-159 3-76m146 195 2-165 1-66m-194 91 97-15m41-16 116-37"
+ fill="none" stroke="#d2b58e" stroke-width="3.7"/>
+<path d="M616 456l36-5-3 12-36-2zm150-37 45-12-5 15-41 6z" fill="#b68e9e"/>
+<path d="M576 511l85-16q18 37 50 71l-94 39-27-30zm143-34 95-30q16 45 54 62l-100 61-34-38z" fill="url(#canvas)" stroke="#a593a3" stroke-width="3"/>
+<path d="M593 512q18 70 50 83m-32-82q23 40 51 71m71-109q31 56 50 87m-24-93 48 78m-120 23-63 23m220-80-60 30" fill="none" stroke="#857b94" stroke-width="1.6" opacity=".74"/>
+<path d="M482 674l132-219 152-37 110 230m-214-153 53 166m104-218 58 196m-115-171-97 43 23 167" fill="none" stroke="#d6b49b" stroke-width="1.4" opacity=".64"/>
+<path d="M546 742q131 13 219-37m-173 50 80-12m168-41 89-35m-420 62 32 6" fill="none" stroke="#d0bcc0" stroke-width="2" opacity=".57"/>
+<path d="M0 854q120-34 199-20 132 27 219 66H0zm1600-47-153 41-37 52h190z" fill="#3c4564" opacity=".63"/>
+</svg>

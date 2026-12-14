@@ -1112,3 +1112,31 @@
 @media (min-width: 760px) and (max-height: 450px) and (orientation: landscape) {
   .loom-backdrop[data-scene="astral_ending_return"] ~ .loom-toast { max-width: 25vw; }
 }
+
+.loom-backdrop:is([data-scene="astral_whale_graveyard"], [data-scene="v_scriptorium_archives"], [data-scene="vesp_vent_trail"]):has(> img[src*="/scenes/"]) {
+  position: relative;
+  grid-area: 2 / 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background: radial-gradient(ellipse at 50% 62%, #3c414d, #131c26 84%);
+}
+.loom-backdrop:is([data-scene="astral_whale_graveyard"], [data-scene="v_scriptorium_archives"], [data-scene="vesp_vent_trail"]):has(> img[src*="/scenes/"])::after {
+  opacity: .14;
+}
+.loom-backdrop:is([data-scene="astral_whale_graveyard"], [data-scene="v_scriptorium_archives"], [data-scene="vesp_vent_trail"]) > img[src*="/scenes/"] {
+  max-width: 290cqh;
+  max-height: 90cqw;
+  object-fit: cover;
+  object-position: 52% 54%;
+}
+.loom-backdrop[data-scene="vesp_vent_trail"] > img[src*="vesp_vent_trail.webp"] {
+  object-position: 47% 42%;
+}
+@media (orientation: portrait), (max-height: 450px) and (orientation: landscape) {
+  .loom-backdrop:is([data-scene="astral_whale_graveyard"], [data-scene="v_scriptorium_archives"], [data-scene="vesp_vent_trail"]) > img[src*="/scenes/"] {
+    object-fit: contain;
+    object-position: center;
+  }
+}
