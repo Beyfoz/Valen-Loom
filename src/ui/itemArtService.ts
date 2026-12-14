@@ -1,3 +1,4 @@
+import { getServerCapabilities } from '../services/serverCapabilities';
 /**
  * Item Art Generation & Caching Service
  * Manages serial generation queue (/api/item-art), IndexedDB caching,
@@ -238,9 +239,13 @@ class ItemArtServiceClass {
     const { item, artStylePrompt, cacheKey } = task;
 
     try {
+      if (!(await getServerCapabilities()).online) {
+        this.failedSet.add(task.cacheKey);
+        return;
+      }
+
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
-
       const res = await fetch('/api/item-art', {
         method: 'POST',
         headers: {

@@ -1,549 +1,223 @@
-import { CodexEntry } from '../types';
+import type { CodexEntry } from '../types';
 
-export function isCodexEntryUnlocked(
-  entry: CodexEntry,
-  state: {
-    flags?: Record<string, boolean>;
-    history?: string[];
-    inventory?: { id: string }[];
-    currentSceneId?: string;
-  }
-): boolean {
-  if (!entry) return false;
-
-  // 1. Direct flag check
-  if (entry.unlockFlag && state?.flags?.[entry.unlockFlag]) {
-    return true;
-  }
-
-  // 2. Starter entries (about protagonist / initial companion, open from beginning)
-  if (entry.isStarter) {
-    return true;
-  }
-
-  // 3. Related visited scenes from narrative history or current scene
-  if (entry.relatedScenes && entry.relatedScenes.length > 0) {
-    const historySet = new Set(state?.history || []);
-    if (state?.currentSceneId) {
-      historySet.add(state.currentSceneId);
-    }
-    for (const sceneId of entry.relatedScenes) {
-      if (historySet.has(sceneId)) {
-        return true;
-      }
-    }
-  }
-
-  // 4. Related inventory items acquired
-  if (entry.relatedItems && entry.relatedItems.length > 0 && state?.inventory) {
-    const inventorySet = new Set(state.inventory.map((item) => item.id));
-    for (const itemId of entry.relatedItems) {
-      if (inventorySet.has(itemId)) {
-        return true;
-      }
-    }
-  }
-
-  return false;
+interface Knowledge {
+  flags?: Record<string, boolean>;
+  history?: string[];
+  inventory?: { id: string }[];
+  currentSceneId?: string;
 }
 
-export const ASTRAL_CODEX: CodexEntry[] = [
+/**
+ * A subject is not proof: starting with the cipher doesn't mean the telegram
+ * has been read. In particular, relatedScenes/items are metadata, not triggers.
+ * The current node is already the last history entry while its first page is
+ * being typed, so use only completed visits for facts disclosed in prose.
+ */
+export function isCodexEntryUnlocked(entry: CodexEntry, state: Knowledge): boolean {
+  if (!entry || !state) return false;
+  if (entry.isStarter) return true;
+  if (entry.unlockFlag && state.flags?.[entry.unlockFlag] === true) return true;
+  if (entry.anyUnlockFlags?.some(flag => state.flags?.[flag] === true)) return true;
+  const history = state.history;
+  if (!entry.afterScenes?.length || !Array.isArray(history)) return false;
+  const completed = history.length - (history.at(-1) === state.currentSceneId ? 1 : 0);
+  return entry.afterScenes.some(scene => {
+    const index = history.indexOf(scene);
+    return index >= 0 && index < completed;
+  });
+}
+
+// Wording is limited to what every route to the trigger has in common. Where
+// routes reveal different things, keep them as separate, independently read notes.
+export const VAELEN_CODEX: CodexEntry[] = [
   {
-    id: 'cx_vyarel',
-    title: 'Вьярэль, Звёздный Дракон',
-    category: 'Лор',
-    unlockFlag: 'heard_first_song',
-    content:
-      'Первородный архитектор астрального свода. В незапамятные времена Вьярэль спел парящие острова в бытие, закрепив их в эфирных реках силой своего сердечного огня. Его ранение разорвало ткань неба, и теперь острова медленно оседают в нижний туман.',
-    hint: 'Прислушайтесь к течениям эфира и первой песне китов.',
-    relatedScenes: [
-      'astral_whale_song',
-      'astral_gates_leviathan',
-      'astral_beacon_ascent',
-      'astral_cradle_final',
-      'astral_ending_dawn',
-      'astral_ending_whales',
-      'astral_ending_merge',
-    ],
-    relatedItems: ['relic-comet-shard', 'item-whale-bone-pendant'],
+    id: 'cx_vance', title: 'Кейлен Вэнс', category: 'Персонажи', isStarter: true,
+    content: 'Рыцарь Отлива. Стук к утренней вахте он узнаёт и во сне: два коротких, пауза, ещё один. Так будил его Эйрик.',
   },
   {
-    id: 'cx_beacon_origins',
-    title: 'Маяк Первородных Звёзд',
-    category: 'Локации',
-    unlockFlag: 'heard_first_song',
-    content:
-      'Колыбель звёздного огня на Небесном Пределе. Когда пламя Маяка горит, нити звёздного света удерживают парящие острова на нужной высоте над бездной. Без Осколка Кометы Маяк обречён навсегда погаснуть с последней звездой Ястреба.',
-    hint: 'Узнайте о природе созвездия Серебряного Ястреба.',
-    relatedScenes: [
-      'astral_prologue_harbor',
-      'astral_beacon_ascent',
-      'astral_cradle_final',
-      'astral_ending_beacon',
-    ],
-    relatedItems: ['relic-comet-shard', 'item-astral-lantern'],
+    id: 'cx_sera', title: 'Сера Никс', category: 'Персонажи', afterScenes: ['v_prologue_salt_vault'],
+    content: 'Проводница Соляного Архива. Она была рядом, когда Кейлен снова сделал вдох. С тех пор дорогу к Волнолому они делят на двоих.',
   },
   {
-    id: 'cx_star_whales',
-    title: 'Звёздные Киты',
-    category: 'Лор',
-    unlockFlag: 'father_truth',
-    content:
-      'Исполинские эфирные создания, дети Вьярэля. Их многоголосые песни продолжают первоначальный гимн Творения. Пока киты поют в эфире, гравитационные течения не дают островам рассыпаться.',
-    hint: 'Найдите последнюю из спевших на Кладбище Китов.',
-    relatedScenes: [
-      'astral_whale_song',
-      'astral_whale_graveyard',
-      'astral_gates_leviathan',
-      'astral_leviathan_truth',
-    ],
-    relatedItems: ['item-whale-bone-pendant', 'item-celestial-lyre'],
+    id: 'cx_three_rules', title: 'Три правила Волнолома', category: 'Лор',
+    afterScenes: ['v_prologue_crossing'],
+    content: 'Не отвечай эху. Не называй своего имени глубине. Не отдавай память, не поторговавшись.',
   },
   {
-    id: 'cx_song_of_names',
-    title: 'Песнь Имён',
-    category: 'Лор',
-    unlockFlag: 'sang_names',
-    content:
-      'Древнейший напев, связывающий каждого кита с первородным драконом. Произнесение их истинных имён восстанавливает гармонию эфира и исцеляет раны, нанесённые звёздным зверям людьми.',
-    hint: 'Останьтесь на Кладбище Китов до рассвета и спойте Имена.',
-    relatedScenes: [
-      'astral_whale_song',
-      'astral_selestia_garden',
-      'astral_gates_leviathan',
-      'astral_cradle_final',
-    ],
-    relatedItems: ['item-celestial-lyre'],
+    id: 'cx_pilgrim_letter', title: 'Письмо с разбитого судна', category: 'Документы',
+    unlockFlag: 'found_pilgrim_letter',
+    content: '«Мам, я соврал. На целый палец выше тебя я только в сапогах. Босиком пока вровень. Метку на косяке не стирай».',
   },
   {
-    id: 'cx_hawk_constellation',
-    title: 'Созвездие Серебряного Ястреба',
-    category: 'Лор',
-    unlockFlag: 'toasted_father',
-    content:
-      'Семь ярких звёзд, венчающих небесный купол. Каждую ночь угасает ровно одна звезда. Когда погаснет седьмая, архипелаг потеряет опору и рухнет в пучину небытия.',
-    hint: 'Поднимите традиционный тост перед отплытием корвета.',
-    isStarter: true,
-    relatedScenes: ['astral_prologue_harbor', 'astral_prologue_crew', 'astral_aurora_drift'],
+    id: 'cx_gatekeeper_oyvin', title: 'Привратник Ойвин', category: 'Персонажи',
+    afterScenes: ['v_gate_echo_oyvin'],
+    content: 'В бронзовой решётке у нижней калитки загораются два синих огонька. Ойвин берёт пошлину воспоминаниями. За двоих попросил вкус яблока.',
   },
   {
-    id: 'cx_idris_solis',
-    title: 'Идрис Солис',
-    category: 'Персонажи',
-    unlockFlag: 'father_truth',
-    content:
-      'Отец Лиры, величайший гарпунёр своего поколения. Двенадцать лет назад он вонзил гарпун «Падающая Звезда» в грудь Вьярэля у Врат Эфира, вырвав Осколок Кометы. Позже он осознал содеянное и вернулся, чтобы исправить ошибку ценой собственной жизни.',
-    hint: 'Осмотрите гарпун, торчащий из рёбер кита.',
-    isStarter: true,
-    relatedScenes: [
-      'astral_prologue_harbor',
-      'astral_whale_song',
-      'astral_lotus_arrival',
-      'astral_lotus_feast',
-    ],
-    relatedItems: ['item-harpoon-pendant'],
+    id: 'cx_gate_law', title: 'Надпись на решётке', category: 'Документы',
+    unlockFlag: 'read_gate_law',
+    content: '«С владельца печати Ордена пошлины не брать». Ойвин об этой строчке умолчал.',
   },
   {
-    id: 'cx_orion_siel',
-    title: 'Орион / Сиэль',
-    category: 'Персонажи',
-    unlockFlag: 'orion_exposed',
-    content:
-      'Странствующий монах в одеждах из кометного шёлка. На самом деле — Сиэль, последний детёныш звёздных китов, обращённый Орденом Безмолвного Небосвода в человека. Он ведёт Лиру к Маяку, зная, что лишь её огонь способен оживить небо.',
-    hint: 'Узнайте тайну Ориона в Садах Селестии.',
-    isStarter: true,
-    relatedScenes: [
-      'astral_prologue_harbor',
-      'astral_siren_strait',
-      'astral_selestia_garden',
-      'astral_observatory_truth',
-      'astral_orion_confession',
-    ],
-    relatedItems: ['item-celestial-lyre'],
+    id: 'cx_salt_mara', title: 'Мара', category: 'Персонажи',
+    unlockFlag: 'mara_remembered',
+    content: 'Девочка с осыпающейся солью на щеках. В галерее она пыталась собрать разбитую чашу. Ей никак не давался второй слог собственного имени. Теперь даётся.',
   },
   {
-    id: 'cx_admiral_vor',
-    title: 'Адмирал Кассиан Вор',
-    category: 'Персонажи',
-    unlockFlag: 'admiral_parley',
-    content:
-      'Командующий Серебряным Флотом. Холодный прагматик, питающий эфирные турбины кораблей остаточным жаром драконьих костей. Он не злодей, а капитан, спасающий миллионы беженцев ценой гибели древних существ.',
-    hint: 'Вступите в переговоры с флагманом Флота.',
-    relatedScenes: [
-      'astral_admiral_ambush',
-      'astral_dreadnought_parley',
-      'astral_fleet_encounter',
-      'astral_admiral_final',
-    ],
-    relatedItems: ['item-silver-pass'],
+    id: 'cx_star_eltar', title: 'Звезда Эльтар', category: 'Лор',
+    afterScenes: ['v_observatory_star'],
+    content: 'Эльтар падает уже триста двенадцать лет. В обсерватории Сера показала Кейлену две риски на стекле. Между ними целое столетие. Обе уместились под краем его ногтя.',
   },
   {
-    id: 'cx_silver_fleet',
-    title: 'Серебряный Флот',
-    category: 'Фракции',
-    unlockFlag: 'admiral_parley',
-    content:
-      'Огромная армада закованных в серебро парящих дредноутов. Они охраняют торговые караваны и ищут любые источники драконьего тепла для поддержания работы своих гравитационных двигателей.',
-    hint: 'Встретьтесь с патрулями Серебряного Флота.',
-    relatedScenes: [
-      'astral_admiral_ambush',
-      'astral_dreadnought_parley',
-      'astral_fleet_encounter',
-      'astral_admiral_final',
-    ],
-    relatedItems: ['item-silver-pass'],
+    id: 'cx_crown_still_waters', title: 'Корона Застывших Вод', category: 'Локации',
+    afterScenes: ['v_observatory_star'],
+    content: 'Первые двенадцать лет Короне хватало одной платы в год. Потом за один день она забрала память у сорока тысяч горожан. Так объяснила Сера, глядя сквозь стекло обсерватории.',
   },
   {
-    id: 'cx_silent_vault_order',
-    title: 'Орден Безмолвного Небосвода',
-    category: 'Фракции',
-    unlockFlag: 'orion_exposed',
-    content:
-      'Монашеский орден навигатора и хранителей забытых созвездий. Они умеют переплетать память эфира и человеческую плоть, скрывая величайшие тайны звёздного моря.',
-    hint: 'Раскройте тайну происхождения навигатора.',
-    relatedScenes: [
-      'astral_selestia_garden',
-      'astral_observatory_truth',
-      'astral_gates_leviathan',
-    ],
+    id: 'cx_sister_isolde', title: 'Мать Изольда и Хор', category: 'Персонажи',
+    afterScenes: ['v_chapel_isolde'],
+    content: 'Когда Изольда заговорила, в часовне стали слышны шаги у входа. Хор молчал. Сёстры сами встали под треснувший свод, и Изольда просит прежде всего спросить их, хотят ли они уйти.',
   },
   {
-    id: 'cx_alcyon_corvette',
-    title: 'Корвет «Алкион»',
-    category: 'Фракции',
-    unlockFlag: 'toasted_father',
-    content:
-      'Легендарный небесный корвет Лиры Солис с резным носом в виде лазурной птицы. Его паруса сотканы из эфирного льна, позволяющего ловить даже тончайшие звёздные течения.',
-    hint: 'Поднимитесь на палубу корвета.',
-    isStarter: true,
-    relatedScenes: ['astral_prologue_harbor', 'astral_prologue_crew', 'astral_aurora_drift'],
+    id: 'cx_prima_meliora', title: 'Записка Мелиор Ксайн', category: 'Документы',
+    unlockFlag: 'knows_archive_plan',
+    content: '«Предупредить спящего» зачёркнуто. Рядом другими чернилами: «Не предупреждать. М. Ксайн». Мелиор знала, что с каждым приливом кольца будут забирать у Держателя память.',
   },
   {
-    id: 'cx_harpoon_star',
-    title: 'Гарпун «Падающая Звезда»',
-    category: 'Документы',
-    unlockFlag: 'father_truth',
-    content:
-      'Обугленное древко с гравировкой «И. СОЛИС» и припиской: «За четыре тысячи на Осыпающемся. Прости». Реликвия трагической охоты, изменившей судьбу архипелага.',
-    hint: 'Найдите гарпун на Кладбище Звёздных Китов.',
-    relatedScenes: ['astral_whale_song', 'astral_lotus_arrival', 'astral_lotus_dream'],
-    relatedItems: ['item-harpoon-pendant'],
+    id: 'cx_salt_ledger', title: 'Реестр Платы', category: 'Документы',
+    unlockFlag: 'saw_ledger_entry', afterScenes: ['v_scriptorium_archives'],
+    content: 'Две строки на свинцовой плите. С Кейлена плату не взяли. Эйрик отдал сердце, клятву и память.',
   },
   {
-    id: 'cx_secret_return',
-    title: 'Песнь Возвращения',
-    category: 'Секреты',
-    unlockFlag: 'orion_forgiven',
-    content:
-      'Истинная утраченная гармония Творения. Возвращение Осколка Кометы в лоно Маяка с одновременным пением Имён возвращает Ориону его истинный облик великого белого кита и наполняет звёздное небо вечным светом.',
-    hint: 'Простите Ориона и познайте тайну китов.',
-    relatedScenes: [
-      'astral_orion_confession',
-      'astral_cradle_final',
-      'astral_ending_return',
-      'astral_ending_merge',
-    ],
+    id: 'cx_ledger_margin', title: 'На полях Реестра', category: 'Документы',
+    unlockFlag: 'read_ledger_margin',
+    content: '«Из памяти младшего исключить последнюю вахту. По просьбе старшего».',
+  },
+  {
+    id: 'cx_hollow_sentinel', title: 'Полый Страж', category: 'Персонажи',
+    anyUnlockFlags: ['saw_ledger_entry', 'sentinel_recalled'],
+    afterScenes: ['v_scriptorium_archives', 'v_sentinel_defeated'],
+    content: 'Под доспехами Стража Врат оказался Эйрик Вэнс, старший брат Кейлена. В своё время они вместе заступали на утреннюю вахту.',
+  },
+  {
+    id: 'cx_sentinel_gong', title: 'Следы на гонге', category: 'Лор',
+    unlockFlag: 'read_sentinel_gong',
+    content: 'Две вмятины рядом, третья поодаль. Столько лет Эйрик стучал так, словно за стеной всё ещё спал младший брат.',
+  },
+  {
+    id: 'cx_secret_restored_memory', title: 'Слова Короля', category: 'Секреты',
+    unlockFlag: 'heard_king',
+    content: 'Ауреан предложил повернуть Астролябию вспять. Он назвал три осколка: песнь Хора, клятву Ордена и имя брата. Король верит, что горожане смогут удержать звезду вместе, если к ним вернётся память.',
   },
 ];
 
-export const VAELEN_CODEX: CodexEntry[] = [
+export const ASTRAL_CODEX: CodexEntry[] = [
   {
-    id: 'cx_star_eltar',
-    title: 'Звезда Эльтар',
-    category: 'Лор',
-    unlockFlag: 'knows_crown_truth',
-    content:
-      'Небесное тело, упавшее на континент три столетия назад. Поймано Орденом Волнолома в «каплю застывшего времени» над Пропастью Чёрных Вод. Звезда до сих пор падает на волосок в год, излучая холодный свет сквозь толщу глубин.',
-    hint: 'Осмотрите бронзовую модель Короны в Обсерватории.',
-    relatedScenes: [
-      'v_abyssal_observatory',
-      'v_observatory_star',
-      'v_inner_sanctum_approach',
-      'v_astrolabe_dais',
-      'v_ending_tide_lord',
-      'v_ending_dam_break',
-      'v_ending_seal_ward',
-    ],
-    relatedItems: ['relic-astrolabe-ring', 'item-salt-memory-shard-3'],
+    id: 'cx_alcyon_corvette', title: 'Корвет «Алкион»', category: 'Локации', isStarter: true,
+    content: 'Корабль капитана Лиры Солис. Под ногами у команды — доски палубы, под килем — облака нижних островов.',
   },
   {
-    id: 'cx_crown_still_waters',
-    title: 'Корона Застывших Вод',
-    category: 'Локации',
-    unlockFlag: 'knows_crown_truth',
-    content:
-      'Колоссальный гидромагический купол, удерживающий океанские валы над затопленным Веленом. Питается кристаллизованной памятью горожан через золотые кольца Астролябии.',
-    hint: 'Изучите чертежи Короны в Скриптории или Обсерватории.',
-    relatedScenes: [
-      'v_scriptorium_entry',
-      'v_scriptorium_archives',
-      'v_abyssal_observatory',
-      'v_observatory_star',
-      'v_astrolabe_dais',
-    ],
-    relatedItems: ['relic-astrolabe-ring', 'item-scriptorium-rubbing'],
+    id: 'cx_hawk_constellation', title: 'Созвездие Серебряного Ястреба', category: 'Лор',
+    afterScenes: ['astral_prologue_harbor'],
+    content: 'Первой погасла звезда в правом крыле. Орион насчитал шесть оставшихся. По его словам, когда погаснет последняя, острова сорвутся вниз.',
   },
   {
-    id: 'cx_three_rules',
-    title: 'Три Правила Волнолома',
-    category: 'Лор',
-    unlockFlag: 'asked_about_eirik',
-    content:
-      'Завет Ордена для входящих в цитадель: «Не отвечай эху, не называй имя глубине, не отдавай память, не поторговавшись».',
-    hint: 'Поговорите с Серой во время переправы к дамбе.',
-    isStarter: true,
-    relatedScenes: [
-      'v_causeway_entrance',
-      'v_prologue_salt_vault',
-      'v_prologue_crossing',
-      'v_causeway_crossing',
-    ],
+    id: 'cx_star_whales', title: 'Песня в эфире', category: 'Лор',
+    afterScenes: ['astral_aurora_drift', 'astral_whale_song'],
+    content: 'Сначала песню чувствуешь подошвами. Потом различаешь паузы, как у пловца, который то уходит под воду, то выныривает за воздухом.',
   },
   {
-    id: 'cx_hollow_sentinel',
-    title: 'Полый Страж',
-    category: 'Персонажи',
-    unlockFlag: 'knows_eirik_name',
-    content:
-      'Маршал Врат Эйрик Вэнс, старший брат Кейлена. Первым отдал воспоминания о собственной жизни, чтобы заковать себя в зачарованные латы и охранять мост к Тронному залу.',
-    hint: 'Узнайте имя Стража в казармах или реестре свинцовых плит.',
-    relatedScenes: [
-      'v_tidewarden_barracks',
-      'v_barracks_lead_registry',
-      'v_abyssal_chasm',
-      'v_sentinel_combat',
-      'v_sentinel_recall',
-      'v_sentinel_defeated',
-    ],
+    id: 'cx_harpoon_star', title: 'Надпись на гарпуне', category: 'Документы',
+    afterScenes: ['astral_whale_song'],
+    content: '«И. СОЛИС». Ниже, уже ножом: «За четыре тысячи на Осыпающемся. Прости». Лира узнала почерк отца по тому, как сильно вдавлена последняя буква.',
   },
   {
-    id: 'cx_gatekeeper_oyvin',
-    title: 'Привратник Ойвин',
-    category: 'Персонажи',
-    unlockFlag: 'oyvin_friend',
-    content:
-      'Соляное эхо в бронзовой решётке ворот. Триста лет скучал в одиночестве. Обожает болтать и готов пропустить любого в обмен на яркое воспоминание о вкусе спелых яблок.',
-    hint: 'Поторгуйтесь с голосом в воротах Волнолома.',
-    relatedScenes: [
-      'v_gate_echo_oyvin',
-      'v_gate_echo_chamber',
-      'v_sluice_antechamber',
-    ],
+    id: 'cx_idris_solis', title: 'Идрис Солис', category: 'Персонажи',
+    afterScenes: ['astral_lotus_feast'],
+    content: 'Отец Лиры. Матушка Лотос помнит, как он пришёл с обожжёнными руками и попросил забыть крик раненого дракона.',
   },
   {
-    id: 'cx_salt_mara',
-    title: 'Мара, Безымянная',
-    category: 'Персонажи',
-    unlockFlag: 'mara_remembered',
-    content:
-      'Маленькая девочка из древнего Велена, у которой истощился соляной слой памяти. Обратилась в приливного падальщика, но вспомнила колыбельную матери, когда путник поделился воспоминанием.',
-    hint: 'Пощадите и верните память существу в Плачущих галереях.',
-    relatedScenes: [
-      'v_weeping_cloisters',
-      'v_cloister_mara',
-      'v_mara_confrontation',
-    ],
+    id: 'cx_vyarel', title: 'Вьярэль', category: 'Лор',
+    afterScenes: ['astral_lotus_feast'],
+    content: 'Дракон, о котором говорила Матушка Лотос. Она видела кровь Вьярэля на сапогах Идриса. Остальное знает с его слов.',
   },
   {
-    id: 'cx_sister_isolde',
-    title: 'Мать Изольда и Хор',
-    category: 'Персонажи',
-    unlockFlag: 'shard_lullaby',
-    content:
-      'Хор Соляных Сестёр, добровольно слившийся со стенами часовни. Они поют вечную колыбельную звезде Эльтар и хранят один из трёх осколков изначальной памяти.',
-    hint: 'Спойте колыбельную у Соляного алтаря в Часовне.',
-    relatedScenes: [
-      'v_salt_chapel',
-      'v_chapel_isolde',
-      'v_chapel_blessing',
-      'v_chapel_memory_vision',
-    ],
-    relatedItems: ['item-salt-memory-shard-1'],
+    id: 'cx_admiral_vor', title: 'Адмирал Кассиан Вор', category: 'Персонажи',
+    afterScenes: ['astral_admiral_ambush'],
+    content: 'Командует «Вектором». Адмирал называет точное число людей, которым грозит падение нижних островов: семьдесят тысяч. В обмен на их спасение он требует Осколок.',
   },
   {
-    id: 'cx_prima_meliora',
-    title: 'Прима Мелиор Ксайн',
-    category: 'Персонажи',
-    unlockFlag: 'knows_archive_plan',
-    content:
-      'Глава Соляного Архива. Холодная учёная с побережья, верящая, что вечное самопожертвование одного Держателя — справедливая цена за спасение двухсот тысяч жителей Трёх Гаваней.',
-    hint: 'Найдите скрытые пометки Мелиор в книгах Скриптория.',
-    relatedScenes: [
-      'v_scriptorium_entry',
-      'v_scriptorium_truth',
-      'v_scriptorium_archives',
-      'v_throne_prima',
-    ],
-    relatedItems: ['item-scriptorium-rubbing'],
+    id: 'cx_silver_fleet', title: 'Серебряный Флот', category: 'Фракции',
+    afterScenes: ['astral_admiral_ambush'],
+    content: 'Флагман Флота, броненосец «Вектор», вышел наперерез «Алкиону». Его инженеры берутся извлечь энергию из Осколка. Лира пока не видела их расчётов.',
   },
   {
-    id: 'cx_salt_ledger',
-    title: 'Реестр Платы',
-    category: 'Документы',
-    unlockFlag: 'read_ledger',
-    content:
-      'Свинцовые плиты в осушенных архивах, где выбиты имена сорока тысяч горожан. Среди них записи: «Вэнс, Кейлен: не уплачено» и «Вэнс, Эйрик, Маршал: уплачено полностью — Страж».',
-    hint: 'Осмотрите архивные плиты в Скриптории.',
-    relatedScenes: [
-      'v_scriptorium_archives',
-      'v_scriptorium_truth',
-      'v_tidewarden_barracks',
-      'v_drowned_scriptorium_depths',
-      'v_scriptorium_codex',
-    ],
+    id: 'cx_orion_siel', title: 'Орион / Сиэль', category: 'Персонажи',
+    unlockFlag: 'orion_exposed',
+    content: 'На карте обсерватории от Ориона упала тень китёнка. В записях Ордена у штурмана другое имя: Сиэль, последнее дитя Вьярэля.',
   },
   {
-    id: 'cx_secret_restored_memory',
-    title: 'Возвращённая Память',
-    category: 'Секреты',
-    unlockFlag: 'heard_king',
-    content:
-      'Секретный способ обратить Астролябию вспять: назвать каждого из сорока тысяч по имени, объединив три Осколка Памяти (Колыбельной, Присяги и Имени). Тогда люди проснутся и удержат звезду сообща.',
-    hint: 'Прикоснитесь к кольцам Астролябии и услышьте эхо Короля.',
-    relatedScenes: [
-      'v_king_echo',
-      'v_astrolabe_dais',
-      'v_ending_tide_lord',
-      'v_ending_seal_ward',
-      'v_ending_return',
-    ],
-    relatedItems: [
-      'item-salt-memory-shard-1',
-      'item-salt-memory-shard-2',
-      'item-salt-memory-shard-3',
-    ],
+    id: 'cx_silent_vault_order', title: 'Орден Безмолвного Небосвода', category: 'Фракции',
+    unlockFlag: 'orion_exposed',
+    content: 'Вместо имени в заголовке дела стоит номер: «Субъект 07». Орден связал Сиэля человеческой плотью и дал ему одно поручение: привести гарпунщика к колыбели.',
+  },
+  {
+    id: 'cx_song_of_names', title: 'Нить Имён', category: 'Лор',
+    afterScenes: ['astral_orion_confession'],
+    content: 'Орион показал Лире моток золотой пряжи. Он верит, что вплетённые в нить имена китов вернут Вьярэлю песню.',
+  },
+  {
+    id: 'cx_beacon_origins', title: 'Маяк Первородных Звёзд', category: 'Локации',
+    afterScenes: ['astral_gates_beyond', 'astral_beacon_ascent'],
+    content: 'На вершине Маяка находится Колыбель. Туда и вёл «Алкион» его штурман.',
+  },
+  {
+    id: 'cx_secret_return', title: 'Песнь Возвращения', category: 'Секреты',
+    unlockFlag: 'ending_true_return',
+    content: 'Лира вернула Осколок в Колыбель и спела три имени. Тысячи голосов подхватили напев. На палубе «Алкиона» их слышно даже сквозь ветер.',
   },
 ];
 
 export const VESPERA_CODEX: CodexEntry[] = [
   {
-    id: 'cx_pendulum_core',
-    title: 'Маятниковое Ядро',
-    category: 'Лор',
-    unlockFlag: 'heard_alistair',
-    content:
-      'Колоссальный механизм в Соборе Шестерён, задающий ритм и паровое давление всему мегаполису. Построен тридцать лет назад Алистером Стерлингом и Бартоломью Вейном на кристаллах флогистона.',
-    hint: 'Прослушайте цилиндр Алистера Стерлинга.',
-    isStarter: true,
-    relatedScenes: [
-      'vesp_cathedral_dais',
-      'vesp_ending_justice',
-      'vesp_ending_architect',
-      'vesp_ending_sabotage',
-    ],
-    relatedItems: ['relic-reverse-chronometer', 'relic-wechsler-revolver'],
+    id: 'cx_vane_case', title: 'Дело Бартоломью Вейна', category: 'Документы', isStarter: true,
+    content: 'Мастерская на Бронзовой улице. Часовщик Бартоломью Вейн найден мёртвым. Дело ведёт инспектор Джулиан Стерлинг.',
   },
   {
-    id: 'cx_borrowed_time',
-    title: 'Время взаймы (Сток)',
-    category: 'Лор',
-    unlockFlag: 'clue_time_trade',
-    content:
-      'Экономическая система Новой Весперы. Чтобы Ядро не взорвалось от резонанса, избыточный хроно-потенциал откачивается у бедняков Нижнего Часа и передаётся лордам Верхнего Города в виде «Дивидендов».',
-    hint: 'Посетите ломбард «Золотой Миг» или кварталы Нижнего Часа.',
-    relatedScenes: [
-      'vesp_workshop_scene',
-      'vesp_corpse_clues',
-      'vesp_vent_trail',
-      'vesp_catacombs_entry',
-    ],
+    id: 'cx_pendulum_core', title: 'Маятниковое Ядро', category: 'Лор',
+    afterScenes: ['vesp_workshop_scene'],
+    content: 'Ядро регулирует подачу пара в верхние кварталы Весперы. В мастерской Вейна пропал тубус с чертежами. Золото в сейфе осталось нетронутым.',
   },
   {
-    id: 'cx_clockwork_lodge',
-    title: 'Часовая Ложа',
-    category: 'Фракции',
-    unlockFlag: 'clue_hale_ordered',
-    content:
-      'Тайный совет патрициев и верховных инженеров. Лорды Ложи живут более ста сорока лет, выглядя тридцатилетними, расплачиваясь за свою молодость украденными годами рабочих.',
-    hint: 'Найдите улики о приказах руководства в морге или кабинете Вейна.',
-    relatedScenes: [
-      'vesp_decoded_telegram',
-      'vesp_guards_firefight',
-      'vesp_inquisitor_chamber',
-    ],
-    relatedItems: ['key-lodge-cipher'],
+    id: 'cx_whistle', title: 'Свисток из каблука', category: 'Документы',
+    unlockFlag: 'has_whistle',
+    content: 'В правом сапоге Вейна оказалось второе дно. Вивьен опознала в медном свистке ключ аварийного сброса автоматонов.',
   },
   {
-    id: 'cx_free_hands_league',
-    title: 'Лига Свободных Стрелок',
-    category: 'Фракции',
-    unlockFlag: 'league_ally',
-    content:
-      'Подпольное сопротивление фабричных механиков и литейщиков под предводительством Мамы Грейс Айронсайд. Они борются за уничтожение Стока и возвращение времени народу.',
-    hint: 'Заключите союз с Лигой в их подпольном убежище.',
-    isStarter: true,
-    relatedScenes: [
-      'vesp_workshop_scene',
-      'vesp_vent_trail',
-      'vesp_catacombs_entry',
-      'vesp_steam_valve_puzzle',
-    ],
+    id: 'cx_vent_trail', title: 'Белая смазка', category: 'Лор',
+    afterScenes: ['vesp_vent_trail'],
+    content: 'На полу мастерской остался след эмульсии. Он обрывается у решётки, за которой начинается служебный ход в катакомбы.',
   },
   {
-    id: 'cx_edmund_hale',
-    title: 'Сэр Эдмунд Хэйл',
-    category: 'Персонажи',
-    unlockFlag: 'clue_hale_hand',
-    content:
-      'Комиссар Особого часового отдела, наставник Джулиана и Хронарх Ложи. Пытается уберечь город от катастрофы любой ценой, считая Сток «грязным, но неизбежным долгом».',
-    hint: 'Сличите подпись «Э.Х.» на дешифрованной телеграмме.',
-    relatedScenes: [
-      'vesp_decoded_telegram',
-      'vesp_inquisitor_chamber',
-      'vesp_cathedral_dais',
-    ],
-    relatedItems: ['key-lodge-cipher'],
+    id: 'cx_telegram', title: 'Обгоревшая перфолента', category: 'Документы',
+    afterScenes: ['vesp_decoded_telegram'],
+    content: 'На ленте приказ изъять Ядро до полуночи. Перекрыть пар в нижних кварталах, дождаться паники, ввести чрезвычайное правление. Подписи нет.',
   },
   {
-    id: 'cx_lady_pruitt',
-    title: 'Леди Оттолин Прюитт',
-    category: 'Персонажи',
-    unlockFlag: 'clue_pruitt_dividend',
-    content:
-      'Хранительница Дивидендов. Ей сто сорок лет, но выглядит она на тридцать пять. Вода в её бокале не колышется, а карманные часы замирают в её ладонях.',
-    hint: 'Нанесите визит в ложу Оперы «Золотой Анкер».',
-    relatedScenes: [
-      'vesp_catacombs_entry',
-      'vesp_steam_valve_puzzle',
-      'vesp_cathedral_dais',
-    ],
+    id: 'cx_clockwork_lodge', title: 'Часовая Ложа', category: 'Фракции',
+    afterScenes: ['vesp_catacombs_entry'],
+    content: 'Наёмники Ложи патрулируют мостки в Паровых Катакомбах. С верхних труб их слышно раньше, чем видно: стальные протезы стучат по настилу.',
   },
   {
-    id: 'cx_automaton_secundant',
-    title: 'Автоматон «Секундант»',
-    category: 'Персонажи',
-    unlockFlag: 'heard_alistair',
-    content:
-      'Тяжёлый охранный механизм, в грудь которого вшит фонографический цилиндр Алистера Стерлинга. Глубокий программный приоритет обязывает его защищать род Стерлингов.',
-    hint: 'Вскройте грудную пластину автоматона в катакомбах.',
-    relatedScenes: [
-      'vesp_inquisitor_chamber',
-      'vesp_inquisitor_combat',
-      'vesp_inquisitor_chronometer',
-      'vesp_inquisitor_whistle',
-      'vesp_inquisitor_sacrifice',
-    ],
-    relatedItems: ['relic-whistle'],
-  },
-  {
-    id: 'cx_zero_hour',
-    title: 'Нулевой Час',
-    category: 'Секреты',
-    unlockFlag: 'vivienne_confessed',
-    content:
-      'Протокол обратного хода Маятника на один период. Возвращает все украденные годы истинным владельцам, обнуляет дивиденды патрициев и превращает Ядро в обычные городские часы.',
-    hint: 'Добейтесь признания Вивьен и объедините расчеты Нулевого Часа.',
-    relatedScenes: [
-      'vesp_cathedral_dais',
-      'vesp_ending_justice',
-      'vesp_ending_architect',
-      'vesp_ending_sabotage',
-    ],
+    id: 'cx_automaton_secundant', title: 'Автоматон «Секундант»', category: 'Персонажи',
+    afterScenes: ['vesp_inquisitor_chamber'],
+    content: 'Тяжёлый автоматон с четырьмя манипуляторами охраняет Большой Маятник. Когда Стерлинг вошёл в зал, машина назвала его по фамилии.',
   },
 ];
 
 export function getDefaultWorldCodex(worldId: string): CodexEntry[] {
   if (worldId === 'astral') return ASTRAL_CODEX;
   if (worldId === 'vespera') return VESPERA_CODEX;
-  return VAELEN_CODEX;
+  if (worldId === 'vaelen') return VAELEN_CODEX;
+  return [];
 }

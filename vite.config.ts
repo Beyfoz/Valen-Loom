@@ -1,11 +1,49 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'url';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+import { createHash } from 'node:crypto';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+
+function offlineBundle(): Plugin {
+  let out = '';
+  async function allFiles(directory: string, prefix = ''): Promise<string[]> {
+    const entries = await readdir(directory, { withFileTypes: true });
+    const nested = await Promise.all(entries.map(entry => {
+      const rel = prefix + entry.name;
+      if (entry.isDirectory()) return allFiles(join(directory, entry.name), rel + '/');
+      return [rel];
+    }));
+    return nested.flat();
+  }
+  return {
+    name: 'vaelen-packaged-offline',
+    apply: 'build',
+    configResolved(config) {
+      out = resolve(config.root, config.build.outDir);
+    },
+    async closeBundle() {
+      const files = (await allFiles(out)).filter(name =>
+        name === 'index.html' || name === 'manifest.json' ||
+        /^(assets|images|scenes|fonts|icons)\//.test(name) && !name.endsWith('.map')
+      ).sort();
+      const worker = await readFile(new URL('./scripts/service-worker.js', import.meta.url), 'utf8');
+      const hash = createHash('sha256').update(worker);
+      for (const file of files) {
+        hash.update(file).update(await readFile(join(out, file)));
+      }
+      const source = worker
+        .replace('__VAELEN_REVISION__', JSON.stringify(hash.digest('hex').slice(0, 16)))
+        .replace('__VAELEN_FILES__', JSON.stringify(files.map(file => '/' + file)));
+      await writeFile(join(out, 'sw.js'), source);
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), offlineBundle()],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('.', import.meta.url)),
@@ -22,10 +60,6 @@ export default defineConfig(() => {
         'lucide-react',
         'canvas-confetti',
       ],
-    },
-    server: {
-      hmr: false,
-      ws: false as const,
     },
     build: {
       chunkSizeWarningLimit: 600,

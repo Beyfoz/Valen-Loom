@@ -135,6 +135,8 @@ export interface SceneChoice {
   hideIfLocked?: boolean;
 }
 
+export type HotspotStatus = 'uninspected' | 'inspected' | 'found' | 'failed';
+
 export interface SceneHotspot {
   id: string;
   name: string;
@@ -220,7 +222,11 @@ export interface CodexEntry {
   id: string;
   title: string;
   category: CodexCategory;
-  unlockFlag: string;
+  /** Explicit evidence, not merely a related subject. Alternatives are ORed. */
+  unlockFlag?: string;
+  anyUnlockFlags?: string[];
+  /** A visit only counts once the player has left the scene. */
+  afterScenes?: string[];
   content: string;
   hint?: string;
   aliases?: string[];
@@ -245,9 +251,12 @@ export interface ChapterSnapshot {
   inventory: Item[];
   quests: Quest[];
   flags: Record<string, boolean>;
-  hotspotsStatus: Record<string, 'uninspected' | 'inspected' | 'found'>;
+  hotspotsStatus: Record<string, HotspotStatus>;
   historyLength: number;
   chronicleLogLength: number;
+  eventLog?: GameEventLogEntry[];
+  notifiedCodexEntryIds?: string[];
+  readCodexEntryIds?: string[];
   timestamp?: number;
 }
 
@@ -333,7 +342,9 @@ export interface GameSaveState {
   inventory: Item[];
   quests: Quest[];
   flags: Record<string, boolean>;
-  hotspotsStatus: Record<string, 'uninspected' | 'inspected' | 'found'>;
+  hotspotsStatus: Record<string, HotspotStatus>;
+  // First raw d20 per choice or hotspot. Retained across single-step and chapter rewinds.
+  choiceRolls?: Record<string, number>;
   history: string[]; // sceneIds visited
   chronicleLog: DecisionLogEntry[];
   eventLog?: GameEventLogEntry[];

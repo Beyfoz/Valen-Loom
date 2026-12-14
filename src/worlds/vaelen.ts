@@ -4,7 +4,7 @@ import { ITEM_ILLUSTRATIONS } from '../ui/itemIllustrations';
 export const vaelenWorld: WorldModule = {
   id: 'vaelen',
   title: 'Затопленная цитадель Велена',
-  subtitle: 'Готическое глубинное тёмное фэнтези',
+  subtitle: 'Готическое фэнтези морских глубин',
   genre: 'Dark Fantasy / Eldritch Depths',
   coverImage: '/images/preset_world_eldoria_1791455431121.webp',
   artStyleName: 'Кьяроскуро: чернила и масло гримуара',
@@ -33,7 +33,7 @@ export const vaelenWorld: WorldModule = {
     id: 'char-sera',
     name: 'Сера Никс',
     role: 'Адептка Соляного Архива',
-    affiliation: 'Хранители Шепчущих Вод',
+    affiliation: 'Соляной Архив',
     disposition: 'Loyal',
     visualDescriptor:
       'young pale archivist woman with braided silver-black hair, wearing deep indigo scholar robes embroidered with tidal sigils, silver eye amulet',
@@ -55,24 +55,24 @@ export const vaelenWorld: WorldModule = {
     {
       id: 'v_ending_tide_lord',
       title: 'Владыка Застывших Вод',
-      description: 'Кейлен подчиняет силу Астролябии Короля Приливов и возрождает Цитадель Велена из пучины морской.',
-      hint: 'Синхронизируйте рассудок с Астролябией при высоком уровне стойкости разума (Sanity >= 40).',
+      description: 'Держатель спасает Три Гавани. Цену за это он платит с каждым приливом.',
+      hint: 'Перед решением у Астролябии сохрани не меньше 40 рассудка.',
       endingType: 'victory',
       cgUrl: '/images/preset_world_eldoria_1791455431121.webp',
     },
     {
       id: 'v_ending_dam_break',
       title: 'Разрушитель Дамбы',
-      description: 'Астролябия сокрушена ударом боевого клевца. Дамба рушится, и пучина смывает проклятие вековых теней.',
-      hint: 'Выберите сокрушение Астролябии во имя упокоения павших душ.',
+      description: 'Узники соли свободны. Волна от падения Эльтара достигает Трёх Гаваней.',
+      hint: 'Разбей Астролябию, если готов рискнуть берегом ради спящих.',
       endingType: 'destruction',
       cgUrl: '/images/preset_world_eldoria_1791453485261.webp',
     },
     {
       id: 'v_ending_seal_ward',
       title: 'Печать Вечного Отлива',
-      description: 'Кейлен и Сера объединяют приливный огонь фонаря и соляные глифы, запечатывая бездну навеки.',
-      hint: 'Сохраните Приливный Фонарь и созидательный союз с Серой до финала.',
+      description: 'Сера запечатывает кольца светом фонаря. Берег уцелел, но до спящих больше не добраться.',
+      hint: 'К моменту выбора понадобятся приливный фонарь и доверие Серы не ниже 2.',
       endingType: 'sacrifice',
       cgUrl: '/images/preset_world_eldoria_1791455431121.webp',
     },
@@ -82,8 +82,8 @@ export const vaelenWorld: WorldModule = {
       id: 'vaelen_ch1',
       number: 'Глава I',
       title: 'Волнолом Шепчущих Вод',
-      startSceneId: 'v_causeway_entrance',
-      devPreset: { flags: ['visited_causeway', 'asked_about_eirik'] },
+      startSceneId: 'v_prologue_salt_vault',
+      devPreset: { flags: [] },
     },
     {
       id: 'vaelen_ch2',
@@ -117,7 +117,7 @@ export const vaelenWorld: WorldModule = {
   initialInventory: [
     {
       id: 'relic-lantern',
-      name: 'Погасший приливный фонарь',
+      name: 'Приливный фонарь',
       category: 'Relic',
       rarity: 'relic',
       quantity: 1,
@@ -126,14 +126,14 @@ export const vaelenWorld: WorldModule = {
       usable: true,
       illustrationUrl: ITEM_ILLUSTRATIONS['relic-lantern'],
       description:
-        'Древний латунный фонарь, заправленный жиром глубоководного левиафана. Рассеивает морок и водные иллюзии.',
+        'Латунный фонарь с синей искрой под заслонкой. Её видно даже сквозь мутную воду.',
       loreNote:
-        'Создан кузнецами первого прилива. Говорят, его лазурное пламя обжигает не плоть, а сокрытую ложь.',
-      effectSummary: 'Рассеивает морок и восстанавливает 10 рассудка.',
+        'Рыцари Ордена передавали такой огонь, сменяя друг друга на посту.',
+      effectSummary: 'Заряд восстанавливает 10 рассудка. Для освещения достаточно искры, заряды не нужны.',
       acquiredLocation: 'Стартовое снаряжение рыцаря',
       useAction: {
         label: 'Зажечь приливное пламя',
-        description: 'Разогнать морок и обнаружить сокрытые знаки в локации (тратит 1 заряд).',
+        description: 'Успокоиться у огня и восстановить 10 рассудка. Тратит один заряд.',
         sanityDelta: 10,
         consumedOnUse: false,
       },
@@ -144,21 +144,14 @@ export const vaelenWorld: WorldModule = {
       category: 'Relic',
       rarity: 'relic',
       quantity: 1,
-      charges: 2,
-      maxCharges: 2,
-      usable: true,
+      usable: false,
       illustrationUrl: ITEM_ILLUSTRATIONS['relic-tuning-fork'],
       description:
         'Тяжёлый вилообразный жезл из вулканического стекла. При ударе порождает разрушительный акустический резонанс.',
       loreNote:
         'Колебания этого камертона разрушают соляные монолиты и кристаллическую броню древних конструктов.',
-      effectSummary: 'Разрушает соляные печати и броню стражей акустическим ударом.',
+      effectSummary: 'Применяется в сценах, где нужен звон. Не расходуется.',
       acquiredLocation: 'Стартовое снаряжение рыцаря',
-      useAction: {
-        label: 'Ударить камертоном о камень',
-        description: 'Создать акустическую волну, разрушающую преграды и броню стражей.',
-        consumedOnUse: false,
-      },
     },
     {
       id: 'item-salt-distillate',
@@ -172,7 +165,7 @@ export const vaelenWorld: WorldModule = {
         'Прозрачная светящаяся жидкость в опечатанной колбе. Очищает кровь от яда солёной гнили и укрепляет рассудок.',
       loreNote:
         'Секретный рецепт Сестёр Соли, добываемый из кристаллизованных слёз приливных духов.',
-      effectSummary: '+25 HP, +25 Sanity мгновенно.',
+      effectSummary: 'Восстанавливает 25 здоровья и 25 рассудка.',
       acquiredLocation: 'Сумка ордена',
       useAction: {
         label: 'Осушить флакон',
@@ -203,16 +196,16 @@ export const vaelenWorld: WorldModule = {
       objective: 'Найти Астролябию Короля Приливов в недрах Затопленной Цитадели.',
       status: 'active',
       journalEntry:
-        'Мы с Серой подошли к исполинскому волнолому. Вода здесь черна как дёготь, а из трещин в стенах доносится пение утопленников. Астролябия сокрыта за шлюзами и Залом Стражей.',
+        'Я очнулся в склепе у Волнолома. За воротами город, в котором я вырос. На мосту я оставил Эйрика.',
       subQuests: [
         {
           id: 'sub-causeway',
-          text: 'Преодолеть Внешний Волнолом и избежать засады глубинников',
+          text: 'Найти проход за Волнолом',
           status: 'active',
         },
         {
           id: 'sub-sluice',
-          text: 'Проникнуть в Шлюзовой Скрипторий и активировать насосы оттока',
+          text: 'Найти дорогу к Вратам Бездны',
           status: 'active',
         },
         {
@@ -239,10 +232,6 @@ export const vaelenWorld: WorldModule = {
       visualPrompt:
         'character in black plate armor with a companion woman holding lantern on a gargantuan cyclopean damp stone sea wall, crashing black stormy waves, ruined gothic spires sinking into ocean',
       actionFocus: 'Кейлен и Сера всматриваются в пелену солёного тумана у запечатанных ворот',
-      activeSpeaker: {
-        name: 'Сера Никс',
-        emotion: 'anxious',
-      },
       hotspots: [
         {
           id: 'hotspot-v1',
@@ -258,9 +247,9 @@ export const vaelenWorld: WorldModule = {
             rarity: 'common',
             quantity: 1,
             usable: true,
-            description: 'Полосы льна, пропитанные соляным раствором. Останавливают кровотечение (+20 HP).',
+            description: 'Полосы льна, пропитанные соляным раствором. Помогают остановить кровь.',
             loreNote: 'Оставлены защитниками волнолома.',
-            effectSummary: '+20 HP',
+            effectSummary: 'Восстанавливает 20 здоровья.',
             useAction: {
               label: 'Перевязать раны',
               description: 'Восстановить здоровье.',
@@ -268,7 +257,7 @@ export const vaelenWorld: WorldModule = {
               consumedOnUse: true,
             },
           },
-          foundText: 'Вы расчищаете водоросли и находите соляные бинты (+15 HP) и перевязочные припасы!',
+          foundText: 'Ты промываешь ссадины и прячешь в сумку чистый моток бинтов.',
         },
         {
           id: 'hotspot-v2',
@@ -286,41 +275,64 @@ export const vaelenWorld: WorldModule = {
             charges: 2,
             maxCharges: 2,
             usable: true,
-            description: 'Древний талисман из чёрного жемчуга. Защищает от сокрушительных атак глубинных тварей.',
+            description: 'Амулет из чёрного жемчуга. С каждой перевязкой бледнеет одна из двух бусин.',
             loreNote: 'Принадлежал первому маршалу Волнолома.',
-            effectSummary: 'Поглощает тяжелый физический урон.',
+            effectSummary: 'Восстанавливает 25 здоровья за один заряд.',
             useAction: {
               label: 'Активировать оберег',
-              description: 'Восстановить 25 HP и укрепить стойкость.',
+              description: 'Восстановить 25 здоровья.',
               healthDelta: 25,
               consumedOnUse: false,
             },
           },
-          foundText: 'Вы сдвигаете монолит и извлекаете скрытую реликвию: Оберег Океанической Брони!',
+          foundText: 'На шее рыцаря уцелела нить чёрного жемчуга. Ты узнаёшь оберег первого маршала.',
         },
       ],
       narrative: [
-        'Солёный туман оседает на остывающем железе ваших лат липкой коркой. Чёрные волны с глухим стоном бьются о циклопический волнолом Велена — последний бастион, не поглощённый бездной три века назад.',
-        'Рядом замирает Сера Никс. Её пальцы в кожаной перчатке нервно касаются цепочки приливного амулета. «Прилив поднимается быстрее обычного, Кейлен. Слышишь? Камни скрипят, словно живые рёбра».',
-        'Впереди вздымаются бронзовые врата Волнолома, поросшие мёртвыми ракушками и соляной коркой. По карнизу парапета видны тени — то ли горгульи, то ли выжидающие приливные падальщики.',
+        'Лодка скребёт днищем по камню. Ты привязываешь её к кольцу на лестнице. Пока поднимаешься, море успевает слизнуть нижнюю ступень.',
+        'На бронзовых воротах знакомый вырез под печать Ордена. Над ним решётка в форме приоткрытого рта. Кто-то за ней старательно прочищает горло.',
+        'Слева в стене пролом, справа над водой тянется парапет. По нему одна за другой перебегают сгорбленные тени.',
+      ],
+      reactivePages: [
+        {
+          at: 0,
+          requiredFlags: ['knows_lullaby'],
+          text: '[Сера Никс|neutral] «Пой. Эхо ждёт ответа, а ты ему песню: „Спи, пока отлив идёт, лодка имя сбережёт…“ Слышишь? Уже отстало».',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['recon_causeway_breach'],
+          text: 'С воды ты успел разглядеть за проломом лестницу. Она уходит под ворота, в галереи Сестёр. Отсюда лестницы не видно.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['found_pilgrim_letter'],
+          text: 'На косяке ворот тоже остались зарубки роста. Две так близко, что между ними едва уместился бы палец.',
+        }
       ],
       choices: [
         {
           id: 'c_causeway_open_seal',
-          text: 'Вставить Печать Волнолома в паз бронзовых ворот и открыть прямой проход',
+          text: 'Открыть ворота печатью Ордена',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'CAUTIOUS',
           approach: 'Investigative',
           actionFocusPrompt: 'character placing heavy bronze seal into an ancient waterlogged gateway mechanism',
           condition: { hasItem: 'key-causeway-seal' },
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-causeway',
+              status: 'completed',
+              newJournal: 'За спиной остался Волнолом. Мы у шлюзов.',
+            },
             flagsSet: ['gate_opened_key'],
-            notification: 'Печать Волнолома провернулась с грохотом цепей.',
+            notification: 'Печать встаёт в паз. За воротами звенит цепь.',
           },
         },
         {
           id: 'c_causeway_stealth',
-          text: 'Обойти ворота по скользкому внешнему парапету под прикрытием шума прибоя',
+          text: 'Пройти по парапету, пока шумит прибой',
           targetSceneId: 'v_parapet_ambush',
           tag: 'RECON',
           approach: 'Shadow',
@@ -329,13 +341,14 @@ export const vaelenWorld: WorldModule = {
             attribute: 'perception',
             dc: 12,
             label: 'Проверка внимательности на парапете',
-            passMessage: 'Вы вовремя замечаете засаду тварей и проходите без единой царапины!',
-            failMessage: 'Тварь нападает из пены: вы получаете удар когтями!',
+            passMessage: 'Ты замечаешь, как одна из теней ползёт вдоль карниза. Есть время предупредить Серу.',
+            failEffect: { healthDelta: -10 },
+            failMessage: 'Из-под карниза выныривает лапа. Ты отшатываешься и бьёшься плечом о камень.',
           },
         },
         {
           id: 'c_causeway_lantern',
-          text: 'Поднять Погасший приливный фонарь и воззвать к свету, рассеивая морок',
+          text: 'Поднять приливный фонарь над парапетом',
           targetSceneId: 'v_causeway_illuminated',
           tag: 'RELIC',
           approach: 'Arcane',
@@ -344,14 +357,14 @@ export const vaelenWorld: WorldModule = {
           effect: {
             sanityDelta: 5,
             relationshipDelta: 1,
-            companionToast: 'Сера вдохновлена священным пламенем фонаря (+1)',
+            companionToast: 'Сера придвигается поближе к огню.',
             flagsSet: ['lantern_revealed_drowned'],
-            notification: 'Лазурный свет фонаря разогнал иллюзорный туман.',
+            notification: 'В свете фонаря видны ступени за парапетом.',
           },
         },
         {
           id: 'c_causeway_explore_cloisters',
-          text: 'Свернуть в боковой пролом: обследовать Галереи Шепчущих Сестёр',
+          text: 'Войти через пролом в галереи Сестёр',
           targetSceneId: 'v_weeping_cloisters',
           tag: 'RECON',
           approach: 'Investigative',
@@ -369,15 +382,11 @@ export const vaelenWorld: WorldModule = {
       visualPrompt:
         'creepy gothic waterlogged cloisters with dripping black water and salt statues holding weeping faces, candle stubs',
       actionFocus: 'Кейлен и Сера медленно ступают по узкой галерее среди плачущих статуй',
-      activeSpeaker: {
-        name: 'Сера Никс',
-        emotion: 'neutral',
-      },
       hotspots: [
         {
           id: 'hotspot-v3',
           name: 'Потайная ниша в стене галереи',
-          description: 'За одной из статуй припрятана каменная кадильница с древней солью.',
+          description: 'За каменным покрывалом статуи слабо мерцает свет. В воздухе держится запах ладана.',
           position: { x: 50, y: 65 },
           check: { attribute: 'perception', dc: 12 },
           rewardSanity: 15,
@@ -392,7 +401,7 @@ export const vaelenWorld: WorldModule = {
             usable: true,
             description: 'Курильница с кристаллами небесной соли. Очищает воздух от солёного морока.',
             loreNote: 'Использовалась при погребении великих магистров.',
-            effectSummary: '+30 Sanity и снятие морока.',
+            effectSummary: 'Восстанавливает 30 рассудка. Два заряда.',
             useAction: {
               label: 'Воскурить ладан',
               description: 'Очистить разум от безумия.',
@@ -400,31 +409,49 @@ export const vaelenWorld: WorldModule = {
               consumedOnUse: false,
             },
           },
-          foundText: 'Вы находите тайное Кадило Лунного Флогистона — могущественную реликвию!',
+          foundText: 'Под каменным покрывалом спрятано кадило. Внутри ещё тлеют кристаллы.',
         },
       ],
       narrative: [
-        'Узкий сводчатый коридор уходит вглубь волнолома. По стенам высечены барельефы сестёр Соляного Архива, чьи каменные руки прижаты к лицам в вечном безмолвном плаче.',
-        'Вода здесь сочится сквозь трещины с тихим мелодичным звоном, складывающимся в слова забытой колыбельной.',
-        '«Они оплакивали тех, кто остался запечатан внизу, — шепчет Сера. — Здесь можно найти следы павших паломников».',
+        'Ветер остаётся за поворотом. Здесь даже шаг звучит дважды: сперва под сапогом, потом где-то под полом.',
+        'Вдоль узкой галереи стоят каменные Сёстры. На ладонях у каждой по неглубокой чаше. Вода с потолка бьёт по ним вразнобой, и всё же к концу ряда ты различаешь напев.',
+        'За опрокинутой статуей кто-то всхлипывает. На этот раз эхо молчит.',
+      ],
+      reactivePages: [
+        {
+          at: 0,
+          requiredFlags: ['knows_eirik_name'],
+          text: '[Сера Никс|anxious] «Кейлен, слышал, что он сказал? У Врат. В настоящем времени».',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['knows_lullaby'],
+          text: 'Сера беззвучно шевелит губами: «Спи, пока отлив идёт…» Ты подхватываешь про себя вторую строчку.',
+        }
       ],
       choices: [
         {
           id: 'c_cloisters_pray',
-          text: 'Преклонить колено и прочесть молитву за упокой погребённых',
+          text: 'Прочитать у чаш поминальную молитву и спуститься к шлюзам',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-causeway',
+              status: 'completed',
+              newJournal: 'За спиной остался Волнолом. Мы у шлюзов.',
+            },
             sanityDelta: 15,
             relationshipDelta: 2,
-            companionToast: 'Сера тронута вашим уважением к традициям Архива (+2)',
-            notification: 'Покой павших укрепил ваш дух (+15 Sanity).',
+            companionToast: 'Сера дожидается последнего слова.',
+            notification: 'В тишине удаётся перевести дух.',
           },
         },
         {
           id: 'c_cloisters_search_secret',
-          text: 'Простучать кладку стен в поисках прохода в Затонувшую Колокольню',
+          text: 'Простучать стену под колокольней',
           targetSceneId: 'v_sunken_belltower',
           tag: 'RECON',
           approach: 'Investigative',
@@ -432,16 +459,25 @@ export const vaelenWorld: WorldModule = {
             attribute: 'perception',
             dc: 13,
             label: 'Поиск скрытого прохода',
-            passMessage: 'Каменная плита подаётся, открывая крутую винтовую лестницу к колокольне!',
-            failMessage: 'Кладка заклинила, вам приходится протискиваться силой, повредив доспех (-10 HP).',
+            passMessage: 'За тонкой плитой нашлась винтовая лестница.',
+            failEffect: { healthDelta: -10 },
+            failMessage: 'Плита застревает. Ты протискиваешься в щель и раздираешь бок о камень.',
           },
         },
         {
           id: 'c_cloisters_back_gate',
-          text: 'Вернуться к главным воротам и спуститься в шлюзовые катакомбы',
+          text: 'Обойти статуи и спуститься к шлюзам',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
+          effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-causeway',
+              status: 'completed',
+              newJournal: 'За спиной остался Волнолом. Мы у шлюзов.',
+            },
+          },
         },
       ],
     },
@@ -455,10 +491,6 @@ export const vaelenWorld: WorldModule = {
       visualPrompt:
         'massive submerged bronze cathedral bell hanging in flooded gothic tower, shafts of blue light, green verdigris metal',
       actionFocus: 'Кейлен и Сера осматривают исполинский бронзовый колокол над водной гладью',
-      activeSpeaker: {
-        name: 'Кейлен Вэнс',
-        emotion: 'neutral',
-      },
       hotspots: [
         {
           id: 'hotspot-v4',
@@ -468,33 +500,47 @@ export const vaelenWorld: WorldModule = {
           check: { attribute: 'intellect', dc: 12 },
           rewardSanity: 15,
           rewardFlag: 'knows_bell_resonance',
-          foundText: 'Вы расшифровываете руну колокола: резонанс увеличит силу Обсидианового камертона против Стража!',
+          foundText: 'Метка на бронзе совпадает с зарубкой на камертоне. Его делали под этот колокол.',
         },
       ],
       narrative: [
-        'Вы поднимаетесь на полузатопленную площадку колокольни. В центре над зеркалом чёрной воды на цепях толщиной с дубовый ствол висит циклопический колокол.',
-        'Его поверхность покрыта малахитовой патиной и звёздными знаками отлива. Даже лёгкий порыв ветра вызывает глубокий бархатный гул, от которого дрожат зубы.',
-        '«Этот звон когда-то отгонял левиафанов на десятки лиг вокруг, — замечает Сера. — Если правильно ударить в него камертоном, эхо разрушит чары в нижних залах».',
+        'Лестница выводит на площадку под самым колоколом. Зелёная от времени бронза едва не касается воды. На каждом вздохе моря из-под неё выходит воздух.',
+        '[Сера Никс|neutral] «Слышишь, как гудит? Если попадёшь в тон, соль на шлюзах осыплется».',
+        'Мимо площадки вниз идёт цепь противовеса. На камне рядом выбита раскрытая книга, знак Скриптория.',
       ],
       choices: [
         {
           id: 'c_bell_strike_tuning',
-          text: 'Ударить Обсидиановым камертоном по колоколу: вызвать резонансную волну',
+          text: 'Подстроить камертон под гул колокола и идти к шлюзам',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'RELIC',
           approach: 'Arcane',
           condition: { hasItem: 'relic-tuning-fork' },
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-causeway',
+              status: 'completed',
+              newJournal: 'За спиной остался Волнолом. Мы у шлюзов.',
+            },
             flagsSet: ['bell_resonance_active'],
-            notification: 'Гул колокола расчистил катакомбы от соляных наростов!',
+            notification: 'Со сводов осыпается соль.',
           },
         },
         {
           id: 'c_bell_salvage_chains',
-          text: 'Осмотреть цепи крепления и спуститься на противовесе прямо в Скрипторий',
+          text: 'Спуститься на противовесе сразу в Скрипторий',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
+          effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-causeway',
+              status: 'completed',
+              newJournal: 'За спиной остался Волнолом. Мы в Скриптории.',
+            },
+          },
         },
       ],
     },
@@ -509,14 +555,15 @@ export const vaelenWorld: WorldModule = {
         'magical azure beam of light slicing through sea fog, revealing crouching drowned ghouls in ancient iron scrap on stone ramparts',
       actionFocus: 'Фонарь выжигает приливный морок, обращая чудовищ в бегство',
       narrative: [
-        'Вы встряхиваете фонарь, и древний левиафаний фитиль с шипением вспыхивает холодным аквамариновым пламенем.',
-        'Лазурный луч прорезает туман, и тени на парапете истошно взвизгивают. Это не камень — приливные трупоеды, чья кожа срослась с чешуёй и ржавыми кольчугами, отшатываются от святого света и с плеском падают в бушующую пену.',
-        '«Они боятся истинного пламени!» — выдыхает Сера, спешно откупоривая потайную защёлку в стене волнолома.',
+        'Ты приподнимаешь заслонку. Синий огонёк на миг гаснет под ветром, потом разгорается так, что на камне видна каждая песчинка.',
+        'Две твари на парапете разом закрывают глаза ладонями. На одной истлевшая кольчуга, на другой детская рубаха. Обе скользят за край и исчезают в воде.',
+        '[Сера Никс|anxious] «Видел, как они заслонились? Вот так же, как мы с тобой».',
+        'В свете фонаря Сера находит засов в боковой двери. С камней справа, где прятались твари, к тебе под ноги скатывается серебряное кольцо.',
       ],
       choices: [
         {
           id: 'c_illum_enter_gate',
-          text: 'Пройти через распахнувшуюся потайную дверь прямо в Водные Катакомбы',
+          text: 'Пройти к шлюзам, пока путь свободен',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'CAUTIOUS',
           approach: 'Audacious',
@@ -532,7 +579,7 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_illum_scavenge',
-          text: 'Обыскать брошенное гнездо приливников на парапете перед спуском',
+          text: 'Узнать, откуда взялось кольцо',
           targetSceneId: 'v_ghoul_nest_loot',
           tag: 'RECON',
           approach: 'Investigative',
@@ -550,30 +597,31 @@ export const vaelenWorld: WorldModule = {
         'visceral fight on narrow stone ledge, knight clashing weapon against a horrific barnacle encrusted drowned ghoul in splashing waves',
       actionFocus: 'Кейлен наносит сокрушительный удар клевцом по нападающей твари',
       narrative: [
-        'Подошвы сапог скользят по водорослям. Ветер ревёт, швыряя в лицо солёные брызги. Неожиданно каменная кладка под рукой взрывается осколками: из щели вырывается когтистая лапа, покрытая ракушками!',
-        'Приливный трупоед с пустыми белёсыми бельмами пытается увлечь вас за край в голодный прибой. Сера вскрикивает, швыряя в тварь соляной порошок, но монстр успевает полоснуть когтями по наплечнику.',
+        'Под карнизом скребут когти. Одна из тварей уже висит на краю парапета. Другая, в ржавой кольчуге, ползёт к Сере по стене.',
+        'Сера швыряет ей в глаза горсть соли. Этой секунды хватает, чтобы встать между ними. До двери у тебя за спиной три шага.',
       ],
       choices: [
         {
           id: 'c_parapet_strike',
-          text: 'Вонзить боевой клевец точно в сочленение панциря твари',
+          text: 'Прикрыть Серу и с боем отойти к двери',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
           effect: {
             healthDelta: -15,
             screenShake: true,
-            notification: 'Вы сбросили тварь в волны, но получили рваную рану (-15 HP).',
+            notification: 'Сера успевает запереть дверь. По руке под латами течёт кровь.',
             questUpdate: {
               questId: 'quest-frozen-tides',
               subQuestId: 'sub-causeway',
               status: 'completed',
+              newJournal: 'Мы прошли парапет. Твари остались за дверью, мы у шлюзов.',
             },
           },
         },
         {
           id: 'c_parapet_tuning',
-          text: 'Ударить Обсидиановым камертоном по парапету, оглушив монстров акустическим ударом',
+          text: 'Ударить камертоном по камню и проскользнуть в дверь',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'RELIC',
           approach: 'Arcane',
@@ -581,11 +629,12 @@ export const vaelenWorld: WorldModule = {
           effect: {
             sanityDelta: -5,
             flagsSet: ['fork_used_early'],
-            notification: 'Вибрация расколола кости твари в прах!',
+            notification: 'Резкий звон отгоняет тварей. Ещё долго ты не слышишь собственных шагов.',
             questUpdate: {
               questId: 'quest-frozen-tides',
               subQuestId: 'sub-causeway',
               status: 'completed',
+              newJournal: 'Мы прошли парапет. Твари остались за дверью, мы у шлюзов.',
             },
           },
         },
@@ -602,18 +651,24 @@ export const vaelenWorld: WorldModule = {
         'knight uncovering a silver relic ring from sea debris and dead shells on a stone parapet alcove',
       actionFocus: 'Осмотр сокровищ утонувшего капеллана среди костей и водорослей',
       narrative: [
-        'Среди обглоданных костей глубоководных рыб и клочьев парусины вы находите останки древнего капеллана Ордена.',
-        'Его иссохшие пальцы всё ещё сжимают кольцо с печатью из тёмного серебра, а в заплечной суме чудом уцелел второй флакон драгоценного дистиллята лунной соли.',
-        '«Это кольцо отца Валиана, — благоговейно шепчет Сера. — Оно благословлено на стойкость перед шёпотом бездны».',
+        'Между камнями застряли лоскуты чёрной сутаны и обломок медной пряжки. На внутренней стороне кольца выгравированы буквы, мелкие, как следы песчаных блох.',
+        '[Сера Никс|neutral] «Валиан. Капеллан Волнолома. Он венчал людей в часовне у шлюзов».',
+        'На ободке есть и вторая надпись. Знакомые слова из венчального обета: «Я узнаю тебя».',
       ],
       choices: [
         {
           id: 'c_nest_take_loot',
-          text: 'Забрать серебряное кольцо и эликсир, затем спуститься в шлюзовые катакомбы',
+          text: 'Взять кольцо Валиана и спуститься к шлюзам',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'RECON',
           approach: 'Investigative',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-causeway',
+              status: 'completed',
+              newJournal: 'За спиной остался Волнолом. Мы у шлюзов.',
+            },
             sanityDelta: 15,
             itemsAdded: [
               {
@@ -622,13 +677,13 @@ export const vaelenWorld: WorldModule = {
                 category: 'Relic',
                 rarity: 'rare',
                 quantity: 1,
-                description: 'Оберег из чернёного серебра. Защищает разум владельца от безумия глубин.',
+                description: 'Кольцо из чернёного серебра. Изнутри вырезан обет: «Я узнаю тебя».',
                 loreNote: 'Освящено перед Великим Затоплением епископом Велена.',
-                effectSummary: '+15 Sanity защиты от шёпота глубин.',
+                effectSummary: 'При находке восстанавливает 15 рассудка. Кольцо узнают в часовне.',
               },
             ],
             flagsSet: ['has_chaplain_ring'],
-            notification: 'Получено: Кольцо Капеллана!',
+            notification: 'На пальце серебро понемногу теплеет.',
           },
         },
       ],
@@ -659,7 +714,7 @@ export const vaelenWorld: WorldModule = {
             usable: true,
             description: 'Восстанавливает 25 здоровья и 25 рассудка.',
             loreNote: 'Интендантский запас ордена.',
-            effectSummary: '+25 HP, +25 Sanity',
+            effectSummary: 'Восстанавливает 25 здоровья и 25 рассудка.',
             useAction: {
               label: 'Осушить флакон',
               description: 'Восстановить силы.',
@@ -668,18 +723,38 @@ export const vaelenWorld: WorldModule = {
               consumedOnUse: true,
             },
           },
-          foundText: 'Вы взламываете ларь и находите драгоценный Флакон дистиллята лунной соли!',
+          foundText: 'Ларь поддаётся. Между осколками в соломе уцелел один флакон дистиллята.',
         },
       ],
       narrative: [
-        'Тяжёлая плита опускается позади вас, отсекая вой бури. Вы стоите по колено в чёрной ледяной воде.',
-        'Огромные шестерни размером с двухэтажный дом застыли под готическими сводами, скованные соляными сталактитами. Где-то в темноте гулко капает вода, и эхо разносит этот звук, превращая его в размеренный пульс гигантского сердца.',
-        'Перед вами две развилки: левая галерея ведёт к Часовне Соляных Сестёр, откуда тянет запахом ладана и сырости, а правая уходит вниз, к Шлюзовому Скрипторию, где когда-то хранились карты приливных течений.',
+        'В зале шлюзов вода по колено. Между спицами трёх неподвижных колёс струится синий свет. В нём видны рыночные ряды внизу и лестница к казармам.',
+        'Слева из часовни тянет ладаном. На правой стене мелом нарисована раскрытая книга. Стрелка под ней указывает на спуск в Скрипторий.',
+        '[Сера Никс|neutral] «За насосом ещё одна лестница, в шахту. Если идём туда, держись за цепь. Ступени кончаются раньше, чем вода».',
+      ],
+      reactivePages: [
+        {
+          at: 0,
+          requiredFlags: ['oyvin_friend'],
+          forbiddenFlags: ['found_barracks', 'knows_sentinel_pressure_valve', 'sold_memory_market'],
+          text: 'Из водостока доносится голос Ойвина: «А кислые-то самые вкусные, а?» Впервые в жизни ты не знаешь, что на это ответить.',
+        },
+        {
+          at: 0,
+          requiredFlags: ['oyvin_coerced'],
+          forbiddenFlags: ['found_barracks', 'knows_sentinel_pressure_valve', 'sold_memory_market'],
+          text: 'Ойвин захлопывает калитку так, что на пол летят куски старого раствора. Сера стряхивает крошки с твоего плеча.',
+        },
+        {
+          at: 0,
+          requiredFlags: ['mara_slain'],
+          forbiddenFlags: ['found_barracks', 'knows_sentinel_pressure_valve', 'sold_memory_market'],
+          text: 'У самого входа Сера садится на ступеньку и достаёт из рукава белый черепок. Ты даже не видел, когда она успела его подобрать.',
+        }
       ],
       choices: [
         {
           id: 'c_sluice_to_scriptorium',
-          text: 'Спуститься к Шлюзовому Скрипторию в поисках карт и механизма слива',
+          text: 'Пройти по указателю в Скрипторий',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'RECON',
           approach: 'Investigative',
@@ -687,7 +762,7 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_sluice_to_chapel',
-          text: 'Направиться в Часовню Соляных Сестёр, чтобы освятить оружие и найти благословение',
+          text: 'Зайти в часовню Соляных Сестёр',
           targetSceneId: 'v_salt_chapel',
           tag: 'DIALOGUE',
           approach: 'Arcane',
@@ -695,7 +770,7 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_sluice_repair_pump',
-          text: 'Попытаться провернуть клапан соляного насоса силой, чтобы понизить уровень воды',
+          text: 'Провернуть вентиль и спустить воду',
           targetSceneId: 'v_pump_mechanism',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
@@ -703,7 +778,7 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_sluice_coral_mine',
-          text: 'Исследовать затопленную шахту: спуститься в Коралловые Катакомбы',
+          text: 'Спуститься по цепи в Коралловые катакомбы',
           targetSceneId: 'v_coral_catacombs',
           tag: 'RECON',
           approach: 'Investigative',
@@ -723,8 +798,8 @@ export const vaelenWorld: WorldModule = {
       hotspots: [
         {
           id: 'hotspot-v6',
-          name: 'Коралловый нарост с перстнем',
-          description: 'В толще полупрозрачного полипа застыла рука древнего магистра с печаткой.',
+          name: 'Рукоять в толще коралла',
+          description: 'Чёрные ветви сомкнулись вокруг костяной рукояти. В расщелине виден узкий край лезвия.',
           position: { x: 70, y: 55 },
           check: { attribute: 'strength', dc: 13 },
           rewardItem: {
@@ -733,37 +808,39 @@ export const vaelenWorld: WorldModule = {
             category: 'Weapon',
             rarity: 'rare',
             quantity: 1,
-            description: 'Острейший стилет, выточенный из окаменевшего коралла. Игнорирует соляную броню.',
+            description: 'Стилет из окаменевшего коралла. У рукояти вырезан герб придворной школы дуэлянтов.',
             loreNote: 'Оружие дуэлянтов павшего двора.',
-            effectSummary: 'Пробивает панцири стражей.',
+            effectSummary: 'Герб на рукояти служит пропуском в Скриптории.',
           },
-          foundText: 'Вы вырубаете из коралла древний Стилет из Чёрного Коралла!',
+          foundText: 'Ветви расходятся. На рукояти уцелел герб придворной школы дуэлянтов.',
         },
       ],
       narrative: [
-        'Катакомбы поросли причудливыми ветвями чёрных и лазурных кораллов. Они тихо фосфоресцируют во тьме, отбрасывая дрожащие тени на своды.',
-        'Под ногами хрустят раковины и минерализованные кости тех, кто искал убежища во время потопа.',
-        '«Кораллы помнят каждую каплю пролитой здесь крови, — шепчет Сера. — Осторожнее: их шипы ядовиты, но в сердцевине сокрыты дары древних».',
+        'На последней ступени тебя кто-то хватает за полу. Ты оборачиваешься. Ткань прочно сидит на крючке чёрного коралла.',
+        '[Сера Никс|anxious] «Руками не трогай. У нас один писец такой веточкой перо чинил. Три дня потом левой писал».',
+        'Где-то наверху поют Сёстры. На каждый высокий звук голубые полипы по стенам разом раскрываются, и на миг виден весь ход до часовни. Под ногами, за частоколом шипов, начинается спуск в шахту.',
       ],
       choices: [
         {
           id: 'c_coral_advance_chapel',
-          text: 'Пройти сквозь лабиринт кораллов к Часовне Соляных Сестёр',
+          text: 'На свет раскрытых полипов идти к часовне',
           targetSceneId: 'v_salt_chapel',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
         },
         {
           id: 'c_coral_to_mine_shaft',
-          text: 'Спуститься глубже по соляному штоку в Шахту Древней Соли',
+          text: 'Пробраться между шипами к спуску в шахту',
           targetSceneId: 'v_salt_mine_shaft',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
           skillCheck: {
             attribute: 'perception',
             dc: 12,
-            passMessage: 'Вы ловко минуете ядовитые наросты и находите спуск!',
-            failMessage: 'Коралловый шип распарывает плащ, нанося ожог ядом (-15 HP).',
+            label: 'Разглядеть шипы в полумраке',
+            failEffect: { healthDelta: -15 },
+            passMessage: 'Ты находишь просвет и придерживаешь ветви краем наплечника. Сера проскальзывает следом.',
+            failMessage: 'Шип проходит сквозь перчатку. До самого локтя по руке растекается жгучая боль.',
           },
         },
       ],
@@ -787,28 +864,28 @@ export const vaelenWorld: WorldModule = {
           check: { attribute: 'strength', dc: 12 },
           rewardSanity: 20,
           rewardHealth: 20,
-          foundText: 'Вы откалываете кусок чистейшей Лунной Соли, полностью исцеляя раны и рассудок (+20 HP, +20 Sanity)!',
+          foundText: 'Ты крошишь лунную соль в ладони. Боль слабеет, в голове проясняется.',
         },
       ],
       narrative: [
-        'Штольня ошеломляет масштабом: циклопические блоки чистейшей каменной соли образуют правильные геометрические колоннады.',
-        'Воздух здесь настолько сухой и соленый, что каждый вдох обжигает легкие кристальной чистотой. Здесь нет тлена и гнили — соль законсервировала всё в первозданном виде.',
-        'Древняя вагонетка на бронзовых рельсах ведет прямо к подземным галереям Скриптория.',
+        'Соль здесь добывали кубами в два человеческих роста. В стене одного такого выруба под стеклянной коркой остались следы обеда: нож, две луковицы, хлеб с первым надрезом.',
+        'Бронзовые рельсы уходят под уклон. На боку вагонетки выведено мелом: «Книги доставлять под расписку».',
+        '[Сера Никс|smiling] «В Скриптории нас примут под расписку. В обсерваторию вон туда, наверх. А в шурфе, посмотри, совсем сухо. Там бы развести огонь».',
       ],
       choices: [
         {
           id: 'c_mine_ride_cart',
-          text: 'Спустить вагонетку по рельсам и с ветерком въехать в Скрипторий',
+          text: 'Сесть в вагонетку до Скриптория',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
           effect: {
-            notification: 'Дерзкий спуск по рельсам экономит время и силы!',
+            notification: 'На последнем повороте Сера всё-таки отнимает у тебя тормоз.',
           },
         },
         {
           id: 'c_mine_to_observatory',
-          text: 'Подняться по боковой штольне в Затонувшую Обсерваторию',
+          text: 'Подняться в обсерваторию',
           targetSceneId: 'v_abyssal_observatory',
           tag: 'RECON',
           approach: 'Investigative',
@@ -825,48 +902,53 @@ export const vaelenWorld: WorldModule = {
       visualPrompt:
         'submerged gothic dome with huge circular glass viewing portal into ocean abyss, giant bioluminescent squids swimming past, bronze astrolabe models',
       actionFocus: 'Сера благоговейно смотрит сквозь циклопический иллюминатор в бездну океана',
-      activeSpeaker: {
-        name: 'Сера Никс',
-        emotion: 'smiling',
-      },
       hotspots: [
         {
           id: 'hotspot-v8',
-          name: 'Бронзовая модель трех лун',
+          name: 'Бронзовая модель трёх лун',
           description: 'Настольный прибор со сферами из лазурита и золота.',
           position: { x: 50, y: 70 },
           check: { attribute: 'intellect', dc: 12 },
           rewardSanity: 25,
           rewardFlag: 'knows_moon_cycles',
-          foundText: 'Вы расшифровываете фазы трех лун: эти знания облегчат контакт с Астролябией!',
+          foundText: 'Ты сводишь все три луны на одну черту. Противовес скользит вниз. Даже у этого простого прибора есть второе положение.',
         },
       ],
       narrative: [
-        'Купол обсерватории врезан в самую толщу океанского дна. Сквозь толстые хрустальные линзы открывается вид в чернильную тьму, где величаво парят гигантские светящиеся скаты.',
-        'В центре зала установлены макеты небесных орбит и астрономические таблицы гравитации.',
-        '«Они рассчитывали приливы до секунд, — вздыхает Сера. — Король Приливов знал, что день катастрофы наступит, когда все три луны выстроятся в прямую линию».',
+        'Огромный скат закрывает собой купол. На миг в зале темнеет. В полной темноте ещё светлее становится круг стекла, врезанный в пол.',
+        'Над столом с приливными таблицами висит на цепи грифель. Сера прилаживает его к строчке, где значится нынешний год.',
+        '[Сера Никс|smiling] «Составителю этих таблиц я бы руку пожала. До нас с тобой досчитал, до самого дня. Дальше только пустые клетки».',
+        'В стене за её спиной приоткрыта дверца аварийной шахты. На табличке стрелка вниз: «К Вратам».',
       ],
       choices: [
         {
           id: 'c_observatory_study',
-          text: 'Изучить лунные таблицы и усилить связь с Серой',
+          text: 'Проверить с Серой последнюю строку таблиц',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'DIALOGUE',
           approach: 'Investigative',
           effect: {
             sanityDelta: 20,
             relationshipDelta: 2,
-            companionToast: 'Сера в восторге от вашей жажды знаний (+2)',
+            companionToast: '«Дай-ка сюда грифель. Теперь я хочу знать, что будет завтра».',
             flagsSet: ['studied_lunar_charts'],
-            notification: 'Изучение орбит укрепило рассудок (+20 Sanity).',
+            notification: 'Между двумя отметками прилива вы вписываете время отлива.',
           },
         },
         {
           id: 'c_observatory_direct_abyss',
-          text: 'Спуститься по аварийной шахте давления прямо к Вратам Бездны',
+          text: 'Спуститься по аварийной шахте прямо к Вратам',
           targetSceneId: 'v_abyssal_chasm',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
+          effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-sluice',
+              status: 'completed',
+              newJournal: 'Дорога к Вратам нашлась. За мостом Тронный зал.',
+            },
+          },
         },
       ],
     },
@@ -880,19 +962,23 @@ export const vaelenWorld: WorldModule = {
       visualPrompt:
         'ancient drowned chapel altar carved from translucent sea salt, statues of veiled nuns weeping black brine, glowing ritual braziers',
       actionFocus: 'Сера преклоняет колено перед кристаллическим соляным алтарём',
-      activeSpeaker: {
-        name: 'Сера Никс',
-        emotion: 'neutral',
-      },
       narrative: [
-        'Вода здесь отступает до щиколоток. Стены сложены из полупрозрачных глыб прессованной морской соли, слабо фосфоресцирующих в полумраке.',
-        'У алтаря высятся каменные изваяния безмолвных монахинь с закрытыми лицами. Из их глазных впадин непрерывно струится кристальная вода.',
-        'Сера благоговейно опускается на колени: «Они пели песнь сдерживания, когда стены цитадели дали трещину. Их души вплавлены в соль. Если мы принесём правильную жертву, алтарь наделит нас силой противостоять Стражу».',
+        'У входа в часовню полагается снимать обувь. Ряд деревянных башмаков так и стоит на ступени. Вода качает их с носка на пятку.',
+        'Соляные Сёстры стоят в нишах, опустив лица под покрывалами. Сера становится на колени. В камне у неё под ладонью проступает маленькое круглое углубление.',
+        '[Сера Никс|neutral] «Сюда капали лунную соль. А если хочешь поговорить с настоятельницей, подойди поближе. Мать Изольда одним ухом слышит хуже».',
+        'Из-за алтаря доносится отчётливое покашливание.',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          hasItem: 'relic-chaplain-ring',
+          text: 'Кольцо Валиана на твоей руке нагрелось так, что хочется окунуть пальцы в воду.',
+        }
       ],
       choices: [
         {
           id: 'c_chapel_pray_distillate',
-          text: 'Окропить алтарь каплей дистиллята лунной соли в знак верности ордену',
+          text: 'Капнуть на алтарь дистиллятом лунной соли',
           targetSceneId: 'v_chapel_blessing',
           tag: 'SACRIFICE',
           approach: 'Diplomatic',
@@ -900,22 +986,23 @@ export const vaelenWorld: WorldModule = {
           effect: {
             sanityDelta: 30,
             relationshipDelta: 2,
-            companionToast: 'Сера глубоко уважает вашу жертвенность (+2)',
+            companionToast: '«Одной капли хватит. Остальное побереги».',
             flagsSet: ['salt_grace_received'],
-            notification: 'Благословение Соляных Сестёр наполнило ваши жилы кристальным покоем (+30 Sanity).',
+            notification: 'Пение становится тише. Теперь ты различаешь голоса.',
           },
         },
         {
           id: 'c_chapel_commune_ring',
-          text: 'Возложить на алтарь Кольцо Капеллана, пробуждая память павших',
+          text: 'Приложить к алтарю кольцо Валиана',
           targetSceneId: 'v_chapel_memory_vision',
           tag: 'RELIC',
           approach: 'Arcane',
+          hideIfLocked: true,
           condition: { hasItem: 'relic-chaplain-ring' },
         },
         {
           id: 'c_chapel_leave_scriptorium',
-          text: 'Покинуть часовню и поспешить в Шлюзовой Скрипторий',
+          text: 'Пройти через часовню в Скрипторий',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
@@ -933,14 +1020,14 @@ export const vaelenWorld: WorldModule = {
         'ethereal blue spirit hands rising from salt altar, imbuing the knight armor and sword with luminous protective crystallizations',
       actionFocus: 'Оружие Кейлена покрывается сверкающими соляными кристаллами защиты',
       narrative: [
-        'Капля эликсира шипит на соляном монолите. Тончайшая синеватая дымка поднимается от алтаря, и статуи монахинь на миг озаряются живым серебром.',
-        'Ваш клинок и латы покрываются морозным кристаллическим узором. Воздух в лёгких становится кристально чистым, а звон в ушах смолкает.',
-        '«Они приняли нас, — улыбается Сера сквозь слёзы. — Теперь Полый Страж не сможет сломить твой дух одним лишь взглядом».',
+        'Капля расползается по алтарю сетью белых жилок. Ты узнаёшь круглый щит Ордена. Таким в карауле укрывали раненого, пока за ним не приходила смена.',
+        '[Сера Никс|smiling] «Смотри. Ещё тёплый».',
+        'Ты поддеваешь ногтями край. Щит легко отходит от камня. С изнанки на нём отпечатались две ладони.',
       ],
       choices: [
         {
           id: 'c_blessed_take_aegis',
-          text: 'Взять с алтаря явленную Эгиду Затонувшего Ордена и идти в Скрипторий',
+          text: 'Забрать Эгиду Ордена и идти в Скрипторий',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'RELIC',
           approach: 'Audacious',
@@ -955,19 +1042,19 @@ export const vaelenWorld: WorldModule = {
                 charges: 2,
                 maxCharges: 2,
                 usable: true,
-                description: 'Щит из окаменевшей лунной соли. Поглощает сильнейшие сокрушительные удары стражей.',
+                description: 'Щит из лунной соли. На изнанке два тёплых следа ладоней.',
                 loreNote: 'Соткан из молитв последних сестёр перед потопом.',
-                effectSummary: '+20 HP барьер защиты',
+                effectSummary: 'Дважды восстанавливает по 20 здоровья.',
                 useAction: {
-                  label: 'Активировать защитный барьер',
-                  description: 'Поглотить входящий урон и защитить напарника.',
+                  label: 'Приложить ладонь к Эгиде',
+                  description: 'Восстановить 20 здоровья. Тратит один заряд.',
                   healthDelta: 20,
                   consumedOnUse: false,
                 },
               },
             ],
             flagsSet: ['has_salt_aegis'],
-            notification: 'Получена реликвия: Эгида Затонувшего Ордена!',
+            notification: 'Ты закрепляешь Эгиду на предплечье.',
           },
         },
       ],
@@ -983,21 +1070,22 @@ export const vaelenWorld: WorldModule = {
         'ghostly memory spectral projection of ancient king in sunken throne holding golden astrolabe amidst rushing tidal cataclysm',
       actionFocus: 'Видение раскрывает тайну слабости Полого Стража у Врат Бездны',
       narrative: [
-        'Кольцо вспыхивает на алтаре, и реальность расплывается, словно чернила в воде.',
-        'Перед вашим взором возникает прошлое: Тронный Зал в час катастрофы. Король Приливов в отчаянии поворачивает Астролябию, и вода смывает арки. У врат встаёт великий рыцарь, добровольно отдавая своё сердце соляному ритуалу, чтобы стать Полым Стражем.',
-        '«Его сердце — не в груди, — шепчет голос капеллана прямо в вашем сознании. — Оно заключено в резонансе его наплечного гонга. Звук истинной чистоты заставит его вспомнить присягу!»',
+        '«Я узнаю тебя». Обет с кольца звучит в голосе капеллана. Часовня отступает. Ты видишь мост в день потопа, стоя на месте Валиана.',
+        'Перед ним опускается на колено Маршал Врат. На лице уже забрало. Валиан поднимает с алтаря маленький бронзовый гонг и бережно вешает на левый наплечник Маршала.',
+        '«Здесь теперь будет биться твоё сердце. Береги его от звона. Если бронза треснет, я не сумею призвать тебя назад».',
+        'Кольцо остывает в твоей руке. Ухо всё ещё ждёт первого удара.',
       ],
       choices: [
         {
           id: 'c_vision_to_scriptorium',
-          text: 'Вернуться в реальность, запомнив уязвимость Стража, и спешить в Скрипторий',
+          text: 'Забрать кольцо и идти в Скрипторий',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'RECON',
           approach: 'Investigative',
           effect: {
             flagsSet: ['knows_sentinel_secret'],
             sanityDelta: 20,
-            notification: 'Открыта тайна Полого Стража! Акустический резонанс камертона станет смертельным.',
+            notification: 'Звук камертона может разбить гонг. Для Стража это будет смерть.',
           },
         },
       ],
@@ -1013,19 +1101,21 @@ export const vaelenWorld: WorldModule = {
         'knight straining all muscle strength against an enormous rusted iron wheel covered in barnacles and sea foam',
       actionFocus: 'Кейлен наваливается на заклинивший рычаг, заставляя поршни двигаться',
       narrative: [
-        'Вы хватаетесь за чугунный обод насосного вентиля. Ржавчина и соль врезаются в перчатки. Мышцы горят от предельного напряжения.',
-        'С оглушительным скрежетом металл поддаётся. Глубоко в недрах кладки с громоподобным рёвом открываются донные сифоны! Чёрная вода с рёвом устремляется в разверзшиеся стоки, обнажая покрытый мозаикой пол.',
+        'Вентиль не идёт. Ты упираешься ногой в кладку, тянешь обеими руками. Внезапно обод проворачивается так легко, что ты садишься в воду.',
+        'Сера стоит по ту сторону колеса и держит в руке ржавый стопор.',
+        '[Сера Никс|smiling] «Мне показалось, он мешает».',
+        'Под полом кашляет насос. Вода закручивается в воронку, оголяя ступени. Нижняя уходит под дверь с надписью «Реестр».',
       ],
       choices: [
         {
           id: 'c_pump_drained',
-          text: 'Спуститься по обнажившейся лестнице прямо к воротам Скриптория',
+          text: 'Спуститься к Реестру, пока работает насос',
           targetSceneId: 'v_scriptorium_archives',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
           effect: {
             flagsSet: ['sluice_drained'],
-            notification: 'Уровень воды понижен! Доступны тайные архивы Скриптория.',
+            notification: 'Ты успеваешь открыть дверь до того, как вода снова прибывает.',
           },
         },
       ],
@@ -1041,14 +1131,52 @@ export const vaelenWorld: WorldModule = {
         'flooded gothic scriptorium with towering stone bookshelves, submerged floating manuscripts, glowing blue brine mold',
       actionFocus: 'Сера перебирает свитки из водорослей и свинцовых пластин',
       narrative: [
-        'Зал скриптория поражает циклопическими масштабами: ряды книжных полок из чёрного камня поднимаются к исчезающим во мраке сводам.',
-        'Многие фолианты давно растворились в соли, но свитки на свинцовых пластинах и пергаменты из кожи глубинных скатов сохранились безупречно.',
-        '«Здесь записаны звёздные координаты Короля Приливов, — шепчет Сера, освещая каменный аналой. — Астролябия управляла гравитацией океана. Если мы повернём её неверно, цитадель рухнет, утянув за собой половину материка».',
+        'На конце стола у дверей лежат щипцы для переворачивания страниц. Один свинцовый лист весит с полную миску похлёбки. Невольно думаешь, какие у здешних писцов были плечи.',
+        'За центральным аналоем развилка. Светлая лестница ведёт к Вратам, тёмная вниз, в затопленные хранилища. На боковой двери реликвария знакомое гнездо для печати.',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          hasItem: 'item-coral-needle',
+          forbiddenFlags: ['saw_ledger_entry'],
+          text: 'Под щипцами в столешницу врезан герб, как на рукояти твоей находки из катакомб. Рядом надпись: «Для сверки имён перед поединком».',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sera_partial_truth'],
+          forbiddenFlags: ['noticed_sera_omission', 'missed_archive_note'],
+          text: 'У аналоя Сера прячет руки за спину. Так же она сделала у огня, когда ты спросил её про Мелиор.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['missed_archive_note'],
+          text: 'Сера оставила Кодекс на аналое. Тонкий листок, который выглядывал из-под свинцовой пластины, исчез.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sera_unconfronted'],
+          text: 'В кармане шуршит изъятая из Кодекса записка. Сера смотрит на тебя поверх раскрытых страниц и ждёт вопроса, которого ты решил не задавать.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sera_denounced'],
+          text: 'Сера держится в трёх шагах от тебя. Стоит тебе замедлить шаг, как замедляет и она.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sera_used_cold'],
+          text: 'На развилке Сера останавливается и ждёт твоего распоряжения.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sera_forgiven'],
+          text: 'Сера кладёт рядом с твоими щипцами вторые. Вдвоём читать свинец легче.',
+        }
       ],
       choices: [
         {
           id: 'c_script_read_codex',
-          text: 'Помочь Сере расшифровать Соляной Кодекс Приливов',
+          text: 'Разобрать с Серой Соляной Кодекс на аналое',
           targetSceneId: 'v_scriptorium_codex',
           tag: 'DIALOGUE',
           approach: 'Investigative',
@@ -1056,7 +1184,7 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_script_search_reliquary',
-          text: 'Обыскать запертый реликварий в боковом нефе скриптория',
+          text: 'Открыть печатью реликварий',
           targetSceneId: 'v_scriptorium_reliquary',
           tag: 'RECON',
           approach: 'Shadow',
@@ -1064,14 +1192,35 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_script_forward_abyss',
-          text: 'Не терять времени на книги и немедленно выдвигаться к Вратам Бездны',
+          text: 'Идти по светлой лестнице к Вратам',
           targetSceneId: 'v_abyssal_chasm',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
+          effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-sluice',
+              status: 'completed',
+              newJournal: 'Дорога к Вратам нашлась. За мостом Тронный зал.',
+            },
+          },
+        },
+        {
+          id: 'c_script_duellist_pass',
+          text: 'Приложить герб дуэлянтов к оттиску и пройти к Реестру',
+          targetSceneId: 'v_scriptorium_archives',
+          tag: 'RECON',
+          approach: 'Investigative',
+          hideIfLocked: true,
+          condition: { hasItem: 'item-coral-needle', forbiddenFlags: ['saw_ledger_entry'] },
+          effect: {
+            flagsSet: ['duellist_passage'],
+            notification: 'За столом открывается узкая дверь. В пороге два следа от истёртых каблуков.',
+          },
         },
         {
           id: 'c_script_deep_vaults',
-          text: 'Спуститься в Затопленный Нижний Архив свинцовых табличек',
+          text: 'Спуститься в нижние хранилища',
           targetSceneId: 'v_drowned_scriptorium_depths',
           tag: 'RECON',
           approach: 'Investigative',
@@ -1089,27 +1238,40 @@ export const vaelenWorld: WorldModule = {
         'deep submerged vault with rows of sealed lead containers under black water, glowing phosphorescent water plants, diver knight silhouette',
       actionFocus: 'Кейлен ныряет за запечатанным свинцовым тубусом архива',
       narrative: [
-        'Вода здесь доходит до груди. В полумраке колышутся водоросли, оплетающие ряды свинцовых ящиков с печатями королевского совета.',
-        'Сера находит запечатанный тубус с личным дневником верховного звездочета цитадели.',
-        '«Здесь подробно описаны слабости конструктов стражей! — ликует Сера. — Они питаются гидростатическим давлением. Если разорвать приливный контур — конструкт теряет половину мощи!»',
+        'Вода поднимает плащ до плеч. Ты отцепляешь пряжку и накидываешь его на ближайшую полку. К железному торцу полки прилип кусок промокшей бумаги. На нём одна надпись: «Доспех Стража. Схема».',
+        'Сера выуживает со дна кожаный тубус. Крышка крепко притёрта. На ней тот же номер, что и на полке.',
+        'За полками есть выход на карниз над мостом. Кувыркаясь в струе, мимо тебя проходит золотой листок. В проломе под водой блестят такие же. Ты видел эту позолоту на дверях крипты Вальдемара.',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          requiredFlags: ['knows_sentinel_pressure_valve'],
+          text: 'Место, где спина доспеха соединяется с горловиной, ты и так можешь начертить по памяти. А вот как подойти к Стражу с этой стороны?',
+        }
       ],
       choices: [
         {
           id: 'c_depths_take_cipher',
-          text: 'Забрать чертежи уязвимости и вернуться к мосту Бездны',
+          text: 'Вскрыть тубус и взять схему с собой к Вратам',
           targetSceneId: 'v_abyssal_chasm',
           tag: 'RECON',
           approach: 'Investigative',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-sluice',
+              status: 'completed',
+              newJournal: 'Дорога к Вратам нашлась. За мостом Тронный зал.',
+            },
             flagsSet: ['knows_sentinel_pressure_valve'],
             relationshipDelta: 1,
-            companionToast: 'Сера гордится успешной находкой (+1)',
-            notification: 'Открыта уязвимость давления Полого Стража!',
+            companionToast: '«Обрати внимание на верхний шов. Видишь кружок?»',
+            notification: 'Клапан на спине стравливает давление. Без него Страж не поднимет руку.',
           },
         },
         {
           id: 'c_depths_to_crypt',
-          text: 'Проплыть сквозь пролом в Забытую Крипту Командора',
+          text: 'Нырнуть под стену в крипту Вальдемара',
           targetSceneId: 'v_forgotten_crypt',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
@@ -1117,8 +1279,9 @@ export const vaelenWorld: WorldModule = {
             attribute: 'strength',
             dc: 13,
             label: 'Нырок через узкий пролом',
-            passMessage: 'Вы задерживаете дыхание и протискиваетесь в крипту!',
-            failMessage: 'Вы задеваете острый край камня, теряя кислород и кровь (-15 HP).',
+            failEffect: { healthDelta: -15 },
+            passMessage: 'В проломе как раз хватает места для плеч. Ты выныриваешь у ступеней крипты.',
+            failMessage: 'Локоть цепляется за острый край пролома. На другой стороне из рукава сочится кровь.',
           },
         },
       ],
@@ -1134,17 +1297,37 @@ export const vaelenWorld: WorldModule = {
         'solemn underwater crypt with grand marble effigy of high commander holding an intact runic broadsword, glowing blue algae',
       actionFocus: 'Кейлен салютует мраморному надгробию древнего командора ордена',
       narrative: [
-        'Воздушный карман под сводом крипты позволяет сделать глубокий вдох. На постаменте покоится изваяние Командора Вальдемара — легендарного основателя Ордена Волнолома.',
-        'В его каменных руках зажат древний клинок, на котором выгравированы слова присяги: «Пока волна бьёт о камень — мы держим рубеж».',
+        'У ног каменного Вальдемара блестит потёртая ступенька. Каждый рыцарь Волнолома опускался на неё правым коленом. Твоё колено по старой памяти находит выемку.',
+        'Поперёк надгробия лежит клинок основателя Ордена. На стальном лезвии первая строка присяги: «Пока волна бьёт о камень, мы держим рубеж».',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          forbiddenFlags: ['shard_oath'],
+          text: 'Пальцы на рукояти разжимаются. Из-под плиты доносится голос. Можно взять клинок сейчас или дать Вальдемару договорить.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['shard_oath'],
+          text: 'Теперь каменные пальцы сомкнуты на рукояти. В тишине слышно, как бьётся в такт твоему сердцу крошечный осколок.',
+        }
       ],
       choices: [
         {
           id: 'c_crypt_take_blade',
-          text: 'Принести обет верности ордену и принять Клинок Командора',
+          text: 'Принять клинок из рук Командора',
           targetSceneId: 'v_abyssal_chasm',
+          condition: { forbiddenFlags: ['shard_oath'] },
+          hideIfLocked: true,
           tag: 'RELIC',
           approach: 'Audacious',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-sluice',
+              status: 'completed',
+              newJournal: 'Дорога к Вратам нашлась. За мостом Тронный зал.',
+            },
             sanityDelta: 20,
             itemsAdded: [
               {
@@ -1153,25 +1336,31 @@ export const vaelenWorld: WorldModule = {
                 category: 'Weapon',
                 rarity: 'relic',
                 quantity: 1,
-                description: 'Благословенный меч из метеоритной стали с соляными рунами. Наносит колоссальный урон приливным чудовищам.',
+                description: 'Меч Вальдемара из метеоритной стали. На клинке первая строка присяги Ордена.',
                 loreNote: 'Оружие основателя Волнолома.',
-                effectSummary: '+35 урона по боссам глубин',
+                effectSummary: 'Даёт право приказать Стражу преклонить колено.',
               },
             ],
             flagsSet: ['has_commander_blade'],
-            notification: 'Получен легендарный Клинок Командора!',
+            notification: 'Голос под плитой смолкает. На клинке проступает знак твоего чина.',
           },
         },
         {
           id: 'c_crypt_leave_respect',
-          text: 'Не тревожить покой основателя и выйти к мосту Бездны',
+          text: 'Поклониться Вальдемару и выйти к мосту',
           targetSceneId: 'v_abyssal_chasm',
           tag: 'CAUTIOUS',
           approach: 'Diplomatic',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-sluice',
+              status: 'completed',
+              newJournal: 'Дорога к Вратам нашлась. За мостом Тронный зал.',
+            },
             sanityDelta: 15,
             relationshipDelta: 1,
-            companionToast: 'Сера разделяет ваше благоговение (+1)',
+            companionToast: 'Сера встаёт на одно колено рядом с тобой.',
           },
         },
       ],
@@ -1187,14 +1376,25 @@ export const vaelenWorld: WorldModule = {
         'close up of ancient lead tome with celestial diagrams of three moons and spiraling tidal vectors glowing cyan',
       actionFocus: 'Сера находит схему деактивации защитных чар Короля Приливов',
       narrative: [
-        'Пальцы Серы скользят по гравированным на свинце астрономическим кругам. Три луны, спиральные течения и формула стабилизации гидростатического ядра.',
-        '«Смотри, Кейлен! Король не был безумцем. Он пытался остановить падение небесной звезды в океан, запечатав воды вокруг крепости. Астролябия может как иссушить море, так и восстановить прежний берег!»',
-        'Сера наносит соляной знак на вашу ладонь: этот глиф позволит подчинить артефакт в Тронном Зале.',
+        'Слева на развороте Кодекса изображена падающая звезда, справа под ней вторая, чуть меньше. Над обеими один и тот же знак. Ты обводишь его на ладони.',
+        '[Сера Никс|neutral] «Две отметки, два положения колец. Король замедлил падение Эльтара, но остановить его так и не смог. Вот здесь написано, как удержать кольца вручную».',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          forbiddenFlags: ['noticed_sera_omission', 'sera_confessed', 'knows_archive_plan', 'missed_archive_note'],
+          text: 'Поверх свинца лежит лист тонкого пергамента. Сера ведёт пальцем по строчкам. Голос её ни разу не дрогнул, а вот палец перескочил с середины листа к самой подписи.',
+        },
+        {
+          at: 'end',
+          anyFlags: ['noticed_sera_omission', 'sera_confessed', 'knows_archive_plan', 'missed_archive_note'],
+          text: 'Пергамента больше нет. В нижнем углу пластины ты находишь вторую половину знака. В паре обе черты похожи на раскрытые ладони.',
+        }
       ],
       choices: [
         {
           id: 'c_codex_learned',
-          text: 'Запомнить начертание глифа и двинуться к Бездне',
+          text: 'Зарисовать знак колец и идти к Вратам',
           targetSceneId: 'v_abyssal_chasm',
           tag: 'RECON',
           approach: 'Investigative',
@@ -1202,14 +1402,14 @@ export const vaelenWorld: WorldModule = {
             flagsSet: ['knows_astrolabe_cipher'],
             sanityDelta: 20,
             relationshipDelta: 2,
-            companionToast: 'Союз с Серой окреп в совместном открытии (+2)',
+            companionToast: 'Сера поправляет последнюю черту.',
             questUpdate: {
               questId: 'quest-frozen-tides',
               subQuestId: 'sub-sluice',
               status: 'completed',
-              newJournal: 'Соляной Кодекс расшифрован. Мы знаем, как обуздать Астролябию.',
+              newJournal: 'Мы прочли Кодекс и вышли к Вратам. Я запомнил знак Астролябии.',
             },
-            notification: 'Изучен Шифр Соляного Кодекса!',
+            notification: 'Знак Астролябии остался у тебя на ладони.',
           },
         },
       ],
@@ -1225,17 +1425,23 @@ export const vaelenWorld: WorldModule = {
         'ornate gothic stone vault door opening, revealing a crystal flask of concentrated astral brine and obsidian daggers',
       actionFocus: 'Кейлен отпирает кованый реликварий Печатью Волнолома',
       narrative: [
-        'Бронзовая печать идеально входит в паз двери реликвария. Тяжёлая створка со стоном отворяется.',
-        'Внутри, на бархате из шелковистых глубоководных водорослей, покоится большой герметичный сосуд с Концентрированной Эссенцией Бездны и пачка освящённых соляных бинтов.',
+        'За дверью реликвария висят именные сумки. На твоей совсем новая для тебя нашивка: «Утренняя вахта».',
+        'Два туго скатанных бинта, хлеб, высохший до каменной твёрдости, и флакон лунной соли. Эйрик всегда клал флакон на самое дно, чтобы не гремел.',
       ],
       choices: [
         {
           id: 'c_reliquary_take',
-          text: 'Забрать припасы и выдвигаться к Вратам Бездны',
+          text: 'Перевязать раны и взять флакон на мост',
           targetSceneId: 'v_abyssal_chasm',
           tag: 'RECON',
           approach: 'Investigative',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-sluice',
+              status: 'completed',
+              newJournal: 'Дорога к Вратам нашлась. За мостом Тронный зал.',
+            },
             healthDelta: 30,
             sanityDelta: 15,
             itemsAdded: [
@@ -1246,19 +1452,19 @@ export const vaelenWorld: WorldModule = {
                 rarity: 'rare',
                 quantity: 1,
                 usable: true,
-                description: 'Очищающий эликсир (+25 HP / +25 Sanity).',
+                description: 'Дистиллят из походной сумки утренней вахты.',
                 loreNote: 'Выдержанный эликсир из архивов.',
-                effectSummary: '+25 HP, +25 Sanity',
+                effectSummary: 'Восстанавливает 25 здоровья и 25 рассудка.',
                 useAction: {
                   label: 'Осушить флакон',
-                  description: 'Восстановить ресурсы.',
+                  description: 'Восстановить 25 здоровья и 25 рассудка.',
                   healthDelta: 25,
                   sanityDelta: 25,
                   consumedOnUse: true,
                 },
               },
             ],
-            notification: 'Здоровье и рассудок восстановлены припасами реликвария!',
+            notification: 'Ты прячешь флакон на дно сумки, как учил Эйрик.',
           },
         },
       ],
@@ -1272,11 +1478,7 @@ export const vaelenWorld: WorldModule = {
       localImage: '/images/preset_world_eldoria_1791453485261.webp',
       visualPrompt:
         'perilous narrow stone bridge crossing a bottomless chasm with whirlpool of black glowing brine beneath, massive arched portal',
-      actionFocus: 'Кейлен и Сера подходят к исполинским монументальным Вратам Бездны',
-      activeSpeaker: {
-        name: 'Кейлен Вэнс',
-        emotion: 'anxious',
-      },
+      actionFocus: 'Перед Вратами Бездны Страж проводит мечом черту на мосту',
       cgIllustration: {
         id: 'cg_hollow_sentinel_reveal',
         title: 'Пробуждение Полого Стража',
@@ -1284,14 +1486,41 @@ export const vaelenWorld: WorldModule = {
         url: '/images/preset_world_eldoria_1791453485261.webp',
       },
       narrative: [
-        'Вы выходите на узкий каменный мост без перил. Под мостом с гулом вращается циклопический водоворот чёрной воды, на дне которого мерцают холодные бледные огни.',
-        'В конце моста высятся Врата Бездны. Их створки высечены из цельного обсидиана, а перед ними на коленях замерла колоссальная фигура в пластинчатом доспехе, поросшем ракушками и сталактитами соли.',
-        'При звуке ваших шагов фигура медленно поднимается. В её пустых глазницах загорается багрово-янтарный огонь. **Полый Страж** обнажает двуручный меч из осквернённого чёрного метеорита.',
+        'Мост к Вратам остался без перил. Справа внизу вода уходит в воронку, слева с её дна бьёт белый свет. Тени от твоих рук ложатся на свод.',
+        'На третью ночь после переправы ты снова слышишь тот стук. На этот раз стучит бронзовый гонг о нагрудник Стража. Два раза подряд. Потом ещё раз.',
+        'Страж выпрямляется во весь рост. С его плеч на мост осыпаются ракушки. Остриём меча он проводит между вами черту.',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          requiredFlags: ['feared_star'],
+          text: 'Под ногами та же белая глубина, что и в обсерватории. Ты не смотришь вниз. Пока камень под ступнями, можно дышать.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['saw_star_vision'],
+          text: 'В ладони, которой ты коснулся стекла обсерватории, снова бьётся ровный пульс Эльтара.',
+        },
+        {
+          at: 'end',
+          anyFlags: ['found_barracks', 'read_ledger', 'knows_eirik_name'],
+          text: 'Из-под ракушек на наплечнике проступил сокол с надломленным крылом. Эту вмятину оставил ты. В первый и последний раз, когда тебе удалось одолеть Эйрика на учебном дворе.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['knows_sentinel_secret'],
+          text: 'Ты помнишь слова Валиана. Пока гонг цел, можно надеяться, что Страж тебя услышит. Камертон разобьёт бронзу.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['knows_sentinel_pressure_valve'],
+          text: 'Когда Страж ставит меч наискось, над его плечом показывается ободок клапана. В точности как на чертеже.',
+        }
       ],
       choices: [
         {
           id: 'c_approach_sentinel_fight',
-          text: 'Принять честный бой: атаковать Стража лоб в лоб с оружием наготове',
+          text: 'Переступить черту и принять бой',
           targetSceneId: 'v_sentinel_combat',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
@@ -1299,7 +1528,7 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_approach_sentinel_relics',
-          text: 'Применить реликвии Ордена: задействовать Фонарь истины или Обсидиановый камертон',
+          text: 'Приготовить реликвии Ордена',
           targetSceneId: 'v_sentinel_relic_choice',
           tag: 'RELIC',
           approach: 'Arcane',
@@ -1307,7 +1536,7 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_approach_sentinel_surrender',
-          text: 'Опустить оружие: воззвать к рыцарской чести Стража и принести воспоминание в жертву',
+          text: 'Предложить Стражу самое дорогое, что помнишь: лицо матери',
           targetSceneId: 'v_sentinel_sacrifice',
           tag: 'SACRIFICE',
           approach: 'Surrender',
@@ -1315,15 +1544,16 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_approach_sentinel_pressure_valve',
-          text: 'Использовать знание архивов: пробить клапан гидростатического давления за спиной Стража',
+          text: 'Обойти Стража и сорвать клапан на спине',
           targetSceneId: 'v_sentinel_defeated',
           tag: 'RECON',
           approach: 'Investigative',
+          hideIfLocked: true,
           condition: { requiredFlags: ['knows_sentinel_pressure_valve'] },
           effect: {
             healthDelta: -10,
             flagsSet: ['sentinel_valve_punctured'],
-            notification: 'Знание архивов позволило сорвать клапан давления и обессилить Стража без тяжелых потерь!',
+            notification: 'Струя пара обжигает тебе запястье. Руки Стража повисают.',
             questUpdate: {
               questId: 'quest-frozen-tides',
               subQuestId: 'sub-sentinel',
@@ -1333,21 +1563,18 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_approach_sentinel_commander_blade',
-          text: 'Обнажить Клинок Командора Вальдемара: потребовать повиновения по праву преемника',
+          text: 'Поднять клинок Вальдемара. «Страж, на колено»',
           targetSceneId: 'v_sentinel_relic_lantern',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
+          hideIfLocked: true,
           condition: { hasItem: 'item-commander-blade' },
           effect: {
             sanityDelta: 20,
             relationshipDelta: 3,
-            companionToast: 'Сера поражена величием момента (+3)',
-            notification: 'Полый Страж признает древний клинок командора и преклоняет колено!',
-            questUpdate: {
-              questId: 'quest-frozen-tides',
-              subQuestId: 'sub-sentinel',
-              status: 'completed',
-            },
+            companionToast: '«Он узнал клинок».',
+            notification: 'Страж опускается на одно колено.',
+            flagsSet: ['shown_commander_blade'],
           },
         },
       ],
@@ -1363,19 +1590,15 @@ export const vaelenWorld: WorldModule = {
       visualPrompt:
         'epic brutal duel between human knight and monstrous eight-foot armored hollow guardian on stone bridge, sparks flying from clashing weapons',
       actionFocus: 'Яростная схватка: Кейлен блокирует сокрушительный выпад великана',
-      activeSpeaker: {
-        name: 'Кейлен Вэнс',
-        emotion: 'pain',
-      },
       narrative: [
-        'Полый Страж делает шаг, и мост сотрясается до основания. Его метеоритный клинок со свистом рассекает воздух, высекая снопы искр из каменных плит!',
-        'Вы парируете выпад, но чудовищная мощь отдаётся в плече звоном растрескавшихся костей. Страж не ведает усталости и боли — в его жилах струится солёная ртуть.',
-        'Сера читает заклинание сковывающего инея, заставляя суставы великана скрипеть. У вас есть лишь одно мгновение, чтобы нанести решающий удар в уязвимый шарнир шейного сочленения!',
+        'Ты успеваешь подставить под удар древко. Дерево трещит у самого уха. Второй удар сбивает тебя с ног.',
+        'Со своего конца моста Сера бросает горсть соли. Наледь схватывает поножи Стража, и он на миг застывает, склонившись над тобой.',
+        'До его шеи можно дотянуться. В сумке у бедра тихо гудит камертон.',
       ],
       choices: [
         {
           id: 'c_boss_strike_neck',
-          text: 'Прыгнуть вперёд под взмах клинка и вогнать клевец в шарнир шеи',
+          text: 'Ударить клевцом в сочленение доспехов',
           targetSceneId: 'v_sentinel_defeated',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
@@ -1383,15 +1606,16 @@ export const vaelenWorld: WorldModule = {
             attribute: 'strength',
             dc: 13,
             label: 'Сокрушительный выпад клевцом',
-            passMessage: 'Точный удар разносит шейный шарнир: титан повержен!',
-            failMessage: 'Удар пришёлся вскользь: Страж контратакует тяжелым ударом щита (-35 HP)!',
+            passMessage: 'Тебя задевает падающим щитом, но удар достигает цели. Страж больше не поднимется.',
+            failEffect: { healthDelta: -35 },
+            failMessage: 'Щит вдавливает тебя в мост. Страж рушится следом, всем весом падая на клевец.',
           },
           effect: {
             healthDelta: -25,
             sanityDelta: -10,
             screenShake: true,
             flagsSet: ['sentinel_killed_combat'],
-            notification: 'Полый Страж повержен в жестоком бою!',
+            notification: 'Страж падает. Ты с трудом высвобождаешь руку из-под щита.',
             questUpdate: {
               questId: 'quest-frozen-tides',
               subQuestId: 'sub-sentinel',
@@ -1401,7 +1625,7 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_boss_switch_fork',
-          text: 'Осознать ошибку и в последний момент ударить Обсидиановым камертоном!',
+          text: 'Вместо удара расколоть доспех звоном камертона',
           targetSceneId: 'v_sentinel_relic_fork',
           tag: 'RELIC',
           approach: 'Arcane',
@@ -1421,13 +1645,20 @@ export const vaelenWorld: WorldModule = {
         'knight holding ancient relics standing firm against towering armored guardian surrounded by dark swirling water',
       actionFocus: 'Кейлен решает, какую древнюю силу противопоставить монолиту Стража',
       narrative: [
-        'Полый Страж заносит клинок для сокрушительного удара. Его броня покрыта тысячелетними соляными наслоениями, отражающими обычную сталь.',
-        '«Обычное железо его не возьмёт, Кейлен!» — кричит Сера. — «Используй реликвии Ордена!»',
+        'Ты отступаешь от черты на полшага. Страж опускает меч. Пока ты остаёшься по эту сторону, он готов ждать.',
+        'В такт бронзовому гонгу мелко дрожит у тебя в руках камертон. Огонёк за латунной заслонкой фонаря тянется к щели в забрале.',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          anyFlags: ['knows_bell_resonance', 'bell_resonance_active'],
+          text: 'Ты слышал эту ноту под колоколом. Если её подхватить, осядет вся соль на мосту. И та, из которой состоит Страж.',
+        }
       ],
       choices: [
         {
           id: 'c_relic_fork_shatter',
-          text: 'Ударить Обсидиановым камертоном о каменный мост: сокрушить броню резонансом',
+          text: 'Разбить доспех и гонг звоном камертона',
           targetSceneId: 'v_sentinel_relic_fork',
           tag: 'RELIC',
           approach: 'Arcane',
@@ -1436,7 +1667,7 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_relic_lantern_dispel',
-          text: 'Распахнуть Приливный Фонарь: направить луч истины в забрало Стража',
+          text: 'Повернуть фонарь к Стражу. Пусть увидит твоё лицо',
           targetSceneId: 'v_sentinel_relic_lantern',
           tag: 'RELIC',
           approach: 'Arcane',
@@ -1445,7 +1676,7 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_relic_direct_clash',
-          text: 'Вступить в прямой бой со Стражем без помощи реликвий',
+          text: 'Убрать реликвии и вступить в бой',
           targetSceneId: 'v_sentinel_combat',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
@@ -1462,12 +1693,23 @@ export const vaelenWorld: WorldModule = {
       localImage: '/images/preset_world_eldoria_1791453485261.webp',
       visualPrompt:
         'blinding turquoise beam of light from brass lantern penetrating hollow guardian helmet, dark spirits escaping in mist, giant bowing down',
-      actionFocus: 'Лазурный луч фонаря сжигает червеобразный морок в сердце Стража',
+      actionFocus: 'Страж узнаёт младшего брата и поправляет застёжку на его плече',
       narrative: [
-        'Вы откидываете латунные заслонки приливного фонаря. Столп ослепительного бирюзового огня бьёт прямо в смотровую щель шлема Полого Стража!',
-        'Из-под забрала с визгом вырываются клубы чёрного гнилостного дыма — глубинная скверна, веками осквернявшая разум благородного воина, не выдерживает священного пламени.',
-        'Гигант роняет меч. Его янтарные глаза гаснут, сменяясь спокойным серебристым сиянием. Страж медленно опускается на одно колено и жестом открывает путь к Вратам.',
-        '«Проходи... последний рыцарь Волнолома... заверши то... что мы не смогли...» — глухо звучит голос из-под шлема.',
+        'Рука в латной перчатке медленно тянется к твоему плечу. Два железных пальца сдвигают вбок застёжку плаща.',
+        '[Полый Страж|neutral] «Опять не на ту петлю. Так ведь горло натрёшь».',
+        'У тебя перехватывает дыхание. Эйрик каждое утро поправлял эту застёжку. Даже в последнюю вашу вахту, когда вода уже лилась через парапет.',
+      ],
+      reactivePages: [
+        {
+          at: 0,
+          requiredFlags: ['shown_commander_blade'],
+          text: 'Страж склоняет шлем перед клинком Вальдемара. На миг ты видишь в полированной стали два лица рядом. Так похожи, что трудно понять, которое твоё.',
+        },
+        {
+          at: 0,
+          forbiddenFlags: ['shown_commander_blade'],
+          text: 'Синий огонь освещает твоё лицо. Страж заслоняется от света, совсем как человек. Потом осторожно разводит пальцы.',
+        }
       ],
       choices: [
         {
@@ -1504,9 +1746,9 @@ export const vaelenWorld: WorldModule = {
         'violent sonic shockwaves exploding outward from vibrating obsidian fork, the colossal guardian armor shattering into thousands of crystalline salt shards',
       actionFocus: 'Резонанс камертона взрывает соляной панцирь Полого Стража',
       narrative: [
-        'Вы со всей силы бьёте острием обсидианового камертона о плиту моста. Звук рождается не в воздухе — он вспарывает саму воду и кости!',
-        'Колоссальная звуковая волна синего цвета устремляется к титану. Встретив резонансную частоту соляной брони, вибрация нарастает с ужасающим визгом.',
-        'Доспехи Стража покрываются сетью ослепительных трещин и с оглушительным звоном взрываются миллионом кристаллических осколков! Пустая оболочка кондуктора осыпается безжизненной пылью, обнажая проход к вратам.',
+        'Ты ударяешь камертоном по плите. С моста разом взлетает вся соль. В белой взвеси проступает тёмный силуэт человека, который пытается обеими руками зажать уши.',
+        'Лопается бронза. Жестяным блюдцем катится к твоим ногам половинка гонга.',
+        'Звук в камне ещё держится, а на мосту уже никого нет.',
       ],
       choices: [
         {
@@ -1539,15 +1781,18 @@ export const vaelenWorld: WorldModule = {
       visualPrompt:
         'melancholic scene of knight touching hollow guardian chest, silver glowing soul threads detaching from knight head into the titan armor, sad solemn atmosphere',
       actionFocus: 'Кейлен добровольно отдаёт своё самое драгоценное воспоминание',
-      activeSpeaker: {
-        name: 'Кейлен Вэнс',
-        emotion: 'pain',
-      },
       narrative: [
-        'Вы опускаете клевец и делаете шаг вперёд с открытыми ладонями. Клинок Стража замирает в дюйме от вашего горла.',
-        '«Ты стоишь здесь не из ненависти, брат, — тихо говорите вы. — Ты забыл, ради чего держал оборону. Возьми мою память».',
-        'Холодная латная перчатка стража касается вашего лба. Серебристые нити света вытягиваются из вашей памяти: вы навсегда забываете лицо матери и солнечный свет родной долины до потопа. Рассудок содрогается от ледяной пустоты.',
-        'Страж вздрагивает, прижимая ладонь к груди. По его щеке из чернёного железа скатывается прозрачная капля. Он отступает в сторону, склонив голову.',
+        'Ты протягиваешь пустые руки. За окном дома в Эйдерне темно. Мать сидит у стола и чинит рукав твоей рубашки. Вот сейчас она откусит нитку и поднимет голову.',
+        'К твоему лбу прикасается холодный металл. Ты видишь рубашку, ножницы, нитку на губах. А над воротом платья пусто.',
+        '[Полый Страж|anxious] «Кей, зачем ты это отдал? У нас с тобой ведь одна мать».',
+        'Голос у него такой, каким Эйрик говорил в детстве, когда вы вдвоём натворили бед, а отвечать предстояло одному.',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          requiredFlags: ['told_sera_mother'],
+          text: 'Хорошо, что ты успел рассказать Сере про крыльцо и яблоки. Хоть кому-то, кроме брата.',
+        }
       ],
       choices: [
         {
@@ -1581,9 +1826,21 @@ export const vaelenWorld: WorldModule = {
         'grand arched hallway with walls of solid water held back by golden forcefields, schools of luminous deep sea fish swimming outside, gilded floor',
       actionFocus: 'Кейлен и Сера идут вдоль прозрачных водных стен, любуясь бездной',
       narrative: [
-        'Врата Бездны распахиваются перед вами. Вы вступаете в коридор, где стены сложены не из камня, а из застывшей, словно хрусталь, морской воды.',
-        'По ту сторону водных барьеров в вечной темноте величаво плывут исполинские скаты и люминесцентные медузы. Здесь царит абсолютная, благоговейная тишина.',
-        'Впереди открывается колоссальный Тронный Зал Короля Приливов. В его центре, над ступенчатым зиккуратом из чёрного базальта, парит она — **Астролябия Короля Приливов**.',
+        'Ты идёшь между двух стен из морской воды. Медуза величиной с блюдце плывёт за твоим пальцем до самого конца коридора. Там кончается море и начинаются ступени.',
+        'Над ступенями медленно вращаются золотые кольца Астролябии. Человек в серой мантии держит под ними раскрытую тетрадь. При каждом обороте ставит точку.',
+        'Сера называет её по имени раньше, чем женщина успевает повернуться. Мелиор Ксайн, прима Соляного Архива.',
+      ],
+      reactivePages: [
+        {
+          at: 0,
+          requiredFlags: ['read_sentinel_gong'],
+          text: 'Шагая от моста, ты слышишь в голове этот стук. Утро за утром он будил тебя, а ты всё спал.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['knows_astrolabe_cipher'],
+          text: 'На нижней ступени повторяется знак с твоей ладони. Две дуги. Одну можно проследить пальцем к середине колец, вторую от середины к краю.',
+        }
       ],
       choices: [
         {
@@ -1606,25 +1863,83 @@ export const vaelenWorld: WorldModule = {
       visualPrompt:
         'breathtaking climax chamber with glowing golden astrolabe with concentric rotating rings floating above throne, water droplets hovering in mid air',
       actionFocus: 'Кейлен заносит руку над вращающимися золотыми кольцами Астролябии',
-      activeSpeaker: {
-        name: 'Сера Никс',
-        emotion: 'anxious',
-      },
       cgIllustration: {
         id: 'cg_astrolabe_climax',
         title: 'Астролябия Короля Приливов',
-        subtitle: 'Точка схождения судеб океанического мира',
+        subtitle: 'Две ладони на внутреннем кольце',
         url: '/images/preset_world_eldoria_1791453485261.webp',
       },
       narrative: [
-        'Золотые кольца Астролябии вращаются в сложном трёхмерном танце, издавая мелодичный хрустальный звон. Капли воды в воздухе застыли неподвижно — гравитация подчинена воле древнего механизма.',
-        'На каменном троне за постаментом покоится иссохший остов Короля Приливов в венце из ракушек и орихалка.',
-        'Сера замирает рядом, её дыхание перехватывает: «Мы у цели, Кейлен. Астролябия в наших руках. Но что мы сделаем? Если мы активируем её истинный цикл — ты станешь новым повелителем океанов. Если разобьём — дамба рухнет, и море навсегда поглотит цитадель, освободив души. Или... мы можем воздвигнуть вечную печать, заперев бездну навсегда».',
+        'На троне за Астролябией сидит скелет в венце. Правая рука вытянута над подлокотником, будто король всё ещё ждёт, когда ты подойдёшь.',
+        'Внутреннее кольцо несёт на себе два тёмных отпечатка ладоней. До них легко дотянуться. Во внешнем, у самого края, шевелятся чьи-то губы.',
+      ],
+      reactivePages: [
+        {
+          at: 0,
+          requiredFlags: ['sera_defied_meliora'],
+          forbiddenFlags: ['heard_king'],
+          text: '[Сера Никс|angry] «Вон там, за синей чертой, мой дом. Я помню, как вы вынесли меня оттуда на руках. А теперь посмотрите на него и попросите сами. Я больше не буду».',
+        },
+        {
+          at: 1,
+          requiredFlags: ['sera_defied_meliora'],
+          forbiddenFlags: ['heard_king'],
+          text: 'Мелиор долго смотрит на тебя поверх очков. Потом без единого слова пропускает вас обоих.',
+        },
+        {
+          at: 0,
+          requiredFlags: ['meliora_swayed'],
+          forbiddenFlags: ['heard_king'],
+          text: 'Прима переворачивает карту и пишет на обороте: «Сколько времени нужно, чтобы найти другой способ?»',
+        },
+        {
+          at: 0,
+          requiredFlags: ['meliora_defeated'],
+          forbiddenFlags: ['heard_king'],
+          text: 'Жницы остались у подножия лестницы. Прима собственной косынкой перевязывает одной из них руку.',
+        },
+        {
+          at: 0,
+          requiredFlags: ['sided_meliora'],
+          forbiddenFlags: ['heard_king'],
+          text: '«Согласен», написала Мелиор. Руки у тебя пока свободны.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['knows_moon_cycles'],
+          forbiddenFlags: ['heard_king'],
+          text: 'Ты узнал противовес из обсерватории. И здесь, на настоящей Астролябии, есть упор для обратного хода.',
+        },
+        {
+          at: 'end',
+          hasItem: 'relic-lantern',
+          minRelationship: 2,
+          text: '[Сера Никс|anxious] «Твоим огнём я могу запаять кольца в нынешнем положении. Гавани переживут прилив. Только до спящих мы тогда больше не доберёмся».',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['eirik_at_peace'],
+          text: 'Между кольцами протянут тонкий тяж к гонгу на мосту. Если сменить брата на посту и заплатить за ближайший прилив, у Серы будет время продолжить поиски.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['heard_king'],
+          hasItemsAll: ['shard-lullaby', 'shard-oath', 'shard-name'],
+          minRelationship: 3,
+          text: 'Три осколка тянутся к трём выемкам на ободе. Сера кладёт ладонь на противовес. Одному тебе его не сдвинуть.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['heard_king'],
+          hasItemsAll: ['shard-lullaby', 'shard-oath', 'shard-name'],
+          maxRelationship: 2,
+          text: 'Осколков хватает, но для обратного хода нужны двое. Сера видит, куда ты смотришь. «Не проси меня об этом, Кейлен».',
+        }
       ],
       choices: [
         {
           id: 'c_ending_ascend',
-          text: 'Синхронизировать разум с Астролябией: Стать Владыкой Застывших Вод',
+          text: 'Стать Держателем и платить за берег своей памятью',
           targetSceneId: 'v_ending_tide_lord',
           tag: 'ENDING',
           approach: 'Arcane',
@@ -1633,7 +1948,7 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_ending_shatter',
-          text: 'Сокрушить Астролябию боевым клевцом: Разрушить дамбу и освободить узников глубин',
+          text: 'Разбить Астролябию и освободить спящих, рискуя побережьем',
           targetSceneId: 'v_ending_dam_break',
           tag: 'ENDING',
           approach: 'Audacious',
@@ -1641,7 +1956,7 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'c_ending_seal',
-          text: 'Объединить силы с Серой и начертать Печать Вечного Отлива: Запечатать цитадель навеки',
+          text: 'Запечатать кольца вместе с Серой и оставить город во сне',
           targetSceneId: 'v_ending_seal_ward',
           tag: 'ENDING',
           approach: 'Diplomatic',
@@ -1658,17 +1973,30 @@ export const vaelenWorld: WorldModule = {
       location: 'Трон Вечного Прилива',
       isEnding: true,
       endingType: 'victory',
-      endingTitle: 'Владыка Застывших Вод (Триумф Власти)',
+      endingTitle: 'Владыка Застывших Вод',
       endingEpilogue:
-        'Эпилог: Цитадель Велена возвысилась над волнами. Новый повелитель приливов диктует волю берегам, но бездна навсегда изменила его сердце.',
+        'Три Гавани остались на карте. С каждым приливом Держатель забывает что-то своё.',
       localImage: '/images/preset_world_eldoria_1791455431121.webp',
       visualPrompt:
         'triumphant majestic scene of knight wearing glowing crown of solidified water, standing atop the grand throne room, oceans parting around the citadel under a starry sky',
-      actionFocus: 'Кейлен Вэнс восседает на Троне Приливов, повелевая океанами всего мира',
+      actionFocus: 'Кейлен удерживает прилив у синей черты и забывает первые имена',
       narrative: [
-        'Ваши пальцы смыкаются на центральной сфере Астролябии. Чудовищная приливная мощь трёх лун вливается в ваше естество, раскаляя кровь лазурным пламенем!',
-        'Воды вокруг цитадели замирают, а затем с благоговейным рокотом расступаются до самого горизонта. Велен поднимается из пучины, обновлённый, сияющий белым мрамором и золотом.',
-        'Сера преклоняет колено, глядя на вас со смесью страха и преданности. Вы больше не просто смертный рыцарь. Вы — новый Владыка Застывших Вод, хранитель приливов, чья воля отныне диктует судьбу морских путей.',
+        'Ты кладёшь ладони на отпечатки. Чёрная полоса обвивает запястье, как тесный браслет. На карте у Мелиор влага доходит до синей черты и отступает.',
+        'К утру из воды показываются крыши Велена. В Трёх Гаванях лавочники выносят на улицу сушить тюки шерсти. Одна девочка весь день собирает с мостовой серебристую рыбёшку.',
+        'С твоего трона видно каждое окошко на берегу. Ты знаешь, когда в какой дом войдёт вода, и лёгким движением руки уводишь её обратно в море.',
+        'Однажды вечером ты просишь принести тебе книгу с именами рыцарей. Своё помнишь. Имя брата пока можешь узнать, если увидишь.',
+      ],
+      reactivePages: [
+        {
+          at: 3,
+          requiredFlags: ['sided_meliora'],
+          text: 'На третий прилив Мелиор приносит перечень гаваней, которые следует беречь в первую очередь. Ты обводишь пером все три. На четвёртый она подаёт тебе уже обведённый список.',
+        },
+        {
+          at: 3,
+          requiredFlags: ['sera_denounced'],
+          text: 'Сера оставляет у ступеней сухой плащ и уходит с первой лодкой. В караульной книге возле её имени пустует графа «Дата возвращения».',
+        }
       ],
       choices: [],
     },
@@ -1680,17 +2008,30 @@ export const vaelenWorld: WorldModule = {
       location: 'Рушащийся Тронный Зал',
       isEnding: true,
       endingType: 'destruction',
-      endingTitle: 'Разрушитель Дамбы (Очищение Пучиной)',
+      endingTitle: 'Разрушитель Дамбы',
       endingEpilogue:
-        'Эпилог: Воды поглотили темные залы циклопической твердыни. Души павших обрели мир в бескрайней океанской лазури.',
+        'Соль отпустила город. Ударная волна дошла до Трёх Гаваней раньше рассвета.',
       localImage: '/images/preset_world_eldoria_1791453485261.webp',
       visualPrompt:
         'dramatic cataclysmic scene of ancient gothic citadel crumbling into roaring massive ocean vortex, knight and companion escaping on boat under lightning',
       actionFocus: 'Золотая Астролябия разлетается на тысячи осколков под сокрушительным ударом',
       narrative: [
-        'С глухим боевым кличем вы обрушиваете острый клюв клевца на золотое ядро Астролябии. Взрыв чистой гравитационной энергии ослепляет Тронный Зал!',
-        'Стены трескаются, словно яичная скорлупа. Вековые оковы, удерживавшие океан, лопаются. Миллионы душ, скованных соляным мороком, с облегчённым вздохом растворяются в бурлящей воде, обретая долгожданный покой.',
-        'Вы с Серой едва успеваете прыгнуть в аварийный спасательный челнок, когда циклопические шпили Велена с громоподобным грохотом окончательно погружаются в бездну. Проклятие цитадели смыто навсегда.',
+        'Ты бьёшь по тонкой спице. Она сгибается почти без звука. Грохот приходит потом, когда освобождённый Эльтар касается моря.',
+        'С первого этажа до самой верхней башни в городе разом открываются окна. Ветер выносит на волю сорок тысяч голосов. Многие успевают выговорить только одно слово.',
+        'Сера тащит тебя к лодке Жниц. На вёслах до Волнолома не дойти, и вы цепляетесь за железную скобу у ступеней. Волна проносит над вами перевёрнутую колокольню.',
+        'На рассвете море отступает. Из Трёх Гаваней первой приплывает вывеска пекарни. Потом перевёрнутая детская кроватка. Сера всё смотрит на воду. Она ждёт лодок.',
+      ],
+      reactivePages: [
+        {
+          at: 2,
+          requiredFlags: ['mara_remembered'],
+          text: 'Первой ты слышишь Мару. Она тянет своё имя нараспев, будто хочет, чтобы его услышали до самого берега.',
+        },
+        {
+          at: 2,
+          requiredFlags: ['studied_choir_oath'],
+          text: '«Пусть никто не разрушит наш хор без нашего согласия». Ты ещё помнишь буквы на алтаре. Изольду среди голосов не различить.',
+        }
       ],
       choices: [],
     },
@@ -1702,17 +2043,30 @@ export const vaelenWorld: WorldModule = {
       location: 'Запечатанный Рубеж Велена',
       isEnding: true,
       endingType: 'sacrifice',
-      endingTitle: 'Печать Вечного Отлива (Истинные Хранители)',
+      endingTitle: 'Печать Вечного Отлива',
       endingEpilogue:
-        'Эпилог: Вечный шторм рассеялся над бастионами волнолома. Древнее зло заперто в глубинах нерушимым замком соляных чар.',
+        'Берег пережил Ночь Трёх Лун. За печатью по-прежнему слышны спящие.',
       localImage: '/images/preset_world_eldoria_1791455431121.webp',
       visualPrompt:
         'peaceful solemn twilight scene of knight and archivist standing on rebuilt lighthouse bastion overlooking calm quiet ocean with ancient runes glowing on the dam',
       actionFocus: 'Кейлен и Сера смыкают ладони над священным фонарем, запирая глубины',
       narrative: [
-        'Вы объединяете свет Приливного Фонаря и древние соляные глифы Серы. Вокруг постамента Астролябии вырастает монолитный защитный барьер из нерушимого кристалла.',
-        'Механизм продолжает мерно вращаться, стабилизируя приливы, но вход в глубины запечатан навеки от жадных королей и безумных культистов.',
-        'Вы возвращаетесь на внешний волнолом. Впервые за триста лет над бастионами Велена рассеивается вечный шторм, и сквозь тучи пробиваются чистые рассветные лучи солнца. Орден спасён, и ваш долг исполнен с честью.',
+        'Сера ведёт пальцем по ободу, ты следом за ней ведёшь фонарём. Где свет касается соли, проступает синий шов. Всё труднее держать огонь ровно.',
+        'Последний стежок приходится на имя девочки. Ты успеваешь прочитать первую букву, и её затягивает льдом.',
+        'В Гаванях отлив начинается на четверть часа раньше расчёта. За весь день у Волнолома ни одной новой трещины. Вода уходит с верхних улиц, обнажая ряды запертых дверей.',
+        'Вечером ты прикладываешь ухо к одной из них. С той стороны к двери кто-то подвигает стул. Теперь вы сидите рядом. Только спросить, удобно ли ему, уже нельзя.',
+      ],
+      reactivePages: [
+        {
+          at: 3,
+          requiredFlags: ['sera_forgiven'],
+          text: 'Сера остаётся на Волноломе следить за швом. С первой же ночи она снова считает волны и записывает, на какой из них отзывается печать.',
+        },
+        {
+          at: 3,
+          requiredFlags: ['mara_spared'],
+          text: 'Пальцы в кармане нащупывают крошки. Ты вспоминаешь, с каким хрустом девочка в галерее грызла сухарь.',
+        }
       ],
       choices: [],
     },
@@ -1725,14 +2079,14 @@ export const vaelenWorld: WorldModule = {
       isEnding: true,
       endingType: 'defeat_health',
       endingTitle: 'Поглощение Пучиной (Смерть Тела)',
-      endingEpilogue: 'Эпилог: Раны оказались фатальны. Тело павшего воина опустилось на илистое дно цитадели.',
+      endingEpilogue: 'До конца пути не хватило сил. Раны оказались смертельными.',
       localImage: '/images/preset_world_eldoria_1791453485261.webp',
       visualPrompt:
         'dark somber image of shattered knight armor sinking down into black abyssal water surrounded by glowing bioluminescent deep sea creatures',
       actionFocus: 'Кейлен теряет силы и погружается в холодные объятия приливной тьмы',
       narrative: [
-        'Ваши раны слишком глубоки. Силы оставляют вас, и верный клевец со звоном падает на осклизлые плиты.',
-        'Ледяная солёная вода смыкается над вашим лицом, заглушая крик Серы. Пучина забирает ещё одного рыцаря, пополнив ряды молчаливых приливных теней Затопленной Цитадели...',
+        'Сера обхватывает тебя за пояс и пробует сдвинуть с места. Ты хотел бы сказать ей, за какую пряжку потянуть, чтобы сбросить нагрудник.',
+        'Вместо этого у тебя изо рта выходит маленький пузырёк. Ты видишь, как он поднимается мимо её щеки.',
       ],
       choices: [],
     },
@@ -1745,14 +2099,14 @@ export const vaelenWorld: WorldModule = {
       isEnding: true,
       endingType: 'defeat_sanity',
       endingTitle: 'Утопление в Безумии (Крах Разума)',
-      endingEpilogue: 'Эпилог: Разум не выдержал приливного давления. Шёпот бездны заменил все мысли и воспоминания.',
+      endingEpilogue: 'Из всех голосов, звучащих в соли, ты больше не различаешь собственный.',
       localImage: '/images/preset_world_eldoria_1791453485261.webp',
       visualPrompt:
         'hallucinatory nightmare painting of knight kneeling with hands on helmet screaming as black water eyes and coral branches sprout from stone walls',
       actionFocus: 'Рассудок Кейлена окончательно растворяется в голосах древней пучины',
       narrative: [
-        'Шёпот в стенах становится невыносимым грохотом тысячи тонущих голосов. Реальность трещит по швам.',
-        'Вы срываете шлем, смеясь в унисон с поющим водоворотом. Камни больше не кажутся холодными — они зовут вас, обещая покой на илистом дне. Вы делаете шаг за край, становясь частью вечного хора Бездны...',
+        'Сера просит назвать её по имени. Имён у тебя теперь сколько угодно. Ты перебираешь их одно за другим, и на каждое из воды отвечает новый голос.',
+        'Ты пытаешься вспомнить первое правило Волнолома. Кто-то внизу подсказывает, и ты с благодарностью ему отвечаешь.',
       ],
       choices: [],
     },

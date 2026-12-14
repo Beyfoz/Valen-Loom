@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Dices, CheckCircle2, AlertTriangle, ArrowRight } from 'lucide-react';
-import { SkillCheck, HeroAttributes } from '../types';
+import type { HeroAttributes } from '../types';
+import type { CommittedCheck } from '../engine/choiceRolls';
+import { passesCheck } from '../engine/skillCheck';
 import { ATTRIBUTE_NAMES } from './tags';
 import { SoundManager } from './SoundManager';
 
 interface DiceRollModalProps {
-  check: SkillCheck;
+  check: CommittedCheck;
   attributes: HeroAttributes;
-  onComplete: (success: boolean) => void;
+  onComplete: () => void;
 }
 
 export const DiceRollModal: React.FC<DiceRollModalProps> = ({ check, attributes, onComplete }) => {
@@ -17,30 +19,33 @@ export const DiceRollModal: React.FC<DiceRollModalProps> = ({ check, attributes,
   const [isFinishing, setIsFinishing] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const attributeMod = attributes[check.attribute] || 10;
+  const attributeMod = attributes[check.attribute] ?? 10;
   // Modifier formula: standard D&D style (attr - 10) / 2 rounded
   const modifier = Math.floor((attributeMod - 10) / 2);
 
-  const resolveRoll = useCallback((forcedValue?: number) => {
+  const resolveRoll = useCallback(() => {
     if (timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
     }
-    const finalRoll = forcedValue ?? (Math.floor(Math.random() * 20) + 1);
+    const finalRoll = check.roll;
     setDiceValue(finalRoll);
     setRolling(false);
     setCompleted(true);
 
-    const totalScore = finalRoll + modifier;
-    const success = totalScore >= check.dc;
+    const success = passesCheck(check, attributes, finalRoll);
     if (success) {
       SoundManager.playDiceSuccess();
     } else {
       SoundManager.playDamage();
     }
-  }, [check.dc, modifier]);
+  }, [check, attributes]);
 
   useEffect(() => {
+    if (check.replayed || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      resolveRoll();
+      return;
+    }
     SoundManager.playDiceRoll();
     let count = 0;
     timerRef.current = setInterval(() => {
@@ -57,22 +62,22 @@ export const DiceRollModal: React.FC<DiceRollModalProps> = ({ check, attributes,
         timerRef.current = null;
       }
     };
-  }, [resolveRoll]);
+  }, [check.replayed, resolveRoll]);
 
   const total = diceValue + modifier;
-  const isSuccess = total >= check.dc;
+  const isSuccess = passesCheck(check, attributes, diceValue);
 
   const handleConfirm = useCallback(() => {
     if (isFinishing) return;
     setIsFinishing(true);
     SoundManager.playClick();
-    onComplete(isSuccess);
-  }, [isFinishing, isSuccess, onComplete]);
+    onComplete();
+  }, [isFinishing, onComplete]);
 
   // Space and Enter keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.repeat || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
 
       if (e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault();
@@ -101,7 +106,8 @@ export const DiceRollModal: React.FC<DiceRollModalProps> = ({ check, attributes,
       {/* Obsidian & Patinated Brass Modal Card */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-sm bg-[#121016]/95 border border-[#8A6B3A]/60 p-6 sm:p-7 shadow-2xl text-center space-y-4 select-none"
+        role="dialog" aria-modal="true" aria-label="Проверка характеристики"
+        className="relative w-full max-w-sm max-h-[92dvh] overflow-y-auto bg-[#121016]/95 border border-[#8A6B3A]/60 p-6 sm:p-7 shadow-2xl text-center space-y-4 select-none"
         style={{
           boxShadow: 'inset 0 0 0 1px #3A2E1D, 0 24px 60px rgba(0, 0, 0, 0.95)',
         }}
@@ -122,6 +128,10 @@ export const DiceRollModal: React.FC<DiceRollModalProps> = ({ check, attributes,
         <h3 className="text-lg sm:text-xl font-heading text-[#EFE6CF] tracking-wide leading-snug">
           {check.label || `Сложность проверки: КС ${check.dc}`}
         </h3>
+
+        <p className="text-xs text-[#CDBF9F]">
+          {check.replayed ? 'Сохранённый бросок' : 'Кубик уже брошен. Закрытие окна не изменит результат.'}
+        </p>
 
         {/* Dice Visual */}
         <div className="py-2 flex justify-center">
@@ -173,7 +183,7 @@ export const DiceRollModal: React.FC<DiceRollModalProps> = ({ check, attributes,
 
         {/* Result Outcome Message */}
         {completed && (
-          <div
+          <div aria-live="polite"
             className={`p-3 border text-xs text-left animate-fadeIn font-prose ${
               isSuccess
                 ? 'bg-emerald-950/30 border-emerald-500/40 text-emerald-200'
@@ -189,14 +199,14 @@ export const DiceRollModal: React.FC<DiceRollModalProps> = ({ check, attributes,
               ) : (
                 <>
                   <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
-                  <span className="tracking-wide">Провал (Провал вперёд — сюжет продолжается)</span>
+                  <span className="tracking-wide">Проверка не удалась</span>
                 </>
               )}
             </div>
-            <p className="text-[12px] leading-relaxed opacity-90 text-[#EDE3CB]">
+            <p className="text-base leading-relaxed text-[#EDE3CB]">
               {isSuccess
-                ? check.passMessage || 'Ваши навыки позволяют преодолеть испытание с триумфом.'
-                : check.failMessage || 'Неудача меняет обстоятельства, требуя платы ресурсами или жертвой.'}
+                ? check.passMessage || 'Проверка пройдена.'
+                : check.failMessage || 'Продолжай путь с этим результатом.'}
             </p>
           </div>
         )}

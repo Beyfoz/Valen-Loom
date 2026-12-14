@@ -1,239 +1,197 @@
-import React, { useState } from 'react';
-import { X, Play, RotateCcw, Heart, Brain, Sparkles, Compass } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, BookMarked, Images, Settings2, X } from 'lucide-react';
 import { useGameStore } from '../store/gameStore';
-import { WORLD_LIST } from '../worlds';
+import { getWorld, WORLD_LIST } from '../worlds';
 import { loadSaveSlot } from '../engine/gameEngine';
 import { SoundManager } from './SoundManager';
+import { GalleryModal } from './GalleryModal';
+import { OfflineIndicator } from './PWAInstallButton';
 
 interface WorldSelectProps {
   onClose?: () => void;
   isInitialScreen?: boolean;
 }
 
+const COVERS: Record<string, { name: string; genre: string; intro: string; alt: string }> = {
+  vaelen: {
+    name: 'Велен',
+    genre: 'Готическое фэнтези',
+    intro: 'Под Волноломом ты проспал триста лет. И всё же узнаёшь этот стук. Так тебя будил старший брат.',
+    alt: 'Высокие башни цитадели в морской пещере. У подножия стен горят факелы.',
+  },
+  vespera: {
+    name: 'Веспера',
+    genre: 'Часовой детектив',
+    intro: 'Часовщик найден мёртвым. Сейф открыт, золото на месте. Что могло понадобиться убийце в мастерской Вейна?',
+    alt: 'Бронзовые купола и дирижабли над мокрой мостовой Новой Весперы.',
+  },
+  astral: {
+    name: 'Острова',
+    genre: 'Небесная одиссея',
+    intro: 'В крыле Серебряного Ястреба погасла первая звезда. Пока горят остальные шесть, у «Алкиона» есть путь к Маяку.',
+    alt: 'Небесный порт, маяк и парусник среди островов на золотых цепях.',
+  },
+};
+
+// A small typesetter’s device, separate from the illustrated world plates.
+function BinderyMark() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 52 62" width="46" height="55" fill="none" stroke="currentColor">
+      <path d="M26 2 47 30 26 60 5 30Z M26 10 41 30 26 52 11 30Z" strokeWidth="1.1" />
+      <path d="M3 19h12M37 19h12M7 19l19 28 19-28M26 1v60M19 30h14" strokeWidth="1.7" />
+      <path d="M26 20q0 10 8 10-8 0-8 10 0-10-8-10 8 0 8-10" fill="currentColor" />
+    </svg>
+  );
+}
+
 export const WorldSelect: React.FC<WorldSelectProps> = ({ onClose, isInitialScreen = false }) => {
-  const { worldId, selectWorld, restartWorld } = useGameStore();
-  const [confirmRestartWorldId, setConfirmRestartWorldId] = useState<string | null>(null);
+  const { worldId, state, selectWorld, restartWorld, openDrawer, activeDrawer, showChapterChronicle, showEndings, showBacklog, showGallery } = useGameStore();
+  const [picked, setPicked] = useState(worldId);
+  const [panel, setPanel] = useState<'gallery' | 'saves' | 'restart' | null>(null);
+  const [slots, setSlots] = useState(() => WORLD_LIST.map(w => loadSaveSlot(w.id)));
+  const startButton = useRef<HTMLButtonElement>(null);
+  const isCovered = activeDrawer !== 'none' || showChapterChronicle || showEndings || showBacklog || showGallery;
+  const world = getWorld(picked);
+  const cover = COVERS[world.id];
+  const save = slots.find(s => s?.worldId === picked);
+  const current = worldId === picked && !isInitialScreen;
+  const progress = current ? state : save;
 
-  const handleSelectWorld = (targetId: string) => {
-    SoundManager.playClick();
-    selectWorld(targetId);
-    if (onClose) onClose();
-  };
+  useEffect(() => {
+    const refresh = () => setSlots(WORLD_LIST.map(w => loadSaveSlot(w.id)));
+    window.addEventListener('storage', refresh);
+    return () => window.removeEventListener('storage', refresh);
+  }, []);
 
-  const handleConfirmRestartWorld = (targetId: string) => {
+  useEffect(() => {
+    if (isCovered) return;
+    if (!panel) startButton.current?.focus({ preventScroll: true });
+    const onKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'Escape' && panel && panel !== 'gallery') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        setPanel(null);
+      }
+      if (panel || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+      event.preventDefault();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      setPicked(id => {
+        const next = (WORLD_LIST.findIndex(w => w.id === id) + direction + WORLD_LIST.length) % WORLD_LIST.length;
+        return WORLD_LIST[next].id;
+      });
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [isCovered, panel]);
+
+  const enter = (id: string, restart: boolean = false) => {
+    if (!isInitialScreen && id === worldId && !restart && onClose) {
+      // Preserve position inside the current page; reloading the same slot would rewind it.
+      onClose();
+      return;
+    }
     SoundManager.playClick();
-    setConfirmRestartWorldId(null);
-    selectWorld(targetId);
-    restartWorld();
-    if (onClose) onClose();
+    selectWorld(id);
+    if (restart) restartWorld();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[#070A11] text-[#F1EFEA] overflow-y-auto animate-fadeIn">
-      {/* Background ambient lighting */}
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-950/20 via-transparent to-black" />
-
-      {/* Close button if not initial screen */}
-      {!isInitialScreen && onClose && (
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 z-50 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition backdrop-blur-md"
-          title="Вернуться к текущей сцене"
-        >
-          <X className="w-5 h-5" />
-        </button>
+    <div className="loom-catalogue" data-world={world.id} inert={isCovered}>
+      <div className="loom-catalogue-plate">
+        <img key={world.id} src={world.coverImage} alt={cover.alt} fetchPriority="high" />
+      </div>
+      <div className="loom-catalogue-inner" inert={!!panel}>
+        <header className="loom-masthead">
+          <div className="loom-imprint"><BinderyMark /><span lang="en">Vaelen Loom</span><OfflineIndicator /></div>
+          <nav aria-label="Главное меню" className="loom-tools">
+            <button type="button" aria-label="Сохранения" title="Сохранения" onClick={() => setPanel('saves')}>
+              <BookMarked /><span>Сохранения</span>
+            </button>
+            <button type="button" aria-label="Галерея" title="Галерея" onClick={() => setPanel('gallery')}>
+              <Images /><span>Галерея</span>
+            </button>
+            <button type="button" aria-label="Настройки" title="Настройки" onClick={() => openDrawer('settings')}>
+              <Settings2 /><span>Настройки</span>
+            </button>
+            {!isInitialScreen && onClose && (
+              <button type="button" onClick={onClose} aria-label="Вернуться к игре" title="Вернуться к игре">
+                <X />
+              </button>
+            )}
+          </nav>
+        </header>
+        <main className="loom-title-page">
+          <div aria-live="polite" aria-atomic="true" className="loom-title-copy" key={world.id}>
+            <p className="loom-kicker">{cover.genre}</p>
+            <h1>{world.title}</h1>
+            <p className="loom-blurb">{cover.intro}</p>
+          </div>
+          <div className="loom-enter">
+            <button type="button" data-action="start-world" ref={startButton} onClick={() => enter(picked)}>
+              {progress ? 'Продолжить' : 'Новая игра'} <ArrowRight />
+            </button>
+            {progress && (
+              <button type="button" className="loom-quiet" onClick={() => setPanel('restart')}>Начать заново</button>
+            )}
+          </div>
+          {progress && <p className="loom-bookmark">{world.scenes[progress.currentSceneId]?.location}</p>}
+        </main>
+        <nav className="loom-spines" aria-label="Выбор мира">
+          {WORLD_LIST.map((entry, i) => (
+            <button
+              key={entry.id}
+              type="button"
+              data-world-id={entry.id}
+              aria-pressed={entry.id === world.id}
+              aria-label={entry.title}
+              onClick={() => setPicked(entry.id)}
+            >
+              <span className="loom-spine-index" aria-hidden="true">0{i + 1}</span>
+              <span>{COVERS[entry.id].name}</span>
+            </button>
+          ))}
+        </nav>
+      </div>
+      {panel === 'gallery' && (
+        <GalleryModal
+          world={world}
+          visitedSceneIds={progress?.history || []}
+          unlockedCGs={progress?.unlockedCGs || []}
+          onClose={() => setPanel(null)}
+        />
       )}
-
-      {/* Decorative Hero Header */}
-      <div className="relative z-10 pt-8 pb-4 sm:pt-12 sm:pb-6 px-4 text-center max-w-4xl mx-auto w-full">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono mb-3">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>Vaelen Loom · Мультивселенная приключений</span>
-        </div>
-
-        <h1 className="text-2xl sm:text-4xl font-extrabold font-display tracking-tight text-white mb-2">
-          Миры Бесконечного Нарратива
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto font-prose">
-          Выберите вселенную для исследования. Каждая хроника обладает автономным графом сцен, живыми героями, древними реликвиями и уникальной палитрой.
-        </p>
-      </div>
-
-      {/* 3 World Cards Grid */}
-      <div className="relative z-10 flex-1 px-4 pb-12 max-w-6xl mx-auto w-full">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {WORLD_LIST.map((w) => {
-            const isCurrent = w.id === worldId && !isInitialScreen;
-            const existingSave = loadSaveSlot(w.id);
-            const totalScenes = Object.keys(w.scenes).length;
-            const currentSceneNum = existingSave
-              ? existingSave.history.length
-              : 0;
-            const hasStarted = !!existingSave && existingSave.history.length > 1;
-
-            return (
-              <div
-                key={w.id}
-                className={`group relative flex flex-col rounded-2xl overflow-hidden border transition-all duration-300 backdrop-blur-md ${
-                  isCurrent
-                    ? 'border-amber-400/80 shadow-2xl shadow-amber-500/20 ring-1 ring-amber-400/40 bg-black/60'
-                    : 'border-white/10 hover:border-white/30 bg-black/40 hover:shadow-xl'
-                }`}
-              >
-                {/* Top World Artwork Banner */}
-                <div className="relative h-44 sm:h-48 overflow-hidden bg-slate-900">
-                  <img
-                    src={w.coverImage}
-                    alt={w.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0E131F] via-transparent to-black/30" />
-
-                  {/* Genre Badge */}
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-black/70 backdrop-blur-md border border-white/10 text-amber-300">
-                    {w.genre}
-                  </span>
-
-                  {/* Current Active Badge */}
-                  {isCurrent && (
-                    <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500 text-black shadow-lg">
-                      Текущий мир
-                    </span>
-                  )}
+      {panel && panel !== 'gallery' && (
+        <div className="loom-catalogue-overlay" onClick={() => setPanel(null)}>
+          <section role="dialog" aria-modal="true" aria-labelledby="bookmarks-title" onClick={e => e.stopPropagation()}>
+            <button type="button" autoFocus aria-label="Закрыть" className="loom-close" onClick={() => setPanel(null)}><X /></button>
+            {panel === 'saves' ? (
+              <>
+                <h2 id="bookmarks-title">Сохранения</h2>
+                {slots.some(Boolean) ? slots.map(s => s && (
+                  <button type="button" className="loom-slot" key={s.worldId} onClick={() => enter(s.worldId)}>
+                    <strong>{getWorld(s.worldId).title}</strong>
+                    <span>{getWorld(s.worldId).scenes[s.currentSceneId]?.location}</span>
+                    <ArrowRight />
+                  </button>
+                )) : <p>Пока нет сохранений. Когда начнёте игру, у каждой истории появится своя закладка.</p>}
+                <button type="button" className="loom-quiet" onClick={() => { setPanel(null); openDrawer('saves'); }}>
+                  Импорт и управление сохранениями
+                </button>
+              </>
+            ) : (
+              <>
+                <h2 id="bookmarks-title">Начать заново?</h2>
+                <p>Текущее прохождение «{world.title}» будет заменено. Открытые концовки и иллюстрации останутся.</p>
+                <div className="loom-enter">
+                  <button type="button" onClick={() => enter(picked, true)}>Начать заново</button>
+                  <button type="button" className="loom-quiet" onClick={() => setPanel(null)}>Отмена</button>
                 </div>
-
-                {/* Card Body */}
-                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
-                  <div>
-                    <h2 className="text-lg font-bold font-display text-white group-hover:text-amber-300 transition">
-                      {w.title}
-                    </h2>
-                    <p className="text-xs text-amber-200/80 font-medium mt-0.5">
-                      {w.subtitle}
-                    </p>
-
-                    {/* Protagonist & Companion */}
-                    <div className="mt-3 pt-3 border-t border-white/10 space-y-1 text-xs text-slate-300">
-                      <div className="flex items-center justify-between">
-                        <span className="text-slate-400">Герой:</span>
-                        <span className="font-semibold text-slate-100">
-                          {w.protagonist.name} ({w.protagonist.role})
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-slate-400">Спутник:</span>
-                        <span className="text-slate-200">
-                          {w.initialCompanion.name} ({w.initialCompanion.role})
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Initial Objective */}
-                    <div className="mt-3 p-2 rounded-lg bg-white/5 border border-white/5 text-[11px] text-slate-300 font-prose">
-                      <span className="text-amber-300 font-semibold block mb-0.5">
-                        Миссия:
-                      </span>
-                      {w.initialQuests[0]?.objective || 'Исследовать неизведанное'}
-                    </div>
-
-                    {/* Art Style */}
-                    <div className="mt-2 text-[11px] text-slate-400 font-mono">
-                      Стиль: <span className="text-slate-300">{w.artStyleName}</span>
-                    </div>
-
-                    {/* Save State Summary (if exists) */}
-                    {hasStarted && existingSave && (
-                      <div className="mt-3 p-2.5 rounded-xl bg-black/50 border border-white/10 space-y-1.5">
-                        <div className="flex items-center justify-between text-xs font-mono">
-                          <span className="text-slate-400 flex items-center gap-1">
-                            <Compass className="w-3.5 h-3.5 text-sky-400" />
-                            Прогресс:
-                          </span>
-                          <span className="text-amber-300 font-semibold">
-                            Сцена {currentSceneNum} из ~{totalScenes}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-3 text-xs font-mono">
-                          <div className="flex items-center gap-1 text-rose-300">
-                            <Heart className="w-3 h-3 text-rose-400" />
-                            <span>{existingSave.stats.health} HP</span>
-                          </div>
-                          <div className="flex items-center gap-1 text-sky-300">
-                            <Brain className="w-3 h-3 text-sky-400" />
-                            <span>{existingSave.stats.sanity} Sanity</span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Actions on Card */}
-                  <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
-                    <button
-                      onClick={() => handleSelectWorld(w.id)}
-                      className={`w-full py-2.5 px-4 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition shadow-lg ${
-                        isCurrent
-                          ? 'bg-amber-500 hover:bg-amber-400 text-black shadow-amber-500/20'
-                          : 'bg-white/15 hover:bg-white/25 text-white'
-                      }`}
-                    >
-                      <Play className="w-4 h-4 fill-current" />
-                      <span>
-                        {hasStarted
-                          ? isCurrent
-                            ? 'Продолжить летопись'
-                            : 'Продолжить этот мир'
-                          : 'Начать путешествие'}
-                      </span>
-                    </button>
-
-                    {hasStarted && (
-                      confirmRestartWorldId === w.id ? (
-                        <div className="p-2 rounded-lg bg-rose-950/40 border border-rose-500/40 space-y-1.5">
-                          <p className="text-[11px] text-rose-200 text-center">
-                            Стереть прогресс в мире «{w.title}»?
-                          </p>
-                          <div className="grid grid-cols-2 gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => handleConfirmRestartWorld(w.id)}
-                              className="py-1 px-2 rounded bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-semibold transition cursor-pointer"
-                            >
-                              Подтвердить
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setConfirmRestartWorldId(null)}
-                              className="py-1 px-2 rounded bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] transition cursor-pointer"
-                            >
-                              Отмена
-                            </button>
-                          </div>
-                        </div>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            SoundManager.playClick();
-                            setConfirmRestartWorldId(w.id);
-                          }}
-                          className="w-full py-1.5 px-3 rounded-lg text-[11px] text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition flex items-center justify-center gap-1.5 cursor-pointer"
-                        >
-                          <RotateCcw className="w-3.5 h-3.5" />
-                          <span>Начать заново</span>
-                        </button>
-                      )
-                    )}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+              </>
+            )}
+          </section>
         </div>
-      </div>
+      )}
     </div>
   );
 };

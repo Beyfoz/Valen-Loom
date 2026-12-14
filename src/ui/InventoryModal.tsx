@@ -1,3 +1,4 @@
+import { useOptionalFeatures } from './useOptionalFeatures';
 import React, { useEffect, useRef } from 'react';
 import {
   X,
@@ -103,7 +104,9 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   onClose,
   isCompactDrawer = false,
 }) => {
-  const { inventoryViewMode, setInventoryViewMode, openCodexWithEntry } = useGameStore();
+  const { inventoryViewMode: selectedView, setInventoryViewMode, openCodexWithEntry } = useGameStore();
+  const { online } = useOptionalFeatures();
+  const inventoryViewMode = online ? selectedView : 'classic';
 
   const {
     invTab,
@@ -138,11 +141,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   }, [inventory, world.id, world.artStylePrompt, inventoryViewMode]);
 
   return (
-    <div className="flex flex-col h-full w-full select-none text-left overflow-hidden">
+    <div className="loom-inventory flex flex-col h-full w-full select-none text-left overflow-hidden">
       {/* 1. FIXED CONTROLS HEADER: FILTER TABS, SORT OPTIONS & VIEW MODE TOGGLE (Fixed above the grid, never clipped) */}
-      <div className="shrink-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-0.5 pb-2.5 border-b border-[#3A2E1D]/80 bg-inherit z-10">
+      <div className="shrink-0 flex flex-col gap-2 pt-0.5 pb-2.5 border-b border-[#3A2E1D]/80 bg-inherit z-10">
         {/* Left: Filter Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
+        <div className="loom-tabs flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
           {(
             [
               { id: 'all', label: 'Все' },
@@ -171,36 +174,37 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         </div>
 
         {/* Right: Sort Controls & Mode Toggle («Классический / Новый») */}
-        <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+        <div className="loom-order flex items-center gap-2 shrink-0 flex-wrap">
           {/* Quick View Mode Toggle */}
-          <div className="flex items-center border border-[#8A6B3A]/40 rounded-sm overflow-hidden bg-[#0A090D]">
-            <button
-              type="button"
-              onClick={() => setInventoryViewMode('classic')}
-              title="Классический вид (быстрые гравюрные иллюстрации)"
-              className={`px-2 py-1 text-[11px] font-heading tracking-wide transition-colors cursor-pointer ${
-                inventoryViewMode === 'classic'
-                  ? 'bg-[#8A6B3A]/30 text-[#FFF1C5] font-semibold border-r border-[#8A6B3A]/50'
-                  : 'text-[#8A7E6C] hover:text-[#BAAC93] border-r border-[#8A6B3A]/30'
-              }`}
-            >
-              Классика
-            </button>
-            <button
-              type="button"
-              onClick={() => setInventoryViewMode('new')}
-              title="Новый вид (с генерацией ИИ-арта)"
-              className={`px-2 py-1 text-[11px] font-heading tracking-wide transition-colors cursor-pointer flex items-center gap-1 ${
-                inventoryViewMode === 'new'
-                  ? 'bg-[#8A6B3A]/30 text-[#FFF1C5] font-semibold'
-                  : 'text-[#8A7E6C] hover:text-[#BAAC93]'
-              }`}
-            >
-              <Sparkle className="w-2.5 h-2.5 text-[#E8CF8A]" />
-              ИИ-арт
-            </button>
-          </div>
-
+          {online && (
+            <div className="flex items-center border border-[#8A6B3A]/40 rounded-sm overflow-hidden bg-[#0A090D]">
+              <button
+                type="button"
+                onClick={() => setInventoryViewMode('classic')}
+                title="Классический вид (быстрые гравюрные иллюстрации)"
+                className={`px-2 py-1 text-[11px] font-heading tracking-wide transition-colors cursor-pointer ${
+                  inventoryViewMode === 'classic'
+                    ? 'bg-[#8A6B3A]/30 text-[#FFF1C5] font-semibold border-r border-[#8A6B3A]/50'
+                    : 'text-[#8A7E6C] hover:text-[#BAAC93] border-r border-[#8A6B3A]/30'
+                }`}
+              >
+                Классика
+              </button>
+              <button
+                type="button"
+                onClick={() => setInventoryViewMode('new')}
+                title="Новый вид (с генерацией ИИ-арта)"
+                className={`px-2 py-1 text-[11px] font-heading tracking-wide transition-colors cursor-pointer flex items-center gap-1 ${
+                  inventoryViewMode === 'new'
+                    ? 'bg-[#8A6B3A]/30 text-[#FFF1C5] font-semibold'
+                    : 'text-[#8A7E6C] hover:text-[#BAAC93]'
+                }`}
+              >
+                <Sparkle className="w-2.5 h-2.5 text-[#E8CF8A]" />
+                ИИ-арт
+              </button>
+            </div>
+          )}
           {/* Sort Controls */}
           <div className="flex items-center gap-1">
             <span className="text-[10px] font-heading uppercase text-[#CDBF9F] mr-0.5 hidden md:inline">
@@ -236,9 +240,9 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
       {/* 2. MAIN LAYOUT: Split Grid & Detail Panel (Grid and Panel have internal scrolling) */}
       <div
-        className={`flex-1 min-h-0 pt-3 grid gap-4 ${
+        className={`loom-items flex-1 min-h-0 pt-3 grid gap-4 ${
           isCompactDrawer
-            ? 'grid-cols-1 overflow-y-auto'
+            ? 'loom-compact grid-cols-1 overflow-y-auto'
             : 'grid-cols-1 md:grid-cols-12 h-full'
         }`}
       >
@@ -360,20 +364,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                 );
               })}
 
-              {/* Decorative Engraved Slots without "Пусто" text */}
-              {Array.from({ length: Math.max(0, 8 - sortedItems.length) }).map((_, idx) => (
-                <div
-                  key={`empty-${idx}`}
-                  className="w-full aspect-square min-w-[76px] min-h-[76px] sm:min-w-[92px] sm:min-h-[92px] rounded-sm border border-[#2B2117]/60 bg-[#08070B]/60 flex items-center justify-center select-none shadow-[inset_0_2px_4px_rgba(0,0,0,0.7)] relative"
-                >
-                  <div className="w-1.5 h-1.5 rotate-45 border border-[#4A3922]/40 bg-[#140F0A]/40" />
-                </div>
-              ))}
             </div>
           )}
 
           {/* Quick Keyboard Hint Bar */}
-          <div className="pt-2 text-[11px] font-prose text-[#BAAC93] flex flex-wrap items-center gap-3 shrink-0">
+          <div className="loom-hotkeys pt-2 text-[11px] font-prose text-[#BAAC93] flex flex-wrap items-center gap-3 shrink-0">
             <span className="flex items-center gap-1">
               <kbd className="px-1.5 py-0.5 bg-[#1A1622] border border-[#3A2E1D] text-[10px] text-[#EDE3CB] rounded-sm">
                 ←↑↓→

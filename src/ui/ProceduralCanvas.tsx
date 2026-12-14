@@ -15,7 +15,8 @@ export const ProceduralCanvas: React.FC<ProceduralCanvasProps> = ({ world, class
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId: number;
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let animId = 0;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
@@ -23,6 +24,7 @@ export const ProceduralCanvas: React.FC<ProceduralCanvasProps> = ({ world, class
       if (!canvas) return;
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
+      if (media.matches) render();
     };
     window.addEventListener('resize', handleResize);
 
@@ -178,12 +180,19 @@ export const ProceduralCanvas: React.FC<ProceduralCanvasProps> = ({ world, class
         ctx.fill();
       }
 
-      animId = requestAnimationFrame(render);
+      if (!media.matches && !document.hidden) animId = requestAnimationFrame(render);
     };
 
-    render();
-
+    const update = () => {
+      cancelAnimationFrame(animId);
+      if (!document.hidden) render();
+    };
+    media.addEventListener('change', update);
+    document.addEventListener('visibilitychange', update);
+    update();
     return () => {
+      media.removeEventListener('change', update);
+      document.removeEventListener('visibilitychange', update);
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animId);
     };

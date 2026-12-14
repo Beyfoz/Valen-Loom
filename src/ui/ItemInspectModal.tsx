@@ -1,3 +1,4 @@
+import { useOptionalFeatures } from './useOptionalFeatures';
 import React from 'react';
 import { X, Zap, MapPin, AlertCircle, Sparkles, Scroll } from 'lucide-react';
 import { Item } from '../types';
@@ -21,6 +22,7 @@ export const ItemInspectModal: React.FC<ItemInspectModalProps> = ({
   onClose,
 }) => {
   const { worldId, inventoryViewMode, openCodexWithEntry } = useGameStore();
+  const { online } = useOptionalFeatures();
   const world = getWorld(worldId);
   const rarity = item.rarity || (item.category === 'Relic' ? 'relic' : 'common');
   const isDepleted = item.charges !== undefined && item.charges <= 0;
@@ -86,7 +88,7 @@ export const ItemInspectModal: React.FC<ItemInspectModalProps> = ({
 
         {/* Large Visual Illustration */}
         <div className="relative aspect-[16/10] w-full rounded-sm overflow-hidden bg-[#07060A] border border-[#8A6B3A]/60 shadow-inner flex items-center justify-center group">
-          {inventoryViewMode === 'new' ? (
+          {online && inventoryViewMode === 'new' ? (
             <ItemTileImage
               item={item}
               worldId={world.id}

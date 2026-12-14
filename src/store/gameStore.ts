@@ -1,3 +1,6 @@
+import { carryRunRolls, getChoiceRoll, recordChoiceRoll, type CommittedCheck } from '../engine/choiceRolls';
+import { canInspectHotspot } from '../engine/hotspotAvailability';
+import { passesCheck, resolveSkillChoice } from '../engine/skillCheck';
 import { create } from 'zustand';
 import {
   WorldModule,
@@ -7,10 +10,8 @@ import {
   SceneChoice,
   SceneNode,
   SceneHotspot,
-  SkillCheck,
   Item,
   ItemRarity,
-  ChoiceEffect,
   CodexEntry,
   GameEventLogEntry,
 } from '../types';
@@ -133,7 +134,7 @@ interface GameStoreState {
   canRewind: boolean;
 
   // Skill Check modal (B3)
-  activeSkillCheck: SkillCheck | null;
+  activeSkillCheck: CommittedCheck | null;
   pendingChoice: SceneChoice | null;
 
   // Hotspots / Search mode (B2)
@@ -171,7 +172,7 @@ interface GameStoreState {
   restartWorld: () => void;
   startNewGamePlus: (keptRelicId: string) => void;
   makeChoice: (choice: SceneChoice) => void;
-  completeSkillCheck: (success: boolean) => void;
+  completeSkillCheck: () => void;
   cancelSkillCheck: () => void;
   useItem: (itemId: string) => void;
   inspectHotspot: (hotspot: SceneHotspot) => void;
@@ -277,9 +278,14 @@ export function processStateCodexUnlocks(
   return { updatedState: state, codexToasts: [] };
 }
 
-const initialWorld = WORLDS['vaelen'];
-const rawInitialSave = loadSaveSlot('vaelen') || createInitialState(initialWorld);
-const initialSave = ensureCodexTrackingInitialized('vaelen', rawInitialSave);
+// A clean installation opens the illustrated catalogue. Returning players
+// resume their most recent valid world, not always the Velen slot.
+const lastSave = Object.keys(WORLDS)
+  .map(loadSaveSlot)
+  .filter((save): save is GameSaveState => save !== null)
+  .sort((a, b) => b.savedAt - a.savedAt)[0];
+const initialWorld = getWorld(lastSave?.worldId ?? 'vaelen');
+const initialSave = ensureCodexTrackingInitialized(initialWorld.id, lastSave || createInitialState(initialWorld));
 
 // Read localStorage settings
 const storedAiArtEnabled =
@@ -396,12 +402,12 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
   showBacklog: false,
   showEndings: false,
   showGallery: false,
-  showWorldSelect: false,
+  showWorldSelect: !lastSave,
   showCodex: false,
   selectedCodexEntryId: null,
   showChapterChronicle: false,
   inspectedItemDetail: null,
-  isChapterStart: true,
+  isChapterStart: !lastSave,
   setIsChapterStart: (isChapterStart: boolean) => set({ isChapterStart }),
 
   oracleMessages: [
@@ -422,7 +428,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
   selectWorld: (newWorldId: string) => {
     const world = getWorld(newWorldId);
     const rawSave = loadSaveSlot(newWorldId) || createInitialState(world);
-    const existingSave = ensureCodexTrackingInitialized(newWorldId, rawSave);
+    const existingSave = ensureCodexTrackingInitialized(newWorldId, { ...rawSave, savedAt: Date.now() });
     const scene = world.scenes[existingSave.currentSceneId] || world.scenes[world.startSceneId];
 
     if (scene?.choices) {
@@ -439,6 +445,9 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
       isArtLoading: false,
       activeDrawer: 'none',
       showWorldSelect: false,
+      notifications: [],
+      hasUnreadEvents: false,
+      showEventLog: false,
       selectedCodexEntryId: null,
       showCodex: false,
       showHotspots: false,
@@ -497,6 +506,9 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
       isArtLoading: false,
       activeDrawer: 'none',
       showWorldSelect: false,
+      notifications: [],
+      hasUnreadEvents: false,
+      showEventLog: false,
       selectedCodexEntryId: null,
       showCodex: false,
       showHotspots: false,
@@ -562,6 +574,8 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
       isArtLoading: false,
       activeDrawer: 'none',
       showWorldSelect: false,
+      hasUnreadEvents: false,
+      showEventLog: false,
       selectedCodexEntryId: null,
       showCodex: false,
       showHotspots: false,
@@ -583,7 +597,6 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
       activeCG: startScene?.cgIllustration || null,
       isChapterStart: true,
       notifications: [
-        ...s.notifications,
         {
           id: `toast-ng-${Date.now()}`,
           text: `Новая игра+ начата! Реликвия «${keptItem?.name || ''}» перенесена в новую хронологию.`,
@@ -596,6 +609,10 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
   makeChoice: (choice: SceneChoice) => {
     const { worldId, state } = get();
     const world = getWorld(worldId);
+
+    // Reject stale keyboard/click handlers from a previous scene, and prevent
+    // accepting a second choice while a d20 result is awaiting confirmation.
+    if (get().activeSkillCheck || !world.scenes[state.currentSceneId]?.choices?.some(c => c.id === choice.id)) return;
 
     // Check availability
     const check = canMakeChoice(choice, state, world);
@@ -616,8 +633,14 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
 
     // Skill Check trigger (Block B3)
     if (choice.skillCheck) {
+      // Commit before animating: Esc, a reload, or a rewind cannot fish for a better roll.
+      const previousRoll = getChoiceRoll(state, choice);
+      const roll = previousRoll ?? (Math.floor(Math.random() * 20) + 1);
+      const committed = recordChoiceRoll(state, choice, roll);
+      if (committed !== state) writeSaveSlot(committed);
       set({
-        activeSkillCheck: choice.skillCheck,
+        state: committed,
+        activeSkillCheck: { ...choice.skillCheck, roll, replayed: previousRoll !== undefined },
         pendingChoice: choice,
       });
       return;
@@ -964,7 +987,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     }
   },
 
-  completeSkillCheck: (success: boolean) => {
+  completeSkillCheck: () => {
     const { activeSkillCheck, pendingChoice, worldId, state } = get();
     if (!activeSkillCheck || !pendingChoice) return;
 
@@ -973,10 +996,13 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
 
     const world = getWorld(worldId);
 
-    // Determine targetSceneId safely based on outcome
-    let nextTargetId = success
-      ? (activeSkillCheck.passTargetSceneId || pendingChoice.targetSceneId)
-      : (activeSkillCheck.failTargetSceneId || pendingChoice.targetSceneId);
+    // The animation is cosmetic. Apply exactly the roll in the current slot,
+    // never an outcome supplied by a button or an obsolete modal.
+    const committed = getChoiceRoll(state, pendingChoice);
+    if (!pendingChoice.skillCheck || committed === undefined || committed !== activeSkillCheck.roll) return;
+    const success = passesCheck(pendingChoice.skillCheck, state.attributes, committed);
+    const resolvedChoice = resolveSkillChoice(pendingChoice, success);
+    const nextTargetId = resolvedChoice.targetSceneId;
 
     // If targetSceneId does not exist in world scenes, notify and abort
     if (!nextTargetId || !world.scenes[nextTargetId]) {
@@ -999,62 +1025,6 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
       return;
     }
 
-    // Determine consequence effects on failure if no explicit failEffect is configured
-    let outcomeEffect: ChoiceEffect = success
-      ? (activeSkillCheck.passEffect || {})
-      : (activeSkillCheck.failEffect || {});
-
-    if (!success && !activeSkillCheck.failEffect) {
-      const msg = activeSkillCheck.failMessage || '';
-      const hpMatch = msg.match(/-(\d+)\s*(?:HP|хп|ОЗ|здоровь)/i);
-      const sanityMatch = msg.match(/-(\d+)\s*(?:рассуд|sanity)/i);
-      const autoDelta: ChoiceEffect = {};
-      if (hpMatch) {
-        autoDelta.healthDelta = -parseInt(hpMatch[1], 10);
-      } else if (!activeSkillCheck.failTargetSceneId) {
-        autoDelta.healthDelta = -10;
-      }
-      if (sanityMatch) {
-        autoDelta.sanityDelta = -parseInt(sanityMatch[1], 10);
-      }
-      outcomeEffect = autoDelta;
-    }
-
-    const baseEffect = pendingChoice.effect || {};
-    const mergedFlagsSet = Array.from(
-      new Set([...(baseEffect.flagsSet || []), ...(outcomeEffect.flagsSet || [])])
-    );
-    const mergedFlagsUnset = Array.from(
-      new Set([...(baseEffect.flagsUnset || []), ...(outcomeEffect.flagsUnset || [])])
-    );
-    const mergedItemsAdded = [
-      ...(baseEffect.itemsAdded || []),
-      ...(outcomeEffect.itemsAdded || []),
-    ];
-    const mergedItemsRemoved = [
-      ...(baseEffect.itemsRemoved || []),
-      ...(outcomeEffect.itemsRemoved || []),
-    ];
-
-    const resolvedChoice: SceneChoice = {
-      ...pendingChoice,
-      skillCheck: undefined, // CRITICAL: remove skillCheck so makeChoice executes instead of re-opening modal!
-      targetSceneId: nextTargetId,
-      effect: {
-        ...baseEffect,
-        ...outcomeEffect,
-        ...(mergedFlagsSet.length > 0 ? { flagsSet: mergedFlagsSet } : {}),
-        ...(mergedFlagsUnset.length > 0 ? { flagsUnset: mergedFlagsUnset } : {}),
-        ...(mergedItemsAdded.length > 0 ? { itemsAdded: mergedItemsAdded } : {}),
-        ...(mergedItemsRemoved.length > 0 ? { itemsRemoved: mergedItemsRemoved } : {}),
-        notification:
-          outcomeEffect.notification ||
-          (success
-            ? activeSkillCheck.passMessage || 'Проверка пройдена успешно!'
-            : activeSkillCheck.failMessage || 'Проверка провалена, но сюжет продолжается!'),
-      },
-    };
-
     get().makeChoice(resolvedChoice);
   },
 
@@ -1063,8 +1033,9 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
   },
 
   rewindChoice: () => {
-    const { rewindState, canRewind, worldId } = get();
-    if (!canRewind || !rewindState) return;
+    const { rewindState: snapshot, canRewind, worldId, state } = get();
+    if (!canRewind || !snapshot || get().activeSkillCheck) return;
+    const rewindState = { ...snapshot, choiceRolls: state.choiceRolls };
 
     SoundManager.playClick();
     const world = getWorld(worldId);
@@ -1084,8 +1055,16 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
       rewindState: null,
       activeSensory: null,
       isSensoryOpen: false,
+      hasUnreadEvents: false,
+      showEventLog: false,
+      selectedCodexEntryId: null,
+      showCodex: false,
+      showHotspots: false,
+      inspectedItemDetail: null,
+      outcomeCard: null,
+      companionToast: null,
+      activeCG: scene?.cgIllustration || null,
       notifications: [
-        ...s.notifications,
         { id: `toast-rewind-${Date.now()}`, text: 'Действие отменено (откат на 1 шаг)', type: 'info' },
       ],
     }));
@@ -1093,8 +1072,12 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
 
   inspectHotspot: (hotspot: SceneHotspot) => {
     const { state, worldId } = get();
+    const scene = getWorld(worldId).scenes[state.currentSceneId];
+    // A stale marker from the previous scene must not grant rewards here.
+    const actual = scene?.hotspots?.find(spot => spot.id === hotspot.id);
+    if (!actual || scene.isEnding || !canInspectHotspot(actual, state)) return;
     SoundManager.playClick();
-    const { nextState, success, message } = inspectSceneHotspot(hotspot, state);
+    const { nextState, success, message } = inspectSceneHotspot(actual, state);
     const { updatedState, codexToasts } = processStateCodexUnlocks(worldId, nextState);
     writeSaveSlot(updatedState);
 
@@ -1294,6 +1277,11 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
   closeDrawer: () => set({ activeDrawer: 'none' }),
 
   setShowHotspots: (showHotspots: boolean) => {
+    if (showHotspots) {
+      const { state, worldId } = get();
+      const scene = getWorld(worldId).scenes[state.currentSceneId];
+      if (scene?.isEnding || !scene?.hotspots?.some(spot => canInspectHotspot(spot, state))) return;
+    }
     SoundManager.playClick();
     set({ showHotspots });
   },
@@ -1330,7 +1318,9 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     }
   },
   markCodexEntryRead: (entryId: string) => {
-    const { state } = get();
+    const { state, worldId } = get();
+    const entry = getWorld(worldId).codex?.find(item => item.id === entryId);
+    if (!entry || !isCodexEntryUnlocked(entry, state)) return;
     const currentRead = new Set(state.readCodexEntryIds || []);
     if (!currentRead.has(entryId)) {
       currentRead.add(entryId);
@@ -1397,9 +1387,14 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
       rewindState: null,
       canRewind: false,
       showChapterChronicle: false,
+      showHotspots: false,
+      showCodex: false,
+      hasUnreadEvents: false,
+      showEventLog: false,
+      selectedCodexEntryId: null,
+      inspectedItemDetail: null,
       isChapterStart: true,
       notifications: [
-        ...s.notifications,
         {
           id: `toast-rollback-${Date.now()}`,
           text: `Возврат к началу: ${targetChapter.number}. Автосохранение «До отката» создано.`,
@@ -1527,8 +1522,10 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
   },
 
   loadStateFromSave: (save: GameSaveState) => {
-    const initializedSave = ensureCodexTrackingInitialized(save.worldId, save);
-    const world = getWorld(initializedSave.worldId);
+    const world = getWorld(save.worldId);
+    const initialChapter = world.chapters?.find(c => c.startSceneId === world.startSceneId);
+    const restored = carryRunRolls(get().state, save, initialChapter?.id);
+    const initializedSave = ensureCodexTrackingInitialized(save.worldId, restored);
     const scene = world.scenes[initializedSave.currentSceneId] || world.scenes[world.startSceneId];
 
     writeSaveSlot(initializedSave);
@@ -1543,8 +1540,11 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
       isTypewriterComplete: false,
       currentArtUrl: getSceneArtUrl(scene, world),
       isArtLoading: false,
+      activeCG: scene?.cgIllustration || null,
       activeDrawer: 'none',
       showWorldSelect: false,
+      hasUnreadEvents: false,
+      showEventLog: false,
       selectedCodexEntryId: null,
       showCodex: false,
       showHotspots: false,

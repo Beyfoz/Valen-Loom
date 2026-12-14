@@ -1,3 +1,5 @@
+import { commitHotspotRoll } from './choiceRolls';
+import { passesCheck } from './skillCheck';
 import {
   WorldModule,
   SceneChoice,
@@ -7,7 +9,11 @@ import {
   SceneHotspot,
   ChapterSnapshot,
 } from '../types';
-import { getWorld } from '../worlds';
+import { getWorld, WORLDS } from '../worlds';
+import { isSaveObject, SAVE_FILE_LIMIT, validateSavePayload } from './saveValidation';
+
+// Reuse native ICU formatting when replaying thousands of story transitions.
+const chronicleTime = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' });
 
 export const SAVE_SCHEMA_VERSION = 3;
 
@@ -435,7 +441,7 @@ export function applyChoice(
       companionChange: effect?.relationshipDelta
         ? { companionName: world.initialCompanion.name, delta: effect.relationshipDelta }
         : undefined,
-      timestamp: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+      timestamp: chronicleTime.format(Date.now()),
     },
   ];
 
@@ -459,6 +465,9 @@ export function applyChoice(
         hotspotsStatus: { ...(currentState.hotspotsStatus || {}) },
         historyLength: newHistory.length,
         chronicleLogLength: newChronicleLog.length,
+        eventLog: [...(currentState.eventLog || [])],
+        notifiedCodexEntryIds: [...(currentState.notifiedCodexEntryIds || [])],
+        readCodexEntryIds: [...(currentState.readCodexEntryIds || [])],
         timestamp: Date.now(),
       };
     }
@@ -545,21 +554,6 @@ export function useItemDirectly(
     };
   }
 
-  // If item is purely healing (or consumable with heal) and not required by scene context:
-  if (isHealing && !isContextuallyNeeded) {
-    const hpFull = currentState.stats.health >= currentState.stats.maxHealth;
-    const sanityFull = currentState.stats.sanity >= currentState.stats.maxSanity;
-    const needsHp = action.healthDelta && action.healthDelta > 0 && !hpFull;
-    const needsSanity = action.sanityDelta && action.sanityDelta > 0 && !sanityFull;
-
-    if (!needsHp && !needsSanity) {
-      return {
-        nextState: currentState,
-        notification: 'Здоровье и рассудок полны. Использование не требуется.',
-      };
-    }
-  }
-
   // If item has no healing effect and is not applicable/needed in this scene:
   if (!isHealing && !isContextuallyNeeded) {
     return {
@@ -590,6 +584,19 @@ export function useItemDirectly(
     }
   }
 
+  const nextSceneId = action.targetSceneId && world.scenes[action.targetSceneId]
+    ? action.targetSceneId
+    : currentState.currentSceneId;
+  // A contextual choice and an inventory action are separate. No charge is
+  // spent unless this specific action actually alters stats or changes scene.
+  if (nextSceneId === currentState.currentSceneId &&
+      newStats.health === currentState.stats.health &&
+      newStats.sanity === currentState.stats.sanity) {
+    return { nextState: currentState, notification: isHealing
+      ? 'Этот предмет сейчас не восстановит здоровье или рассудок. Заряд сохранён.'
+      : 'Этот предмет здесь ничего не меняет.' };
+  }
+
   if (item.charges !== undefined && item.charges > 0) {
     const updatedCharges = item.charges - 1;
     newInventory = newInventory.map((i) =>
@@ -606,11 +613,6 @@ export function useItemDirectly(
     }
   }
 
-  let nextSceneId = currentState.currentSceneId;
-  if (action.targetSceneId && world.scenes[action.targetSceneId]) {
-    nextSceneId = action.targetSceneId;
-  }
-
   const nextState: GameSaveState = {
     ...currentState,
     currentSceneId: nextSceneId,
@@ -624,12 +626,21 @@ export function useItemDirectly(
 
 export function inspectSceneHotspot(
   hotspot: SceneHotspot,
-  currentState: GameSaveState
+  currentState: GameSaveState,
+  forcedRoll?: number
 ): {
   nextState: GameSaveState;
   success: boolean;
   message: string;
 } {
+  if (currentState.hotspotsStatus?.[hotspot.id] === 'failed') {
+    return {
+      nextState: currentState,
+      success: false,
+      message: 'Повторить эту проверку уже нельзя.',
+    };
+  }
+
   // Guard against duplicate inspection of already-found hotspots
   if (currentState.hotspotsStatus?.[hotspot.id] === 'found') {
     return {
@@ -671,17 +682,19 @@ export function inspectSceneHotspot(
   if (hotspot.check) {
     const attrVal = currentState.attributes?.[hotspot.check.attribute] ?? 10;
     const mod = Math.floor((attrVal - 10) / 2);
-    const roll = Math.floor(Math.random() * 20) + 1;
+    const committed = commitHotspotRoll(currentState, hotspot, forcedRoll);
+    currentState = committed.state;
+    const roll = committed.roll;
     const total = roll + mod;
-    if (total < hotspot.check.dc) {
-      newHotspots[hotspot.id] = 'inspected';
+    if (!passesCheck(hotspot.check, currentState.attributes, roll)) {
+      newHotspots[hotspot.id] = 'failed';
       const modStr = mod >= 0 ? `+${mod}` : `${mod}`;
       return {
-        nextState: { ...currentState, hotspotsStatus: newHotspots },
+        nextState: { ...currentState, hotspotsStatus: newHotspots, savedAt: Date.now() },
         success: false,
         message:
           hotspot.failText ||
-          `Проверка не удалась (бросок d20: ${roll}${modStr} = ${total}, нужно КС ${hotspot.check.dc}). Попробуйте снова или осмотритесь внимательнее.`,
+          `Проверка не удалась (бросок d20: ${roll}${modStr} = ${total}, нужно КС ${hotspot.check.dc}). Второй попытки нет.`,
       };
     }
   }
@@ -776,7 +789,7 @@ export function createInitialState(world: WorldModule): GameSaveState {
         chapterTitle: startScene?.chapterTitle || 'Начало',
         location: startScene?.location || world.title,
         choiceText: 'Начало путешествия',
-        timestamp: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+        timestamp: chronicleTime.format(Date.now()),
       },
     ],
     chapterSnapshots: initialSnapshots,
@@ -788,9 +801,26 @@ export function createInitialState(world: WorldModule): GameSaveState {
 
 // Backwards-compatible save migration (supports v1, v2 -> v3)
 export function migrateSaveState(raw: any, world: WorldModule): GameSaveState {
-  if (!raw) return createInitialState(world);
+  validateSavePayload(raw as unknown, world, SAVE_SCHEMA_VERSION);
 
   const initial = createInitialState(world);
+
+  // The old starting comet described a late reveal as an established fact.
+  // Refresh only its two prose fields in saved copies (including snapshots):
+  // quantity, charges, usage and the presence/absence of the relic are gameplay.
+  const comet = world.id === 'astral' && initial.inventory.find(item => item.id === 'relic-comet-shard');
+  const refreshInventory = (items: Item[]) => comet
+    ? items.map(item => item.id === comet.id
+      ? { ...item, description: comet.description, loreNote: comet.loreNote }
+      : item)
+    : items;
+  const inventory = refreshInventory(raw.inventory ?? initial.inventory);
+  const snapshots: Record<string, ChapterSnapshot> = { ...raw.chapterSnapshots };
+  if (comet) {
+    for (const [id, snapshot] of Object.entries(snapshots)) {
+      snapshots[id] = { ...snapshot, inventory: refreshInventory(snapshot.inventory) };
+    }
+  }
 
   const validSceneId =
     raw.currentSceneId && world.scenes[raw.currentSceneId]
@@ -806,15 +836,13 @@ export function migrateSaveState(raw: any, world: WorldModule): GameSaveState {
       currentSceneId: validSceneId,
       stats: { ...initial.stats, ...(raw.stats || {}) },
       attributes: { ...initial.attributes, ...(raw.attributes || {}) },
-      inventory: Array.isArray(raw.inventory) ? raw.inventory : initial.inventory,
+      inventory,
       quests: Array.isArray(raw.quests) ? raw.quests : initial.quests,
       flags: raw.flags || {},
       hotspotsStatus: raw.hotspotsStatus || {},
       history: Array.isArray(raw.history) ? raw.history : initial.history,
       chronicleLog: Array.isArray(raw.chronicleLog) ? raw.chronicleLog : initial.chronicleLog,
-      chapterSnapshots: raw.chapterSnapshots && typeof raw.chapterSnapshots === 'object'
-        ? raw.chapterSnapshots
-        : initial.chapterSnapshots || {},
+      chapterSnapshots: raw.chapterSnapshots ? snapshots : initial.chapterSnapshots || {},
       unlockedEndings: Array.isArray(raw.unlockedEndings) ? raw.unlockedEndings : [],
       unlockedCGs: Array.isArray(raw.unlockedCGs) ? raw.unlockedCGs : [],
       companionRelationship: typeof raw.companionRelationship === 'number' ? raw.companionRelationship : 0,
@@ -833,15 +861,16 @@ export function migrateSaveState(raw: any, world: WorldModule): GameSaveState {
       }))
     : initial.chronicleLog;
 
-  const migratedSnapshots: Record<string, ChapterSnapshot> = raw.chapterSnapshots || {};
-  if (world.chapters && world.chapters.length > 0 && Object.keys(migratedSnapshots).length === 0) {
+  const migratedSnapshots = snapshots;
+  if (world.chapters && world.chapters.length > 0 && Object.keys(migratedSnapshots).length === 0 &&
+    raw.currentSceneId === world.startSceneId && existingHistory.length <= 1) {
     const firstChapter = world.chapters[0];
     migratedSnapshots[firstChapter.id] = {
       sceneId: firstChapter.startSceneId,
       stats: { ...initial.stats, ...(raw.stats || {}) },
       attributes: { ...initial.attributes, ...(raw.attributes || {}) },
       companionRelationship: typeof raw.companionRelationship === 'number' ? raw.companionRelationship : 0,
-      inventory: Array.isArray(raw.inventory) ? raw.inventory : initial.inventory,
+      inventory,
       quests: Array.isArray(raw.quests) ? raw.quests : initial.quests,
       flags: raw.flags || {},
       hotspotsStatus: raw.hotspotsStatus || {},
@@ -858,7 +887,7 @@ export function migrateSaveState(raw: any, world: WorldModule): GameSaveState {
     stats: { ...initial.stats, ...(raw.stats || {}) },
     attributes: world.initialAttributes || { strength: 12, intellect: 12, perception: 12, charisma: 12 },
     companionRelationship: typeof raw.companionRelationship === 'number' ? raw.companionRelationship : 0,
-    inventory: Array.isArray(raw.inventory) ? raw.inventory : initial.inventory,
+    inventory,
     quests: Array.isArray(raw.quests) ? raw.quests : initial.quests,
     flags: raw.flags || {},
     hotspotsStatus: raw.hotspotsStatus || {},
@@ -872,30 +901,85 @@ export function migrateSaveState(raw: any, world: WorldModule): GameSaveState {
 }
 
 export const SAVE_STORAGE_KEY_PREFIX = 'vaelen_loom_save_';
+const observedSaves = new Map<string, string | null>();
+const unreadableSaves = new Map<string, string>();
+const saveIssues = new Map<string, 'invalid' | 'conflict' | 'unavailable'>();
+
+export function getSaveIssue(worldId: string) { return saveIssues.get(worldId); }
+
+export function getUnreadableSave(worldId: string) {
+  return unreadableSaves.get(worldId) ?? null;
+}
+
+export function archiveUnreadableSave(state: GameSaveState): boolean {
+  const { worldId } = state;
+  try {
+    const key = `${SAVE_STORAGE_KEY_PREFIX}${worldId}`;
+    const original = unreadableSaves.get(worldId);
+    if (!original || original !== observedSaves.get(worldId) || original !== localStorage.getItem(key)) return false;
+    const archiveKey = `vaelen_loom_recovery_${worldId}_${Date.now()}`;
+    localStorage.setItem(archiveKey, original);
+    if (localStorage.getItem(archiveKey) !== original) return false;
+    if (localStorage.getItem(key) !== original) return false;
+    const serialized = JSON.stringify(state);
+    if (serialized.length > SAVE_FILE_LIMIT) return false;
+    localStorage.setItem(key, serialized);
+    observedSaves.set(worldId, serialized);
+    unreadableSaves.delete(worldId);
+    saveIssues.delete(worldId);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function readBoundedSave(data: string): unknown {
+  if (data.length > SAVE_FILE_LIMIT) throw new Error('Save file too large');
+  return JSON.parse(data);
+}
 
 export function loadSaveSlot(worldId: string): GameSaveState | null {
+  if (typeof localStorage === 'undefined' || !Object.hasOwn(WORLDS, worldId)) return null;
+  let data: string | null = null;
   try {
-    const data = localStorage.getItem(`${SAVE_STORAGE_KEY_PREFIX}${worldId}`);
-    if (data) {
-      const parsed = JSON.parse(data);
-      const world = getWorld(worldId);
-      // Migrate transparently if needed
-      return migrateSaveState(parsed, world);
-    }
-  } catch (e) {
-    console.error('Failed to load save from localStorage:', e);
+    data = localStorage.getItem(`${SAVE_STORAGE_KEY_PREFIX}${worldId}`);
+    if (!observedSaves.has(worldId)) observedSaves.set(worldId, data);
+    return data ? migrateSaveState(readBoundedSave(data), WORLDS[worldId]) : null;
+  } catch {
+    if (data) unreadableSaves.set(worldId, data);
+    saveIssues.set(worldId, data ? 'invalid' : 'unavailable');
+    return null;
   }
-  return null;
 }
 
 export function writeSaveSlot(state: GameSaveState): void {
+  if (typeof localStorage === 'undefined') return;
+  const { worldId } = state;
   try {
-    localStorage.setItem(
-      `${SAVE_STORAGE_KEY_PREFIX}${state.worldId}`,
-      JSON.stringify(state)
-    );
-  } catch (e) {
-    console.error('Failed to write save to localStorage:', e);
+    const key = `${SAVE_STORAGE_KEY_PREFIX}${worldId}`;
+    const current = localStorage.getItem(key);
+    if (!observedSaves.has(worldId)) loadSaveSlot(worldId);
+    if (observedSaves.get(worldId) !== current) {
+      // Do not replace progress written elsewhere by a stale tab.
+      saveIssues.set(worldId, 'conflict');
+      return;
+    }
+    if (current !== null && unreadableSaves.get(worldId) === current) {
+      // The originals remain downloadable, including future schema versions.
+      // Keep them in their original slot until the user exports a copy.
+      saveIssues.set(worldId, 'invalid');
+      return;
+    }
+    const serialized = JSON.stringify(state);
+    if (serialized.length > SAVE_FILE_LIMIT) {
+      saveIssues.set(worldId, 'unavailable');
+      return;
+    }
+    localStorage.setItem(key, serialized);
+    observedSaves.set(worldId, serialized);
+    saveIssues.delete(worldId);
+  } catch {
+    saveIssues.set(worldId, 'unavailable');
   }
 }
 
@@ -995,6 +1079,9 @@ export function rollbackToChapterSnapshot(
     hotspotsStatus: { ...snapshot.hotspotsStatus },
     history: trimmedHistory,
     chronicleLog: trimmedChronicle,
+    eventLog: [...(snapshot.eventLog || [])],
+    notifiedCodexEntryIds: [...(snapshot.notifiedCodexEntryIds || [])],
+    readCodexEntryIds: [...(snapshot.readCodexEntryIds || [])],
     chapterSnapshots: remainingSnapshots,
     unlockedEndings: Array.from(new Set([...(currentState.unlockedEndings || [])])),
     unlockedCGs: Array.from(new Set([...(currentState.unlockedCGs || [])])),
@@ -1017,13 +1104,13 @@ export function exportSaveAsJson(state: GameSaveState): void {
 
 export function importSaveFromJson(jsonString: string): GameSaveState | null {
   try {
-    const parsed = JSON.parse(jsonString);
-    if (parsed.worldId && parsed.currentSceneId && parsed.stats) {
-      const world = getWorld(parsed.worldId);
-      return migrateSaveState(parsed, world);
+    const parsed = readBoundedSave(jsonString);
+    if (isSaveObject(parsed) && typeof parsed.worldId === 'string' &&
+      Object.hasOwn(WORLDS, parsed.worldId)) {
+      return migrateSaveState(parsed, WORLDS[parsed.worldId]);
     }
-  } catch (e) {
-    console.error('Invalid save JSON:', e);
+  } catch {
+    return null;
   }
   return null;
 }

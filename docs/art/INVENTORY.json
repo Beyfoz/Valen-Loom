@@ -1,0 +1,859 @@
+{
+  "summary": {
+    "scenes": 105,
+    "readyFiles": 0,
+    "uniqueFallbacks": 6,
+    "rasterFiles": 8,
+    "rasterBytes": 1885802,
+    "cgScenes": 2,
+    "reusedCg": 2
+  },
+  "plates": [
+    {
+      "file": "/images/hero_title_backdrop_1791453466499.webp",
+      "bytes": 217698,
+      "sha256": "8345ff64929f25c6ce67dcce1f72b5120466779757e8cd6c619544caa5f6480d",
+      "mirror": "src/assets/images/hero_title_backdrop_1791453466499.webp",
+      "referencedAsFallback": 0
+    },
+    {
+      "file": "/images/hero_title_backdrop_1791455420848.webp",
+      "bytes": 252020,
+      "sha256": "f564557a60d869a3d788165411fbc1f598367c2f263c27d36cd640f529cc045b",
+      "mirror": "src/assets/images/hero_title_backdrop_1791455420848.webp",
+      "referencedAsFallback": 0
+    },
+    {
+      "file": "/images/preset_world_astral_1791453508871.webp",
+      "bytes": 234330,
+      "sha256": "c2a28ac9db0930ddc92560fdedede2fd0902bf7af05b4ef0664e0bd4948f7756",
+      "mirror": "src/assets/images/preset_world_astral_1791453508871.webp",
+      "referencedAsFallback": 27
+    },
+    {
+      "file": "/images/preset_world_astral_1791455452771.webp",
+      "bytes": 276524,
+      "sha256": "264bf5d404d2a89331e0cdccb12e533275a43c0884fbee690dc78e5f723fe727",
+      "mirror": "src/assets/images/preset_world_astral_1791455452771.webp",
+      "referencedAsFallback": 9
+    },
+    {
+      "file": "/images/preset_world_eldoria_1791453485261.webp",
+      "bytes": 232902,
+      "sha256": "da2729cad763c05d47d890a0cce012e9aa27a51c315cf99ea8ad5cffadf90370",
+      "mirror": "src/assets/images/preset_world_eldoria_1791453485261.webp",
+      "referencedAsFallback": 39
+    },
+    {
+      "file": "/images/preset_world_eldoria_1791455431121.webp",
+      "bytes": 215444,
+      "sha256": "b799a7680bf4c5acac3d2452e8a126e848598073a690b1a745d5778affeb21d9",
+      "mirror": "src/assets/images/preset_world_eldoria_1791455431121.webp",
+      "referencedAsFallback": 12
+    },
+    {
+      "file": "/images/preset_world_neoverse_1791453496951.webp",
+      "bytes": 212136,
+      "sha256": "b9624939fa53429e440e9d9008d7bbe55a5e92d26e6290aa375c55ba50eb72d3",
+      "mirror": "src/assets/images/preset_world_neoverse_1791453496951.webp",
+      "referencedAsFallback": 11
+    },
+    {
+      "file": "/images/preset_world_neoverse_1791455441242.webp",
+      "bytes": 244748,
+      "sha256": "0dfee38178858b578b5ab2305bf3c40c625be447f43bd5fbc6e7e29bcc7fa37b",
+      "mirror": "src/assets/images/preset_world_neoverse_1791455441242.webp",
+      "referencedAsFallback": 7
+    }
+  ],
+  "worlds": [
+    {
+      "id": "vaelen",
+      "start": "v_prologue_salt_vault",
+      "cover": "/images/preset_world_eldoria_1791455431121.webp",
+      "sceneCount": 51,
+      "scenes": [
+        {
+          "id": "v_causeway_entrance",
+          "location": "Внешний Волнолом цитадели",
+          "fallback": "/images/preset_world_eldoria_1791455431121.webp",
+          "dedicated": null,
+          "priority": "first"
+        },
+        {
+          "id": "v_weeping_cloisters",
+          "location": "Галереи Шепчущих Сестёр",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_sunken_belltower",
+          "location": "Затонувшая Колокольня",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_causeway_illuminated",
+          "location": "Озарённый Волнолом",
+          "fallback": "/images/preset_world_eldoria_1791455431121.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_parapet_ambush",
+          "location": "Внешний карниз волнолома",
+          "fallback": "/images/preset_world_eldoria_1791455431121.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_ghoul_nest_loot",
+          "location": "Гнездовище падальщиков",
+          "fallback": "/images/preset_world_eldoria_1791455431121.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_sluice_antechamber",
+          "location": "Шлюзовые катакомбы",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_coral_catacombs",
+          "location": "Коралловые Катакомбы",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_salt_mine_shaft",
+          "location": "Шахта Первородной Соли",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_abyssal_observatory",
+          "location": "Глубинная Обсерватория Приливов",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_salt_chapel",
+          "location": "Часовня Соляных Сестёр",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_chapel_blessing",
+          "location": "Освящённый Алтарь Соли",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_chapel_memory_vision",
+          "location": "Океан воспоминаний",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_pump_mechanism",
+          "location": "Опорный насосный узел",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_scriptorium_entry",
+          "location": "Затопленный Скрипторий",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_drowned_scriptorium_depths",
+          "location": "Нижние Хранилища Скриптория",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_forgotten_crypt",
+          "location": "Забытая Крипта Командора",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_scriptorium_codex",
+          "location": "Центральный аналой Скриптория",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_scriptorium_reliquary",
+          "location": "Опечатанный Реликварий",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_abyssal_chasm",
+          "location": "Пропасть Чёрных Вод",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "cg": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "first"
+        },
+        {
+          "id": "v_sentinel_combat",
+          "location": "Мост перед Вратами Бездны",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_sentinel_relic_choice",
+          "location": "Мост Врат Бездны",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_sentinel_relic_lantern",
+          "location": "Мост Врат Бездны",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_sentinel_relic_fork",
+          "location": "Мост Врат Бездны",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_sentinel_sacrifice",
+          "location": "Мост Врат Бездны",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_inner_sanctum_approach",
+          "location": "Внутренний коридор святилища",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_astrolabe_dais",
+          "location": "Тронный Зал Короля Приливов",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "cg": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "first"
+        },
+        {
+          "id": "v_ending_tide_lord",
+          "location": "Трон Вечного Прилива",
+          "fallback": "/images/preset_world_eldoria_1791455431121.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "v_ending_dam_break",
+          "location": "Рушащийся Тронный Зал",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "v_ending_seal_ward",
+          "location": "Запечатанный Рубеж Велена",
+          "fallback": "/images/preset_world_eldoria_1791455431121.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "v_ending_defeat_hp",
+          "location": "Тёмные глубины Велена",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "v_ending_defeat_sanity",
+          "location": "Омут Потерянных Душ",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "v_prologue_salt_vault",
+          "location": "Склеп под Волноломом — Соляной Саркофаг",
+          "fallback": "/images/preset_world_eldoria_1791455431121.webp",
+          "dedicated": null,
+          "priority": "first"
+        },
+        {
+          "id": "v_prologue_crossing",
+          "location": "Затопленный пролив — Могила Кораблей",
+          "fallback": "/images/preset_world_eldoria_1791455431121.webp",
+          "dedicated": null,
+          "priority": "first"
+        },
+        {
+          "id": "v_gate_echo_oyvin",
+          "location": "Внешние Ворота Волнолома — Ниша Привратника",
+          "fallback": "/images/preset_world_eldoria_1791455431121.webp",
+          "dedicated": null,
+          "priority": "first"
+        },
+        {
+          "id": "v_cloister_mara",
+          "location": "Плачущий Клуатр — Запустелый Неф",
+          "fallback": "/images/preset_world_eldoria_1791455431121.webp",
+          "dedicated": null,
+          "priority": "first"
+        },
+        {
+          "id": "v_tidewarden_barracks",
+          "location": "Казармы Ордена Волнолома — Покои Рыцарей",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_memory_market",
+          "location": "Осушенный Шлюзовой Базар — Рынок Памяти",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_camp_salt_fire",
+          "location": "Опорный шурф — Соляной Привал",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_observatory_star",
+          "location": "Глубинная Обсерватория — Иллюминатор в Пропасть",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_chapel_isolde",
+          "location": "Соляная Капелла — Алтарь Застывшего Хора",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_scriptorium_truth",
+          "location": "Скрипторий — записка примы",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_sera_confession",
+          "location": "Скрипторий — Уединённый Свод",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_scriptorium_archives",
+          "location": "Тайный Архив Скриптория — Свинцовый Реестр",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_bridge_eve",
+          "location": "Базальтовый выступ — Канун Моста Бездны",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_sentinel_recall",
+          "location": "Мост Врат Бездны — Рубеж Стража",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_sentinel_defeated",
+          "location": "Мост Врат Бездны — Поверженный Рубеж",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_throne_prima",
+          "location": "Преддверие Тронного Зала — Пост Примы",
+          "fallback": "/images/preset_world_eldoria_1791455431121.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_king_echo",
+          "location": "Алтарь Астролябии — Резонанс Короны",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "v_ending_return",
+          "location": "Возрождённый Велен — Рассвет над Морем",
+          "fallback": "/images/preset_world_eldoria_1791455431121.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "v_ending_new_sentinel",
+          "location": "Мост Врат Бездны — Вечный Пост",
+          "fallback": "/images/preset_world_eldoria_1791453485261.webp",
+          "dedicated": null,
+          "priority": "ending"
+        }
+      ]
+    },
+    {
+      "id": "vespera",
+      "start": "vesp_workshop_scene",
+      "cover": "/images/preset_world_neoverse_1791455441242.webp",
+      "sceneCount": 18,
+      "scenes": [
+        {
+          "id": "vesp_workshop_scene",
+          "location": "Мастерская Вейна на Бронзовой Улице",
+          "fallback": "/images/preset_world_neoverse_1791455441242.webp",
+          "dedicated": null,
+          "priority": "first"
+        },
+        {
+          "id": "vesp_corpse_clues",
+          "location": "Верстак мастера Вейна",
+          "fallback": "/images/preset_world_neoverse_1791455441242.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "vesp_vent_trail",
+          "location": "Вентиляционная шахта",
+          "fallback": "/images/preset_world_neoverse_1791455441242.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "vesp_decoded_telegram",
+          "location": "Телеграфный терминал Вейна",
+          "fallback": "/images/preset_world_neoverse_1791455441242.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "vesp_catacombs_entry",
+          "location": "Паровые Катакомбы Новой Весперы",
+          "fallback": "/images/preset_world_neoverse_1791453496951.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "vesp_guards_firefight",
+          "location": "Подвесные мостки катакомб",
+          "fallback": "/images/preset_world_neoverse_1791453496951.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "vesp_steam_valve_puzzle",
+          "location": "Магистральный клапанный узел",
+          "fallback": "/images/preset_world_neoverse_1791453496951.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "vesp_inquisitor_chamber",
+          "location": "Зал Большого Маятника",
+          "fallback": "/images/preset_world_neoverse_1791453496951.webp",
+          "dedicated": null,
+          "priority": "first"
+        },
+        {
+          "id": "vesp_inquisitor_combat",
+          "location": "Зал Большого Маятника",
+          "fallback": "/images/preset_world_neoverse_1791453496951.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "vesp_inquisitor_chronometer",
+          "location": "Зал Большого Маятника",
+          "fallback": "/images/preset_world_neoverse_1791453496951.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "vesp_inquisitor_whistle",
+          "location": "Зал Большого Маятника",
+          "fallback": "/images/preset_world_neoverse_1791453496951.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "vesp_inquisitor_sacrifice",
+          "location": "Зал Большого Маятника",
+          "fallback": "/images/preset_world_neoverse_1791453496951.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "vesp_cathedral_dais",
+          "location": "Пульт Собора Шестерён",
+          "fallback": "/images/preset_world_neoverse_1791455441242.webp",
+          "dedicated": null,
+          "priority": "first"
+        },
+        {
+          "id": "vesp_ending_justice",
+          "location": "Ратуша Новой Весперы на рассвете",
+          "fallback": "/images/preset_world_neoverse_1791455441242.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "vesp_ending_architect",
+          "location": "Теневой кабинет на вершине Башни Времени",
+          "fallback": "/images/preset_world_neoverse_1791453496951.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "vesp_ending_sabotage",
+          "location": "Освобождённая Веспера",
+          "fallback": "/images/preset_world_neoverse_1791455441242.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "vesp_ending_defeat_hp",
+          "location": "Тёмные каналы катакомб",
+          "fallback": "/images/preset_world_neoverse_1791453496951.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "vesp_ending_defeat_sanity",
+          "location": "Лабиринт Тикающих Шестерён",
+          "fallback": "/images/preset_world_neoverse_1791453496951.webp",
+          "dedicated": null,
+          "priority": "ending"
+        }
+      ]
+    },
+    {
+      "id": "astral",
+      "start": "astral_prologue_harbor",
+      "cover": "/images/preset_world_astral_1791455452771.webp",
+      "sceneCount": 36,
+      "scenes": [
+        {
+          "id": "astral_deck_scene",
+          "location": "Палуба небесного корвета «Алкион»",
+          "fallback": "/images/preset_world_astral_1791455452771.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_whale_graveyard",
+          "location": "Кладбище Звёздных Китов",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_plasma_dive",
+          "location": "Плазменный вихрь Алкиона",
+          "fallback": "/images/preset_world_astral_1791455452771.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_crystal_salvage",
+          "location": "Остов звёздного кита",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_spire_approach",
+          "location": "Остров Селестия, Обсерваторный Шпиль",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_spire_aligned",
+          "location": "Купол Обсерваторного Шпиля",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_gates_leviathan",
+          "location": "Врата Эфира — Разлом Тишины",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "first"
+        },
+        {
+          "id": "astral_leviathan_combat",
+          "location": "Врата Эфира",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_leviathan_prism",
+          "location": "Врата Эфира",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_leviathan_shard",
+          "location": "Врата Эфира",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_leviathan_sacrifice",
+          "location": "Врата Эфира",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_beacon_dais",
+          "location": "Остров Небесный Предел, Вершина Маяка",
+          "fallback": "/images/preset_world_astral_1791455452771.webp",
+          "dedicated": null,
+          "priority": "first"
+        },
+        {
+          "id": "astral_ending_beacon",
+          "location": "Осиянный Небесный Предел",
+          "fallback": "/images/preset_world_astral_1791455452771.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "astral_ending_merge",
+          "location": "Космический Дрейф",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "astral_ending_constellations",
+          "location": "Новый Небосвод",
+          "fallback": "/images/preset_world_astral_1791455452771.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "astral_ending_defeat_hp",
+          "location": "Бездонная пустота эфира",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "astral_ending_defeat_sanity",
+          "location": "Шёпот звёздного холода",
+          "fallback": "/images/preset_world_astral_1791455452771.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "astral_prologue_harbor",
+          "location": "Нижние доки Гавани Шпиля",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "first"
+        },
+        {
+          "id": "astral_prologue_crew",
+          "location": "Кают-компания «Алкиона»",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_aurora_drift",
+          "location": "Эфирный шлейф Серебряного Потока",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_whale_song",
+          "location": "Сердце Кладбища Звёздных Китов",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_lotus_arrival",
+          "location": "Архипелаг Цветущих Лотосов",
+          "fallback": "/images/preset_world_astral_1791455452771.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_lotus_feast",
+          "location": "Шатёр Матушки Лотос",
+          "fallback": "/images/preset_world_astral_1791455452771.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_lotus_dream",
+          "location": "Озеро Иллюзий / Палуба сна",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_siren_strait",
+          "location": "Пролив Поющих Рифов",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_admiral_ambush",
+          "location": "Выход из Пролива Сирен / Борт дредноута «Вектор»",
+          "fallback": "/images/preset_world_astral_1791455452771.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_selestia_garden",
+          "location": "Парящие террасы Селестии",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_observatory_truth",
+          "location": "Купол Великой Астролябии",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_orion_confession",
+          "location": "Балкон Звёздного Горизонта",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_leviathan_truth",
+          "location": "Врата Эфира — Разум Звёздного Дракона",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_gates_beyond",
+          "location": "За Вратами Эфира — Створы Небесного Предела",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_admiral_final",
+          "location": "Флагман «Вектор» — Кают-компания Адмирала",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_beacon_ascent",
+          "location": "Колыбель Вьярэля — Алтарь Маяка",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "sequence"
+        },
+        {
+          "id": "astral_ending_return",
+          "location": "Возрождённый Архипелаг",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "astral_ending_fleet",
+          "location": "Селестия под флагами Империи",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "ending"
+        },
+        {
+          "id": "astral_ending_free_sky",
+          "location": "Бескрайний Дрейфующий Эфир",
+          "fallback": "/images/preset_world_astral_1791453508871.webp",
+          "dedicated": null,
+          "priority": "ending"
+        }
+      ]
+    }
+  ],
+  "vectorItemKeys": [
+    "item-admiral-seal",
+    "item-commander-blade",
+    "item-coral-needle",
+    "item-ether-elixir",
+    "item-lotus-dew",
+    "item-opiate-tonic",
+    "item-salt-bandage",
+    "item-salt-distillate",
+    "item-solis-harpoon",
+    "item-thread-of-names",
+    "key-causeway-seal",
+    "key-lodge-cipher",
+    "key-star-sextant",
+    "relic-chaplain-ring",
+    "relic-comet-shard",
+    "relic-flambeau",
+    "relic-lantern",
+    "relic-ocean-talisman",
+    "relic-reverse-chronometer",
+    "relic-salt-aegis",
+    "relic-tuning-fork",
+    "relic-wechsler-revolver",
+    "relic-whistle",
+    "relic-wind-prism"
+  ],
+  "issues": []
+}

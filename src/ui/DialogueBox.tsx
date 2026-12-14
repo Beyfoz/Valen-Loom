@@ -1,3 +1,4 @@
+import { useOptionalFeatures } from './useOptionalFeatures';
 import React, { useEffect, useState, useMemo, useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -25,11 +26,11 @@ import {
   HelpCircle,
   Heart,
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { useGameStore } from '../store/gameStore';
 import { getWorld } from '../worlds';
 import { canMakeChoice, getItemHumanName } from '../engine/gameEngine';
 import { getScenePages } from '../engine/pages';
+import { canInspectHotspot } from '../engine/hotspotAvailability';
 import { NewGamePlusModal } from './NewGamePlusModal';
 import { SceneChoice, CodexEntry } from '../types';
 import { getItemIllustration } from './itemIllustrations';
@@ -471,6 +472,7 @@ export const DialogueBox: React.FC = () => {
   } = useGameStore();
 
   const world = getWorld(worldId);
+  const { online } = useOptionalFeatures();
   const currentScene = world.scenes[state.currentSceneId] || world.scenes[world.startSceneId];
 
   // 3. Matchers for already unlocked Codex entries of the current world
@@ -518,13 +520,17 @@ export const DialogueBox: React.FC = () => {
 
   // Choices open state (ЧАСТЬ D: по умолчанию false)
   const [choicesOpen, setChoicesOpen] = useState(false);
+  const rereading = useRef(false);
+  const pageRef = useRef<HTMLDivElement>(null);
 
   // Time when typewriter finished to protect against accidental double tap (200ms)
   const typewriterCompletedAtRef = useRef<number>(0);
 
   // Sync / Reset choicesOpen in false only on genuine scene transitions or campaign resets
   useEffect(() => {
+    rereading.current = false;
     setSubChunkIndex(0);
+    setShowBadgeHelp(false);
     setChoicesOpen(false);
   }, [worldId, state.currentSceneId, sceneResetCounter]);
 
@@ -535,7 +541,15 @@ export const DialogueBox: React.FC = () => {
   const isLastChunk = clampedIndex >= expandedPages.length - 1;
 
   // Active speaker for the current chunk
-  const currentSpeaker = currentPage.speaker || currentScene?.activeSpeaker;
+  // The scene's active character may be present but silent. Only attribute
+  // a paragraph when its source contains an explicit [name|emotion] tag.
+  const currentSpeaker = /^\s*\[[^|\]]+\|[a-zA-Z]+\]/.test(currentPage.rawText)
+    ? currentPage.speaker
+    : undefined;
+
+  useLayoutEffect(() => {
+    if (pageRef.current) pageRef.current.scrollTop = 0;
+  }, [worldId, currentScene.id, clampedIndex, choicesOpen]);
 
   // Typewriter text state
   const [displayedText, setDisplayedText] = useState('');
@@ -604,7 +618,7 @@ export const DialogueBox: React.FC = () => {
     stopTypewriter();
 
     // If speed is 0 ("Мгновенно"), complete immediately without animation
-    if (typewriterSpeedMs === 0) {
+    if (typewriterSpeedMs === 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setDisplayedText(currentChunkText);
       setLocalTypewriterDone(true);
       typewriterCompletedAtRef.current = Date.now();
@@ -641,7 +655,7 @@ export const DialogueBox: React.FC = () => {
 
   // Auto-open choices when setting is 'auto' and typewriter finished naturally
   useEffect(() => {
-    if (choiceDisplayMode === 'auto' && isLastChunk && localTypewriterDone && !choicesOpen && !isModalBlocked) {
+    if (!rereading.current && choiceDisplayMode === 'auto' && isLastChunk && localTypewriterDone && !choicesOpen && !isModalBlocked) {
       const timer = setTimeout(() => {
         setChoicesOpen(true);
       }, 50);
@@ -650,6 +664,7 @@ export const DialogueBox: React.FC = () => {
   }, [choiceDisplayMode, isLastChunk, localTypewriterDone, choicesOpen, isModalBlocked]);
 
   const advanceSubChunk = () => {
+    if (isModalBlockedRef.current) return;
     if (!localTypewriterDone) {
       // 1st click during typing: instantly show all text on page and DO NOT open choices (Пункт 4)
       completeTypewriterInstantly();
@@ -673,22 +688,31 @@ export const DialogueBox: React.FC = () => {
 
   // ↺ перечитать: возвращает к тексту последней страницы (choicesOpen=false, текст сразу целиком без анимации) (Пункт 7)
   const reReadScene = () => {
+    rereading.current = true;
+    setShowBadgeHelp(false);
     stopTypewriter();
     setDisplayedText(currentChunkText);
     setLocalTypewriterDone(true);
     setChoicesOpen(false);
   };
 
+  const [visible, setVisible] = useState(!document.hidden);
+  useEffect(() => {
+    const changed = () => setVisible(!document.hidden);
+    document.addEventListener('visibilitychange', changed);
+    return () => document.removeEventListener('visibilitychange', changed);
+  }, []);
+
   // AutoPlay logic: stops on last chunk and pauses while modals are open
   useEffect(() => {
-    if (!autoPlay || isModalBlocked) return;
+    if (!autoPlay || !visible || isModalBlocked) return;
     if (localTypewriterDone && !isLastChunk) {
       const timer = setTimeout(() => {
-        advanceSubChunk();
-      }, 2200);
+        if (!document.hidden) advanceSubChunk();
+      }, Math.max(2200, currentChunkText.length * 38));
       return () => clearTimeout(timer);
     }
-  }, [autoPlay, isModalBlocked, localTypewriterDone, isLastChunk, clampedIndex]);
+  }, [autoPlay, visible, isModalBlocked, localTypewriterDone, isLastChunk, clampedIndex, currentChunkText]);
 
   const advanceSubChunkRef = useRef(advanceSubChunk);
   advanceSubChunkRef.current = advanceSubChunk;
@@ -733,7 +757,7 @@ export const DialogueBox: React.FC = () => {
       }
 
       // Ignore key repeat (e.repeat) as per requirement 4
-      if (e.repeat) {
+      if (e.repeat || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || badgePopoverRef.current) {
         return;
       }
 
@@ -750,7 +774,8 @@ export const DialogueBox: React.FC = () => {
         if (digitMatch) {
           const choiceIndex = parseInt(digitMatch[1], 10) - 1;
           const choice = visibleChoicesRef.current[choiceIndex];
-          if (choice) {
+          const store = useGameStore.getState();
+          if (choice && canMakeChoice(choice, store.state, getWorld(store.worldId)).allowed) {
             e.preventDefault();
             makeChoiceRef.current(choice);
             return;
@@ -759,6 +784,8 @@ export const DialogueBox: React.FC = () => {
       }
 
       if (e.code === 'Space' || e.code === 'Enter') {
+        // Respect native activation of focused menu buttons and links.
+        if (e.target instanceof Element && e.target.closest('button, a, [contenteditable=true]')) return;
         if (!isChoiceModeRef.current) {
           e.preventDefault();
           advanceSubChunkRef.current();
@@ -769,20 +796,6 @@ export const DialogueBox: React.FC = () => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
-
-  // Confetti effect for victory ending
-  useEffect(() => {
-    if (currentScene?.isEnding && currentScene.endingType === 'victory') {
-      try {
-        confetti({
-          particleCount: 55,
-          spread: 70,
-          origin: { y: 0.75 },
-          colors: ['#E8CF8A', '#C9A55C', '#8A6B3A', '#FFFFFF'],
-        });
-      } catch {}
-    }
-  }, [currentScene?.id]);
 
   // Close badge popover on outside click or Esc (ЧАСТЬ C)
   useEffect(() => {
@@ -834,70 +847,29 @@ export const DialogueBox: React.FC = () => {
   const choicesListRef = useRef<HTMLDivElement>(null);
   const quoteHeaderRef = useRef<HTMLDivElement>(null);
 
-  const [compactText, setCompactText] = useState(false);
   const [expandedMaxHeight, setExpandedMaxHeight] = useState(false);
-  const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1024);
-  const [windowHeight, setWindowHeight] = useState(typeof window !== 'undefined' ? window.innerHeight : 768);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setWindowWidth(window.innerWidth);
-      setWindowHeight(window.innerHeight);
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
+  const [windowWidth, setWindowWidth] = useState(() => typeof window !== 'undefined' ? window.innerWidth : 1024);
   const useTwoColumns = windowWidth > 900 && visibleChoices.length >= 4;
+  const compactText = useTwoColumns || visibleChoices.length > 4;
 
   useLayoutEffect(() => {
-    if (!isChoiceMode) {
-      setCompactText(false);
-      setExpandedMaxHeight(false);
-      return;
-    }
-
-    const listEl = choicesListRef.current;
-    const quoteEl = quoteHeaderRef.current;
-    if (!listEl) return;
-
-    const vh = windowHeight;
-    const h56 = vh * 0.56;
-    const headerH = quoteEl ? quoteEl.offsetHeight : 36;
-    const paddingH = windowWidth >= 640 ? 48 : 32;
-    const extraH = headerH + paddingH + 16;
-    const avail56 = Math.max(100, h56 - extraH);
-    const neededHeight = listEl.scrollHeight;
-
-    if (!compactText && !expandedMaxHeight) {
-      if (neededHeight > avail56) {
-        setCompactText(true);
-      }
-    } else if (compactText && !expandedMaxHeight) {
-      if (neededHeight > avail56) {
-        setExpandedMaxHeight(true);
-      } else if (neededHeight <= avail56 - 32) {
-        setCompactText(false);
-      }
-    } else if (expandedMaxHeight) {
-      if (neededHeight <= avail56 - 20) {
-        setExpandedMaxHeight(false);
-      }
-    }
-  }, [
-    isChoiceMode,
-    visibleChoices.length,
-    compactText,
-    expandedMaxHeight,
-    useTwoColumns,
-    windowWidth,
-    windowHeight,
-  ]);
+    const fit = () => {
+      setWindowWidth(window.innerWidth);
+      const list = choicesListRef.current;
+      if (!isChoiceMode || !list) { setExpandedMaxHeight(false); return; }
+      const header = quoteHeaderRef.current?.offsetHeight ?? 36;
+      const padding = window.innerWidth >= 640 ? 64 : 48;
+      setExpandedMaxHeight(list.scrollHeight + header + padding > window.innerHeight * .56);
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [isChoiceMode, visibleChoices.length, useTwoColumns, fontSize, showFirstTimeHint]);
 
   // Hotspots check for search button badge
   const sceneHotspots = currentScene?.hotspots || [];
   const undiscoveredHotspotsCount = sceneHotspots.filter(
-    (h) => (state.hotspotsStatus?.[h.id] || 'uninspected') !== 'found'
+    (h) => canInspectHotspot(h, state)
   ).length;
 
   /**
@@ -1107,197 +1079,48 @@ export const DialogueBox: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-30 pointer-events-none flex flex-col justify-end items-center px-2 sm:px-4 pb-2.5 sm:pb-4 w-full pt-[60px] overflow-visible">
+    <div className="loom-dialogue relative z-30 pointer-events-none flex flex-col justify-end items-center px-2 sm:px-4 pb-2.5 sm:pb-4 w-full overflow-visible">
       <div
         className="w-full flex flex-col items-end overflow-visible relative"
-        style={{ maxWidth: 'min(900px, 94vw)' }}
+        style={{ maxWidth: 'min(880px, 96vw)' }}
       >
-        {/*
-          Top-right action row (OUTSIDE the frame)
-          e.stopPropagation() on all buttons prevents skipping typewriter (ЧАСТЬ A6)
-        */}
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className="w-full flex flex-wrap items-center justify-end gap-1 sm:gap-1.5 mb-[16px] bg-transparent pointer-events-none select-none z-20"
-        >
-          {/* Осмотреться */}
-          {sceneHotspots.length > 0 && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowHotspots(true);
-              }}
-              className={`pointer-events-auto h-[34px] sm:h-[36px] px-2.5 min-[720px]:px-3.5 flex items-center justify-center gap-1.5 transition-all cursor-pointer text-[#CDBF9F] hover:text-[#EFE6CF] hover:bg-[#C9A55C]/10 border border-[#8A6B3A]/30 ${
-                undiscoveredHotspotsCount > 0
-                  ? 'border-[#C9A55C]/60 bg-[#C9A55C]/15 text-[#EFE6CF] underline underline-offset-4 decoration-[#C9A55C]'
-                  : 'bg-transparent'
-              }`}
-              style={{
-                clipPath:
-                  'polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px)',
-              }}
-              title="Осмотреться в локации"
-            >
-              <Search className="w-3.5 h-3.5 text-[#C9A55C] shrink-0" />
-              <span className="dialogue-btn-label hidden min-[720px]:inline">Осмотреться</span>
+        <div className="loom-reader-tools" role="group" aria-label="Чтение" onClick={e => e.stopPropagation()}>
+          {!currentScene?.isEnding && undiscoveredHotspotsCount > 0 && (
+            <button type="button" onClick={() => setShowHotspots(true)} data-action="explore" aria-label="Осмотреться" title="Осмотреться">
+              <Search /><span>Осмотреться</span>
             </button>
           )}
-
-          {/* Ощущения */}
-          {enableAtmosphere && !currentScene?.isEnding && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                toggleSensoryOpen();
-              }}
-              className={`pointer-events-auto h-[34px] sm:h-[36px] px-2.5 min-[720px]:px-3.5 flex items-center justify-center gap-1.5 transition-all cursor-pointer border ${
-                isSensoryOpen
-                  ? 'bg-[#C9A55C]/15 border-[#C9A55C]/70 text-[#EFE6CF] underline underline-offset-4 decoration-[#C9A55C]'
-                  : 'bg-transparent border-[#8A6B3A]/30 text-[#CDBF9F] hover:text-[#EFE6CF] hover:bg-[#C9A55C]/10'
-              }`}
-              style={{
-                clipPath:
-                  'polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px)',
-              }}
-              title="Шёпот ощущений"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#768BC7] shrink-0" />
-              <span className="dialogue-btn-label hidden min-[720px]:inline">Ощущения</span>
+          {online && enableAtmosphere && !currentScene?.isEnding && (
+            <button type="button" onClick={toggleSensoryOpen} aria-pressed={isSensoryOpen} aria-label="Ощущения" title="Ощущения">
+              <Sparkles /><span>Ощущения</span>
             </button>
           )}
-
-          {/* Thin divider between "Ощущения" and "Назад" */}
-          <span className="w-px h-4 bg-[#8A6B3A]/40 mx-0.5 shrink-0 pointer-events-none" />
-
-          {/* Назад (Rewind) */}
           {canRewind && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                rewindChoice();
-              }}
-              className="pointer-events-auto h-[34px] sm:h-[36px] px-2.5 min-[720px]:px-3 flex items-center justify-center gap-1.5 bg-transparent border border-[#8A6B3A]/30 text-[#CDBF9F] hover:text-[#EFE6CF] hover:bg-[#C9A55C]/10 transition-all cursor-pointer"
-              style={{
-                clipPath:
-                  'polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px)',
-              }}
-              title="Откатить предыдущий выбор"
-            >
-              <Undo2 className="w-3.5 h-3.5 text-[#BAAC93] shrink-0" />
-              <span className="dialogue-btn-label hidden min-[720px]:inline">Назад</span>
+            <button type="button" onClick={rewindChoice} aria-label="Откатить предыдущий выбор" title="Откатить предыдущий выбор">
+              <Undo2 /><span>Назад</span>
             </button>
           )}
-
-          {/* Журнал (Backlog) */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setShowBacklog(true);
-            }}
-            className="pointer-events-auto h-[34px] sm:h-[36px] px-2.5 min-[720px]:px-3.5 flex items-center justify-center gap-1.5 bg-transparent border border-[#8A6B3A]/30 text-[#CDBF9F] hover:text-[#EFE6CF] hover:bg-[#C9A55C]/10 transition-all cursor-pointer"
-            style={{
-              clipPath:
-                'polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px)',
-            }}
-            title="Летопись прочитанного диалога"
-          >
-            <BookOpen className="w-3.5 h-3.5 text-[#C9A55C] shrink-0" />
-            <span className="dialogue-btn-label hidden min-[720px]:inline">Журнал</span>
+          <button type="button" onClick={() => setShowBacklog(true)} aria-label="Журнал" title="Журнал прочитанного">
+            <BookOpen /><span>Журнал</span>
           </button>
-
-          {/* Авто */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleAutoPlay();
-            }}
-            className={`pointer-events-auto h-[34px] sm:h-[36px] px-2.5 min-[720px]:px-3.5 flex items-center justify-center gap-1.5 transition-all cursor-pointer border ${
-              autoPlay
-                ? 'bg-[#C9A55C]/15 border-[#C9A55C]/70 text-[#EFE6CF] underline underline-offset-4 decoration-[#C9A55C]'
-                : 'bg-transparent border-[#8A6B3A]/30 text-[#CDBF9F] hover:text-[#EFE6CF] hover:bg-[#C9A55C]/10'
-            }`}
-            style={{
-              clipPath:
-                'polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px)',
-            }}
-            title={autoPlay ? 'Автопрокрутка активна' : 'Включить автопрокрутку'}
-          >
-            {autoPlay ? (
-              <Pause className="w-3.5 h-3.5 text-[#C9A55C] shrink-0" />
-            ) : (
-              <Play className="w-3.5 h-3.5 text-[#C9A55C] shrink-0" />
-            )}
-            <span className="dialogue-btn-label hidden min-[720px]:inline">Авто</span>
+          <button type="button" onClick={toggleAutoPlay} aria-pressed={autoPlay} aria-label="Автопрокрутка" title={autoPlay ? 'Выключить автопрокрутку' : 'Включить автопрокрутку'}>
+            {autoPlay ? <Pause /> : <Play />}<span>Авто</span>
           </button>
         </div>
 
-        {/* 
-          Main Dialogue Frame:
-          - Max width: min(900px, 94vw)
-          - Max height: 56vh adaptive up to 70vh
-          - Background: linear gradient bottom-to-top from #0B0A0D at 94% to 82% at top
-          - Blur: 12px backdrop filter
-          - Inner border: #4A3A22 + outer drop shadow
-          - 32px gradient band above frame transitioning smoothly to art
-        */}
         <div
           ref={frameRef}
-          className={`pointer-events-auto relative w-full border border-[#8A6B3A]/60 flex flex-col justify-between overflow-visible transition-[max-height] duration-300 ${
-            expandedMaxHeight ? 'max-h-[70vh]' : 'max-h-[56vh]'
-          }`}
-          style={{
-            background:
-              'linear-gradient(to top, rgba(11, 10, 13, 0.94) 0%, rgba(11, 10, 13, 0.82) 100%)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
-            boxShadow: 'inset 0 0 0 1px #4A3A22, 0 16px 40px rgba(0,0,0,0.85)',
-          }}
+          data-expanded={expandedMaxHeight}
+          data-choices={isChoiceMode}
+          className="loom-frame pointer-events-auto relative w-full flex flex-col"
           onClick={() => {
-            if (isChoiceMode) return;
-            if (typeof window !== 'undefined' && window.getSelection()?.toString()) return;
+            if (isChoiceMode || window.getSelection()?.toString()) return;
             advanceSubChunk();
           }}
         >
-          {/* 32px smooth gradient transition band above the frame */}
-          <div
-            className="absolute -top-[32px] left-0 right-0 h-[32px] pointer-events-none z-10"
-            style={{
-              background:
-                'linear-gradient(to bottom, transparent 0%, rgba(11, 10, 13, 0.82) 100%)',
-            }}
-          />
-
-          {/* Excised Speaker Cartouche embedded into top border (ЧАСТЬ A6: stopPropagation) */}
           {currentSpeaker && (
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="absolute top-0 left-4 sm:left-6 -translate-y-1/2 z-30 h-[28px] max-w-[calc(100%-32px)] sm:max-w-[70%] flex items-center px-[14px] bg-[#0B0A0D] border border-[#8A6B3A]/60 shadow-sm"
-              title={currentSpeaker.name}
-            >
-              <span className="font-heading text-[16px] sm:text-[17px] uppercase tracking-[0.08em] text-[#D8B25E] font-normal select-none truncate leading-none">
-                {currentSpeaker.name}
-              </span>
-              {currentSpeaker.emotion && currentSpeaker.emotion !== 'neutral' && (
-                <span
-                  className={`w-1.5 h-1.5 rotate-45 ml-2 shrink-0 ${
-                    currentSpeaker.emotion === 'angry'
-                      ? 'bg-rose-500'
-                      : currentSpeaker.emotion === 'anxious'
-                      ? 'bg-amber-400'
-                      : currentSpeaker.emotion === 'smiling'
-                      ? 'bg-emerald-400'
-                      : currentSpeaker.emotion === 'pain'
-                      ? 'bg-red-600 animate-pulse'
-                      : 'bg-[#C9A55C]'
-                  }`}
-                  title={`Эмоция: ${currentSpeaker.emotion}`}
-                />
-              )}
+            <div className="loom-speaker" onClick={e => e.stopPropagation()} title={currentSpeaker.name}>
+              {currentSpeaker.name}
             </div>
           )}
 
@@ -1305,7 +1128,7 @@ export const DialogueBox: React.FC = () => {
           {companionToast && (
             <div
               onClick={(e) => e.stopPropagation()}
-              className="absolute top-0 right-4 sm:right-6 -translate-y-1/2 z-30 h-[28px] flex items-center gap-1.5 px-3 bg-[#110E17]/98 border border-[#C9A55C]/70 shadow-[0_4px_16px_rgba(0,0,0,0.85)] animate-fadeIn select-none"
+              className="loom-reaction absolute top-0 right-4 sm:right-6 -translate-y-1/2 z-30 h-[28px] flex items-center gap-1.5 px-3 bg-[#110E17]/98 border border-[#C9A55C]/70 shadow-[0_4px_16px_rgba(0,0,0,0.85)] animate-fadeIn select-none"
               style={{
                 boxShadow: 'inset 0 0 0 1px #3A2E1D, 0 8px 24px rgba(0,0,0,0.85)',
               }}
@@ -1333,21 +1156,15 @@ export const DialogueBox: React.FC = () => {
             </div>
           )}
 
-          {/* 4 Patinated Brass Corner Accents */}
-          <div className="absolute top-1 left-1 w-2.5 h-2.5 border-t border-l border-[#8A6B3A] pointer-events-none" />
-          <div className="absolute top-1 right-1 w-2.5 h-2.5 border-t border-r border-[#8A6B3A] pointer-events-none" />
-          <div className="absolute bottom-1 left-1 w-2.5 h-2.5 border-b border-l border-[#8A6B3A] pointer-events-none" />
-          <div className="absolute bottom-1 right-1 w-2.5 h-2.5 border-b border-r border-[#8A6B3A] pointer-events-none" />
-
           {/* Inner Content Body */}
-          <div className="w-full p-4 sm:p-6 flex-1 flex flex-col justify-between overflow-hidden min-h-0 relative">
+          <div className="loom-body w-full flex flex-col min-h-0 relative">
             {/*
               MODE A: READING NARRATIVE PAGE
               (When not yet at final choice stage)
             */}
             {!isChoiceMode && (
-              <div className="flex-1 flex flex-col justify-between cursor-pointer">
-                <div className="max-w-[62ch] mx-auto w-full pt-1 select-text">
+              <div className="loom-page flex flex-col justify-between min-h-0 cursor-pointer">
+                <div ref={pageRef} className="loom-prose mx-auto w-full select-text brass-scrollbar">
                   <div
                     className={`font-prose text-[#EFE6CF] ${
                       fontSize === 'sm'
@@ -1356,7 +1173,7 @@ export const DialogueBox: React.FC = () => {
                         ? 'text-[18px] sm:text-[20px]'
                         : 'text-[16px] sm:text-[18px]'
                     } leading-[1.65] font-normal tracking-[0.01em]`}
-                    style={{ textShadow: '0 1px 3px rgba(0, 0, 0, 0.85)' }}
+                    aria-live="polite" aria-busy={!localTypewriterDone}
                   >
                     <p
                       className={
@@ -1369,7 +1186,7 @@ export const DialogueBox: React.FC = () => {
                     </p>
 
                     {/* Sensory whisper detail if expanded */}
-                    {isSensoryOpen && (
+                    {online && isSensoryOpen && (
                       <div className="mt-3 p-3 bg-[#131018]/90 border-l-2 border-[#768BC7] text-sm text-[#BAAC93] font-prose italic space-y-1.5 animate-fadeIn">
                         {isEnriching ? (
                           <div className="flex items-center gap-2 text-[#768BC7] py-0.5">
@@ -1400,7 +1217,7 @@ export const DialogueBox: React.FC = () => {
                 </div>
 
                 {/* Bottom Footer: Page counter on left, Continue / Choose action ◇ on right */}
-                <div className="flex items-center justify-between pt-3 border-t border-[#8A6B3A]/20 select-none">
+                <div className="loom-footer flex items-center justify-between select-none">
                   {/* Left: Page count "1 / 3" */}
                   <span className="font-prose text-[13px] font-normal text-[#BDA97C] font-tabular-nums">
                     {clampedIndex + 1} / {expandedPages.length}
@@ -1413,13 +1230,14 @@ export const DialogueBox: React.FC = () => {
                       e.stopPropagation();
                       advanceSubChunk();
                     }}
+                    data-action="advance"
                     className={`font-prose text-[14px] flex items-center gap-1.5 cursor-pointer transition-all ${
                       isLastChunk
                         ? 'text-[#E8CF8A] hover:text-[#FFF1C5] font-medium'
                         : 'text-[#C9A55C] hover:text-[#E8CF8A]'
                     }`}
                   >
-                    <span>{isLastChunk ? 'Выбрать действие' : 'Продолжить'}</span>
+                    <span>{!localTypewriterDone ? 'Показать целиком' : isLastChunk ? (currentScene?.isEnding ? 'Итог' : 'Выбрать действие') : 'Продолжить'}</span>
                     <span
                       className={`text-base text-[#C9A55C] ${
                         isLastChunk ? 'animate-pulse text-[#E8CF8A]' : 'animate-gold-pulse'
@@ -1441,13 +1259,13 @@ export const DialogueBox: React.FC = () => {
                 {/* 7. Top Quote line (two lines with line-clamp-2) + «?» Handbook + ↺ перечитать */}
                 <div
                   ref={quoteHeaderRef}
-                  className="flex items-start justify-between gap-3 pb-2.5 mb-2 border-b border-[#4A3A22]/60 select-none shrink-0"
+                  className="loom-quote flex items-start justify-between gap-3 pb-2.5 mb-2 border-b border-[#4A3A22]/60 select-none shrink-0"
                 >
                   <p
                     className="font-prose italic text-[13px] sm:text-[14px] leading-snug text-[#A89E88] line-clamp-2 flex-1"
                     title={currentPage.text.replace(/\*\*/g, '').replace(/\*/g, '')}
                   >
-                    «{currentPage.text.replace(/\*\*/g, '').replace(/\*/g, '')}»
+                    {currentPage.text.replace(/\*/g, '')}
                   </p>
 
                   <div className="flex items-center gap-2 shrink-0 pt-0.5">
@@ -1467,6 +1285,7 @@ export const DialogueBox: React.FC = () => {
                           ? 'bg-[#C9A55C]/25 border-[#E8CF8A] text-[#E8CF8A] shadow-[0_0_8px_rgba(232,207,138,0.4)]'
                           : 'bg-[#15121B] border-[#8A6B3A]/40 text-[#BDA97C] hover:text-[#E8CF8A] hover:border-[#8A6B3A]'
                       }`}
+                      aria-expanded={showBadgeHelp}
                       title="Справочник значков вариантов выбора"
                       aria-label="Справочник значков вариантов выбора"
                     >
@@ -1492,11 +1311,11 @@ export const DialogueBox: React.FC = () => {
                 {showFirstTimeHint && (
                   <div
                     onClick={(e) => e.stopPropagation()}
-                    className="mb-2 p-2 rounded-xs bg-[#1A140B]/95 border border-[#8A6B3A] text-xs font-prose text-[#EDE3CB] flex items-center justify-between gap-2 shadow-md animate-fadeIn"
+                    className="loom-hint mb-2 p-2 rounded-xs bg-[#1A140B]/95 border border-[#8A6B3A] text-xs font-prose text-[#EDE3CB] flex items-center justify-between gap-2 shadow-md animate-fadeIn"
                   >
                     <div className="flex items-center gap-2">
                       <HelpCircle className="w-4 h-4 text-[#E8CF8A] shrink-0" />
-                      <span>Значки у вариантов можно расшифровать по кнопке <strong>?</strong> вверху</span>
+                      <span>О значках выбора читайте в справке <strong>?</strong></span>
                     </div>
                     <button
                       type="button"
@@ -1514,7 +1333,7 @@ export const DialogueBox: React.FC = () => {
                   <div
                     ref={badgePopoverRef}
                     onClick={(e) => e.stopPropagation()}
-                    className="absolute top-10 left-0 right-0 z-40 p-3 sm:p-4 rounded-sm bg-[#100D15]/98 border border-[#8A6B3A] shadow-2xl backdrop-blur-md max-h-[380px] overflow-y-auto animate-fadeIn select-none"
+                    className="loom-guide absolute top-10 left-0 right-0 z-40 p-3 sm:p-4 rounded-sm bg-[#100D15]/98 border border-[#8A6B3A] shadow-2xl backdrop-blur-md max-h-[380px] overflow-y-auto animate-fadeIn select-none"
                     style={{
                       boxShadow: 'inset 0 0 0 1px #3A2E1D, 0 16px 40px rgba(0,0,0,0.95)',
                     }}
@@ -1542,7 +1361,7 @@ export const DialogueBox: React.FC = () => {
                 {!currentScene?.isEnding && visibleChoices.length > 0 && (
                   <div
                     ref={choicesListRef}
-                    className={`w-full py-1 flex-1 min-h-0 overflow-y-auto overflow-x-hidden brass-scrollbar pr-1 ${
+                    className={`loom-options w-full py-1 min-h-0 overflow-y-auto overflow-x-hidden brass-scrollbar pr-1 ${
                       useTwoColumns
                         ? 'grid grid-cols-2 gap-x-4 max-w-none'
                         : 'flex flex-col max-w-[62ch] mx-auto'
@@ -1563,6 +1382,7 @@ export const DialogueBox: React.FC = () => {
                         >
                           <button
                             type="button"
+                            data-choice-id={choice.id}
                             disabled={!isAllowed}
                             tabIndex={isAllowed ? 0 : -1}
                             onClick={(e) => {
@@ -1574,13 +1394,13 @@ export const DialogueBox: React.FC = () => {
                             onFocus={(e) => {
                               e.currentTarget.scrollIntoView({
                                 block: 'nearest',
-                                behavior: 'smooth',
+                                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
                               });
                             }}
                             className={`group relative w-full text-left py-1 px-1.5 flex items-start gap-2.5 transition-all duration-200 select-none outline-none focus-visible:ring-1 focus-visible:ring-[#C9A55C] focus-visible:bg-[#C9A55C]/10 ${
                               isAllowed
                                 ? 'hover:text-[#FFFFFF] cursor-pointer'
-                                : 'text-[#6E6657] cursor-not-allowed opacity-60'
+                                : 'text-[#bdb7aa] cursor-not-allowed'
                             }`}
                           >
                             {/* Hover underline that extends from center */}
@@ -1588,21 +1408,7 @@ export const DialogueBox: React.FC = () => {
                               <span className="absolute inset-x-0 bottom-0 h-[1px] bg-[#C9A55C] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-center" />
                             )}
 
-                            {/* Roman Numeral & Diamond Marker */}
-                            <div className="flex items-center gap-1 pt-0.5 shrink-0 select-none">
-                              <span className="font-heading text-[14px] text-[#C9A55C]/90 w-5 text-right font-normal">
-                                {numeral}.
-                              </span>
-                              <span
-                                className={`text-[10px] transition-colors ${
-                                  isAllowed
-                                    ? 'text-[#C9A55C] group-hover:text-[#E8CF8A] group-hover:fill-current'
-                                    : 'text-[#6E6657]'
-                                }`}
-                              >
-                                {isAllowed ? '◆' : '◇'}
-                              </span>
-                            </div>
+                            <span className="loom-numeral" aria-hidden="true">{numeral}.</span>
 
                             {/* Choice Text & Reason */}
                             <div className="flex-1 min-w-0 pr-1">
@@ -1612,7 +1418,7 @@ export const DialogueBox: React.FC = () => {
                                 } ${
                                   isAllowed
                                     ? 'text-[#EFE6CF] group-hover:text-white'
-                                    : 'text-[#6E6657]'
+                                    : 'text-[#bdb7aa]'
                                 }`}
                               >
                                 {choice.text}
@@ -1620,7 +1426,7 @@ export const DialogueBox: React.FC = () => {
 
                               {/* Locked Reason */}
                               {!isAllowed && availability.reason && (
-                                <p className="font-prose italic text-[11px] sm:text-[12px] text-[#8E2A2A] mt-0.5">
+                                <p className="font-prose italic text-[13px] text-[#e2a691] mt-1">
                                   {availability.reason.replace(/^(Требуется:\s*)+/i, 'Требуется: ')}
                                 </p>
                               )}
@@ -1628,7 +1434,7 @@ export const DialogueBox: React.FC = () => {
 
                             {/* Right Glyphs & Tooltip (ЧАСТЬ B: метки цены + единый значок справа) */}
                             <div
-                              className="shrink-0 pt-0.5 flex items-center gap-2"
+                              className="loom-glyphs shrink-0 pt-0.5 flex items-center gap-2"
                               title={tooltip}
                               aria-label={tooltip}
                             >
@@ -1637,7 +1443,7 @@ export const DialogueBox: React.FC = () => {
 
                               {/* Right Badge: Lock for restricted, or specific approach / skill check badge */}
                               {!isAllowed && !choice.condition?.hasItem ? (
-                                <Lock className="w-3.5 h-3.5 text-[#6E6657]" />
+                                <Lock className="w-3.5 h-3.5 text-[#bdb7aa]" />
                               ) : (
                                 renderChoiceGlyph(choice)
                               )}
@@ -1651,7 +1457,7 @@ export const DialogueBox: React.FC = () => {
 
                 {/* Ending screen options */}
                 {currentScene?.isEnding && (
-                  <div className="py-2 text-center animate-fadeIn">
+                  <div className="py-2 text-center animate-fadeIn overflow-y-auto min-h-0">
                     <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#1A1622] border border-[#8A6B3A] text-sm font-heading font-normal text-[#C9A55C] mb-3">
                       {currentScene.endingType === 'victory' && (
                         <Trophy className="w-4 h-4 text-[#C9A55C]" />

@@ -1,3 +1,4 @@
+import { useOptionalFeatures } from './useOptionalFeatures';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   X,
@@ -30,13 +31,32 @@ import {
 } from 'lucide-react';
 import { useGameStore, DrawerType } from '../store/gameStore';
 import { getWorld } from '../worlds';
+import { PWAInstallButton } from './PWAInstallButton';
 import { OracleModelTier, Item } from '../types';
-import { exportSaveAsJson, importSaveFromJson, loadBeforeRollbackSlot } from '../engine/gameEngine';
+import { exportSaveAsJson, importSaveFromJson, loadBeforeRollbackSlot, getSaveIssue, getUnreadableSave, archiveUnreadableSave } from '../engine/gameEngine';
 import { SoundManager } from './SoundManager';
 import { InventoryView } from './InventoryModal';
 import { ChoiceBadgeGuideList } from './ChoiceBadgeGuide';
 import { artQueue } from '../ai/artQueue';
 import { DevSceneStudio } from './DevSceneStudio';
+
+function Pick<T extends string | number>({ label, value, setValue, choices }: {
+  label: string;
+  value: T;
+  setValue: (next: T) => void;
+  choices: [T, string][];
+}) {
+  return (
+    <fieldset className="loom-pick">
+      <legend>{label}</legend>
+      <div>
+        {choices.map(([key, text]) => (
+          <button type="button" key={key} aria-pressed={value === key} onClick={() => setValue(key)}>{text}</button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
 
 export const Drawers: React.FC = () => {
   const {
@@ -49,8 +69,6 @@ export const Drawers: React.FC = () => {
     setModelTier,
     enableAtmosphere,
     setEnableAtmosphere,
-    tagsLanguage,
-    setTagsLanguage,
     fontSize,
     setFontSize,
     typewriterSpeedMs,
@@ -83,10 +101,8 @@ export const Drawers: React.FC = () => {
 
   const currentWorld = getWorld(worldId);
 
-  const isDevModeAllowed =
-    Boolean(import.meta.env.DEV) ||
-    (typeof window !== 'undefined' &&
-      new URLSearchParams(window.location.search).get('dev') === '1');
+  const { online, devArt } = useOptionalFeatures();
+  const isDevModeAllowed = import.meta.env.DEV && devArt;
 
   const [oracleInput, setOracleInput] = useState('');
   const [showSettingsBadgeList, setShowSettingsBadgeList] = useState(false);
@@ -98,6 +114,7 @@ export const Drawers: React.FC = () => {
   // Sound settings state
   const [isMuted, setIsMuted] = useState(SoundManager.getMuted());
   const [volume, setVolume] = useState(SoundManager.getVolume());
+  const [ambientVolume, setAmbientVolume] = useState(SoundManager.getAmbientVolume());
 
   useEffect(() => {
     setConfirmAction('none');
@@ -109,34 +126,26 @@ export const Drawers: React.FC = () => {
     }
   }, [oracleMessages, activeDrawer, isOracleLoading]);
 
-  // Esc key closes drawer unless focused on an input element
-  useEffect(() => {
-    if (activeDrawer === 'none') return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        const activeEl = document.activeElement;
-        const isInput =
-          activeEl &&
-          (activeEl.tagName === 'INPUT' ||
-            activeEl.tagName === 'TEXTAREA' ||
-            (activeEl as HTMLElement).isContentEditable);
-        if (!isInput) {
-          closeDrawer();
-        }
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeDrawer, closeDrawer]);
-
+  // The app owns Escape so that nested dialogs close one level at a time.
   if (activeDrawer === 'none') return null;
 
   const handleSendOracle = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (!oracleInput.trim() || isOracleLoading) return;
+    if (!online || !oracleInput.trim() || isOracleLoading) return;
     const text = oracleInput;
     setOracleInput('');
     await sendOracleMessage(text);
+  };
+
+  const handleUnreadableDownload = () => {
+    const raw = getUnreadableSave(worldId);
+    if (!raw) return;
+    const url = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `vaelen_${worldId}_original.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -156,7 +165,7 @@ export const Drawers: React.FC = () => {
             {
               id: `err_import_${Date.now()}`,
               type: 'damage',
-              text: 'Не удалось импортировать файл сохранения: неверный формат JSON.',
+              text: 'Не удалось импортировать файл сохранения: файл повреждён или версия не поддерживается.',
             },
           ],
         }));
@@ -166,20 +175,20 @@ export const Drawers: React.FC = () => {
   };
 
   return (
-    <div className="fixed top-16 sm:top-20 bottom-0 left-0 right-0 z-45 flex justify-end bg-black/60 backdrop-blur-sm animate-fadeIn">
+    <div className="loom-drawer fixed inset-0 z-45 flex justify-end bg-black/50 animate-fadeIn">
       {/* Click outside to close */}
       <div className="flex-1" onClick={closeDrawer} />
 
       {/* Drawer Panel */}
-      <div className="w-full max-w-lg h-full bg-[#121016] border-l border-[#8A6B3A]/40 shadow-2xl flex flex-col justify-between overflow-hidden">
+      <div role="dialog" aria-modal="true" aria-labelledby="loom-drawer-title" className="w-full max-w-lg h-full bg-[#121016] border-l border-[#8A6B3A]/40 shadow-2xl flex flex-col justify-between overflow-hidden">
         {/* Drawer Header */}
-        <div className="p-4 sm:p-5 border-b border-[#3A2E1D] flex items-center justify-between bg-[#0B0A0D]/90">
+        <div id="loom-drawer-title" className="p-4 sm:p-5 border-b border-[#3A2E1D] flex items-center justify-between bg-[#0B0A0D]/90">
           <div className="flex items-center gap-2">
             {activeDrawer === 'inventory' && (
               <>
                 <Backpack className="w-5 h-5 text-[#C9A55C]" />
                 <h2 className="text-base font-heading text-[#EDE3CB] tracking-wide">
-                  Сума и Реликвии ({state.inventory.length})
+                  Инвентарь ({state.inventory.length})
                 </h2>
               </>
             )}
@@ -187,7 +196,7 @@ export const Drawers: React.FC = () => {
               <>
                 <Compass className="w-5 h-5 text-[#C9A55C]" />
                 <h2 className="text-base font-heading text-[#EDE3CB] tracking-wide">
-                  Хроника Обетных Уз и Заданий
+                  Задачи и спутники
                 </h2>
               </>
             )}
@@ -195,7 +204,7 @@ export const Drawers: React.FC = () => {
               <>
                 <Sparkles className="w-5 h-5 text-purple-400" />
                 <h2 className="text-base font-semibold font-display text-purple-100">
-                  Оракул и Хранитель Лора
+                  Оракул
                 </h2>
               </>
             )}
@@ -203,7 +212,7 @@ export const Drawers: React.FC = () => {
               <>
                 <Save className="w-5 h-5 text-emerald-400" />
                 <h2 className="text-base font-semibold font-display text-emerald-100">
-                  Сохранения и Экспорт
+                  Сохранения
                 </h2>
               </>
             )}
@@ -211,14 +220,16 @@ export const Drawers: React.FC = () => {
               <>
                 <Settings className="w-5 h-5 text-slate-400" />
                 <h2 className="text-base font-semibold font-display text-slate-100">
-                  Настройки и Механики
+                  Настройки
                 </h2>
               </>
             )}
           </div>
 
           <button
+            autoFocus
             onClick={closeDrawer}
+            aria-label="Закрыть"
             className="p-1.5 text-[#8A6B3A] hover:text-[#EDE3CB] hover:bg-[#1A1622] border border-transparent hover:border-[#3A2E1D] transition-colors cursor-pointer"
             title="Закрыть"
           >
@@ -387,7 +398,8 @@ export const Drawers: React.FC = () => {
           )}
 
           {/* 3. ORACLE DRAWER */}
-          {activeDrawer === 'oracle' && (
+          {activeDrawer === 'oracle' && !online && <p>Оракул сейчас недоступен. Продолжить историю можно без подключения.</p>}
+          {activeDrawer === 'oracle' && online && (
             <div className="flex flex-col h-full space-y-3">
               <div className="p-2.5 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
                 <span className="text-xs text-slate-300 font-medium">Модель Оракула:</span>
@@ -472,8 +484,33 @@ export const Drawers: React.FC = () => {
           {activeDrawer === 'saves' && (
             <div className="space-y-4">
               <p className="text-xs text-slate-400">
-                Автосохранение v3 активно. Сохранения поддерживают снимки глав и защищены от потери данных.
+                Прогресс хранится в этом браузере. Чтобы перенести его, скачайте файл сохранения.
               </p>
+              {getSaveIssue(worldId) && (
+                <div role="status" className="border border-amber-700/60 p-3 text-sm text-amber-200">
+                  {getSaveIssue(worldId) === 'invalid' ? (
+                    <>
+                      <p>Старое сохранение не удалось прочитать. Оригинал не перезаписан.</p>
+                      <button type="button" className="mt-2 underline" onClick={handleUnreadableDownload}>
+                        Скачать оригинал
+                      </button>
+                      <button type="button" className="mt-2 ml-3 underline" onClick={() => {
+                        const saved = archiveUnreadableSave(state);
+                        useGameStore.setState(prev => ({ notifications: [...prev.notifications, {
+                          id: `save_recovery_${Date.now()}`,
+                          type: saved ? 'info' : 'damage',
+                          text: saved ? 'Оригинал в архиве браузера, текущая игра сохранена.' :
+                            'Не удалось сохранить архив. Скачайте оригинал перед выходом.',
+                        }] }));
+                      }}>Архивировать и сохранить текущую игру</button>
+                    </>
+                  ) : getSaveIssue(worldId) === 'conflict' ? (
+                    <p>Сохранение изменилось в другой вкладке. Эта вкладка его не перезапишет. Скачайте текущую игру, прежде чем обновлять страницу.</p>
+                  ) : (
+                    <p>Запись в браузере недоступна. Скачайте текущее сохранение перед выходом.</p>
+                  )}
+                </div>
+              )}
 
               {/* Quick access to Chapter Chronicle */}
               {currentWorld.chapters && currentWorld.chapters.length > 0 && (
@@ -636,391 +673,92 @@ export const Drawers: React.FC = () => {
 
           {/* 5. SETTINGS DRAWER (A1, B1, B6, B7, B8) */}
           {activeDrawer === 'settings' && (
-            <div className="space-y-4">
-              <p className="text-xs text-slate-400">
-                Настройки геймплея, звукового окружения и нарратива.
-              </p>
+            <div className="loom-settings space-y-4">
+              <PWAInstallButton />
 
-              {/* Sound Settings (B8) */}
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-200 flex items-center gap-2">
-                    {isMuted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
-                    Звук и Эмбиент
-                  </span>
-                  <button
-                    onClick={() => {
-                      const next = !isMuted;
-                      setIsMuted(next);
-                      SoundManager.setMuted(next);
-                      if (!next) SoundManager.startAmbient(worldId);
-                    }}
-                    className={`px-3 py-1 rounded-lg text-xs font-mono font-semibold transition ${
-                      isMuted ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'
-                    }`}
-                  >
-                    {isMuted ? 'Выключен' : 'Включен'}
-                  </button>
-                </div>
-
+              <Pick label="Размер текста" value={fontSize} setValue={setFontSize}
+                choices={[['sm', 'Мелкий'], ['base', 'Обычный'], ['lg', 'Крупный']]} />
+              <section>
+                <Pick label="Скорость текста" value={typewriterSpeedMs} setValue={setTypewriterSpeedMs}
+                  choices={[[35, 'Медленно'], [20, 'Обычно'], [8, 'Быстро'], [0, 'Мгновенно']]} />
+                <label className="loom-slider">
+                  <input aria-label="Интервал между буквами" type="range" min="0" max="45" step="1"
+                    value={typewriterSpeedMs} onChange={e => setTypewriterSpeedMs(Number(e.target.value))} />
+                  <span>{typewriterSpeedMs} мс</span>
+                </label>
+                <small className="loom-motion-note">В системе включено уменьшение движения. Текст появится целиком.</small>
+              </section>
+              <Pick label="Когда показывать выбор" value={choiceDisplayMode} setValue={setChoiceDisplayMode}
+                choices={[['manual', 'После нажатия'], ['auto', 'Сразу после текста']]} />
+              <section>
+                <Pick label="Уведомления" value={notificationVerbosity} setValue={setNotificationVerbosity}
+                  choices={[['detailed', 'Подробно'], ['brief', 'Кратко'], ['important', 'Только важное']]} />
+                <small>{notificationVerbosity === 'detailed' ? 'Предметы, задачи, записи Кодекса и заметки'
+                  : notificationVerbosity === 'brief' ? 'Предметы, задачи и записи Кодекса' : 'Только полученные предметы'}</small>
+              </section>
+              <section>
+                <label className="loom-check"><input type="checkbox" checked={showChoiceBadgeHints}
+                  onChange={e => setShowChoiceBadgeHints(e.target.checked)} />Подсказки к значкам выбора</label>
+                <button type="button" className="loom-help-toggle" aria-expanded={showSettingsBadgeList}
+                  onClick={() => setShowSettingsBadgeList(!showSettingsBadgeList)}>
+                  <HelpCircle size={17} />{showSettingsBadgeList ? 'Свернуть справочник' : 'Справочник значков'}
+                </button>
+                {showSettingsBadgeList && <ChoiceBadgeGuideList />}
+              </section>
+              <section>
+                <label className="loom-check">
+                  <input type="checkbox" checked={!isMuted} onChange={e => {
+                    const muted = !e.target.checked;
+                    SoundManager.setMuted(muted);
+                    setIsMuted(muted);
+                    setVolume(SoundManager.getVolume());
+                    if (!muted) {
+                      SoundManager.startAmbient(worldId);
+                      SoundManager.playClick();
+                    }
+                  }} />Звук
+                </label>
                 {!isMuted && (
-                  <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] text-slate-400 font-mono">
-                      <span>Громкость</span>
-                      <span>{Math.round(volume * 100)}%</span>
-                    </div>
-                    <input
-                      type="range"
-                      min="0"
-                      max="1"
-                      step="0.05"
-                      value={volume}
-                      onChange={(e) => {
-                        const val = parseFloat(e.target.value);
-                        setVolume(val);
-                        SoundManager.setVolume(val);
-                      }}
-                      className="w-full accent-amber-500"
-                    />
+                  <div>
+                  <label className="loom-slider">
+                    <Volume2 size={18} /><span>Эффекты</span>
+                    <input type="range" min="0" max="1" step="0.05" aria-label="Громкость эффектов"
+                      value={volume} onChange={e => {
+                        const next = Number(e.target.value);
+                        SoundManager.setVolume(next);
+                        setVolume(next);
+                      }} />
+                    <span>{Math.round(volume * 100)} %</span>
+                  </label>
+                  <label className="loom-slider">
+                    <Volume2 size={18} /><span>Звуки мира</span>
+                    <input type="range" min="0" max="1" step="0.05" aria-label="Громкость звуков мира"
+                      value={ambientVolume} onChange={event => {
+                        const next = Number(event.target.value);
+                        SoundManager.setAmbientVolume(next);
+                        setAmbientVolume(next);
+                      }} />
+                    <span>{Math.round(ambientVolume * 100)} %</span>
+                  </label>
                   </div>
                 )}
-              </div>
-
-              {/* Atmosphere switch (A1) */}
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-semibold text-slate-200 block">
-                    Атмосферные вставки (Ощущения)
-                  </span>
-                  <span className="text-[11px] text-slate-400">
-                    Генерация сенсорных деталей через Gemini API
-                  </span>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={enableAtmosphere}
-                  onChange={(e) => setEnableAtmosphere(e.target.checked)}
-                  className="w-4 h-4 accent-amber-500"
-                />
-              </div>
-
-              {/* Tags Language (B1) */}
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-200">
-                  Язык тегов выборов:
-                </span>
-                <div className="flex gap-1 text-xs font-mono">
-                  <button
-                    onClick={() => setTagsLanguage('ru')}
-                    className={`px-2.5 py-1 rounded-lg ${tagsLanguage === 'ru' ? 'bg-amber-500 text-black font-bold' : 'bg-white/10 text-slate-300'}`}
-                  >
-                    RU
-                  </button>
-                  <button
-                    onClick={() => setTagsLanguage('en')}
-                    className={`px-2.5 py-1 rounded-lg ${tagsLanguage === 'en' ? 'bg-amber-500 text-black font-bold' : 'bg-white/10 text-slate-300'}`}
-                  >
-                    EN
-                  </button>
-                </div>
-              </div>
-
-              {/* Inventory View Mode Setting (Вид сумы: Классический / Новый) */}
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span className="text-xs font-semibold text-slate-200 block">
-                      Вид сумы:
-                    </span>
-                    <span className="text-[11px] text-slate-400">
-                      {inventoryViewMode === 'classic'
-                        ? 'Классический (быстрые гравюрные иллюстрации, без ИИ)'
-                        : 'Новый (с сотворением и кэшированием ИИ-арта)'}
-                    </span>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-xs font-heading">
-                  <button
-                    type="button"
-                    onClick={() => setInventoryViewMode('classic')}
-                    className={`py-2 px-3 rounded-lg border transition-all cursor-pointer text-center ${
-                      inventoryViewMode === 'classic'
-                        ? 'bg-amber-500 text-black font-bold border-amber-400 shadow'
-                        : 'bg-white/10 hover:bg-white/15 text-slate-300 border-white/10'
-                    }`}
-                  >
-                    Классический
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setInventoryViewMode('new')}
-                    className={`py-2 px-3 rounded-lg border transition-all cursor-pointer text-center ${
-                      inventoryViewMode === 'new'
-                        ? 'bg-amber-500 text-black font-bold border-amber-400 shadow'
-                        : 'bg-white/10 hover:bg-white/15 text-slate-300 border-white/10'
-                    }`}
-                  >
-                    Новый (с ИИ-артом)
-                  </button>
-                </div>
-              </div>
-
-              {/* Показ вариантов выбора (ЧАСТЬ D) */}
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span className="text-xs font-semibold text-slate-200 block">
-                      Показ вариантов:
-                    </span>
-                    <span className="text-[11px] text-slate-400">
-                      {choiceDisplayMode === 'manual'
-                        ? 'После нажатия (даёт спокойно дочитать текст сцены)'
-                        : 'Сразу после текста (автоматический показ вариантов)'}
-                    </span>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-xs font-heading">
-                  <button
-                    type="button"
-                    onClick={() => setChoiceDisplayMode('manual')}
-                    className={`py-2 px-3 rounded-lg border transition-all cursor-pointer text-center ${
-                      choiceDisplayMode === 'manual'
-                        ? 'bg-amber-500 text-black font-bold border-amber-400 shadow'
-                        : 'bg-white/10 hover:bg-white/15 text-slate-300 border-white/10'
-                    }`}
-                  >
-                    После нажатия
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setChoiceDisplayMode('auto')}
-                    className={`py-2 px-3 rounded-lg border transition-all cursor-pointer text-center ${
-                      choiceDisplayMode === 'auto'
-                        ? 'bg-amber-500 text-black font-bold border-amber-400 shadow'
-                        : 'bg-white/10 hover:bg-white/15 text-slate-300 border-white/10'
-                    }`}
-                  >
-                    Сразу после текста
-                  </button>
-                </div>
-              </div>
-
-              {/* Детализация уведомлений (ЧАСТЬ 5) */}
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span className="text-xs font-semibold text-slate-200 block">
-                      Детализация уведомлений:
-                    </span>
-                    <span className="text-[11px] text-slate-400">
-                      {notificationVerbosity === 'detailed'
-                        ? 'Подробно (предметы, задачи, заметки и Кодекс)'
-                        : notificationVerbosity === 'brief'
-                        ? 'Кратко (предметы, задачи и Кодекс)'
-                        : 'Только важное (только полученные предметы)'}
-                    </span>
-                  </div>
-                </div>
-                <div className="grid grid-cols-3 gap-2 text-xs font-heading">
-                  {(['detailed', 'brief', 'important'] as const).map((mode) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      onClick={() => setNotificationVerbosity(mode)}
-                      className={`py-2 px-1 rounded-lg border transition-all cursor-pointer text-center ${
-                        notificationVerbosity === mode
-                          ? 'bg-amber-500 text-black font-bold border-amber-400 shadow'
-                          : 'bg-white/10 hover:bg-white/15 text-slate-300 border-white/10'
-                      }`}
-                    >
-                      {mode === 'detailed'
-                        ? 'Подробно'
-                        : mode === 'brief'
-                        ? 'Кратко'
-                        : 'Только важное'}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Visual Novel Text Settings (B6) */}
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 space-y-3">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-200">Размер шрифта текста:</span>
-                  <div className="flex gap-1 font-mono">
-                    {(['sm', 'base', 'lg'] as const).map((sz) => (
-                      <button
-                        key={sz}
-                        onClick={() => setFontSize(sz)}
-                        className={`px-2.5 py-1 rounded-lg ${fontSize === sz ? 'bg-amber-500 text-black font-bold' : 'bg-white/10 text-slate-300'}`}
-                      >
-                        {sz.toUpperCase()}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Скорость вывода текста (ЧАСТЬ A) */}
-                <div className="space-y-2">
-                  <div className="flex justify-between items-center text-[11px] text-slate-400 font-mono">
-                    <span>Скорость печати:</span>
-                    <span className="text-amber-400 font-semibold">
-                      {typewriterSpeedMs === 0 ? 'Мгновенно (0мс)' : `${typewriterSpeedMs}мс`}
-                    </span>
-                  </div>
-                  {/* Preset buttons: Медленно, Обычно, Быстро, Мгновенно */}
-                  <div className="grid grid-cols-4 gap-1.5 font-mono text-xs">
-                    {[
-                      { label: 'Медленно', val: 35 },
-                      { label: 'Обычно', val: 20 },
-                      { label: 'Быстро', val: 8 },
-                      { label: 'Мгновенно', val: 0 },
-                    ].map((p) => (
-                      <button
-                        key={p.label}
-                        type="button"
-                        onClick={() => setTypewriterSpeedMs(p.val)}
-                        className={`py-1.5 px-1 rounded-sm text-center transition-all ${
-                          typewriterSpeedMs === p.val
-                            ? 'bg-amber-500 text-black font-bold shadow'
-                            : 'bg-white/10 hover:bg-white/15 text-slate-300'
-                        }`}
-                      >
-                        {p.label}
-                      </button>
-                    ))}
-                  </div>
-                  <input
-                    type="range"
-                    min="0"
-                    max="45"
-                    step="5"
-                    value={typewriterSpeedMs}
-                    onChange={(e) => setTypewriterSpeedMs(parseInt(e.target.value, 10))}
-                    className="w-full accent-amber-500 cursor-pointer"
-                  />
-                </div>
-
-                {/* Подсказки значков выбора (ЧАСТЬ C) */}
-                <div className="flex items-center justify-between pt-1">
-                  <span className="text-xs text-slate-300 font-medium">Показывать подсказки значков:</span>
-                  <button
-                    type="button"
-                    onClick={() => setShowChoiceBadgeHints(!showChoiceBadgeHints)}
-                    className={`w-11 h-6 rounded-full transition-colors relative flex items-center px-0.5 cursor-pointer ${
-                      showChoiceBadgeHints ? 'bg-amber-500' : 'bg-slate-700'
-                    }`}
-                  >
-                    <div
-                      className={`w-5 h-5 rounded-full bg-white shadow transition-transform ${
-                        showChoiceBadgeHints ? 'translate-x-5' : 'translate-x-0'
-                      }`}
-                    />
-                  </button>
-                </div>
-
-                {/* Справочник значков (ЧАСТЬ C) */}
-                <div className="border border-[#8A6B3A]/40 rounded-sm p-3 bg-[#0D0B10]/90 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-heading font-semibold text-[#EDE3CB] uppercase tracking-wider flex items-center gap-1.5">
-                      <HelpCircle className="w-3.5 h-3.5 text-amber-400" />
-                      Справочник значков вариантов
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setShowSettingsBadgeList(!showSettingsBadgeList)}
-                      className="text-[11px] font-mono text-amber-400 hover:text-amber-300 underline cursor-pointer"
-                    >
-                      {showSettingsBadgeList ? 'Свернуть' : 'Развернуть'}
-                    </button>
-                  </div>
-                  {showSettingsBadgeList && (
-                    <div className="pt-2 border-t border-[#3A2E1D]/80 max-h-[300px] overflow-y-auto pr-1">
-                      <ChoiceBadgeGuideList />
-                    </div>
-                  )}
-                </div>
-
-                {/* ИИ-иллюстрации сцен (Requirement 4) */}
-                <div className="border border-[#8A6B3A]/40 rounded-sm p-3 bg-[#0D0B10]/90 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-amber-400" />
-                      <div>
-                        <div className="text-xs font-heading font-semibold text-[#EDE3CB] uppercase tracking-wider">
-                          Рисовать недостающие кадры в игре, расходует лимит
-                        </div>
-                        <div className="text-[10px] text-slate-400">
-                          Работает только для сцен без готового файла
-                        </div>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setAiArtEnabled(!aiArtEnabled)}
-                      className={`w-11 h-6 rounded-full transition-colors relative flex items-center px-0.5 cursor-pointer ${
-                        aiArtEnabled ? 'bg-amber-500' : 'bg-slate-700'
-                      }`}
-                    >
-                      <div
-                        className={`w-5 h-5 rounded-full bg-white shadow transition-transform ${
-                          aiArtEnabled ? 'translate-x-5' : 'translate-x-0'
-                        }`}
-                      />
-                    </button>
-                  </div>
-
-                  {/* Качество: быстро / лучше */}
+              </section>
+              {online && (
+                <section>
+                  <h3>Дополнительные сетевые функции</h3>
+                  <small>Эти функции используют лимит внешнего сервиса. Для прохождения они не нужны.</small>
+                  <label className="loom-check"><input type="checkbox" checked={enableAtmosphere}
+                    onChange={e => setEnableAtmosphere(e.target.checked)} />Ощущения в сценах</label>
+                  <label className="loom-check"><input type="checkbox" checked={inventoryViewMode === 'new'}
+                    onChange={e => setInventoryViewMode(e.target.checked ? 'new' : 'classic')} />Создавать иллюстрации предметов</label>
+                  <label className="loom-check"><input type="checkbox" checked={aiArtEnabled}
+                    onChange={e => setAiArtEnabled(e.target.checked)} />Рисовать недостающие кадры</label>
                   {aiArtEnabled && (
-                    <div className="pt-2 border-t border-[#3A2E1D]/80 space-y-2.5 text-xs">
-                      <div className="flex items-center justify-between">
-                        <span className="text-slate-300 font-medium">Качество:</span>
-                        <div className="grid grid-cols-2 gap-1.5 font-mono text-xs">
-                          <button
-                            type="button"
-                            onClick={() => setAiArtQuality('fast')}
-                            className={`px-3 py-1 rounded-sm text-center transition-all cursor-pointer ${
-                              aiArtQuality === 'fast'
-                                ? 'bg-amber-500 text-black font-bold shadow'
-                                : 'bg-white/10 hover:bg-white/15 text-slate-300'
-                            }`}
-                          >
-                            Быстро
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setAiArtQuality('quality')}
-                            className={`px-3 py-1 rounded-sm text-center transition-all cursor-pointer ${
-                              aiArtQuality === 'quality'
-                                ? 'bg-amber-500 text-black font-bold shadow'
-                                : 'bg-white/10 hover:bg-white/15 text-slate-300'
-                            }`}
-                          >
-                            Лучше
-                          </button>
-                        </div>
-                      </div>
-
-                      <div className="pt-2 border-t border-white/10 space-y-2">
-                        <div className="flex items-start justify-between text-[11px] gap-2">
-                          <span className="text-slate-400 font-medium flex-shrink-0">
-                            Последняя ошибка:
-                          </span>
-                          <span
-                            className={`font-mono text-right truncate max-w-[200px] ${
-                              artQueue.getLastErrorReason()
-                                ? 'text-rose-400 font-semibold'
-                                : 'text-slate-400'
-                            }`}
-                            title={artQueue.getLastErrorReason() || 'нет ошибок'}
-                          >
-                            {artQueue.getLastErrorReason() || 'нет ошибок'}
-                          </span>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => {
+                    <>
+                      <Pick label="Генерация" value={aiArtQuality} setValue={setAiArtQuality}
+                        choices={[['fast', 'Быстрее'], ['quality', 'Детальнее']]} />
+                      {artQueue.getLastErrorReason() && (
+                        <button type="button" className="loom-help-toggle" onClick={() => {
                             artQueue.clearFailedKeys();
                             const currentScene = currentWorld.scenes[state.currentSceneId];
                             if (currentScene) {
@@ -1046,45 +784,25 @@ export const Drawers: React.FC = () => {
                                 }
                               });
                             }
-                          }}
-                          className="w-full py-1.5 px-3 rounded-sm bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-mono font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer"
-                        >
-                          <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
-                          <span>Попробовать снова</span>
+                        }}>
+                          <RotateCcw size={17} />Повторить запрос иллюстрации
                         </button>
-                      </div>
-                    </div>
+                      )}
+                    </>
                   )}
-                </div>
-
-                {/* Скрытый переключатель разработчика */}
-                {isDevModeAllowed && (
-                  <div className="border border-[#8A6B3A]/40 rounded-xs p-3 bg-[#0D0B10]/90 space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-heading font-semibold text-[#EDE3CB] flex items-center gap-2">
-                        <Wrench className="w-4 h-4 text-[#C9A55C]" />
-                        Режим разработчика
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setShowDevTools(!showDevTools)}
-                        className="text-xs font-heading text-[#C9A55C] hover:text-[#EFE6CF] underline cursor-pointer"
-                      >
-                        {showDevTools ? 'Скрыть' : 'Открыть'}
-                      </button>
-                    </div>
-
-                    {showDevTools && (
-                      <div className="pt-2.5 border-t border-[#8A6B3A]/30">
-                        <DevSceneStudio currentWorld={currentWorld} />
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
+                </section>
+              )}
+              {isDevModeAllowed && (
+                <section>
+                  <button type="button" className="loom-help-toggle" aria-expanded={showDevTools} onClick={() => setShowDevTools(!showDevTools)}>
+                    <Wrench size={17} />{showDevTools ? 'Закрыть мастерскую сцен' : 'Мастерская сцен'}
+                  </button>
+                  {showDevTools && <DevSceneStudio currentWorld={currentWorld} />}
+                </section>
+              )}
 
               {/* Extra Modals Triggers (B4, B7) */}
-              <div className="grid grid-cols-3 gap-2 pt-2">
+              <div className="loom-more-tools flex flex-wrap gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => {
@@ -1112,7 +830,7 @@ export const Drawers: React.FC = () => {
                   className="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-xs font-semibold text-slate-200 transition flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <ImageIcon className="w-3.5 h-3.5 text-purple-400" />
-                  <span>Галерея CG</span>
+                  <span>Галерея</span>
                 </button>
               </div>
             </div>

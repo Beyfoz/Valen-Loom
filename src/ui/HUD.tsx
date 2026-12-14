@@ -1,3 +1,4 @@
+import { useOptionalFeatures } from './useOptionalFeatures';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Backpack,
@@ -12,6 +13,8 @@ import {
 } from 'lucide-react';
 import { useGameStore } from '../store/gameStore';
 import { getWorld } from '../worlds';
+import { getSaveIssue } from '../engine/gameEngine';
+import { OfflineIndicator } from './PWAInstallButton';
 import { getDefaultWorldCodex, isCodexEntryUnlocked } from '../data/codexData';
 
 interface FlaskProps {
@@ -48,19 +51,19 @@ const Flask: React.FC<FlaskProps> = ({ type, value, maxValue, label, delta }) =>
       >
         <defs>
           {/* Health Liquid Gradient: #5E1414 -> #B3302F */}
-          <linearGradient id="flaskHealthGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+          <linearGradient id={`flaskHealthGrad-${type}`} x1="0%" y1="100%" x2="0%" y2="0%">
             <stop offset="0%" stopColor="#5E1414" />
             <stop offset="100%" stopColor="#B3302F" />
           </linearGradient>
 
           {/* Sanity Liquid Gradient: #2E3F78 -> #6F86D6 */}
-          <linearGradient id="flaskSanityGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+          <linearGradient id={`flaskSanityGrad-${type}`} x1="0%" y1="100%" x2="0%" y2="0%">
             <stop offset="0%" stopColor="#2E3F78" />
             <stop offset="100%" stopColor="#6F86D6" />
           </linearGradient>
 
           {/* Brass Ring Bevel Gradient */}
-          <linearGradient id="flaskBrassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id={`flaskBrassGrad-${type}`} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#F5D898" />
             <stop offset="25%" stopColor="#A88344" />
             <stop offset="65%" stopColor="#4A3B22" />
@@ -69,7 +72,7 @@ const Flask: React.FC<FlaskProps> = ({ type, value, maxValue, label, delta }) =>
           </linearGradient>
 
           {/* Arc Reflection Gradient */}
-          <linearGradient id="glassReflectGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id={`glassReflectGrad-${type}`} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
             <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.05" />
           </linearGradient>
@@ -99,7 +102,7 @@ const Flask: React.FC<FlaskProps> = ({ type, value, maxValue, label, delta }) =>
               {/* Wave surface path */}
               <path
                 d="M -100 115 L -100 0 Q -75 -3.5 -50 0 T 0 0 Q 25 -3.5 50 0 T 100 0 Q 125 -3.5 150 0 T 200 0 L 200 115 Z"
-                fill={type === 'health' ? 'url(#flaskHealthGrad)' : 'url(#flaskSanityGrad)'}
+                fill={type === 'health' ? `url(#flaskHealthGrad-${type})` : `url(#flaskSanityGrad-${type})`}
               />
               {/* Bright Meniscus Line */}
               <path
@@ -148,7 +151,7 @@ const Flask: React.FC<FlaskProps> = ({ type, value, maxValue, label, delta }) =>
           <path
             d="M 22 46 A 32 32 0 0 1 46 22"
             fill="none"
-            stroke="url(#glassReflectGrad)"
+            stroke={`url(#glassReflectGrad-${type})`}
             strokeWidth="3.5"
             strokeLinecap="round"
             opacity="0.75"
@@ -173,7 +176,7 @@ const Flask: React.FC<FlaskProps> = ({ type, value, maxValue, label, delta }) =>
           cy="50"
           r="47.2"
           fill="none"
-          stroke="url(#flaskBrassGrad)"
+          stroke={`url(#flaskBrassGrad-${type})`}
           strokeWidth="5.5"
         />
 
@@ -225,7 +228,7 @@ const Flask: React.FC<FlaskProps> = ({ type, value, maxValue, label, delta }) =>
       {delta && (
         <span
           key={delta.key}
-          className={`absolute -top-3.5 left-1/2 -translate-x-1/2 text-xs sm:text-[13px] font-tabular-nums font-bold pointer-events-none animate-float-delta ${
+          className={`absolute top-[100%] left-1/2 -translate-x-1/2 text-xs sm:text-[13px] font-tabular-nums font-bold pointer-events-none animate-float-delta ${
             type === 'health'
               ? delta.value > 0
                 ? 'text-[#7CDA7A]'
@@ -241,7 +244,7 @@ const Flask: React.FC<FlaskProps> = ({ type, value, maxValue, label, delta }) =>
       )}
 
       {/* Tooltip on hover (Max value is shown here only) */}
-      <div className="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
+      <div aria-hidden="true" className="loom-tooltip opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
         {label}: <span className="font-tabular-nums font-semibold text-[#F3EBDA]">{value}</span> / <span className="font-tabular-nums text-[#BAAC93]">{maxValue}</span>
       </div>
     </div>
@@ -259,6 +262,7 @@ export const HUD: React.FC = () => {
     setShowWorldSelect,
   } = useGameStore();
   const world = getWorld(worldId);
+  const { online } = useOptionalFeatures();
   const currentScene = world.scenes[state.currentSceneId] || world.scenes[world.startSceneId];
 
   // Delta trackers for value change animations
@@ -361,10 +365,18 @@ export const HUD: React.FC = () => {
   }, [isMobileMenuOpen]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-30 pointer-events-none select-none bg-gradient-to-b from-[#0B0A0D]/95 via-[#0B0A0D]/70 to-transparent pb-2">
+    <header className="loom-hud relative z-35 pointer-events-none select-none">
       <div className="max-w-[1800px] mx-auto px-2 sm:px-6 pt-2">
+        {getSaveIssue(worldId) && (
+          <div role="status" className="pointer-events-auto mb-1 flex justify-center">
+            <button type="button" onClick={() => openDrawer('saves')}
+              className="border border-amber-700 bg-[#211b14] px-3 py-1 text-[13px] text-amber-200">
+              Автосохранение приостановлено · Открыть сохранения
+            </button>
+          </div>
+        )}
         {/* Top Row */}
-        <div className="flex items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6">
+        <div className="loom-head-row flex items-center justify-between gap-2">
           {/* Left Column: Health and Sanity Circular Flasks */}
           <div className="flex items-center gap-1.5 md:gap-2.5 justify-start flex-shrink-0">
             <Flask
@@ -381,10 +393,11 @@ export const HUD: React.FC = () => {
               label="Рассудок"
               delta={sanityDelta}
             />
+            <OfflineIndicator />
           </div>
 
-          {/* Center Column (Desktop >=768px only): Clean Typography */}
-          <div className="hidden md:flex justify-center min-w-0 max-w-[44vw]">
+          {/* Chapter and location (except compact portrait): Clean Typography */}
+          <div className="loom-chapter hidden sm:flex justify-center min-w-0">
             <button
               type="button"
               onClick={() => {
@@ -412,7 +425,7 @@ export const HUD: React.FC = () => {
               {/* Location subtitle if present: Literata italic, #CDBF9F */}
               {currentScene?.location && (
                 <>
-                  <span className="text-[#8A6B3A]/80 text-[10px] sm:text-xs flex-shrink-0 select-none">
+                  <span className="hidden" aria-hidden="true">
                     ✦
                   </span>
                   <span className="font-prose italic text-xs sm:text-[13px] text-[#CDBF9F]/85 group-hover:text-[#EFE6CF] transition-colors truncate flex-shrink drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
@@ -428,8 +441,8 @@ export const HUD: React.FC = () => {
             </button>
           </div>
 
-          {/* Mobile Right Column (<768px): Exactly 4 buttons: Inventory, Quests, Codex, More */}
-          <div className="flex md:hidden items-center gap-1.5 justify-end flex-shrink-0">
+          {/* Mobile Right Column (<1000px): Exactly 4 buttons: Inventory, Quests, Codex, More */}
+          <div className="loom-commands flex min-[1000px]:hidden items-center gap-1.5 justify-end flex-shrink-0">
             {/* 1. Inventory */}
             <button
               type="button"
@@ -536,17 +549,19 @@ export const HUD: React.FC = () => {
                     <Globe className="w-4 h-4 text-cyan-400" />
                     <span>Сменить мир</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      openDrawer(activeDrawer === 'oracle' ? 'none' : 'oracle');
-                      setIsMobileMenuOpen(false);
-                    }}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded text-[#BAAC93] hover:text-[#FFF1C5] hover:bg-[#8A6B3A]/20 transition cursor-pointer"
-                  >
-                    <Sparkles className="w-4 h-4 text-purple-400" />
-                    <span>Шёпот Оракула</span>
-                  </button>
+                  {online && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        openDrawer(activeDrawer === 'oracle' ? 'none' : 'oracle');
+                        setIsMobileMenuOpen(false);
+                      }}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded text-[#BAAC93] hover:text-[#FFF1C5] hover:bg-[#8A6B3A]/20 transition cursor-pointer"
+                    >
+                      <Sparkles className="w-4 h-4 text-purple-400" />
+                      <span>Шёпот Оракула</span>
+                    </button>
+                  )}
                   <div className="h-px bg-[#8A6B3A]/30 my-0.5" />
                   <button
                     type="button"
@@ -564,8 +579,8 @@ export const HUD: React.FC = () => {
             </div>
           </div>
 
-          {/* Desktop Right Column (Desktop >=768px): All buttons */}
-          <div className="hidden md:flex items-center gap-1.5 sm:gap-2 justify-end min-w-0">
+          {/* Desktop Right Column (Desktop >=1000px): All buttons */}
+          <div className="loom-commands hidden min-[1000px]:flex items-center gap-1.5 sm:gap-2 justify-end min-w-0">
           {/* Inventory */}
           <div className="relative group">
             <button
@@ -586,7 +601,7 @@ export const HUD: React.FC = () => {
                 </span>
               )}
             </button>
-            <div className="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
+            <div aria-hidden="true" className="loom-tooltip opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
               Инвентарь {state.inventory.length > 0 && `(${state.inventory.length})`}
             </div>
           </div>
@@ -612,7 +627,7 @@ export const HUD: React.FC = () => {
                 />
               )}
             </button>
-            <div className="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
+            <div aria-hidden="true" className="loom-tooltip opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
               Задачи летописи {activeQuestsCount > 0 && `(${activeQuestsCount})`}
             </div>
           </div>
@@ -641,31 +656,32 @@ export const HUD: React.FC = () => {
                 </span>
               ) : null}
             </button>
-            <div className="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
+            <div aria-hidden="true" className="loom-tooltip opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
               Кодекс тайн {unlockedCodexCount > 0 && `(${unlockedCodexCount}${unreadCodexCount > 0 ? ` · ${unreadCodexCount} новых` : ''})`}
             </div>
           </div>
 
           {/* Oracle */}
-          <div className="relative group">
-            <button
-              type="button"
-              onClick={() => openDrawer(activeDrawer === 'oracle' ? 'none' : 'oracle')}
-              className={`pointer-events-auto relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center border transition-all duration-200 cursor-pointer ${
-                activeDrawer === 'oracle'
-                  ? 'border-[#C9A55C] bg-[#8A6B3A]/30 text-[#FFF1C5] shadow-[0_0_14px_rgba(201,165,92,0.5),inset_0_0_8px_rgba(201,165,92,0.25)]'
-                  : 'border-[#8A6B3A]/45 bg-[#121016]/80 text-[#BAAC93] hover:text-[#C9A55C] hover:border-[#C9A55C] hover:bg-[#1A1622] hover:shadow-[0_0_12px_rgba(201,165,92,0.35)]'
-              }`}
-              title="Шёпот Оракула"
-              aria-label="Шёпот Оракула"
-            >
-              <Sparkles className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
-            </button>
-            <div className="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
-              Шёпот Оракула
+          {online && (
+            <div className="relative group">
+              <button
+                type="button"
+                onClick={() => openDrawer(activeDrawer === 'oracle' ? 'none' : 'oracle')}
+                className={`pointer-events-auto relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center border transition-all duration-200 cursor-pointer ${
+                  activeDrawer === 'oracle'
+                    ? 'border-[#C9A55C] bg-[#8A6B3A]/30 text-[#FFF1C5] shadow-[0_0_14px_rgba(201,165,92,0.5),inset_0_0_8px_rgba(201,165,92,0.25)]'
+                    : 'border-[#8A6B3A]/45 bg-[#121016]/80 text-[#BAAC93] hover:text-[#C9A55C] hover:border-[#C9A55C] hover:bg-[#1A1622] hover:shadow-[0_0_12px_rgba(201,165,92,0.35)]'
+                }`}
+                title="Шёпот Оракула"
+                aria-label="Шёпот Оракула"
+              >
+                <Sparkles className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+              </button>
+              <div aria-hidden="true" className="loom-tooltip opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
+                Шёпот Оракула
+              </div>
             </div>
-          </div>
-
+          )}
           {/* Subtle Brass Divider */}
           <span className="w-px h-5 bg-[#8A6B3A]/35 mx-0.5 sm:mx-1 flex-shrink-0" />
 
@@ -680,7 +696,7 @@ export const HUD: React.FC = () => {
             >
               <Globe className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
             </button>
-            <div className="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
+            <div aria-hidden="true" className="loom-tooltip opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
               Сменить мир
             </div>
           </div>
@@ -700,7 +716,7 @@ export const HUD: React.FC = () => {
             >
               <Save className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
             </button>
-            <div className="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
+            <div aria-hidden="true" className="loom-tooltip opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
               Сохранения
             </div>
           </div>
@@ -720,7 +736,7 @@ export const HUD: React.FC = () => {
             >
               <Settings className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
             </button>
-            <div className="opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
+            <div aria-hidden="true" className="loom-tooltip opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap z-50 px-2.5 py-1 rounded bg-[#0D0B0E]/95 border border-[#8A6B3A]/70 text-[11px] font-heading tracking-wide text-[#EFE6CF] shadow-[0_4px_16px_rgba(0,0,0,0.9)] backdrop-blur-md">
               Настройки
             </div>
           </div>
@@ -728,7 +744,7 @@ export const HUD: React.FC = () => {
       </div>
 
       {/* Mobile Dedicated Second Row: Centered Chapter Title (under flasks, with ellipsis) */}
-      <div className="flex md:hidden justify-center items-center w-full mt-1 px-2">
+      <div className="loom-chapter-small flex sm:hidden justify-center items-center w-full mt-1 px-2">
         <button
           type="button"
           onClick={() => {
@@ -746,7 +762,7 @@ export const HUD: React.FC = () => {
               : (currentScene?.chapterTitle || world.title)
           }
         >
-          <span className="font-heading text-xs tracking-wide text-[#E8CF8A] truncate drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+          <span className="font-heading text-[16px] tracking-wide text-[#f3d9a1] truncate drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
             {currentScene?.chapterTitle || world.title}
           </span>
           {hasChapters && (

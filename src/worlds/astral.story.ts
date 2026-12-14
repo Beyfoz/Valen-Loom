@@ -195,7 +195,8 @@ export const astralStory: StoryPack = {
         },
         {
           at: 'end',
-          minRelationship: 3,
+          // Before this scene only the harbor (+1) and crew choice (+1) can raise trust.
+          minRelationship: 2,
           text: '[Орион|anxious] Его ладонь на мгновение накрывает твою на планшире — холодная, дрожащая. «Что бы ты ни выбрала… останься рядом, когда станет тихо. Пожалуйста».',
         },
       ],

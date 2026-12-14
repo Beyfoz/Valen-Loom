@@ -1,15 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useGameStore } from './store/gameStore';
+import { SoundManager } from './ui/SoundManager';
 import { getWorld } from './worlds';
-import { getScenePages } from './engine/pages';
 import { HUD } from './ui/HUD';
 import { DialogueBox } from './ui/DialogueBox';
 import { Toasts } from './ui/Toasts';
-import { ProceduralCanvas } from './ui/ProceduralCanvas';
-import { PWAInstallButton, OfflineIndicator } from './ui/PWAInstallButton';
+import { InstallationProvider } from './ui/PWAInstallButton';
 import { ChapterTitleCard } from './ui/ChapterTitleCard';
 import { BackgroundCrossfade } from './ui/BackgroundCrossfade';
-import { artQueue } from './ai/artQueue';
 
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { CodexModal } from './ui/CodexModal';
@@ -61,18 +59,30 @@ export default function App() {
     showChapterChronicle,
     setShowChapterChronicle,
     useItem,
-    dialogueChunkIndex,
-    aiArtEnabled,
+    isChapterStart,
     activeDrawer,
     closeDrawer,
+    isAnyModalOpen,
   } = useGameStore();
 
   const world = getWorld(worldId);
   const currentScene = world.scenes[state.currentSceneId];
 
-  // Character sprite emotion layer (B4) - reactive to current page speaker tag or scene default
-  const pages = getScenePages(currentScene, state);
-  const currentPage = pages[dialogueChunkIndex] || pages[0];
+  useEffect(() => {
+    const updateAmbience = () => {
+      if (document.hidden || showWorldSelect) SoundManager.stopAmbient();
+      else if (navigator.userActivation?.hasBeenActive) SoundManager.startAmbient(worldId);
+    };
+    updateAmbience();
+    document.addEventListener('visibilitychange', updateAmbience);
+    window.addEventListener('pointerdown', updateAmbience, { once: true });
+    window.addEventListener('keydown', updateAmbience, { once: true });
+    return () => {
+      document.removeEventListener('visibilitychange', updateAmbience);
+      window.removeEventListener('pointerdown', updateAmbience);
+      window.removeEventListener('keydown', updateAmbience);
+    };
+  }, [worldId, showWorldSelect]);
 
   // 1. Load manifest once on startup and sync current scene art whenever manifest updates
   useEffect(() => {
@@ -148,15 +158,14 @@ export default function App() {
         setShowHotspots(false);
         return;
       }
-      if (showWorldSelect) {
-        e.preventDefault();
-        setShowWorldSelect(false);
-        return;
-      }
-      if (activeDrawer && activeDrawer !== 'none') {
+      if (activeDrawer !== 'none') {
         e.preventDefault();
         closeDrawer();
         return;
+      }
+      if (showWorldSelect && !isChapterStart) {
+        e.preventDefault();
+        setShowWorldSelect(false);
       }
     };
 
@@ -173,8 +182,10 @@ export default function App() {
     showEndings,
     showHotspots,
     showWorldSelect,
+    isChapterStart,
     activeDrawer,
     closeDrawer,
+    isAnyModalOpen,
     cancelSkillCheck,
     setActiveCG,
     setInspectedItemDetail,
@@ -190,64 +201,46 @@ export default function App() {
   return (
     <div
       data-world={worldId}
-      className={`relative w-screen h-screen overflow-hidden bg-[#0D0B0E] text-[#EFE6CF] select-none ${
+      className={`loom-stage relative w-screen h-screen overflow-hidden bg-[#0D0B0E] text-[#EFE6CF] select-none ${
         screenShake ? 'animate-shake' : ''
       }`}
       style={{
         fontFamily: 'var(--font-prose)',
       }}
     >
-      {/* LAYER 1: Fallback Procedural Animated Canvas (Always running underneath) */}
-      <ProceduralCanvas world={world} />
+      {/* The fallback canvas is mounted by BackgroundCrossfade only on failure. */}
+      <div className={showHotspots ? 'contents loom-overlook' : 'contents'} inert={isAnyModalOpen()}>
+        <BackgroundCrossfade
+          key={worldId}
+          currentUrl={currentArtUrl}
+          worldTitle={world.title}
+          isArtLoading={isArtLoading}
+          artFailedNotice={artFailedNotice}
+        />
 
-      {/* LAYER 2: Fullscreen 100% Background Illustration with 600ms Crossfade */}
-      <BackgroundCrossfade
-        currentUrl={currentArtUrl}
-        worldTitle={world.title}
-        isArtLoading={isArtLoading}
-        aiArtEnabled={aiArtEnabled}
-        artFailedNotice={artFailedNotice}
-      />
+        {/* LAYER 4: Dynamic Top HUD Bar (HP, Sanity, Chapter Title, Actions) */}
+        <HUD />
 
-      {/* LAYER 3: Soft Deep Atmospheric Vignette & Film Grain Layer */}
-      <div
-        className="absolute inset-0 pointer-events-none z-10"
-        style={{
-          background: `radial-gradient(ellipse at 50% 50%, transparent 25%, rgba(13, 11, 14, 0.65) 70%, rgba(8, 7, 10, 0.95) 100%)`,
-        }}
-      />
-      <div
-        className="absolute inset-0 pointer-events-none z-10 mix-blend-multiply opacity-40"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 50% 50%, transparent 0%, rgba(0,0,0,0.4) 100%)',
-        }}
-      />
+        {/* LAYER 5: Classic Visual Novel Bottom Dialogue Plate */}
+        <DialogueBox />
 
-      {/* LAYER 4: Dynamic Top HUD Bar (HP, Sanity, Chapter Title, Actions) */}
-      <HUD />
-
-      {/* LAYER 5: Classic Visual Novel Bottom Dialogue Plate */}
-      <DialogueBox />
-
-      {/* LAYER 6: Pop-up Notifications (Damage, Loot, Quests) */}
-      <Toasts />
-
-      {/* LAYER 7: PWA Install Prompt & Offline Connectivity Banner */}
-      <PWAInstallButton />
-      <OfflineIndicator />
+        {/* LAYER 6: Pop-up Notifications (Damage, Loot, Quests) */}
+        <Toasts />
+      </div>
 
       {/* Offcanvas Side Drawers (Inventory, Quests, Worlds, Oracle, Saves, Settings) */}
-      {activeDrawer !== 'none' && (
-        <ErrorBoundary onClose={closeDrawer}>
-          <Drawers />
-        </ErrorBoundary>
-      )}
+      <InstallationProvider>
+        {activeDrawer !== 'none' && (
+          <ErrorBoundary onClose={closeDrawer}>
+            <Drawers />
+          </ErrorBoundary>
+        )}
+      </InstallationProvider>
 
       {/* MODAL 1: Unified World Select Screen (A3) */}
       {showWorldSelect && (
         <ErrorBoundary onClose={() => setShowWorldSelect(false)}>
-          <WorldSelect onClose={() => setShowWorldSelect(false)} />
+          <WorldSelect isInitialScreen={isChapterStart} onClose={() => setShowWorldSelect(false)} />
         </ErrorBoundary>
       )}
 
@@ -268,7 +261,7 @@ export default function App() {
       {activeSkillCheck && (
         <ErrorBoundary
           title="Сбой броска кубика"
-          description="Не удалось завершить проверку навыка. Вы можете повторить бросок или закрыть окно и вернуться к выбору."
+          description="Закройте окно и выберите действие ещё раз. Результат броска сохранён."
           onClose={cancelSkillCheck}
         >
           <DiceRollModal
@@ -353,7 +346,7 @@ export default function App() {
       )}
 
       {/* OVERLAY: Cinematic Chapter Title Card (B5) */}
-      <ChapterTitleCard scene={currentScene} world={world} />
+      {!showWorldSelect && <ChapterTitleCard scene={currentScene} world={world} />}
     </div>
   );
 }

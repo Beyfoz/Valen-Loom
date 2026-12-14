@@ -1,12 +1,32 @@
-// WebAudio procedural sound synthesizer (muted by default; respects Settings mute/volume)
+// Local WebAudio sound, muted by default. No downloaded samples.
+const BEDS = {
+  vaelen: { cutoff: 235, wave: .095, depth: .23, notes: [55, 82.4], noise: .82 },
+  vespera: { cutoff: 460, wave: .51, depth: .15, notes: [61.7, 92.5], noise: .64 },
+  astral: { cutoff: 760, wave: .073, depth: .14, notes: [73.4, 110, 164.8], noise: .32 },
+} as const;
+
+type Bed = keyof typeof BEDS;
+interface PlayingBed {
+  world: Bed;
+  master: GainNode;
+  sources: AudioScheduledSourceNode[];
+  nodes: AudioNode[];
+}
+
 class SoundManagerClass {
   private isMuted: boolean = true;
   private volume: number = 0.5;
   private audioCtx: AudioContext | null = null;
+  private ambientVolume = .34;
+  private bed: PlayingBed | null = null;
+  private world: Bed | null = null;
+  private noise: AudioBuffer | null = null;
 
   constructor() {
     try {
       if (typeof localStorage !== 'undefined') {
+        const ambient = Number.parseFloat(localStorage.getItem('vaelen_ambient_volume') || '');
+        if (Number.isFinite(ambient)) this.ambientVolume = Math.max(0, Math.min(1, ambient));
         const storedMuted = localStorage.getItem('vaelen_sound_muted');
         this.isMuted = storedMuted === null ? true : storedMuted !== 'false';
         const storedVol = parseFloat(localStorage.getItem('vaelen_sound_volume') || '');
@@ -17,8 +37,9 @@ class SoundManagerClass {
     } catch {}
   }
 
-  private getAudioContext(): AudioContext | null {
-    if (this.isMuted || this.volume <= 0 || typeof window === 'undefined') return null;
+  private getAudioContext(forBed = false): AudioContext | null {
+    if (this.isMuted || (forBed ? this.ambientVolume : this.volume) <= 0 ||
+        typeof window === 'undefined') return null;
     try {
       const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return null;
@@ -72,9 +93,8 @@ class SoundManagerClass {
         localStorage.setItem('vaelen_sound_muted', String(muted));
       }
     } catch {}
-    if (!muted && this.volume === 0) {
-      this.setVolume(0.5);
-    }
+    if (muted) this.stopAmbient();
+    else if (this.world) this.startAmbient(this.world);
   }
 
   public getVolume(): number {
@@ -121,8 +141,104 @@ class SoundManagerClass {
     this.playToneSequence([698.46, 880.0, 1046.5], 'triangle', 0.09, 0.32, 0.05);
   }
 
-  public startAmbient(_worldId: string): void {}
-  public stopAmbient(): void {}
+  public getAmbientVolume(): number { return this.ambientVolume; }
+
+  public setAmbientVolume(value: number): void {
+    this.ambientVolume = Math.max(0, Math.min(1, Number.isFinite(value) ? value : .34));
+    try { localStorage.setItem('vaelen_ambient_volume', String(this.ambientVolume)); } catch {}
+    if (!this.ambientVolume) this.stopAmbient();
+    else if (this.world) this.startAmbient(this.world);
+  }
+
+  private ambientBuffer(ctx: AudioContext): AudioBuffer {
+    if (this.noise?.sampleRate === ctx.sampleRate) return this.noise;
+    const length = Math.floor(ctx.sampleRate * 9);
+    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    const channel = buffer.getChannelData(0);
+    let sample = 0;
+    for (let i = 0; i < length; i++) {
+      sample = .972 * sample + (Math.random() * 2 - 1) * .028;
+      channel[i] = sample * 3.2;
+    }
+    // Blend the seam at opposite ends so the randomized wash doesn't click.
+    const blend = Math.floor(ctx.sampleRate * .16);
+    const head = channel[0];
+    for (let i = 0; i < blend; i++) {
+      const t = i / blend;
+      const index = length - 1 - i;
+      channel[index] = head * (1 - t) + channel[index] * t;
+    }
+    this.noise = buffer;
+    return buffer;
+  }
+
+  public startAmbient(worldId: string): void {
+    if (!Object.hasOwn(BEDS, worldId)) { this.world = null; this.stopAmbient(); return; }
+    const world = worldId as Bed;
+    this.world = world;
+    const ctx = this.getAudioContext(true);
+    if (!ctx) return;
+    if (this.bed?.world === world) {
+      this.bed.master.gain.setTargetAtTime(this.ambientVolume * .16, ctx.currentTime, .14);
+      return;
+    }
+    this.stopAmbient();
+    const settings = BEDS[world];
+    const now = ctx.currentTime;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0, now);
+    master.gain.setTargetAtTime(this.ambientVolume * .16, now, .56);
+    master.connect(ctx.destination);
+
+    const wash = ctx.createBufferSource();
+    wash.buffer = this.ambientBuffer(ctx);
+    wash.loop = true;
+    wash.loopEnd = wash.buffer.duration;
+    const color = ctx.createBiquadFilter();
+    color.type = world === 'vespera' ? 'bandpass' : 'lowpass';
+    color.Q.value = world === 'vespera' ? .85 : .55;
+    color.frequency.value = settings.cutoff;
+    const intensity = ctx.createGain();
+    intensity.gain.value = settings.noise;
+    wash.connect(color).connect(intensity).connect(master);
+    wash.start(now, Math.random() * 6);
+
+    const tide = ctx.createOscillator();
+    tide.frequency.value = settings.wave;
+    const breath = ctx.createGain();
+    breath.gain.value = settings.depth;
+    tide.connect(breath).connect(intensity.gain);
+    tide.start(now);
+
+    const tones = settings.notes.map((pitch, index) => {
+      const tone = ctx.createOscillator();
+      tone.type = world === 'vespera' && index === 1 ? 'triangle' : 'sine';
+      tone.frequency.value = pitch;
+      const level = ctx.createGain();
+      level.gain.value = (world === 'astral' ? .065 : .043) / (1 + index);
+      tone.connect(level).connect(master);
+      tone.start(now);
+      return { tone, level };
+    });
+    this.bed = { world, master, sources: [wash, tide, ...tones.map(x => x.tone)],
+      nodes: [master, color, intensity, breath, ...tones.map(x => x.level)] };
+  }
+
+  public stopAmbient(): void {
+    const bed = this.bed;
+    const ctx = this.audioCtx;
+    if (!bed || !ctx) return;
+    this.bed = null;
+    const now = ctx.currentTime;
+    bed.master.gain.cancelScheduledValues(now);
+    bed.master.gain.setTargetAtTime(0, now, .14);
+    for (const source of bed.sources) {
+      try { source.stop(now + .75); } catch {}
+    }
+    setTimeout(() => {
+      for (const node of [...bed.sources, ...bed.nodes]) node.disconnect();
+    }, 850);
+  }
 }
 
 export const SoundManager = new SoundManagerClass();

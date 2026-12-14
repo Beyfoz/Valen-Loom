@@ -17,45 +17,43 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'young knight waking inside translucent salt sarcophagus in dark flooded crypt, salt crystals breaking, lantern light reflecting in saltwater pool, mysterious young scholar woman waiting',
       actionFocus: 'Кейлен открывает глаза: треск соли и первый вдох после трёх сотен лет сна',
-      activeSpeaker: {
-        name: 'Сера Никс',
-        emotion: 'neutral',
-      },
       narrative: [
-        'Соль трескается с сухим звуком ломающегося льда. Ледяная вода выплёскивается из саркофага, обжигая лёгкие первым вдохом за три века. Мышцы сведены судорогой, во рту — горький привкус застывшего времени и морской пены.',
-        'Над тобой дрожит круглое стекло латунного фонаря. Лицо девушки в плаще Соляного Архива очерчено резкими тенями. Она пристально вглядывается в твои зрачки, губы её беззвучно шевелятся, будто отсчитывая секунды: «...семьдесят две, семьдесят три».',
-        '[Сера Никс|neutral] «Дышите, сэр рыцарь. Вы спали триста двенадцать лет. Я Сера Никс, архивный проводник. Отлив открыл Волнолом всего на трое суток — в Ночь Трёх Лун прилив смоет всё».',
-        'В твоей голове пульсирует тупая боль. Ты помнишь день, когда цитадель ушла под воду. Помнишь холодный наплечник старшего брата и мучительное чувство вины: почему ты проснулся здесь, а Эйрик остался держать мост один?',
+        'Два коротких стука. Пауза. Ещё один. Так Эйрик звал тебя на утреннюю вахту, чтобы не поднять всю казарму.',
+        'Ты хочешь сбросить одеяло и обдираешь костяшки о соль. Над самым лицом, по ту сторону мутной крышки, дрожит огонёк.',
+        '[Сера Никс|anxious] «Слышите меня? Отвернитесь. Сейчас посыплется».',
+        'С третьего удара крышка лопается. Ты садишься, отплёвываясь. Девушка кладёт на камень молоток и протягивает тебе ладонь. Её пальцы дрожат сильнее твоих.',
+        '[Сера Никс|neutral] «Я Сера Никс, из Соляного Архива. Вы в склепе у Волнолома, сэр Кейлен. С тех пор как вас сюда положили, прошло триста лет».',
+        'В последний раз ты видел старшего брата на мосту. Помнишь, как разжал руку, как из пальцев выскользнул край его плаща. Даже помнишь, что подумал: теперь я успею. А он?',
       ],
       choices: [
         {
           id: 'c_vault_ask_brother',
-          text: 'Схватить латную перчатку: «Где мой брат? Где Маршал Эйрик?»',
+          text: '«Эйрик остался на мосту. Что с ним?»',
           targetSceneId: 'v_prologue_crossing',
           tag: 'DIALOGUE',
           approach: 'Investigative',
           effect: {
             sanityDelta: -3,
             flagsSet: ['asked_about_eirik'],
-            notification: 'Ты спросил об Эйрике. Сера на миг отвела взгляд.',
+            notification: 'Ты первым делом спросил о брате.',
           },
         },
         {
           id: 'c_vault_suspect_archive',
-          text: 'Опереться на край каменной гробницы: «Кто послал тебя? Зачем Архиву спящий рыцарь?»',
+          text: '«Архив ждал триста лет. Зачем я вам понадобился сейчас?»',
           targetSceneId: 'v_prologue_crossing',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
           effect: {
             relationshipDelta: -1,
             flagsSet: ['suspects_archive'],
-            companionToast: 'Сера холодеет от недоверия (-1)',
-            notification: 'Ты усомнился в намерениях Архива.',
+            companionToast: 'Сера убирает руку.',
+            notification: 'Ты потребовал объяснений.',
           },
         },
         {
           id: 'c_vault_trust_silent',
-          text: 'Опереться на протянутую руку девушки и молча кивнуть в знак благодарности',
+          text: 'Взяться за её руку и вместе выбраться из склепа',
           targetSceneId: 'v_prologue_crossing',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
@@ -63,8 +61,8 @@ export const vaelenStory: StoryPack = {
             relationshipDelta: 2,
             sanityDelta: 5,
             flagsSet: ['trusted_sera_early'],
-            companionToast: 'Сера удивлена твоей спокойной выдержке (+2)',
-            notification: 'Ты принял помощь без лишних слов. Тепло ладони прогнало холод склепа.',
+            companionToast: '«Только не тяните. Я вас не удержу».',
+            notification: 'Сера помогла тебе встать.',
           },
         },
       ],
@@ -79,16 +77,12 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'wooden rowboat navigating dark foggy waters between jagged black shipwrecks, distant titanic cyclopean citadel wall looming, pale dawn sky, three faint moons',
       actionFocus: 'Лодка скользит между остовами паломнических судов навстречу громаде Волнолома',
-      activeSpeaker: {
-        name: 'Сера Никс',
-        emotion: 'anxious',
-      },
       hotspots: [
         {
           id: 'hotspot-crossing-wreck',
           name: 'Обломки паломнической бригантины',
           description:
-            'В просмолённом сундуке под слоем ракушек уцелело запечатанное сургучом письмо паломника.',
+            'Вдоль борта тянется оборванная верёвка. На конце покачивается запечатанная трубка для писем.',
           position: { x: 35, y: 75 },
           check: {
             attribute: 'perception',
@@ -97,62 +91,81 @@ export const vaelenStory: StoryPack = {
           },
           rewardFlag: 'found_pilgrim_letter',
           foundText:
-            'Ты находишь «Письмо паломника» — крик отчаяния тех, кто пытался бежать из Велена до Великого Отказа.',
+            '«Мам, я соврал. На целый палец выше тебя я только в сапогах. Босиком пока вровень. Метку на косяке не стирай».',
         },
       ],
       narrative: [
-        'Лодка скользит по неподвижной, как смола, воде пролива. Вокруг из тумана вздымаются почерневшие рёбра кораблей — паломнический флот, разбившийся о рифы в день катастрофы.',
-        'На востоке брезжит свинцовый рассвет. В небе над зубцами цитадели уже различимы три лунных серпа: серебряная Ниэль, багряная Хатра и тёмная, едва уловимая тень Орма.',
-        '[Сера Никс|anxious] «Три правила Волнолома, сэр Кейлен, — негромко шепчет Сера, мерно опуская вёсла. — Не отвечай эху в стенах. Не называй своего истинного имени глубине. И никогда не отдавай память, не поторговавшись. Соль помнит каждого, кто нарушил закон».',
+        'За одиннадцать дней ты заново научился ходить, а Сера отвыкла звать тебя сэром. Грести ты пока не пробовал. На рассвете Сера сама садится за вёсла и ведёт лодку от склепа через кладбище кораблей.',
+        'Между мачтами показывается Велен. Вода доходит до окон верхнего яруса. Над воротами едва различимы три луны: серебряная Ниэль, красная Хатра и чёрный Орм.',
+        '[Сера Никс|neutral] «Через трое суток они сойдутся. Прилив накроет ворота, а следом и гавани на берегу. До тех пор нам надо добраться до Астролябии Короля Приливов».',
+        'Из пустого трюма совсем близко доносится плеск ещё двух вёсел. Сера кладёт свои поперёк лодки. Плеск продолжается.',
+        '[Сера Никс|anxious] «Помни три правила Ордена, Кейлен. Не отвечай эху. Не называй своего имени над глубиной. И если попросят заплатить памятью, сначала поторгуйся».',
+      ],
+      reactivePages: [
+        {
+          at: 0,
+          requiredFlags: ['asked_about_eirik'],
+          text: '[Сера Никс|neutral] «В списке тех, кто ушёл с моста, его нет. Хотите знать, кто остался, ищите в городе свинцовые плиты. Бумага у нас долго не живёт».',
+        },
+        {
+          at: 0,
+          requiredFlags: ['suspects_archive'],
+          text: '[Сера Никс|neutral] «Потому что вода отступает. Потому что у вас на шее печать от ворот. Остальное спросите у примы. За неё я больше отвечать не буду».',
+        },
+        {
+          at: 0,
+          requiredFlags: ['trusted_sera_early'],
+          text: 'У самых ступеней Сера оступается на мокром камне. На этот раз ты успеваешь подать ей руку. Наверх вы выбираетесь, не разжимая пальцев.',
+        }
       ],
       choices: [
         {
           id: 'c_crossing_row_hard',
-          text: 'Перехватить вёсла и налечь всем весом: выиграть драгоценное время отлива',
+          text: 'Взять вёсла и провести лодку между мачтами',
           targetSceneId: 'v_causeway_entrance',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
           skillCheck: {
             attribute: 'strength',
             dc: 12,
-            label: 'Грести сквозь приливное сопротивление',
-            passMessage: 'Мощные гребки разгоняют лодку; вы достигаете внешних ворот раньше волны!',
-            failMessage: 'Солёная смола обжигает содранные ладони, но лодка успевает причалить к ступеням.',
+            label: 'Удержать лодку на течении',
+            passMessage: 'На третьем гребке руки вспоминают своё дело. Нос лодки мягко касается ступеней.',
+            failMessage: 'Весло заклинивает между обломками. Ты вырываешь его, сдирая кожу с ладоней. До ступеней ещё два гребка.',
             passEffect: {
               healthDelta: 0,
               sanityDelta: 5,
-              notification: 'Вы стремительно преодолели полосу рифов до подъёма волны.',
+              notification: 'До ворот добрались раньше, чем поднялась вода.',
             },
             failEffect: {
               healthDelta: -5,
               sanityDelta: 0,
-              notification: 'Суровый гребок содрал мозоли на онемевших руках (-5 HP).',
+              notification: 'На рукояти весла осталась кровь.',
             },
           },
         },
         {
           id: 'c_crossing_recon_citadel',
-          text: 'Вглядеться в циклопическую кладку Волнолома: оценить защитные бреши',
+          text: 'С лодки поискать обходной путь за стену',
           targetSceneId: 'v_causeway_entrance',
           tag: 'RECON',
           approach: 'Investigative',
           effect: {
             sanityDelta: 3,
             flagsSet: ['recon_causeway_breach'],
-            notification: 'Ты приметил нижние водосбросы и древний герб Вэнсов над аркой.',
+            notification: 'Слева от ворот виден пролом в галерею.',
           },
         },
         {
           id: 'c_crossing_talk_rules',
-          text: '«Почему нельзя называть имя глубине, Сера?»',
+          text: '«А если из воды позовут? Чему вас учили в Архиве?»',
           targetSceneId: 'v_causeway_entrance',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
           effect: {
             relationshipDelta: 1,
             flagsSet: ['knows_lullaby'],
-            companionToast: 'Сера ценит твою осторожность (+1)',
-            notification: '«Потому что глубина окликнет тебя в ответ тем же голосом», — ответила она.',
+            companionToast: 'Сера повторяет напев, пока ты не подхватишь.',
+            notification: 'Ты запомнил веленскую колыбельную.',
           },
         },
       ],
@@ -167,16 +180,12 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'massive rusted iron gate set in cyclopean sea wall, carved stone mouth weeping salt crystals with faint blue eyes inside dark grille, salt merchant spirit',
       actionFocus: 'Соляное эхо в бронзовой решётке ворот оживает, требуя пошлину за проход',
-      activeSpeaker: {
-        name: 'Привратник Ойвин',
-        emotion: 'smiling',
-      },
       hotspots: [
         {
           id: 'hotspot-oyvin-grille',
           name: 'Бронзовая решётка рта',
           description:
-            'На витых медных прутьях выбиты древние законы пошлины: «Плата взимается не серебром, но тем, о чём тоскует сердце».',
+            'Мелкие буквы на бронзе наполовину забиты солью. Последнюю строку кто-то старательно замазал.',
           position: { x: 50, y: 30 },
           check: {
             attribute: 'intellect',
@@ -185,68 +194,101 @@ export const vaelenStory: StoryPack = {
           },
           rewardFlag: 'read_gate_law',
           foundText:
-            'Закон Прилива гласит: каждое забытое чувство питает скрепы Короны.',
+            '«С владельца печати Ордена пошлины не брать». Ойвин вдруг начинает разглядывать потолок.',
         },
       ],
       narrative: [
-        'Из узкой амбразуры над сводом ворот доносится сухой шелестящий смешок. Соляные наросты на бронзовой решётке осыпаются белым дождём, являя пару светящихся сапфировых огоньков.',
-        '[Привратник Ойвин|smiling] «Триста лет тишины, и вдруг — живые шаги! Живые сапоги, живое дыхание! Я Ойвин, смотритель пошлины. Ворота заперты на девять засовов. Чем платить будете, путник? Золото здесь сожрали крабы, а вот вкусное воспоминание... ах, я бы отдал пол-архива за один-единственный сладкий полдень!»',
-        'Сера сжимает твой локоть: «Помни третье правило: торгуйся. Но не отдавай ничего важного».',
+        'По ту сторону решётки стучат в ответ. В бронзовых губах загораются два синих огонька. Один гаснет. Кажется, тебе подмигнули.',
+        '[Привратник Ойвин|smiling] «Пошлина за двоих. Серебро не беру, уже триста лет как не на что тратить. Дай-ка лучше попробовать то, что у вас там в саду росло».',
+        'С чего он взял, что у вас был сад? А ты уже видишь, как мать режет яблоко на дольки. Сердцевину с косточками всегда отдавали тебе.',
+        '[Сера Никс|neutral] «Ойвин, за один вкус откроешь нижнюю калитку. И сад ему оставишь. И мать».',
+        '[Привратник Ойвин|smiling] «Сад-то мне на что? Я отсюда и шагу ступить не могу».',
       ],
       choices: [
         {
+          id: 'c_oyvin_show_seal',
+          text: 'Показать печать и прочесть Ойвину последнюю строку закона',
+          targetSceneId: 'v_sluice_antechamber',
+          tag: 'RECON',
+          approach: 'Investigative',
+          hideIfLocked: true,
+          condition: { requiredFlags: ['read_gate_law'], hasItem: 'key-causeway-seal' },
+          effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-causeway',
+              status: 'completed',
+              newJournal: 'Законы Ордена ещё в силе. Мы у шлюзов.',
+            },
+            flagsSet: ['gate_opened_key'],
+            notification: '«И кто только чистит эту решётку…» Ойвин открывает калитку.',
+          },
+        },
+        {
           id: 'c_oyvin_give_apples',
-          text: 'Отдать воспоминание: вкус спелых садовых яблок в долине Эйдерн',
+          text: 'Согласиться. Отдать только вкус яблок из Эйдерна',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'SACRIFICE',
           approach: 'Surrender',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-causeway',
+              status: 'completed',
+              newJournal: 'За спиной остался Волнолом. Мы у шлюзов.',
+            },
             sanityDelta: -8,
             flagsSet: ['oyvin_friend', 'mem_apples_given'],
             notification:
-              'Ты забыл вкус яблок из сада матери (-8 Sanity). Ойвин в экстазе отворяет нижнюю калитку!',
+              'Калитка открылась. Ты помнишь и кожицу, и косточки. А вкус?',
           },
         },
         {
           id: 'c_oyvin_speak_vance_name',
-          text: 'Нарушить правило: «Я Кейлен Вэнс, рыцарь Волнолома! Открой во имя Ордена!»',
+          text: 'Назвать себя: «Кейлен Вэнс. Пропусти нас»',
           targetSceneId: 'v_weeping_cloisters',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
           effect: {
             relationshipDelta: -1,
             flagsSet: ['knows_eirik_name'],
-            companionToast: 'Сера бледнеет: «Ты назвал имя глубине!» (-1)',
+            companionToast: '«Тише! Тебя и под водой слышно».',
             notification:
-              'Ойвин ахает: «Вэнс?! Маршальский род! Твой брат Эйрик до сих пор стоит у Врат Бездны!»',
+              '«Вэнс? Так твой брат Эйрик до сих пор стоит у Врат! Ступай галереей».',
           },
         },
         {
           id: 'c_oyvin_intimidate',
-          text: 'Припугнуть эхо: «Открой створ, или я выбью решётку вместе с твоей солью»',
+          text: '«Открывай, пока я не выбил решётку»',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'DIALOGUE',
           approach: 'Arcane',
           skillCheck: {
             attribute: 'charisma',
             dc: 12,
-            label: 'Подчинить болтливого стража авторитетом рыцаря',
-            passMessage: 'Ойвин пугливо щёлкает зубами и поднимает шлюзовой засов!',
-            failMessage: 'Ойвин визжит на всю стену, призывая приливных трупоедов!',
+            label: 'Заставить Ойвина уступить',
+            passMessage: 'Ойвин отодвигает засов. «А ведь могли по-хорошему…»',
+            failMessage: 'Ойвин поднимает такой крик, что с карниза на вас сыплются ракушки. Приходится бежать.',
             passEffect: {
+              questUpdate: {
+                questId: 'quest-frozen-tides',
+                subQuestId: 'sub-causeway',
+                status: 'completed',
+                newJournal: 'За спиной остался Волнолом. Мы у шлюзов.',
+              },
               flagsSet: ['oyvin_coerced'],
               notification: 'Ойвин заворчал и открыл боковой лаз без платы.',
             },
             failEffect: {
               healthDelta: -10,
-              notification: 'Визг стража привлёк стаю соляных падальщиков! Засада на парапете!',
+              notification: 'Ты срываешься с последней ступени. На парапете уже ждут.',
             },
             failTargetSceneId: 'v_parapet_ambush',
           },
         },
         {
           id: 'c_oyvin_back_causeway',
-          text: 'Отступить на внешний парапет и осмотреть галереи клуатра',
+          text: 'Отказаться от сделки и свернуть в галерею',
           targetSceneId: 'v_weeping_cloisters',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
@@ -263,34 +305,44 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'young frail girl covered in encrusted salt crystals huddling behind broken weeping saint statue, feral posture, wide fearful human eyes reflecting lantern light, compassionate knight kneeling',
       actionFocus: 'Фонарь выхватывает из тьмы не чудовище, а маленькую соляную девочку',
-      activeSpeaker: {
-        name: 'Мара',
-        emotion: 'pain',
-      },
       narrative: [
-        'Шорох за опрокинутой статуей святого заставляет тебя обнажить оружие. Но из тени выступает не когтистый морской зверь.',
-        'Перед вами на коленях жмётся худенькая фигурка девочки лет девяти. Её ветхое платье промокло и затвердело от соли, щёки и плечи покрыты белой хрупкой коркой, но в огромных карих глазах дрожит живой человеческий ужас. Она прижимает руки к голове, тихо подвывая сквозь сжатые зубы.',
-        '[Сера Никс|anxious] «Приливный трупоед... нет, Кейлен, постой! Она не бросается. У неё просто... кончилась память. Жители Велена превращаются в падальщиков не от яда, а когда забывают, кто они такие».',
+        'Из-за статуи высовывается рука. На каждом пальце белый коготь. Девочка подбирает осколок чаши и пробует приладить его к отбитому краю.',
+        'Увидев тебя, она роняет черепок и вжимается в стену. Соль на щеках трескается. Девочка шевелит губами, но выходит один и тот же звук: «Ма… Ма…»',
+        '[Сера Никс|anxious] «Спрячь железо, пожалуйста. Когда соль осыпается, первым забываешь своё имя. Потом уже не узнаёшь и чужих лиц».',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          requiredFlags: ['knows_lullaby'],
+          text: 'Сера напевает первые два такта. Девочка всё ещё прячет лицо, но пальцы на камне отбивают мелодию до конца.',
+        }
       ],
       choices: [
         {
           id: 'c_mara_give_memory',
-          text: 'Опуститься на колено и коснуться её лба: отдать тёплое воспоминание о детстве',
+          text: 'Поделиться с ней памятью о первом снеге в Эйдерне',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'SACRIFICE',
           approach: 'Surrender',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-causeway',
+              status: 'completed',
+              newJournal: 'За спиной остался Волнолом. Мы у шлюзов.',
+            },
             sanityDelta: -10,
             relationshipDelta: 2,
             flagsSet: ['mara_remembered'],
-            companionToast: 'Сера тронута до слёз твоим милосердием (+2)',
+            companionToast: 'Сера опускается на колени рядом с девочкой.',
             notification:
-              'Девочка вздрагивает: «Мара... меня зовут Мара!» Соляная корка на её щеках тает слезами.',
+              '«Мара! Меня зовут Мара». Какой на ощупь снег, ты теперь не помнишь.',
           },
         },
         {
           id: 'c_mara_sing_lullaby',
-          text: 'Спеть старинную веленскую колыбельную (требуется знание песни)',
+          hideIfLocked: true,
+          text: 'Допеть колыбельную до конца',
           targetSceneId: 'v_scriptorium_archives',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
@@ -298,37 +350,55 @@ export const vaelenStory: StoryPack = {
             requiredFlags: ['knows_lullaby'],
           },
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-causeway',
+              status: 'completed',
+              newJournal: 'За спиной остался Волнолом. По тайному ходу мы вышли к Реестру.',
+            },
             sanityDelta: 15,
             relationshipDelta: 3,
             flagsSet: ['mara_remembered', 'mara_guided_secret'],
-            companionToast: 'Сера тихо подпевает, восхищённая гармонией (+3)',
+            companionToast: 'Сера уступает девочке последнюю строчку.',
             notification:
-              'Мара улыбается сквозь слёзы и манит вас в тайный осушенный ход прямо к Архивам!',
+              '«Меня зовут Мара. За мной, тут сухо!» Она отводит вас в потайной ход.',
           },
         },
         {
           id: 'c_mara_spare',
-          text: 'Опустить клинок, положить сухарь на плиту и осторожно обойти девочку',
+          text: 'Оставить рядом сухарь и отойти',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-causeway',
+              status: 'completed',
+              newJournal: 'За спиной остался Волнолом. Мы у шлюзов.',
+            },
             flagsSet: ['mara_spared'],
-            notification: 'Вы не причинили ей вреда. Девочка тихо спряталась в расщелине.',
+            notification: 'Позади хрустит сухарь. Ты не оборачиваешься.',
           },
         },
         {
           id: 'c_mara_slay',
-          text: 'Прервать мучения твари быстрым ударом клевца: закон Волнолома суров',
+          text: 'Убить девочку, пока она не напала',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-causeway',
+              status: 'completed',
+              newJournal: 'За спиной остался Волнолом. Мы у шлюзов.',
+            },
             sanityDelta: -12,
             relationshipDelta: -3,
             flagsSet: ['mara_slain'],
-            companionToast: 'Сера в ужасе от твоей беспощадности (-3)',
-            notification: 'Ты оборвал жизнь соляной девочки. Тяжёлый груз пал на твою душу (-12 Sanity).',
+            companionToast: '«Не трогай меня, Кейлен».',
+            notification: 'На полу осталась половина каменной чаши.',
           },
         },
       ],
@@ -346,15 +416,11 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'flooded knight barracks, stone bunks covered in barnacles and dried salt, rusted weapon racks, heavy iron chest embossed with a hawk soaring over waves emblem, melancholic atmospheric light',
       actionFocus: 'Кейлен находит аккуратно застеленную койку и сундук с гербом своего рода',
-      activeSpeaker: {
-        name: 'Кейлен Вэнс',
-        emotion: 'pain',
-      },
       hotspots: [
         {
           id: 'hotspot-vance-chest',
           name: 'Кованый сундук с соколом над волной',
-          description: 'Личный рундук Маршала Врат. Под слоем ветоши тускло блестит фамильный медальон.',
+          description: 'На крышке растопырил крылья медный сокол. Сквозь прореху в обивке видно что-то блестящее.',
           position: { x: 70, y: 65 },
           check: {
             attribute: 'perception',
@@ -363,18 +429,19 @@ export const vaelenStory: StoryPack = {
           },
           rewardFlag: 'found_barracks',
           foundText:
-            'Ты находишь Медальон Вэнсов («item-vance-medallion»)! Память о старшем брате Эйрике пронзает сердце.',
+            'В дно врос медальон с вашим гербом. На краю Эйрик выцарапал две косые черты. Столько раз ты спасал его от взыскания за опоздание.',
         },
       ],
       narrative: [
-        'Казармы Ордена застыли во времени триста лет назад. На каменных нарах всё ещё лежат полуистлевшие шерстяные плащи, на стойках дремлют заржавевшие протазаны и трезубцы.',
-        'В дальнем углу — твоя собственная койка. Одеяло туго заправлено по уставу. На изголовье лежит пожелтевший лист пергамента, исписанный знакомым резким почерком брата:',
-        '«Кей, если ты читаешь это — значит, Ночь Трёх Лун настала, и ты проснулся один. Прости меня. Не ищи вины в себе. Я стёр твою клятву, чтобы ты не встал рядом со мной у Врат. Живи за нас обоих... — Эйрик».',
+        'Ты и в темноте нашёл бы свою койку. От двери одиннадцать шагов, на двенадцатом ударишься коленом. Сколько раз ты просил Эйрика переставить этот сундук.',
+        'Под подушкой хрустит промасленный свёрток. На листе четыре строки. У каждой буквы «т» перекладина идёт чуть вкось, задевает соседнюю. Брат всегда спешил.',
+        '«Кей, я не дал тебе остаться. Ты поклялся стоять со мной у Врат, а ты своё слово держишь. Вот мне и пришлось забрать у тебя этот день. Прости».',
+        'На обороте в самом углу: «Одеяло я заправил. А ты хоть раз за меня заступи на утреннюю».',
       ],
       choices: [
         {
           id: 'c_barracks_read_aloud',
-          text: 'Прочесть письмо брата вслух Сере: поделиться болью',
+          text: 'Прочесть Сере письмо. И приписку на обороте тоже',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
@@ -382,19 +449,19 @@ export const vaelenStory: StoryPack = {
             sanityDelta: -5,
             relationshipDelta: 2,
             flagsSet: ['knows_eirik_name', 'found_barracks'],
-            companionToast: 'Сера вздрагивает при слове «Архив» и прячет глаза (+2)',
-            notification: 'Ты поделился правдой. Сера молчит, но в её взгляде сквозит глубокое сочувствие.',
+            companionToast: '«Про одеяло он зря. С этим ты и сам справишься».',
+            notification: 'На последней строчке у тебя срывается голос.',
           },
         },
         {
           id: 'c_barracks_grieve_silent',
-          text: 'Сжать пергамент в ладони, молча спрятать медальон на груди и выйти в коридор',
+          text: 'Завернуть письмо как было и вернуться к шлюзам',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
           effect: {
             flagsSet: ['knows_eirik_name', 'found_barracks'],
-            notification: 'Слёзы высохли солью на щеках. Ты берёшь память о брате с собой.',
+            notification: 'Сера ждёт у двери. Она ни о чём не спрашивает.',
           },
         },
       ],
@@ -409,17 +476,6 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'underwater subterranean market hall dimly lit by bioluminescent sea lamps, hooded faceless salt merchant behind brass counter displaying rows of glowing glass vials filled with swirling memories',
       actionFocus: 'Безликий соляной купец предлагает купить или продать драгоценные крупицы памяти',
-      activeSpeaker: {
-        name: 'Соляной Ростовщик',
-        emotion: 'smiling',
-      },
-      reactivePages: [
-        {
-          at: 'end',
-          requiredFlags: ['mem_apples_given'],
-          text: '[Соляной Ростовщик|smiling] «О-о-о... чую сладкий призрак летних яблок в твоей ауре! Старик Ойвин уже хвастался добычей. Редкий, изысканный вкус!»',
-        },
-      ],
       hotspots: [
         {
           id: 'hotspot-memory-vials',
@@ -433,18 +489,44 @@ export const vaelenStory: StoryPack = {
           },
           rewardFlag: 'studied_memory_market',
           foundText:
-            'Ты понимаешь принцип Соляной Короны: память здесь имеет физический вес и обращается словно монета.',
+            'На этикетке вес до и после сделки. Полгода ученичества у каменщика весят вдвое меньше, чем первый день в собственной мастерской.',
         },
       ],
       narrative: [
-        'В осушенном сводчатом зале среди коралловых арок развернулись латунные прилавки. За ними неподвижно стоит высокая фигура в мантии, сотканной из белых кристаллов.',
-        '[Соляной Ростовщик|smiling] «Приветствую уцелевшего. Здесь память — единственная чеканная монета. Продай ненужное горе, купи забытую истину. Либо присягу павшего рыцаря, либо каплю дождевой воды из внешнего мира. Что угодно душе, пока в ней ещё остался огонь».',
+        'На одной чаше весов у Ростовщика гирька, на другой пузырёк. Внутри, на самом донышке, мальчик стоит на цыпочках и пытается дотянуться до щеколды.',
+        'Когда Ростовщик снимает пробку, мальчик вырастает и выходит из дома. Чашка весов подскакивает. Купец с досадой ловит её на лету.',
+        '[Соляной Ростовщик|neutral] «Убыль при хранении. Извольте по такому случаю платить вперёд».',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          requiredFlags: ['mem_apples_given'],
+          forbiddenFlags: ['sold_memory_market', 'knows_sentinel_pressure_valve'],
+          text: '[Соляной Ростовщик|smiling] «Эйдернские яблоки? Запах остался, вкус уже продали. Ойвину, поди. У него на них целая полка».',
+        },
+        {
+          at: 'end',
+          forbiddenFlags: ['sold_memory_market'],
+          text: '[Соляной Ростовщик|neutral] «Есть глоток дождя с материка. Затягивает раны. Возьму за него один солнечный полдень».',
+        },
+        {
+          at: 'end',
+          forbiddenFlags: ['knows_sentinel_pressure_valve'],
+          text: 'У него под локтем чертёж. Ты узнаёшь печать мастеров, что ковали доспехи для Стража Врат.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sold_memory_market', 'knows_sentinel_pressure_valve'],
+          text: '[Соляной Ростовщик|neutral] «И дождь кончился, и чертёж продан. Остались только ваши воспоминания. Извольте дать им настояться».',
+        }
       ],
       choices: [
         {
           id: 'c_market_sell_memory',
-          text: 'Продать случайное воспоминание о солнце: получить дистиллят и склянку дождя',
+          text: 'Отдать тепло летнего полудня за глоток целебного дождя',
           targetSceneId: 'v_sluice_antechamber',
+          condition: { forbiddenFlags: ['sold_memory_market'] },
+          hideIfLocked: true,
           tag: 'SACRIFICE',
           approach: 'Surrender',
           effect: {
@@ -452,48 +534,52 @@ export const vaelenStory: StoryPack = {
             healthDelta: 15,
             flagsSet: ['sold_memory_market'],
             notification:
-              'Ты продал воспоминание о солнечном тепле (-10 Sanity). Ростовщик отдаёт «item-vial-rain» и соль.',
+              'Дождь на губах пресный. На память о том полудне у тебя осталась длинная тень под яблоней.',
           },
         },
         {
           id: 'c_market_buy_secret',
-          text: 'Купить тайну чертежей Волнолома: слабость Полого Стража',
+          text: 'Купить чертёж доспехов за воспоминание о дороге домой',
           targetSceneId: 'v_sluice_antechamber',
+          condition: { forbiddenFlags: ['knows_sentinel_pressure_valve'] },
+          hideIfLocked: true,
           tag: 'RECON',
           approach: 'Investigative',
           effect: {
             sanityDelta: -5,
             flagsSet: ['knows_sentinel_pressure_valve'],
             notification:
-              'Ростовщик шепчет: «За спиной Стража — гидравлический клапан сброса давления». Знание получено!',
+              'На спине у Стража клапан. Стоит его открыть, и доспехи потеряют силу.',
           },
         },
         {
           id: 'c_market_haggle',
-          text: 'Поторговаться: убедить купца уступить тайну без уплаты рассудка',
+          text: 'Указать на прореху в чертеже. Какая за такой плата?',
           targetSceneId: 'v_sluice_antechamber',
+          condition: { forbiddenFlags: ['knows_sentinel_pressure_valve'] },
+          hideIfLocked: true,
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
           skillCheck: {
             attribute: 'charisma',
             dc: 13,
             label: 'Заключить выгодную сделку с ростовщиком',
-            passMessage: 'Купец восхищён твоей хваткой и открывает тайну даром!',
-            failMessage: 'Купец коварен: пальцы из соли вытягивают воспоминание силой!',
+            passMessage: 'Купец снимает чертёж с прилавка. «Извольте забрать брак».',
+            failMessage: '«За прореху можно не платить». К твоему запястью уже прижато горлышко флакона.',
             passEffect: {
               flagsSet: ['knows_sentinel_pressure_valve'],
-              notification: 'Успех! Ты получил знание о клапане Стража без потерь рассудка.',
+              notification: 'У Стража на спине клапан сброса. Линия к нему как раз уцелела.',
             },
             failEffect: {
               sanityDelta: -10,
               flagsSet: ['knows_sentinel_pressure_valve'],
-              notification: 'Купец забрал воспоминание силой (-10 Sanity), но тайну открыл.',
+              notification: 'Ты забыл дорогу от дома до реки. Зато теперь знаешь, где на спине Стража клапан сброса.',
             },
           },
         },
         {
           id: 'c_market_leave',
-          text: 'Сказать: «Моя память не продаётся» — и вернуться в преддверие',
+          text: 'Отойти от прилавка и вернуться к шлюзам',
           targetSceneId: 'v_sluice_antechamber',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
@@ -510,19 +596,23 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'quiet camp in a deep dry salt cavern, blue fire glowing softly on crystalline hearth, tired female scholar and weary knight resting, warm intimate gothic atmosphere',
       actionFocus: 'Привал у синего соляного костра: время доверительного разговора',
-      activeSpeaker: {
-        name: 'Сера Никс',
-        emotion: 'neutral',
-      },
       narrative: [
-        'В сухой расщелине шурфа кристаллы соли горят ровным, лазурно-синим пламенем, не давая дыма. Тепло костра приятно согревает промокшие доспехи.',
-        'Сера сидит, обхватив колени руками, и смотрит в огонь. «...сорок четыре, сорок пять... Знаешь, Кейлен, я сирота. Меня подобрали на побережье, когда мне было шесть. В Архиве тишина звенит так, что ломит виски. Поэтому я всегда считаю волны. Когда волна шумит — мир ещё жив».',
-        'Она поворачивается к тебе: «А ты? Что ты помнишь о доме до катастрофы? О своей матери?»',
+        'Синий огонь горит без дыма. Вы развесили плащи на рукоятях двух кирок. Вода с твоего плаща капает на горячий камень, с Сериного прямо в сапог. Она не замечает.',
+        '[Сера Никс|neutral] «Сорок четыре, сорок пять… Я с шести лет их считаю. Волны. Когда Мелиор забрала меня с берега в Архив, там было так тихо, что я по ночам спускалась в подвал. Из стока слышно море».',
+        'Ты вытаскиваешь сапог из-под капели. Сера подвигается поближе к огню.',
+        '[Сера Никс|neutral] «А у тебя дома что было слышно по ночам?»',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          requiredFlags: ['mem_apples_given'],
+          text: 'Яблоки падали на крышу крыльца и скатывались по доскам. Вот что было слышно. Как хорошо, что у Ойвина хватило совести оставить тебе хоть это.',
+        }
       ],
       choices: [
         {
           id: 'c_camp_tell_mother',
-          text: 'Рассказать о матери и яблоне у крыльца в долине Эйдерн',
+          text: 'Рассказать, как мать ловила в подол яблоки с крыши',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
@@ -530,46 +620,46 @@ export const vaelenStory: StoryPack = {
             relationshipDelta: 2,
             sanityDelta: -5,
             flagsSet: ['told_sera_mother'],
-            companionToast: 'Сера слушает затаив дыхание, её взгляд теплеет (+2)',
-            notification: 'Рассказывая, ты словно отдаёшь частицу тепла. Сера запомнит каждое слово.',
+            companionToast: '«Кто вставал раньше? Ты или брат?»',
+            notification: 'Ты смеёшься, пока не замечаешь, что рассказываешь о матери в настоящем времени.',
           },
         },
         {
           id: 'c_camp_ask_archive',
-          text: 'Спросить напрямик: «Что на самом деле нужно Приме Мелиор от Астролябии?»',
+          text: '«Сера, зачем приме Мелиор Астролябия?»',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'RECON',
           approach: 'Investigative',
           effect: {
             flagsSet: ['sera_partial_truth'],
-            companionToast: 'Сера вздрагивает и сбивается со счёта волн',
+            companionToast: '«Сорок шесть… сорок…»',
             notification:
-              'Сера отводит глаза: «Архив хочет спасти побережье. Любой ценой». Её голос дрожит.',
+              '«Она хочет спасти побережье. Об остальном спроси её сам».',
           },
         },
         {
           id: 'c_camp_ask_whispers',
-          text: '«О чём поёт шёпот в стенах, Сера? Научи меня слышать его»',
+          text: '«Слышишь, в стенах поют? Спой вместе с ними»',
           targetSceneId: 'v_salt_chapel',
           tag: 'DIALOGUE',
           approach: 'Arcane',
           effect: {
             relationshipDelta: 1,
             flagsSet: ['knows_lullaby'],
-            companionToast: 'Сера напевает тихую веленскую колыбельную (+1)',
-            notification: 'Ты выучил древнюю колыбельную соляных сестёр!',
+            companionToast: '«Спи, пока отлив идёт, лодка имя сбережёт…»',
+            notification: 'Ты подхватываешь напев. По голосам в стене можно выйти прямо к часовне.',
           },
         },
         {
           id: 'c_camp_rest_silent',
-          text: 'Закрыть глаза и отдохнуть в тишине под треск синего огня',
+          text: 'Подвинуть сапоги к огню и вздремнуть',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'CAUTIOUS',
           approach: 'Surrender',
           effect: {
             healthDelta: 20,
             sanityDelta: 10,
-            notification: 'Короткий сон вернул силы телу и разуму (+20 HP, +10 Sanity).',
+            notification: 'Когда ты просыпаешься, Сера уже обута.',
           },
         },
       ],
@@ -584,16 +674,12 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'titanic cosmic fallen star trapped at the bottom of underwater oceanic abyss inside glowing frozen time sphere, ancient bronze armillary sphere model, breathtaking majestic gothic sci-fantasy',
       actionFocus: 'Сера и Кейлен смотрят сквозь хрустальный купол на застывшую звезду Эльтар',
-      activeSpeaker: {
-        name: 'Сера Никс',
-        emotion: 'anxious',
-      },
       hotspots: [
         {
           id: 'hotspot-observatory-crown',
           name: 'Бронзовая модель Короны',
           description:
-            'Миниатюрная копия Короны Застывших Вод. На медных ободьях выбиты имена всех сорока тысяч жителей Велена.',
+            'Медные кольца посажены на общую ось. На внутренней стороне каждого виден ряд крошечных насечек.',
           position: { x: 50, y: 70 },
           check: {
             attribute: 'intellect',
@@ -602,18 +688,19 @@ export const vaelenStory: StoryPack = {
           },
           rewardFlag: 'knows_crown_truth',
           foundText:
-            'На ободьях выгравированы имена горожан: «Если назвать каждого — память вернётся». Это ключ к секретному спасению Велена!',
+            'Под линзой насечки складываются в списки имён. У основания оси приписка: «При возврате называть каждого».',
         },
       ],
       narrative: [
-        'Сера подводит тебя к огромному круглому иллюминатору в наклонном базальтовом полу обсерватории. Здесь нет рыб и светящихся кораллов — внизу зияет абсолютная Пропасть Чёрных Вод.',
-        'На самом её дне, скованная колоссальными кольцами Астролябии, мерцает упавшая звезда Эльтар. Она размером с целый город, и от её застывшего бледного огня вибрирует сама толща океана. Звезда падает уже триста лет — по волоску в год.',
-        '[Сера Никс|anxious] «Вот ради чего всё это было. Король поймал падающую звезду в каплю застывшего времени. Но купол держится не на магии — он питается памятью сорока тысяч соляных душ...»',
+        'Ты опускаешься на четвереньки. По ту сторону стекла кто-то зажёг целый город огней. Потом свет меняется, и ты видишь, что это одно сплошное пламя, разрезанное на улицы тенью колец.',
+        '[Сера Никс|neutral] «Эльтар. Триста двенадцать лет назад Корона поймала звезду над Пропастью. Она всё ещё падает. Вот, от этой риски до этой, за сто лет».',
+        'Ты прикладываешь ноготь к стеклу. Его край закрывает обе риски.',
+        '[Сера Никс|anxious] «Первые двенадцать лет городу хватало одной платы в год. Потом за один день забрали всю память у сорока тысяч человек. Представляешь, сколько стоит вот этот зазор?»',
       ],
       choices: [
         {
           id: 'c_star_study_model',
-          text: 'Изучить бронзовую модель Короны: разглядеть гравировку имён горожан',
+          text: 'Проверить, что написано на обратной стороне Короны',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'RECON',
           approach: 'Investigative',
@@ -621,12 +708,12 @@ export const vaelenStory: StoryPack = {
             sanityDelta: 10,
             relationshipDelta: 1,
             flagsSet: ['knows_crown_truth'],
-            notification: 'Ты разглядел имена на модели Короны: каждый соляной помнит своё имя!',
+            notification: 'Вместо делений на шкале имена. На обороте те же имена идут в обратном порядке.',
           },
         },
         {
           id: 'c_star_touch_glass',
-          text: 'Прижать ладонь к холодному стеклу иллюминатора: ощутить пульс звезды',
+          text: 'Коснуться стекла над Эльтаром',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
@@ -634,23 +721,23 @@ export const vaelenStory: StoryPack = {
             attribute: 'perception',
             dc: 12,
             label: 'Выдержать звёздный взор Эльтара',
-            passMessage: 'Ты видишь сквозь стекло древнее пламя и обретаешь ясность мысли (+15 Sanity)!',
-            failMessage: 'Ледяной холод космоса обжигает разум ужасом перед масштабом бездны (-10 Sanity).',
+            passMessage: 'Под ладонью бьётся ровный пульс. Когда ты убираешь руку, пламя ещё миг светится на коже.',
+            failMessage: 'На одно страшное мгновение ты перестаёшь чувствовать стекло под рукой.',
             passEffect: {
               sanityDelta: 15,
               flagsSet: ['saw_star_vision'],
-              notification: 'Видение застывшей звезды укрепило волю рыцаря (+15 Sanity).',
+              notification: 'Звезда далеко внизу. Под коленями снова твёрдое стекло.',
             },
             failEffect: {
               sanityDelta: -10,
               flagsSet: ['feared_star'],
-              notification: 'Бездна вселила первобытный страх (-10 Sanity).',
+              notification: 'Сера успевает подхватить тебя под локоть.',
             },
           },
         },
         {
           id: 'c_star_turn_away',
-          text: 'Отвернуться от головокружительной бездны и продолжить путь к Скрипторию',
+          text: 'Отступить от стекла и идти в Скрипторий',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
@@ -667,15 +754,11 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'crystalline sunken chapel with towering statues of weeping veiled nuns made entirely of translucent white salt, blue spectral light from choir, venerable salt mother spirit standing before altar',
       actionFocus: 'Мать Изольда и Хор Соляных Сестёр поют песнь добровольного заклания',
-      activeSpeaker: {
-        name: 'Мать Изольда',
-        emotion: 'neutral',
-      },
       hotspots: [
         {
           id: 'hotspot-choir-altar',
           name: 'Соляной алтарь с отпечатками ладоней',
-          description: 'Сотни углублений от девичьих ладоней. Каждая сестра отдала память добровольно.',
+          description: 'У отпечатков ладоней разные размеры. Под каждым в соль вдавлена одна и та же короткая строка.',
           position: { x: 50, y: 70 },
           check: {
             attribute: 'intellect',
@@ -688,17 +771,26 @@ export const vaelenStory: StoryPack = {
         },
       ],
       narrative: [
-        'Своды капеллы сотканы из белоснежной сверкающей соли. В нишах стоят десятки застывших фигур монахинь в покрывалах. Из их приоткрытых губ льётся несмолкающий чистый многоголосый хор.',
-        'От алтаря отделяется высокая пожилая монахиня, чьё лицо кажется выточенным из алебастра.',
-        '[Мать Изольда|neutral] «Мы Хор Сестёр Волнолома, рыцарь. Триста лет назад мы сами выбрали стать солью, чтобы удержать своды над спящими. Мы не жертвы тирана. Не решай за нас во второй раз, путник. Спой с нами нашу колыбельную — или уйди с миром».',
+        'Из-за алтаря выходит пожилая женщина. Поправляет тебе отсыревший воротник. С её пальцев на ткань сыплется белая крупа.',
+        '[Мать Изольда|neutral] «Я слышу обоими ушами, дитя. Одним тебя, другим их».',
+        'Под сводами разом смолкают голоса. В первый раз с тех пор, как ты вошёл, слышно, как постукивают башмаки у входа.',
+        '[Мать Изольда|neutral] «Мы сами встали сюда, когда лопнул свод. Если пришёл нас отпустить, сперва спроси, хотим ли мы уйти. А пока спой с нами. Помнишь, под что в Велене укачивали детей?»',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          requiredFlags: ['mara_remembered'],
+          text: 'Ты вспоминаешь, с какой радостью девочка в галерее произнесла собственное имя. Мара. Два слога, на которые хватит полтакта.',
+        }
       ],
       choices: [
         {
           id: 'c_isolde_sing_lullaby',
-          text: 'Запеть веленскую колыбельную (требуется знание песни)',
+          text: 'Запеть: «Спи, пока отлив идёт…»',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'RELIC',
           approach: 'Arcane',
+          hideIfLocked: true,
           condition: {
             requiredFlags: ['knows_lullaby'],
           },
@@ -715,17 +807,17 @@ export const vaelenStory: StoryPack = {
                 quantity: 1,
                 description: 'Кристаллизованное созвучие Хора Сестёр. Один из трёх Осколков Памяти.',
                 loreNote: 'Хранит чистую память тех, кто ушёл в соль добровольно ради спасения города.',
-                effectSummary: 'Необходим для истинного финала «Возвращённая Память».',
+                effectSummary: 'Отзывается на движение колец Астролябии.',
                 acquiredLocation: 'Соляная Капелла',
                 usable: false,
               },
             ],
-            notification: 'Хор вторит твоей песне! Мать Изольда передаёт Осколок Колыбельной («shard-lullaby»)!',
+            notification: 'Хор подхватывает песню. У тебя в ладони звенит Осколок Колыбельной.',
           },
         },
         {
           id: 'c_isolde_sera_sings',
-          text: 'Попросить Серу спеть: её чистый голос подхватывает гармонию Хора',
+          text: 'Попросить Серу спеть для Сестёр',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
@@ -745,18 +837,18 @@ export const vaelenStory: StoryPack = {
                 quantity: 1,
                 description: 'Кристаллизованное созвучие Хора Сестёр. Один из трёх Осколков Памяти.',
                 loreNote: 'Хранит чистую память тех, кто ушёл в соль добровольно ради спасения города.',
-                effectSummary: 'Необходим для истинного финала «Возвращённая Память».',
+                effectSummary: 'Отзывается на движение колец Астролябии.',
                 acquiredLocation: 'Соляная Капелла',
                 usable: false,
               },
             ],
-            companionToast: 'Сера поёт с замиранием сердца (+2)',
-            notification: 'Сера спела для сестёр! Хор вручает вам Осколок Колыбельной («shard-lullaby»)!',
+            companionToast: '«Лодка имя сбережёт…»',
+            notification: 'Сёстры подстраиваются под голос Серы. Изольда даёт тебе Осколок Колыбельной.',
           },
         },
         {
           id: 'c_isolde_leave',
-          text: 'Склонить голову в почтении и тихо покинуть священный хор',
+          text: 'Поклониться Сёстрам и уйти в Скрипторий',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
@@ -771,43 +863,39 @@ export const vaelenStory: StoryPack = {
     v_scriptorium_truth: {
       id: 'v_scriptorium_truth',
       chapterTitle: 'Глава III: Шепчущий Скрипторий',
-      location: 'Скрипторий — Потайной Архиварий',
+      location: 'Скрипторий — записка примы',
       localImage: '/images/preset_world_eldoria_1791453485261.webp',
       visualPrompt:
         'ancient waterlogged archive room with towering bookshelves encrusted with salt, glowing parchment with handwritten margin notes, pale scholar woman caught looking pale and guilty',
       actionFocus: 'Кейлен читает тайную пометку на полях фолианта: заговор Архива раскрыт',
-      activeSpeaker: {
-        name: 'Сера Никс',
-        emotion: 'anxious',
-      },
       narrative: [
-        'Ты прижимаешь пергамент к латунному фонарю. Сера нарочно перепрыгнула три абзаца, но выцветшие чернила на полях не скрыть.',
-        'Почерк резкий, уверенный — рука Примы Мелиор сорокалетней давности:',
-        '«*Держатель не вернётся. Каждый цикл выжигает память дочиста, пока человек не обратится в соляной монолит, подобный Стражу Ворот. Предупредить спящего? Нет. Не предупреждать. Побережье важнее одной жизни. — М.К.*»',
-        'Сера застывает, сжимая полы плаща. Её пальцы побелели. Она открывает рот, но слова застревают в горле.',
+        'Ты поворачиваешь лист к свету. Три строки стиснуты между расчётом прилива и списком припасов для экспедиции.',
+        '«Держатель не вернётся. С каждым приливом кольца будут брать из его памяти, пока от него не останется такая же скорлупа, как от Маршала Врат».',
+        'Третью строчку «Предупредить спящего» зачеркнули. Рядом другими чернилами: «Не предупреждать. М. Ксайн».',
+        '[Сера Никс|anxious] «Это рука Мелиор. Сорок лет назад она нашла твой склеп».',
       ],
       choices: [
         {
           id: 'c_truth_confront_sera',
-          text: 'Повернуть фонарь на Серу: «Ты знала. Мелиор послала тебя вести меня на убой?»',
+          text: '«Когда ты открывала склеп, ты уже знала?»',
           targetSceneId: 'v_sera_confession',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
           effect: {
             flagsSet: ['noticed_sera_omission', 'knows_archive_plan'],
-            notification: 'Ты потребовал ответа. Взгляд Серы полон боли и раскаяния.',
+            notification: 'Сера отходит от аналоя. Ты идёшь за ней.',
           },
         },
         {
           id: 'c_truth_stay_silent',
-          text: 'Спрятать пергамент, промолчать и продолжить путь, не подавая виду',
+          text: 'Сложить записку, спрятать в карман и промолчать',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
           effect: {
             relationshipDelta: -1,
             flagsSet: ['noticed_sera_omission', 'knows_archive_plan', 'sera_unconfronted'],
-            notification: 'Ты промолчал, но трещина недоверия легла между вами (-1).',
+            notification: 'Сера видит, куда ты убрал записку. Вы оба молчите.',
           },
         },
       ],
@@ -822,19 +910,34 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'young dark-haired female scholar crying softly in shadowy flooded cloister, hand clutching brass signet ring, knight standing solemnly before her, candle-like salt lanterns',
       actionFocus: 'Исповедь Серы Никс: слёзы, правда о приказе Примы и выбор прощения',
-      activeSpeaker: {
-        name: 'Сера Никс',
-        emotion: 'pain',
-      },
       narrative: [
-        'Сера закрывает лицо ладонями. Плечи её мелко дрожат, она сбивается со счёта волн — впервые за всё ваше странствие.',
-        '[Сера Никс|pain] «Да! Да, чёрт возьми! Мелиор приказала мне разбудить тебя, провести через шлюзы и убедить положить руку на кольца Астролябии! Она сказала, что это единственный способ спасти двести тысяч жизней в Трех Гаванях! Я думала... я думала, что это справедливо. Что это высокий долг. Пока не увидела твои глаза в склепе. Пока ты не поблагодарил меня просто за то, что я подала руку...»',
-        'Она поднимает мокрое от слёз лицо, протягивая тебе латунную печать Соляного Архива: «Я не могу больше лгать тебе, Кейлен. Сделай со мной что хочешь. Но не отдавай себя Астролябии вслепую».',
+        '[Сера Никс|neutral] «Да. Мне велели разбудить тебя, довести до трона и уговорить стать Держателем».',
+        'Под сводом плещет вода. Сера начинает считать и трижды подряд повторяет «девять». Ты ждёшь.',
+        '[Сера Никс|angry] «В Трёх Гаванях двести тысяч человек, Кейлен. Я жила у самой воды. Знаю, в какие дома она придёт сначала. И я сама попросила Мелиор послать меня».',
+        'Сера снимает с пояса латунный знак Архива. Там, где она годами тёрла его большим пальцем, от герба осталась ямка.',
+        '[Сера Никс|pain] «Возьми мой знак. Если Мелиор скажет, что ты дал согласие, я сама скажу ей, как мы его добивались».',
+      ],
+      reactivePages: [
+        {
+          at: 3,
+          requiredFlags: ['trusted_sera_early'],
+          text: '[Сера Никс|pain] «А потом я поскользнулась на ступеньках у склепа. Ты еле стоял на ногах. Зачем ты меня подхватил?»',
+        },
+        {
+          at: 3,
+          requiredFlags: ['suspects_archive'],
+          text: '[Сера Никс|pain] «Ты спросил, зачем понадобился Архиву. Одиннадцать дней у меня было на ответ».',
+        },
+        {
+          at: 3,
+          requiredFlags: ['asked_about_eirik'],
+          text: '[Сера Никс|pain] «Первым делом ты спросил о брате. А меня учили, что проснувшийся спросит, как ему исполнить свой долг».',
+        }
       ],
       choices: [
         {
           id: 'c_confess_forgive',
-          text: '«Ты была орудием в чужих руках, Сера. Я прощаю тебя. Мы найдём другой путь»',
+          text: '«Я тебя прощаю. Дальше читай вслух до конца»',
           targetSceneId: 'v_scriptorium_archives',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
@@ -850,19 +953,19 @@ export const vaelenStory: StoryPack = {
                 rarity: 'rare',
                 quantity: 1,
                 description: 'Латунная печать проводника Архива, переданная Серой в знак искупления.',
-                loreNote: 'Открывает тайные замки Архива и доказывает расторжение договора с Примой.',
+                loreNote: 'Сера сама попросила отправить её к склепу и сама сняла знак перед тобой.',
                 effectSummary: 'Символ доверия и раскаяния спутницы.',
                 acquiredLocation: 'Шепчущий Скрипторий',
                 usable: false,
               },
             ],
-            companionToast: 'Сера поражена твоим великодушием (+3)',
-            notification: 'Ты простил Серу. Узы доверия стали несокрушимыми.',
+            companionToast: '«Даже список припасов?»',
+            notification: 'Ты берёшь знак Архива. К Реестру вы идёте рядом.',
           },
         },
         {
           id: 'c_confess_denounce',
-          text: 'Отвергнуть печать: «Ты вела меня на плаху триста лет спустя. Не подходи ко мне»',
+          text: 'Оттолкнуть её руку. «Скажешь это Мелиор при мне»',
           targetSceneId: 'v_scriptorium_archives',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
@@ -870,13 +973,13 @@ export const vaelenStory: StoryPack = {
             relationshipDelta: -3,
             sanityDelta: -10,
             flagsSet: ['sera_confessed', 'sera_denounced'],
-            companionToast: 'Сера раздавлена твоим приговором (-3)',
-            notification: 'Ты оттолкнул спутницу. Между вами осталась лишь ледяная пропасть.',
+            companionToast: 'Сера застёгивает знак обратно на поясе.',
+            notification: 'До самого Реестра ты слышишь её шаги далеко позади.',
           },
         },
         {
           id: 'c_confess_use_cold',
-          text: 'Забрать печать молча: «Твой долг — довести меня до Врат. Ни слова больше»',
+          text: 'Забрать знак. «Покажи мне дорогу. Больше ничего»',
           targetSceneId: 'v_scriptorium_archives',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
@@ -890,13 +993,13 @@ export const vaelenStory: StoryPack = {
                 rarity: 'rare',
                 quantity: 1,
                 description: 'Латунная печать проводника Архива, изъятая у Серы.',
-                loreNote: 'Открывает тайные замки Архива.',
-                effectSummary: 'Знак холодной прагматичности.',
+                loreNote: 'Знак проводника. На месте герба ямка от большого пальца Серы.',
+                effectSummary: 'Свидетельство невыполненного приказа.',
                 acquiredLocation: 'Шепчущий Скрипторий',
                 usable: false,
               },
             ],
-            notification: 'Сера замолчала. Её шутки и подсчёт волн смолкли навсегда.',
+            notification: 'Сера указывает на дверь Реестра и отступает, пропуская тебя вперёд.',
           },
         },
       ],
@@ -911,30 +1014,26 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'vast cavernous flooded library drained of black water, towering lead tablets inscribed with thousands of names in gold leaf, quiet awe-inspiring sanctuary of solemn memory',
       actionFocus: 'Кейлен читает запись в Свинцовом Реестре: имя старшего брата выбито золотом',
-      activeSpeaker: {
-        name: 'Кейлен Вэнс',
-        emotion: 'pain',
-      },
       hotspots: [
         {
           id: 'hotspot-ledger-vance',
           name: 'Свинцовая плита рода Вэнсов',
           description:
-            'На тяжёлом свинцовом листе выбиты имена рыцарей: «Вэнс, Кейлен: не уплачено — сокрыт». Ниже: «Вэнс, Эйрик, Маршал Врат: уплачено полностью — Страж Врат».',
+            'На отогнутом краю свинцового листа ещё одна строчка. Её почти стёрли пальцами.',
           position: { x: 50, y: 55 },
           check: {
             attribute: 'intellect',
             dc: 11,
-            label: 'Прочесть реестровую запись',
+            label: 'Разобрать приписку на полях',
           },
-          rewardFlag: 'read_ledger',
+          rewardFlag: 'read_ledger_margin',
           foundText:
-            'Истина сокрушает сознание: Полый Страж, стерегущий Врата Бездны — твой родной старший брат Эйрик!',
+            '«Из памяти младшего исключить последнюю вахту. По просьбе старшего». Всё это время ты помнил, что разжал пальцы, но не помнил, кто тебя об этом попросил.',
         },
         {
           id: 'hotspot-ledger-valve',
           name: 'Дневник главного инженера дамбы',
-          description: 'Чертежи гидравлического контура Волнолома с пометкой о клапане давления.',
+          description: 'Из-под края клеёнчатой обложки выглядывает уголок сложенного вчетверо чертежа.',
           position: { x: 75, y: 70 },
           check: {
             attribute: 'perception',
@@ -943,45 +1042,76 @@ export const vaelenStory: StoryPack = {
           },
           rewardFlag: 'knows_sentinel_pressure_valve',
           foundText:
-            'Ты находишь точную схему: затылочный гидроклапан брони Стража сбрасывает давление при ударе клевцом!',
+            'Чертёж доспехов. У Стража на спине, сразу под горловиной, клапан сброса. Когда он открыт, руки Стража бессильно повисают.',
         },
       ],
       narrative: [
-        'Осушенный зал Реестра огромен. Вдоль стен до самого потолка тянутся монументальные свинцовые плиты. На них тончайшим резцом высечены имена всех сорока тысяч жителей Велена, отдавших воспоминания морю три века назад.',
-        'Перед плитой маршалов ты замираешь. Пальцы в латной перчатке касаются золочёных букв:',
-        '«*Вэнс, Кейлен: плата не взималась. Помещён в Соляной Сон по приказу Короля и Маршала.*»',
-        'И строчкой ниже: «*Вэнс, Эйрик: уплачено сердцем, клятвой и памятью. Назначен Вечным Стражем Врат.*»',
-        'Эйрик отдал всего себя, чтобы удержать мост и защитить твой сон. Он не предавал тебя. Он принёс себя в жертву.',
+        'Над дверью Реестра вырезано: «Проверяйте имена до уплаты». За дверью сорок тысяч записей на листах свинца. У каждой семьи своя петля на стене.',
+      ],
+      reactivePages: [
+        {
+          at: 0,
+          requiredFlags: ['duellist_passage'],
+          forbiddenFlags: ['saw_ledger_entry'],
+          text: 'Вместо свидетелей поединка у входа стоят два пустых кресла. Сера обходит их по стеночке, стараясь не потревожить пыль на сиденьях.',
+        },
+        {
+          at: 0,
+          requiredFlags: ['mara_guided_secret'],
+          forbiddenFlags: ['saw_ledger_entry'],
+          text: 'Мара отпускает твою руку у двери. «Я дальше не пойду. Там запишут, а потом опять забуду». И бросается бегом обратно к свету.',
+        },
+        {
+          at: 'end',
+          forbiddenFlags: ['saw_ledger_entry'],
+          text: 'Твой лист второй от края. Ты проводишь по нему большим пальцем: «Вэнс, Кейлен. От платы освобождён. Соляной Сон по приказу Короля и Маршала».',
+        },
+        {
+          at: 'end',
+          forbiddenFlags: ['saw_ledger_entry'],
+          text: 'Строкой ниже: «Вэнс, Эйрик. Уплачено сердцем, клятвой и памятью. Назначен Стражем Врат».',
+        },
+        {
+          at: 'end',
+          forbiddenFlags: ['saw_ledger_entry'],
+          text: 'Ты пробуешь снять лист с петли и не можешь. Три века назад кто-то заклепал её наглухо.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['saw_ledger_entry'],
+          text: 'Лист Вэнсов по-прежнему висит криво. Ты выправляешь его и на этот раз проходишь мимо.',
+        }
       ],
       choices: [
         {
           id: 'c_archives_to_crypt',
-          text: 'Спуститься в Забытую Крипту Ордена: отдать дань памяти Командору',
+          text: 'Спуститься из Реестра в крипту Командора',
           targetSceneId: 'v_forgotten_crypt',
           tag: 'RECON',
           approach: 'Investigative',
           effect: {
-            flagsSet: ['knows_eirik_name', 'read_ledger'],
-            notification: 'Ты спускаешься в крипту с открытыми глазами на правду о брате.',
+            flagsSet: ['knows_eirik_name', 'read_ledger', 'saw_ledger_entry'],
+            notification: 'Ты оставляешь лист Вэнсов на петле.',
           },
         },
         {
           id: 'c_archives_to_depths',
-          text: 'Пройти через сводчатые глубины прямо к рубежу Бездны',
+          text: 'Пройти через нижние хранилища к мосту',
           targetSceneId: 'v_drowned_scriptorium_depths',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
           effect: {
-            flagsSet: ['knows_eirik_name', 'read_ledger'],
-            notification: 'Ты ступаешь вперёд. Впереди ждёт мост и твой брат.',
+            flagsSet: ['knows_eirik_name', 'read_ledger', 'saw_ledger_entry'],
+            notification: 'Теперь ты знаешь, кто ждёт тебя у Врат.',
           },
         },
         {
           id: 'c_archives_return_scriptorium',
-          text: 'Вернуться в залы Скриптория: сопоставить найденное с другими хрониками',
+          text: 'Вернуться к книгам Скриптория',
           targetSceneId: 'v_scriptorium_entry',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
+          effect: { flagsSet: ['knows_eirik_name', 'read_ledger', 'saw_ledger_entry'] },
         },
       ],
     },
@@ -998,43 +1128,54 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'solemn moonlit cliff edge overlooking immense bottomless black abyss, three moons in dark violet sky, distant colossal guardian standing silent on cyclopean bridge, knight and scholar resting by campfire',
       actionFocus: 'Кейлен и Сера у края Пропасти: три луны в зените перед решающей битвой',
-      activeSpeaker: {
-        name: 'Сера Никс',
-        emotion: 'neutral',
-      },
+      narrative: [
+        'Ты расстилаешь плащ на сухом базальте. Ветер с моста тотчас заворачивает полы. Приходится придавить их сапогами.',
+        'Отсюда видны три луны в узкой щели между скал. Чёрный Орм уже надкусывает край Ниэль. За те дни, что вы провели под землёй, они почти сошлись.',
+        'На середине моста стоит часовой. Сколько ты ни смотришь, он ни разу не переминается с ноги на ногу.',
+      ],
       reactivePages: [
         {
           at: 'end',
+          anyFlags: ['found_barracks', 'read_ledger', 'knows_eirik_name'],
+          text: 'Столько раз ты сменял Эйрика на этом посту. А теперь даже не знаешь, как к нему подступиться.',
+        },
+        {
+          at: 'end',
           requiredFlags: ['sera_forgiven'],
-          text: '[Сера Никс|smiling] «Кейлен... спасибо, что не оттолкнул меня. Что бы ни ждало за мостом — я с тобой. Мой долг теперь перед тобой, а не перед Архивом».',
+          text: '[Сера Никс|neutral] «Я обещала читать до конца. В списке припасов у Мелиор пара сухих носков. На двоих, Кейлен. Тебе правый или левый?»',
         },
         {
           at: 'end',
           requiredFlags: ['sera_denounced'],
-          text: '[Сера Никс|pain] «Я доведу тебя до врат, как велела Мелиор. Больше мне нечего тебе сказать».',
+          text: 'Сера молча отодвигает в твою сторону флягу. Сама садится на другом конце карниза.',
         },
-      ],
-      narrative: [
-        'Вы выходите на узкий базальтовый выступ. Внизу разверзается Пропасть Чёрных Вод — исполинская бездна, на самом дне которой мерцает застывший холодный огонь упавшей звезды Эльтар.',
-        'В небе три луны сходятся в единую линию затмения: серебряная Ниэль, багряная Хатра и бездонный Орм. Ночь Трёх Лун началась.',
-        'Впереди над бездной выгнулся циклопический каменный мост. Посреди него, опершись на исполинский метеоритный палаш, неподвижно застыл исполин в монолитной соляной броне — Полый Страж. Твой брат.',
+        {
+          at: 'end',
+          requiredFlags: ['sera_used_cold'],
+          text: '[Сера Никс|neutral] «До моста сорок шагов. Первые восемь скользкие. Я пойду следом».',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sera_unconfronted'],
+          text: 'Ветер треплет край записки в твоём кармане. Ты всё ждёшь, что Сера сама начнёт разговор.',
+        }
       ],
       choices: [
         {
           id: 'c_bridge_eve_camp',
-          text: 'Сделать последний привал: собраться с духом перед выходом на мост',
+          text: 'Разделить с Серой последнюю воду и немного отдохнуть',
           targetSceneId: 'v_abyssal_chasm',
           tag: 'CAUTIOUS',
           approach: 'Surrender',
           effect: {
             healthDelta: 20,
             sanityDelta: 15,
-            notification: 'Глоток дождевой воды и минута тишины укрепили дух (+20 HP, +15 Sanity).',
+            notification: 'Сера ставит пустую флягу под капель. Ко времени ухода она опять наполовину полна.',
           },
         },
         {
           id: 'c_bridge_eve_advance',
-          text: 'Шагнуть на мост навстречу брату',
+          text: 'Свернуть плащ и выйти на мост',
           targetSceneId: 'v_abyssal_chasm',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
@@ -1051,29 +1192,39 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'armored eight-foot giant guardian freezing mid-strike, tears of pure saltwater breaking through dark iron helm visor, glowing memories surrounding kneeling younger knight',
       actionFocus: 'Голос Кейлена пробивает вековую глухоту соли: Страж замирает',
-      activeSpeaker: {
-        name: 'Полый Страж',
-        emotion: 'pain',
-      },
       narrative: [
-        '«Эйрик!» — твой голос звенит над ревущей пучиной, отражаясь от базальтовых сводов. — «Эйрик, брат мой! Это я, Кейлен! Ты просил меня жить за нас обоих!»',
-        'Исполинский палаш замирает в ладони Стража в нескольких дюймах от твоей груди. Соляные наросты на забрале покрываются сеткой трещин.',
-        'Из глубин шлема раздаётся надтреснутый, хриплый шёпот — голос, который ты слышал каждое утро своего детства:',
-        '[Полый Страж|pain] «...Кей?.. Это ты?.. Живой... Я держу мост триста зим... Я забыл лица, забыл солнце... но твоё имя держало мои руки. Я не уверен... что во мне ещё осталось что-то человеческое... но я помню тебя».',
+        'Меч описывает короткую дугу и останавливается у самой застёжки твоего плаща.',
+        'Ты дважды стучишь костяшками по плоской стороне клинка. Ждёшь. Прежде чем ты успеваешь постучать в третий раз, с другого конца меча приходит ответ.',
+        '[Полый Страж|pain] «Кей?»',
+        'Он отпускает рукоять. Край твоего плаща застрял в складке латной перчатки. На этот раз ты не отступаешь.',
+        '[Полый Страж|neutral] «Тогда, на мосту, я сам велел тебе отпустить меня. Ты бы иначе не ушёл».',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          requiredFlags: ['found_barracks'],
+          text: '[Кейлен Вэнс|neutral] «Одеяло до сих пор заправлено. Ты уж прости, что я так долго шёл на смену».',
+        }
       ],
       choices: [
         {
           id: 'c_recall_to_resolution',
-          text: 'Опустить оружие и сделать шаг к брату с раскрытыми ладонями',
+          text: 'Освободить край плаща и взять брата за руку',
           targetSceneId: 'v_sentinel_defeated',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-sentinel',
+              status: 'completed',
+              newJournal: 'Путь через мост свободен. За Вратами слышен ход Астролябии.',
+            },
             sanityDelta: 30,
             relationshipDelta: 3,
             flagsSet: ['sentinel_recalled', 'eirik_at_peace'],
-            companionToast: 'Сера плачет от благоговения перед силой братской любви (+3)',
-            notification: 'Имя брата растопило лёд забвения! Эйрик обрёл покой (+30 Sanity).',
+            companionToast: 'Сера перестаёт считать волны.',
+            notification: 'Страж отвечает на рукопожатие.',
           },
         },
       ],
@@ -1088,67 +1239,78 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'massive hollow guardian armor kneeling down solemnly or dissipating into shimmering crystalline salt dust on bridge, open doorway to inner sanctum behind him glowing with golden ethereal light',
       actionFocus: 'Рубеж преодолён: Полый Страж отступает или рассыпается, открывая путь к Тронному Залу',
-      activeSpeaker: {
-        name: 'Кейлен Вэнс',
-        emotion: 'neutral',
-      },
-      reactivePages: [
-        {
-          at: 'end',
-          requiredFlags: ['sentinel_recalled'],
-          text: '[Полый Страж|smiling] «Иди, Кей... заверши то, что мы начали. Я прикрою твой отход от Бездны до самого рассвета».',
-        },
-        {
-          at: 'end',
-          requiredFlags: ['sentinel_redeemed'],
-          text: '[Полый Страж|neutral] «Свет фонаря сжёг морок. Возьми мой наплечный знак... пусть Орден знает, что мы не дрогнули».',
-        },
-        {
-          at: 'end',
-          requiredFlags: ['memory_sacrificed'],
-          text: '[Полый Страж|pain] «Я сохраню лицо нашей матери в своём сердце... пока жив последний кристалл этой брони».',
-        },
-        {
-          at: 'end',
-          anyFlags: ['sentinel_killed_combat', 'sentinel_valve_punctured', 'sentinel_shattered'],
-          text: '[Сера Никс|pain] «Кейлен... взгляни на его расколотый наплечник. Сокол над волной. Это герб твоего рода Вэнсов... Полым Стражем был твой старший брат Маршал Эйрик».',
-        },
-        {
-          at: 'end',
-          anyFlags: ['sentinel_killed_combat', 'sentinel_valve_punctured', 'sentinel_shattered'],
-          text: '[Кейлен Вэнс|pain] «Эйрик... ты отдал всё, чтобы удержать мост для меня. Прости меня, брат. Я завершу то, ради чего ты пал».',
-        },
-      ],
       hotspots: [
         {
           id: 'hotspot-sentinel-gong',
-          name: 'Наплечный знак Маршала Врат',
+          name: 'Бронзовый гонг Маршала',
           description:
-            'Золотой наплечник с гербом сокола над волной. Резонирует с чистой памятью о братстве.',
+            'Поперёк левого крыла сокола тянется цепочка мелких вмятин.',
           position: { x: 50, y: 60 },
           check: {
             attribute: 'intellect',
             dc: 10,
-            label: 'Снять священный знак Маршала',
+            label: 'Разобрать метки на бронзе',
           },
           requiredFlag: 'eirik_at_peace',
-          rewardFlag: 'shard_name',
+          rewardFlag: 'read_sentinel_gong',
           foundText:
-            'Ты получаешь Осколок Имени («shard-name»)! Третий и последний Осколок Памяти у тебя в руках!',
+            'Две вмятины рядом, третья поодаль. И снова две рядом, третья поодаль. Он будил тебя каждое утро.',
         },
       ],
       narrative: [
-        'Грохот битвы стихает. Над бездной остаётся лишь мерный глухой рокот океанических приливов.',
-        'Мост открыт. Врата Бездны медленно распахиваются, обнажая внутреннюю галерею из застывшей водяной толщи, ведущую к Тронному Залу Короля Приливов.',
-        'Перед вами лежит путь к Астролябии. Судьба Затопленной Цитадели и падающей звезды решится за этим порогом.',
+        'В створках Врат появляется щель. В неё тянет сквозняком, и с каждой секундой светлая полоса поперёк моста делается шире.',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          requiredFlags: ['sentinel_recalled'],
+          text: '[Полый Страж|smiling] «На рассвете смена, Кей. Если я задремлю, разбудишь?»',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sentinel_redeemed'],
+          text: '[Полый Страж|neutral] «Вот теперь вижу. Вырос ты. Или я слишком долго помнил тебя маленьким?»',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['memory_sacrificed'],
+          text: '[Полый Страж|neutral] «У неё на щеке след от подушки. Видно, задремала за шитьём. Я запомню».',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['eirik_at_peace'],
+          text: 'Эйрик поддевает ногтем соляную пластинку на краю гонга и протягивает её тебе. На ней его имя, выведенное неумелой детской рукой. Твоей.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sentinel_shattered'],
+          text: 'Среди осколков видна половина соколиного крыла. На второй половине буквы, вырезанные детской рукой. Твоей. Ты ещё путал «э» и «е», когда писал на бронзе имя брата.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sentinel_killed_combat'],
+          forbiddenFlags: ['sentinel_shattered'],
+          text: 'Выбитое забрало лежит в стороне. Лицо под ним такое молодое, что на миг тебе кажется, будто ты сам лежишь на камнях. Потом ты видишь шрам на левой брови. Эйрик.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sentinel_valve_punctured'],
+          text: 'Из клапана выходит последний воздух. Вместе с ним из-под забрала вырывается тихое «Кей». Только один человек звал тебя так. Ты бросаешься к Эйрику, но его рука уже не сжимает твою.',
+        },
+        {
+          at: 'end',
+          anyFlags: ['sentinel_killed_combat', 'sentinel_valve_punctured'],
+          text: 'Два раза подряд ты стучишь по камню. Ждёшь. Потом стучишь в третий раз сам.',
+        }
       ],
       choices: [
         {
           id: 'c_defeated_take_shard_name',
-          text: 'Принять напутствие Эйрика и взять Осколок Имени (требуется мирный исход)',
+          text: 'Взять у Эйрика Осколок Имени',
           targetSceneId: 'v_inner_sanctum_approach',
           tag: 'RELIC',
           approach: 'Arcane',
+          hideIfLocked: true,
           condition: {
             anyFlags: ['sentinel_recalled', 'sentinel_redeemed', 'memory_sacrificed', 'eirik_at_peace'],
           },
@@ -1161,30 +1323,30 @@ export const vaelenStory: StoryPack = {
                 category: 'Relic',
                 rarity: 'relic',
                 quantity: 1,
-                description: 'Кристаллизованное имя старшего брата Эйрика Вэнса. Третий Осколок Памяти.',
-                loreNote: 'Хранит узы братства, победившие триста лет вечного соляного морока.',
-                effectSummary: 'Необходим для истинного финала «Возвращённая Память».',
+                description: 'Тонкая пластинка соли с именем Эйрика. Буквы на ней вывел ты, когда только учился писать.',
+                loreNote: 'На краю осталась вмятина от ногтя Эйрика.',
+                effectSummary: 'Отзывается на движение колец Астролябии.',
                 acquiredLocation: 'Мост Врат Бездны',
                 usable: false,
               },
             ],
-            notification: 'Ты принял Осколок Имени («shard-name»)! Все три Осколка Памяти собраны!',
+            notification: 'Ты прячешь Осколок Имени за застёжку плаща.',
           },
         },
         {
           id: 'c_defeated_honor_fallen',
-          text: 'Остаться и почтить павшего брата: преклонить колено перед доспехом',
+          text: 'Преклонить колено на месте последней вахты брата',
           targetSceneId: 'v_inner_sanctum_approach',
           tag: 'SACRIFICE',
           approach: 'Surrender',
           effect: {
             sanityDelta: 5,
-            notification: 'Ты склоняешь колено перед доспехом брата. Тишина приносит покой растерзанному разуму (+5 рассудка).',
+            notification: 'Ты остаёшься у черты, пока свет от Врат не доходит до твоих рук.',
           },
         },
         {
           id: 'c_defeated_proceed_sanctum',
-          text: 'Шагнуть во внутреннее святилище навстречу Астролябии',
+          text: 'Перейти черту и войти в святилище',
           targetSceneId: 'v_inner_sanctum_approach',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
@@ -1204,67 +1366,105 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'grand flooded antechamber with marble columns covered in crystalline salt, formidable elderly matriarch in scholar robes flanked by six masked salt reapers with scythes, tense dramatic standoff',
       actionFocus: 'Прима Мелиор преграждает путь к Астролябии: холодный прагматизм против свободы',
-      activeSpeaker: {
-        name: 'Прима Мелиор Ксайн',
-        emotion: 'neutral',
-      },
+      narrative: [
+        'У кресла примы шесть Жниц Соли в белых масках. Одна подаёт ей очки. Мелиор долго всматривается в Серу и только потом встаёт тебе навстречу.',
+        '[Прима Мелиор Ксайн|neutral] «Сэр Кейлен. Осторожно, здесь пролито масло. Дайте покажу, что случится с берегом, когда сойдутся луны».',
+        'Синяя черта на карте пересекает пристани, пекарню и крошечный сквер с фонтаном. Сера прижимает палец к дому ниже черты.',
+        '[Прима Мелиор Ксайн|neutral] «Это если мы ничего не предпримем. А если разобьём Астролябию, Эльтар упадёт в море. Тогда придётся закрасить весь лист. В Трёх Гаванях живут двести тысяч человек».',
+        '[Прима Мелиор Ксайн|neutral] «Городу нужен Держатель. Из всех рыцарей только вы не платили Короне. Положите руки на внутреннее кольцо. Дальше мы вам поможем».',
+      ],
       reactivePages: [
         {
           at: 'end',
-          requiredFlags: ['sera_confessed', 'sera_forgiven'],
-          minRelationship: 4,
-          text: '[Сера Никс|angry] «Остановись, Прима! Я больше не твоя пешка. Кейлен не станет вашей соляной марионеткой!» Мелиор впервые меняется в лице.',
+          requiredFlags: ['knows_archive_plan'],
+          text: 'Мелиор переворачивает лист. «Держатель не вернётся». Почерк ты теперь узнаёшь даже вверх ногами.',
         },
-      ],
-      narrative: [
-        'В высоких воротах Тронного Зала путь преграждает женщина с высокой причёской из поседевших волос, скреплённой костяными спицами. Её мантия расшита золотыми знаками Архива. За её спиной неподвижно застыли шесть рослых фигур в масках — Жницы Соли.',
-        '[Прима Мелиор Ксайн|neutral] «Добро пожаловать к порогу судьбы, сэр Кейлен. Вы проделали долгий путь сквозь три века. Я не злодейка и не враг вам. Если вы разобьёте Астролябию — звезда Эльтар рухнет, и двухсоттысячное население Трёх Гаваней смоет волной в один вздох. Единственный выход — вы должны положить руку на кольца и стать Держателем. Мы с Архивом станем вашим разумом».',
+        {
+          at: 'end',
+          forbiddenFlags: ['knows_archive_plan'],
+          text: 'Внизу, под картой, приписано: «Каждый прилив забирает часть памяти Держателя. К концу службы узнавать близких не будет».',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sera_denounced'],
+          text: '[Сера Никс|pain] «Я обещала при нём сказать, как было. У нас не было его согласия, прима».',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sera_used_cold'],
+          hasItem: 'item-archive-sign',
+          text: 'Мелиор замечает у тебя на поясе знак проводника. Сера смотрит в пол.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sera_unconfronted'],
+          text: 'Ты вынимаешь записку и кладёшь на карту. Прима машинально разглаживает сгиб. Сера так и не решается поднять глаза.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['sera_forgiven'],
+          text: 'Сера закрывает тетрадь, не убирая пальца со своего дома. Смотрит на тебя. Ты знаешь, что она хочет сказать.',
+        }
       ],
       choices: [
         {
+          id: 'c_prima_let_sera_answer',
+          text: 'Дать Сере самой ответить на приказ примы',
+          targetSceneId: 'v_astrolabe_dais',
+          tag: 'DIALOGUE',
+          approach: 'Diplomatic',
+          hideIfLocked: true,
+          condition: { requiredFlags: ['sera_confessed', 'sera_forgiven'], hasItem: 'item-archive-sign', minRelationship: 5 },
+          effect: {
+            relationshipDelta: 2,
+            flagsSet: ['sera_defied_meliora'],
+            notification: 'Сера кладёт тетрадь Мелиор на ступени.',
+          },
+        },
+        {
           id: 'c_prima_sway',
-          text: 'Переубедить Мелиор: доказать, что вечная жертва одного человека исчерпала себя',
+          text: '«Когда я забуду родного брата, кого вы разбудите следующим?»',
           targetSceneId: 'v_astrolabe_dais',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
           skillCheck: {
             attribute: 'charisma',
             dc: 14,
-            label: 'Сломить уверенность верховного архивиста',
-            passMessage: 'Мелиор потрясена силой твоих доводов и велит Жницам опустить серпы!',
-            failMessage: 'Мелиор непреклонна, но в замешательстве отступает на шаг.',
+            label: 'Заставить приму усомниться в расчёте',
+            passMessage: 'Мелиор снимает очки. «Следующего у нас нет».',
+            failMessage: '«Следующего будет искать другой архивист. Я отвечаю за этот прилив».',
             passEffect: {
               flagsSet: ['meliora_swayed'],
-              notification: 'Прима Мелиор поколеблена и позволяет пройти без боя.',
+              notification: '«Следующего у нас нет». Мелиор велит Жницам отойти.',
             },
             failEffect: {
-              notification: 'Мелиор холодно отступает, пропуская вас к Астролябии.',
+              notification: '«Я отвечаю за этот прилив». Мелиор указывает на внутреннее кольцо.',
             },
           },
         },
         {
           id: 'c_prima_side',
-          text: 'Согласиться с её расчётом: «Побережье превыше всего. Я займу трон»',
+          text: 'Пообещать занять трон ради Трёх Гаваней',
           targetSceneId: 'v_astrolabe_dais',
           tag: 'SACRIFICE',
           approach: 'Surrender',
           effect: {
             relationshipDelta: -3,
             flagsSet: ['sided_meliora'],
-            companionToast: 'Сера в отчаянии от твоего смирения (-3)',
-            notification: 'Ты принял условия Архива. Мелиор склоняет голову в почтении.',
+            companionToast: '«Ты хоть дочитал, Кейлен?»',
+            notification: 'Прима записывает время твоего согласия.',
           },
         },
         {
           id: 'c_prima_combat',
-          text: 'Обнажить клинок: оттеснить Жниц силой оружия',
+          text: 'Силой проложить дорогу сквозь строй Жниц',
           targetSceneId: 'v_astrolabe_dais',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
           effect: {
             healthDelta: -15,
             flagsSet: ['meliora_defeated'],
-            notification: 'Сталь рассекает соляные серпы! Жницы отброшены (-15 HP).',
+            notification: 'На ступенях остаются сломанный серп и кровь с твоего плеча.',
           },
         },
       ],
@@ -1279,26 +1479,53 @@ export const vaelenStory: StoryPack = {
       visualPrompt:
         'spinning golden rings of giant astrolabe, spectral golden crowned king silhouette speaking gently, glowing memory fragments swirling in air, profound spiritual atmosphere',
       actionFocus: 'Прикосновение к кольцам Астролябии: дух Короля Ауреана открывает тайну искупления',
-      activeSpeaker: {
-        name: 'Король Ауреан III',
-        emotion: 'pain',
-      },
       narrative: [
-        'Ты осторожно касаешься внешнего золотого обруча механизма. Звон трёхмерных колец наполняет зал чистейшей музыкой сфер, и в центре сияния материализуется призрачный силуэт в венце из орихалка.',
-        '[Король Ауреан III|pain] «Кейлен, дитя Волнолома... три века мне стыдно перед моим народом. Я запер звезду их памятью и обещал вернуть её, когда опасность минует. Но я пал раньше, чем настал этот день. Не верь тем, кто твердит, будто выход — новый Держатель. Астролябию можно обратить вспять».',
-        'Он простирает светящиеся ладони: «Назови каждого из шепчущих по имени. Верни им Осколки Памяти. Соль растает, люди проснутся и сами удержат звезду вместе! Они учились держать её триста лет. Собери три Осколка: песнь Хора, клятву Ордена и имя брата».',
+        'Едва ты касаешься обода, со ступеней доносится тихий кашель. На месте скелета сидит усталый человек в съехавшем набок венце.',
+        '[Король Ауреан III|pain] «Я просил у них год. Даже на площади слышно было, как мой писец скрипел пером. Каждому выдали расписку: через год я верну всё, что взял».',
+        'Король показывает тебе обе руки. На каждой по чёрной полосе от запястья до сгиба локтя.',
+        '[Король Ауреан III|neutral] «Кольца можно повернуть обратно. Три осколка удержат их на ходу. Колыбельная Хора, присяга Ордена и имя того, кто сторожит мост. Попроси спутницу взяться за противовес».',
+        '[Король Ауреан III|pain] «За первый оборот заплатишь всем, что помнишь. Дальше читайте имена. Пусть каждый получит своё и сам решит, поможет ли удержать звезду. И если кто-то спросит обо мне… Покажи ему расписку».',
+      ],
+      reactivePages: [
+        {
+          at: 'end',
+          requiredFlags: ['knows_crown_truth'],
+          text: 'Под пальцами ты ощущаешь гравировку. Как на модели в обсерватории, имена идут в обе стороны.',
+        },
+        {
+          at: 'end',
+          hasItemsAll: ['shard-lullaby', 'shard-oath', 'shard-name'],
+          text: 'Из-за пазухи пробивается свет. Ты достаёшь три осколка. Ни один больше не холодит ладонь.',
+        },
+        {
+          at: 'end',
+          forbiddenFlags: ['shard_lullaby'],
+          text: 'Выемка в форме ладони остаётся тёмной. В час последнего прилива уже не вернуться к Хору.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['shard_lullaby'],
+          forbiddenFlags: ['shard_oath'],
+          text: 'На ободе выбита первая строка присяги Ордена. Последнюю ты так и не услышал.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['shard_lullaby', 'shard_oath'],
+          forbiddenFlags: ['shard_name'],
+          text: 'Третья выемка подходит под тонкую пластинку с именем Стража. Такой у тебя нет.',
+        }
       ],
       choices: [
         {
           id: 'c_king_heard',
-          text: '«Я слышу тебя, Ваше Величество. Память вернётся народу Велена»',
+          text: 'Отнять руку от обода и вернуться к Сере',
           targetSceneId: 'v_astrolabe_dais',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
           effect: {
             sanityDelta: 25,
             flagsSet: ['heard_king'],
-            notification: 'Тайна Астролябии открыта! Доступен секретный путь «Возвращённая Память»!',
+            notification: 'Король умолкает. Ты вновь слышишь ход колец.',
           },
         },
       ],
@@ -1311,23 +1538,57 @@ export const vaelenStory: StoryPack = {
       location: 'Возрождённый Велен — Рассвет над Морем',
       isEnding: true,
       endingType: 'victory',
-      endingTitle: 'Возвращённая Память (Истинный Финал)',
+      endingTitle: 'Возвращённая Память',
       endingEpilogue:
-        'Эпилог: Соль растаяла чистыми ручьями. Сорок тысяч душ проснулись и удержали падающую звезду вместе. Велен всплыл свободным городом.',
+        'У берега появился остров Эльтар. В лазарете два брата заново знакомятся друг с другом.',
       localImage: '/images/preset_world_eldoria_1791455431121.webp',
       visualPrompt:
         'magnificent golden dawn over flooded gothic city rising from ocean, smiling young female scholar with tears looking at resurrected people, gentle knight standing beside tall brother holding a blossoming apple branch',
       actionFocus: 'Истинный триумф: соляные кристаллы тают, возрождая павших жителей Велена',
-      activeSpeaker: {
-        name: 'Сера Никс',
-        emotion: 'smiling',
-      },
       narrative: [
-        'Ты вкладываешь три Осколка Памяти в золотое средоточие Астролябии: чистую колыбельную сестёр, непоколебимую присягу рыцарей и священное имя брата.',
-        'Сера встаёт рядом и во весь голос читает страницы Свинцового Реестра, называя сорок тысяч имён. Из глубин коридоров доносится звонкий детский смех Мары, подхватывающей песню, а в воздухе звучит величественный хор Матери Изольды.',
-        'Белая соль в стенах начинает таять, обращаясь чистейшей живительной влагой. Соляные изваяния вздрагивают, открывают живые тёплые глаза и делают первые глубокие вдохи. Сорок тысяч соединённых разумов сплетают сияющую сеть — и падающая звезда Эльтар плавно, без разрушения, оседает мирным светозарным островом в заливе.',
-        'Рядом с тобой стоит Эйрик. Его тяжёлая броня растаяла, открыв лицо с добрыми морщинами у глаз. Он протягивает тебе спелое румяное яблоко и тепло усмехается: «Мы дома, Кей».',
-        '[Сера Никс|smiling] «Волны... Кейлен, я сбилась со счёта. Больше не нужно считать».',
+        'Первый осколок встаёт в паз со звуком колыбельной. Второй отзывается голосом Вальдемара. Третий ты прижимаешь большим пальцем. Сера повисает на противовесе.',
+        'Кольца идут вспять. С ладони исчезает одна линия. За ней ещё одна. Ты не знаешь, кто эта девушка, зачем она плачет и почему ты должен держать руку на холодном ободе.',
+        'Девушка читает имя на золоте. Из темноты кто-то откликается и называет соседа. Тот зовёт жену. Жена зовёт сына. Ещё держится последняя нота колыбельной, а уже целая улица перекликается в темноте.',
+        'Одна за другой к твоей руке ложатся мокрые ладони. Вместе вы придерживаете звезду, пока она медленно опускается в залив. Когда расходится пар, недалеко от берега виден новый остров.',
+        '[Сера Никс|smiling] «Я сбилась со счёта. Слышишь? За все эти годы первый раз не хочется начинать сначала».',
+        'На следующее утро в дверь лазарета дважды стучат. Пока ты ждёшь третьего удара, в палату входит человек с надломленным соколом на плече. Садится рядом, расстилает на коленях платок и принимается чистить яблоко.',
+        'Он срезает кожицу одной длинной лентой. Ты не знаешь, откуда тебе это известно, но сердцевину он оставит тебе.',
+      ],
+      reactivePages: [
+        {
+          at: 3,
+          requiredFlags: ['mara_remembered'],
+          text: 'Среди первых голосов детский: «Мара!» Девочка в галерее ставит на место последний черепок и зовёт ту, с кем пила из этой чаши.',
+        },
+        {
+          at: 3,
+          requiredFlags: ['mara_slain'],
+          text: 'Из-за опрокинутой статуи в галерее никто не отвечает. Рядом с разбитой чашей так и лежит черепок.',
+        },
+        {
+          at: 3,
+          requiredFlags: ['mara_spared'],
+          text: 'Из-за статуи высовывается рука с белыми коготками. Кто-то вкладывает в неё целую булку. У булки отломан краешек, оттуда идёт пар.',
+        },
+        {
+          at: 5,
+          requiredFlags: ['found_pilgrim_letter'],
+          text: 'Поутру Сера несёт на берег письмо из разбитой бригантины. Она ещё не знает, кому его отдать, но знает, какую зарубку искать на дверном косяке.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['mem_apples_given'],
+          text: 'Уже на первой дольке сводит скулы. Кислое. Вот какое оно на самом деле, яблоко из Эйдерна.',
+        },
+        {
+          at: 'end',
+          requiredFlags: ['memory_sacrificed'],
+          text: 'Человек рядом говорит, что у матери на щеке была складка от подушки. Ты закрываешь глаза и видишь её лицо. Она вот-вот откусит нитку.',
+        },
+        {
+          at: 'end',
+          text: '[Эйрик Вэнс|smiling] «Я пока за двоих помню. С чего начнём, Кей?»',
+        }
       ],
       choices: [],
     },
@@ -1339,21 +1600,27 @@ export const vaelenStory: StoryPack = {
       location: 'Мост Врат Бездны — Вечный Пост',
       isEnding: true,
       endingType: 'sacrifice',
-      endingTitle: 'Вахта Вэнсов (Рыцарский Долг)',
+      endingTitle: 'Вахта Вэнсов',
       endingEpilogue:
-        'Эпилог: Кейлен встал на мост, приняв доспехи Стража, чтобы старший брат мог уйти на покой. Сера дала клятву вернуться с ответом.',
+        'На мосту сменился часовой. У Серы печать Ордена и год на поиски ответа.',
       localImage: '/images/preset_world_eldoria_1791453485261.webp',
       visualPrompt:
         'melancholic twilight scene on cyclopean bridge, young knight donning the heavy salt guardian armor while older brother leaves into the dawn with tears, sad brave heroine looking back from rowboat',
       actionFocus: 'Кейлен занимает мост вместо брата, принимая вечную вахту над пучиной',
-      activeSpeaker: {
-        name: 'Кейлен Вэнс',
-        emotion: 'neutral',
-      },
       narrative: [
-        'Ты делаешь шаг к поверженной соляной броне и поднимаешь исполинский палаш Маршала Врат. «Твоя вахта окончена, Эйрик. Три века ты держал оборону один. Теперь моя очередь».',
-        'Соляные кристаллы мягко обвивают твои латы, укрепляя металл несокрушимой силой океанических глубин. Эйрик опускается на колени, плача слезами облегчения, а затем медленно уходит к рассветному выходу.',
-        'Сера останавливается у края ступеней. Ветер треплет её волосы: «Я вернусь через год, Кейлен. Я найду способ снять проклятие. Считай волны... и жди меня».',
+        'Ты тянешь за бронзовый тяж. Кольца делают ещё один оборот. С моста доносится звон. Ты спускаешься обратно к Вратам.',
+        'Эйрик протягивает тебе гонг. Ремень коротковат. Пока ты возишься с пряжкой, брат машинально берётся тебе помочь.',
+        '[Кейлен Вэнс|neutral] «Иди спать. Сегодня моя вахта».',
+        'Соль поднимается по твоим ногам. С первым приливом ты забываешь дорогу из казармы к мосту. Пока стоишь здесь, дорога не нужна.',
+        '[Сера Никс|neutral] «У меня год до следующей платы. Я вернусь раньше. На всякий случай запиши, как меня зовут».',
+        'Ты выводишь остриём на внутренней стороне наплечника: «Сера Никс». Подумав, добавляешь: «Пропустить без пошлины».',
+      ],
+      reactivePages: [
+        {
+          at: 3,
+          requiredFlags: ['found_barracks'],
+          text: '«Только одеяло заправь сам». Брат смеётся. Ты успеваешь услышать, как он, уже за первой аркой, смеётся снова.',
+        }
       ],
       choices: [],
     },
@@ -1368,7 +1635,7 @@ export const vaelenStory: StoryPack = {
       prependChoices: [
         {
           id: 'c_causeway_shout_oyvin',
-          text: 'Постучать рукоятью в бронзовую решётку амбразуры: окликнуть смотрителя ворот',
+          text: 'Постучать в решётку. «Смотритель, ты там?»',
           targetSceneId: 'v_gate_echo_oyvin',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
@@ -1381,7 +1648,7 @@ export const vaelenStory: StoryPack = {
       prependChoices: [
         {
           id: 'c_cloisters_hear_mara',
-          text: 'Прислушаться к жалобному скулежу за статуей плачущего святого',
+          text: 'Заглянуть за упавшую статую',
           targetSceneId: 'v_cloister_mara',
           tag: 'RECON',
           approach: 'Investigative',
@@ -1394,14 +1661,16 @@ export const vaelenStory: StoryPack = {
       prependChoices: [
         {
           id: 'c_sluice_to_barracks',
-          text: 'Осмотреть боковую галерею: казармы Ордена Волнолома',
+          text: 'Подняться в казармы Ордена',
           targetSceneId: 'v_tidewarden_barracks',
+          condition: { forbiddenFlags: ['found_barracks'] },
+          hideIfLocked: true,
           tag: 'RECON',
           approach: 'Investigative',
         },
         {
           id: 'c_sluice_to_market',
-          text: 'Спуститься к осушенным шлюзовым рядам: Рынок Памяти',
+          text: 'Спуститься на Рынок Памяти',
           targetSceneId: 'v_memory_market',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
@@ -1414,7 +1683,7 @@ export const vaelenStory: StoryPack = {
       appendChoices: [
         {
           id: 'c_shaft_to_camp',
-          text: 'Разжечь синий костёр в сухом шурфе: устроить привал с Серой',
+          text: 'Развести огонь и передохнуть в шурфе',
           targetSceneId: 'v_camp_salt_fire',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
@@ -1427,7 +1696,7 @@ export const vaelenStory: StoryPack = {
       prependChoices: [
         {
           id: 'c_observatory_to_star',
-          text: 'Подойти к иллюминатору Пропасти: взглянуть на звезду Эльтар',
+          text: 'Посмотреть вниз сквозь стеклянный пол',
           targetSceneId: 'v_observatory_star',
           tag: 'RECON',
           approach: 'Investigative',
@@ -1440,7 +1709,7 @@ export const vaelenStory: StoryPack = {
       prependChoices: [
         {
           id: 'c_chapel_to_isolde',
-          text: 'Приблизиться к алтарю Хора: заговорить с Матерью Изольдой',
+          text: 'Подойти к матери Изольде',
           targetSceneId: 'v_chapel_isolde',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
@@ -1453,23 +1722,26 @@ export const vaelenStory: StoryPack = {
       prependChoices: [
         {
           id: 'c_codex_check_omission',
-          text: 'Перехватить край пергамента: «Сера, ты пропустила три строки. Что там написано?»',
+          text: '«Погоди. Дай мне самому прочесть середину»',
           targetSceneId: 'v_scriptorium_truth',
+          condition: { forbiddenFlags: ['noticed_sera_omission', 'sera_confessed', 'knows_archive_plan', 'missed_archive_note'] },
+          hideIfLocked: true,
           tag: 'RECON',
           approach: 'Investigative',
           skillCheck: {
             attribute: 'perception',
             dc: 13,
             label: 'Заметить сокрытую строку в фолианте',
-            passMessage: 'Твой намётанный глаз улавливает пометку на полях: тайна раскрыта!',
-            failMessage: 'Сера быстро захлопывает фолиант, отводя глаза (-1)',
+            passMessage: 'В косом свете видна даже зачёркнутая строка.',
+            failMessage: 'Пергамент ускользает из-под твоих пальцев. Сера смыкает свинцовые пластины.',
             passEffect: {
               flagsSet: ['noticed_sera_omission'],
-              notification: 'Ты настоял на проверке и увидел пометку Примы Мелиор!',
+              notification: 'Подпись на полях: «М. Ксайн».',
             },
             failEffect: {
+              flagsSet: ['missed_archive_note'],
               relationshipDelta: -1,
-              notification: 'Сера увильнула от ответа, а ты упустил момент.',
+              notification: 'Сера убирает записку в рукав и отходит от аналоя.',
             },
             failTargetSceneId: 'v_scriptorium_entry',
           },
@@ -1482,8 +1754,10 @@ export const vaelenStory: StoryPack = {
       prependChoices: [
         {
           id: 'c_crypt_oath_shard',
-          text: 'Не трогать клинок. Преклонить колено и выслушать присягу Командора',
+          text: 'Оставить клинок и дослушать присягу',
           targetSceneId: 'v_scriptorium_archives',
+          condition: { forbiddenFlags: ['shard_oath'] },
+          hideIfLocked: true,
           tag: 'SACRIFICE',
           approach: 'Surrender',
           effect: {
@@ -1496,15 +1770,15 @@ export const vaelenStory: StoryPack = {
                 category: 'Relic',
                 rarity: 'relic',
                 quantity: 1,
-                description: 'Кристаллизованная рыцарская честь Командора Вальдемара. Второй Осколок Памяти.',
-                loreNote: 'Хранит непоколебимый обет защищать спящих до рассвета.',
-                effectSummary: 'Необходим для истинного финала «Возвращённая Память».',
+                description: 'Крохотная пластинка соли с последней строкой присяги Вальдемара.',
+                loreNote: '«А когда волна отступит, проводим спящих домой».',
+                effectSummary: 'Отзывается на движение колец Астролябии.',
                 acquiredLocation: 'Забытая Крипта',
                 usable: false,
               },
             ],
             notification:
-              'Дух Командора благословляет тебя! Вы получили Осколок Присяги («shard-oath», +10 Sanity).',
+              '«А когда волна отступит, проводим спящих домой». В руку падает Осколок Присяги.',
           },
         },
       ],
@@ -1515,10 +1789,18 @@ export const vaelenStory: StoryPack = {
       prependChoices: [
         {
           id: 'c_depths_to_bridge_eve',
-          text: 'Выйти на базальтовый карниз над Пропастью: Канун Моста',
+          text: 'Выбраться на сухой карниз над мостом',
           targetSceneId: 'v_bridge_eve',
           tag: 'RECON',
           approach: 'Investigative',
+          effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-sluice',
+              status: 'completed',
+              newJournal: 'Дорога к Вратам нашлась. За мостом Тронный зал.',
+            },
+          },
         },
       ],
     },
@@ -1528,7 +1810,7 @@ export const vaelenStory: StoryPack = {
       prependChoices: [
         {
           id: 'c_chasm_call_eirik_name',
-          text: 'Окликнуть Стража по имени: «Эйрик! Брат мой!»',
+          text: '«Эйрик, посмотри на меня»',
           targetSceneId: 'v_sentinel_recall',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
@@ -1544,7 +1826,7 @@ export const vaelenStory: StoryPack = {
       replaceChoices: [
         {
           id: 'c_sanctum_to_prima',
-          text: 'Вступить в преддверие Тронного Зала: встретить Приму Мелиор',
+          text: 'Подняться по ступеням к Мелиор',
           targetSceneId: 'v_throne_prima',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
@@ -1557,10 +1839,11 @@ export const vaelenStory: StoryPack = {
       prependChoices: [
         {
           id: 'c_dais_true_return',
-          text: 'Возвращённая Память: вложить три Осколка и назвать каждого из сорока тысяч',
+          text: 'Вместе с Серой повернуть кольца вспять и отдать своё прошлое',
           targetSceneId: 'v_ending_return',
           tag: 'ENDING',
           approach: 'Arcane',
+          hideIfLocked: true,
           condition: {
             requiredFlags: ['heard_king'],
             hasItemsAll: ['shard-lullaby', 'shard-oath', 'shard-name'],
@@ -1570,27 +1853,30 @@ export const vaelenStory: StoryPack = {
             sanityDelta: 50,
             relationshipDelta: 5,
             flagsSet: ['ending_returned_memory'],
-            notification: 'Ты запеваешь имена сорока тысяч павших душ. Соль тает весенним половодьем!',
+            notification: 'Первые капли воды срываются с колец.',
           },
         },
         {
           id: 'c_dais_vance_watch',
-          text: 'Вахта Вэнсов: принять доспехи Стража, чтобы брат мог уйти на покой',
+          text: 'Вернуться к мосту и сменить Эйрика на посту',
           targetSceneId: 'v_ending_new_sentinel',
           tag: 'SACRIFICE',
           approach: 'Surrender',
+          hideIfLocked: true,
           condition: {
             anyFlags: ['eirik_at_peace', 'sentinel_recalled', 'sentinel_redeemed', 'memory_sacrificed'],
           },
           effect: {
             flagsSet: ['ending_vance_watch'],
-            notification: 'Ты возлагаешь руку на палаш Маршала. Брат свободен, но ты остаёшься на мосту.',
+            notification: 'Ты передаёшь Сере печать Ордена.',
           },
         },
         {
           id: 'c_dais_consult_king',
-          text: 'Прикоснуться к внешнему золотому кольцу: воззвать к эху Короля Ауреана',
+          text: 'Коснуться внешнего кольца и выслушать короля',
           targetSceneId: 'v_king_echo',
+          condition: { forbiddenFlags: ['heard_king'] },
+          hideIfLocked: true,
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
         },
@@ -1602,15 +1888,21 @@ export const vaelenStory: StoryPack = {
       replaceChoices: [
         {
           id: 'c_lantern_pass',
-          text: 'Поклониться очищенному Стражу: Рубеж преодолён',
+          text: '«Спасибо, Эйрик». Склонить голову в ответ',
           targetSceneId: 'v_sentinel_defeated',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-sentinel',
+              status: 'completed',
+              newJournal: 'Путь через мост свободен. За Вратами слышен ход Астролябии.',
+            },
             sanityDelta: 25,
             relationshipDelta: 3,
             flagsSet: ['sentinel_redeemed', 'eirik_at_peace'],
-            notification: 'Полый Страж искуплен! Вы получили благословение брата (+25 Sanity).',
+            notification: 'Он делает шаг в сторону, освобождая тебе дорогу.',
           },
         },
       ],
@@ -1620,13 +1912,19 @@ export const vaelenStory: StoryPack = {
       replaceChoices: [
         {
           id: 'c_fork_pass',
-          text: 'Ступить по осколкам поверженного стража: Рубеж преодолён',
+          text: 'Подойти к тому месту, где стоял Страж',
           targetSceneId: 'v_sentinel_defeated',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-sentinel',
+              status: 'completed',
+              newJournal: 'Путь через мост свободен. За Вратами слышен ход Астролябии.',
+            },
             flagsSet: ['sentinel_shattered', 'sentinel_killed_combat'],
-            notification: 'Полый Страж разбит акустическим резонансом!',
+            notification: 'Под подошвой хрустит соль.',
           },
         },
       ],
@@ -1636,14 +1934,20 @@ export const vaelenStory: StoryPack = {
       replaceChoices: [
         {
           id: 'c_sacrifice_pass',
-          text: 'Шагнуть сквозь врата с опустевшим, но свободным сердцем: Рубеж преодолён',
+          text: 'Попросить брата сберечь её лицо',
           targetSceneId: 'v_sentinel_defeated',
           tag: 'SACRIFICE',
           approach: 'Surrender',
           effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              subQuestId: 'sub-sentinel',
+              status: 'completed',
+              newJournal: 'Путь через мост свободен. За Вратами слышен ход Астролябии.',
+            },
             sanityDelta: -30,
             flagsSet: ['memory_sacrificed', 'eirik_at_peace'],
-            notification: 'Воспоминание отдано. Путь открыт без крови.',
+            notification: 'В памяти остались руки матери. Лицо теперь помнит только Эйрик.',
           },
         },
       ],
@@ -1656,32 +1960,32 @@ export const vaelenStory: StoryPack = {
     {
       id: 'v_ending_tide_lord',
       title: 'Владыка Застывших Вод',
-      description: 'Кейлен подчиняет силу Астролябии Короля Приливов и возрождает Цитадель Велена из пучины морской.',
-      hint: 'Синхронизируйте рассудок с Астролябией при высоком уровне стойкости разума (Sanity >= 40).',
+      description: 'Держатель спасает Три Гавани. Цену за это он платит с каждым приливом.',
+      hint: 'Перед решением у Астролябии сохрани не меньше 40 рассудка.',
       endingType: 'victory',
       cgUrl: '/images/preset_world_eldoria_1791455431121.webp',
     },
     {
       id: 'v_ending_dam_break',
       title: 'Разрушитель Дамбы',
-      description: 'Астролябия сокрушена ударом боевого клевца. Дамба рушится, и пучина смывает проклятие вековых теней.',
-      hint: 'Выберите сокрушение Астролябии во имя упокоения павших душ.',
+      description: 'Узники соли свободны. Волна от падения Эльтара достигает Трёх Гаваней.',
+      hint: 'Разбей Астролябию, если готов рискнуть берегом ради спящих.',
       endingType: 'destruction',
       cgUrl: '/images/preset_world_eldoria_1791453485261.webp',
     },
     {
       id: 'v_ending_seal_ward',
       title: 'Печать Вечного Отлива',
-      description: 'Кейлен и Сера объединяют приливный огонь фонаря и соляные глифы, запечатывая бездну навеки.',
-      hint: 'Сохраните Приливный Фонарь и созидательный союз с Серой до финала.',
+      description: 'Сера запечатывает кольца светом фонаря. Берег уцелел, но до спящих больше не добраться.',
+      hint: 'К моменту выбора понадобятся приливный фонарь и доверие Серы не ниже 2.',
       endingType: 'sacrifice',
       cgUrl: '/images/preset_world_eldoria_1791455431121.webp',
     },
     {
       id: 'v_ending_return',
-      title: 'Возвращённая Память (Истинный Финал)',
-      description: 'Кейлен возвращает память народу Велена через три Осколка Памяти и слово Короля. Звезда оседает мирным островом, а город возрождается.',
-      hint: 'Соберите три Осколка Памяти (Колыбельной, Присяги, Имени), услышьте совет Короля Ауреана и заслужите доверие Серы.',
+      title: 'Возвращённая Память',
+      description: 'Кейлен отдаёт своё прошлое. Велен просыпается и вместе удерживает Эльтар.',
+      hint: 'Собери осколки Колыбельной, Присяги и Имени. Выслушай короля. Доверие Серы должно быть не ниже 3.',
       endingType: 'victory',
       cgUrl: '/images/preset_world_eldoria_1791455431121.webp',
     },
@@ -1689,7 +1993,7 @@ export const vaelenStory: StoryPack = {
       id: 'v_ending_new_sentinel',
       title: 'Вахта Вэнсов',
       description: 'Кейлен встаёт на мост, принимая соляные доспехи Полого Стража, чтобы старший брат Эйрик мог наконец уйти на покой.',
-      hint: 'Примиритесь с братом на мосту и выберите самопожертвование во имя его освобождения.',
+      hint: 'Помоги брату вспомнить себя на мосту и предложи сменить его на посту.',
       endingType: 'sacrifice',
       cgUrl: '/images/preset_world_eldoria_1791453485261.webp',
     },

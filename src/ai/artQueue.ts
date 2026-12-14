@@ -1,3 +1,4 @@
+import { getServerCapabilities } from '../services/serverCapabilities';
 import { WorldModule, SceneNode, SceneChoice } from '../types';
 import { hasReadySceneArt, getSceneArtUrl } from '../services/sceneArtManifest';
 
@@ -408,7 +409,7 @@ class ArtQueueManager {
   }
 
   public async executeGeneration(job: ArtGenerationJob): Promise<string | null> {
-    if (isCircuitBreakerActive()) {
+    if (isCircuitBreakerActive() || !(await getServerCapabilities()).online) {
       return null;
     }
 

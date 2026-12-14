@@ -6,7 +6,11 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 }
 
-export const PWAInstallButton: React.FC = () => {
+const Installation = React.createContext<(() => Promise<void>) | null>(null);
+
+// beforeinstallprompt can fire long before the player visits Settings.
+// Capture it once at the app root, but never put a prompt over the story.
+export const InstallationProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
 
@@ -35,26 +39,31 @@ export const PWAInstallButton: React.FC = () => {
     };
   }, []);
 
-  if (isInstalled || !deferredPrompt) return null;
-
-  const handleInstallClick = async () => {
+  const install = async () => {
     if (!deferredPrompt) return;
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') {
-      setIsInstalled(true);
-      setDeferredPrompt(null);
+    setDeferredPrompt(null); // browser prompts are single-use, even on dismissal
+    try {
+      await deferredPrompt.prompt();
+      if ((await deferredPrompt.userChoice).outcome === 'accepted') setIsInstalled(true);
+    } catch {
+      // The browser may have revoked an invitation while the drawer was open.
+      // Wait for a fresh beforeinstallprompt event instead of retrying.
     }
   };
 
   return (
-    <button
-      onClick={handleInstallClick}
-      className="fixed bottom-24 right-4 z-40 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500 hover:bg-amber-400 text-black text-xs font-semibold shadow-xl transition"
-      title="Установить приложение на устройство"
-    >
-      <Download className="w-3.5 h-3.5" />
-      <span>Установить PWA</span>
+    <Installation.Provider value={!isInstalled && deferredPrompt ? install : null}>
+      {children}
+    </Installation.Provider>
+  );
+};
+
+export const PWAInstallButton: React.FC = () => {
+  const install = React.useContext(Installation);
+  if (!install) return null;
+  return (
+    <button type="button" onClick={install} className="loom-install">
+      <Download size={18} />Установить Vaelen Loom на устройство
     </button>
   );
 };
@@ -76,9 +85,10 @@ export const OfflineIndicator: React.FC = () => {
   if (isOnline) return null;
 
   return (
-    <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500 text-black text-xs font-semibold shadow-2xl">
-      <WifiOff className="w-4 h-4" />
-      <span>Офлайн-режим: используются встроенные ресурсы и кэш</span>
-    </div>
+    <span className="loom-offline" role="status" title="Офлайн-режим: используются встроенные ресурсы и кэш">
+      <WifiOff size={16} aria-hidden="true" />
+      <span>Офлайн</span>
+      <span className="sr-only">Офлайн-режим: используются встроенные ресурсы и кэш</span>
+    </span>
   );
 };

@@ -1,163 +1,78 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useGameStore } from '../store/gameStore';
 import { getWorld } from '../worlds';
-import { artQueue, isCircuitBreakerActive } from '../ai/artQueue';
+import { artQueue } from '../ai/artQueue';
 import { getSceneArtUrl } from '../services/sceneArtManifest';
+import { ProceduralCanvas } from './ProceduralCanvas';
 
 interface BackgroundCrossfadeProps {
   currentUrl: string;
   worldTitle?: string;
   isArtLoading?: boolean;
-  aiArtEnabled?: boolean;
   artFailedNotice?: string | null;
 }
 
-const sessionRetriedUrls = new Set<string>();
+type FramePair = { shown?: string; behind?: string; noPlate?: boolean };
 
 export const BackgroundCrossfade: React.FC<BackgroundCrossfadeProps> = ({
-  currentUrl,
-  worldTitle,
-  isArtLoading,
-  aiArtEnabled,
-  artFailedNotice,
+  currentUrl, worldTitle, isArtLoading, artFailedNotice,
 }) => {
   const { worldId, state } = useGameStore();
   const world = getWorld(worldId);
-  const currentScene = world.scenes[state.currentSceneId];
+  const scene = world.scenes[state.currentSceneId];
+  const readyUrl = getSceneArtUrl(scene, world);
+  const [images, setImages] = useState<FramePair>({});
 
-  const defaultFallback = getSceneArtUrl(currentScene, world);
-  const ultimateFallback =
-    currentScene?.localImage ||
-    world.coverImage ||
-    '/images/preset_world_eldoria_1791455431121.webp';
-
-  const [activeUrl, setActiveUrl] = useState<string>(currentUrl || defaultFallback);
-  const [prevUrl, setPrevUrl] = useState<string | null>(null);
-  const [isCrossfading, setIsCrossfading] = useState<boolean>(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
+  // Keep the preceding image visible until a replacement is decoded. Each URL is
+  // tried at most once per scene change. A broken image must not start a paid job.
   useEffect(() => {
-    const nextUrl = currentUrl || defaultFallback;
-    if (nextUrl !== activeUrl) {
-      setPrevUrl(activeUrl);
-      setActiveUrl(nextUrl);
-      setIsCrossfading(true);
-
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-      timeoutRef.current = setTimeout(() => {
-        setPrevUrl(null);
-        setIsCrossfading(false);
-        timeoutRef.current = null;
-      }, 600);
-    }
-  }, [currentUrl, defaultFallback]);
-
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
+    let cancelled = false;
+    const queue = [...new Set([currentUrl, readyUrl, scene?.localImage, world.coverImage])].filter(Boolean);
+    const load = async () => {
+      for (const url of queue) {
+        if (!url || cancelled) continue;
+        const image = new Image();
+        image.src = url;
+        try {
+          await image.decode();
+        } catch {
+          if (cancelled) return;
+          artQueue.removeCachedImage(url);
+          continue;
+        }
+        if (cancelled) return;
+        setImages(previous => previous.shown === url ? previous : { shown: url, behind: previous.shown });
+        return;
       }
+      if (!cancelled) setImages({ noPlate: true });
     };
-  }, []);
+    void load();
+    return () => { cancelled = true; };
+  }, [world.coverImage, currentUrl, readyUrl, scene?.localImage, scene?.id]);
 
-  const handleImageError = () => {
-    console.warn('[BackgroundCrossfade] Image load failed:', activeUrl, 'Falling back to local cover.');
-
-    // Remove bad entry from cache
-    if (activeUrl) {
-      artQueue.removeCachedImage(activeUrl);
-    }
-
-    // Choose a different fallback URL to avoid infinite onError loops
-    const nextFallback =
-      activeUrl !== defaultFallback
-        ? defaultFallback
-        : activeUrl !== ultimateFallback
-        ? ultimateFallback
-        : '/images/preset_world_eldoria_1791455431121.webp';
-
-    if (nextFallback !== activeUrl) {
-      setActiveUrl(nextFallback);
-      useGameStore.setState({ currentArtUrl: nextFallback, isArtLoading: false });
-    } else {
-      useGameStore.setState({ isArtLoading: false });
-    }
-
-    // Single retry per session if circuit breaker is not active and AI art is enabled
-    const sceneKey = `${world.id}_${currentScene?.id || 'scene'}`;
-    if (
-      aiArtEnabled &&
-      !isCircuitBreakerActive() &&
-      !sessionRetriedUrls.has(sceneKey) &&
-      currentScene
-    ) {
-      sessionRetriedUrls.add(sceneKey);
-      const targetWorldId = world.id;
-      const targetSceneId = currentScene.id;
-      const { aiArtQuality } = useGameStore.getState();
-      artQueue.requestSceneArt({
-        world,
-        scene: currentScene,
-        aiArtEnabled: true,
-        quality: aiArtQuality,
-        onSuccess: (url, isStub) => {
-          const cur = useGameStore.getState();
-          if (
-            !isStub &&
-            url &&
-            cur.worldId === targetWorldId &&
-            cur.state.currentSceneId === targetSceneId
-          ) {
-            useGameStore.setState({ currentArtUrl: url, isArtLoading: false });
-          }
-        },
-      });
-    }
-  };
+  useEffect(() => {
+    if (!images.behind) return;
+    const timeout = window.setTimeout(() => setImages(pair => ({ ...pair, behind: undefined })), 470);
+    return () => window.clearTimeout(timeout);
+  }, [images.shown, images.behind]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 bg-[#0D0B0E]">
-      {/* Previous Layer (Crossfade Out) */}
-      {prevUrl && isCrossfading && (
+    <div className="loom-backdrop" data-scene={scene?.id}>
+      {images.noPlate && <ProceduralCanvas world={world} />}
+      {images.behind && (
+        <img key={images.behind} src={images.behind} alt="" data-printed={images.behind.startsWith('/images/preset_world_')} />
+      )}
+      {images.shown && (
         <img
-          key={`prev-${prevUrl}`}
-          src={prevUrl}
-          alt={worldTitle || 'Background'}
-          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-600 ease-in-out opacity-0"
+          key={images.shown}
+          src={images.shown}
+          alt={worldTitle || ''}
+          className={images.behind ? 'loom-crossfade' : undefined}
+          data-printed={images.shown.startsWith('/images/preset_world_')}
         />
       )}
-
-      {/* Active Layer (Crossfade In) */}
-      <img
-        key={`curr-${activeUrl}`}
-        src={activeUrl}
-        alt={worldTitle || 'Background'}
-        onError={handleImageError}
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-600 ease-in-out ${
-          isCrossfading ? 'opacity-100 animate-fadeIn' : 'opacity-100'
-        }`}
-      />
-
-      {/* Subtle Loading Pulse Overlay */}
-      {isArtLoading && (
-        <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px] transition-all duration-300 flex items-center justify-center pointer-events-none">
-          <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/75 border border-[#8A6B3A]/60 shadow-xl backdrop-blur-md">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E8CF8A] animate-ping" />
-            <span className="text-xs font-heading font-medium tracking-wide text-[#EDE3CB]">
-              Сотворение художественного полотна...
-            </span>
-          </div>
-        </div>
-      )}
-
-      {/* Notification badge if generation failed */}
-      {artFailedNotice && !isArtLoading && (
-        <div className="absolute bottom-4 right-4 z-20 pointer-events-none opacity-80">
-          <span className="px-2.5 py-1 rounded bg-black/70 border border-white/10 text-[10px] font-mono text-slate-400">
-            {artFailedNotice}
-          </span>
-        </div>
-      )}
+      {isArtLoading && <span className="loom-art-note" role="status">Загрузка иллюстрации…</span>}
+      {artFailedNotice && !isArtLoading && <span className="loom-art-note" role="status">{artFailedNotice}</span>}
     </div>
   );
 };

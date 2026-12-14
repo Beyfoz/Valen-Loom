@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>The night the harbour lost its star</title>
+<desc>Original environment plate for Vaelen Loom. A timber quay suspended above violet clouds, a moored corvette and a dark notch in a hawk constellation.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#081124"/><stop offset=".48" stop-color="#31334e"/><stop offset=".82" stop-color="#665572"/><stop offset="1" stop-color="#846e83"/></linearGradient>
+ <radialGradient id="horizon"><stop stop-color="#f8c491" stop-opacity=".85"/><stop offset=".37" stop-color="#a691aa" stop-opacity=".41"/><stop offset="1" stop-color="#746385" stop-opacity="0"/></radialGradient>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#b99daf"/><stop offset=".46" stop-color="#7c6f98"/><stop offset="1" stop-color="#353958"/></linearGradient>
+ <linearGradient id="distant"><stop stop-color="#34445f"/><stop offset=".58" stop-color="#58647d"/><stop offset="1" stop-color="#80819d"/></linearGradient>
+ <linearGradient id="stone" x2=".8" y2="1"><stop stop-color="#334152"/><stop offset=".38" stop-color="#1b2437"/><stop offset="1" stop-color="#0b1325"/></linearGradient>
+ <linearGradient id="hull" x2="0" y2="1"><stop stop-color="#746050"/><stop offset=".22" stop-color="#433a3a"/><stop offset=".62" stop-color="#251f2a"/><stop offset="1" stop-color="#111825"/></linearGradient>
+ <linearGradient id="canvas" x2=".85" y2=".37"><stop stop-color="#c5a581"/><stop offset=".39" stop-color="#9f7d70"/><stop offset=".76" stop-color="#463f53"/><stop offset="1" stop-color="#262b43"/></linearGradient>
+ <linearGradient id="dock" x2=".66" y2="1"><stop stop-color="#825b55"/><stop offset=".32" stop-color="#483646"/><stop offset="1" stop-color="#211e33"/></linearGradient>
+ <radialGradient id="lantern"><stop stop-color="#ffe9bd"/><stop offset=".3" stop-color="#ffd18a" stop-opacity=".7"/><stop offset="1" stop-color="#ed9b63" stop-opacity="0"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+ <filter id="cloud"><feGaussianBlur stdDeviation="5.6"/></filter>
+ <pattern id="lines" width="5" height="7" patternUnits="userSpaceOnUse"><path d="M.5 0v7" stroke="#1b2232" opacity=".095"/></pattern>
+</defs>
+<!-- The moon never enters frame; its last warm light breaks low through the clouds. -->
+<path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+<ellipse cx="1130" cy="447" rx="705" ry="420" fill="url(#horizon)"/>
+<path d="M-20 247C177 197 319 255 465 223S725 142 959 251s448 99 673 28M-30 327c303-20 444 53 671 13S963 277 1173 320s258 30 460-27" fill="none" stroke="#b09cb1" stroke-width="31" opacity=".12" filter="url(#soft)"/>
+<path d="M-20 377c180 1 270-20 399-3s202 19 338-13c163-38 270-9 394 18 153 34 325 14 491-29M-60 453c166-29 269 11 388 9 271-3 337-57 519-39 167 16 293 17 445-11 110-20 225-19 335 13" fill="none" stroke="#b6a0ad" stroke-width="21" opacity=".32" filter="url(#soft)"/>
+<g fill="#e1d5bc">
+ <circle cx="388" cy="111" r="1.1"/><circle cx="456" cy="75" r="1.3"/><circle cx="601" cy="104" r="1"/><circle cx="594" cy="44" r=".8"/>
+ <circle cx="689" cy="138" r="1.3"/><circle cx="756" cy="66" r="1"/><circle cx="809" cy="40" r=".9"/><circle cx="922" cy="165" r="1.1"/>
+ <circle cx="1135" cy="92" r="1.3"/><circle cx="1207" cy="137" r=".9"/><circle cx="1347" cy="54" r="1.3"/><circle cx="1461" cy="103" r="1.1"/>
+ <circle cx="1412" cy="220" r="1.2"/><circle cx="1529" cy="162" r="1.3"/><circle cx="1290" cy="251" r=".7"/><circle cx="804" cy="242" r=".9"/>
+</g>
+<g stroke="#c3cadb" stroke-width="1" fill="none" opacity=".4">
+ <path d="M759 191l81-33 86-47 103 20 86-49 M929 112l-26 72 64 43 M1028 131l65 39 61-16"/>
+</g>
+<g fill="#ede5d9" stroke="#d8dced" stroke-opacity=".28" stroke-width="4">
+ <circle cx="759" cy="191" r="1.9"/><circle cx="840" cy="158" r="2"/><circle cx="926" cy="111" r="3"/>
+ <circle cx="1029" cy="131" r="2"/><circle cx="967" cy="227" r="1.8"/>
+ <circle cx="1154" cy="154" r="2"/>
+</g>
+<circle cx="1115" cy="82" r="7" fill="#10182d"/>
+<path d="M1115 72v4m0 12v4m-10-10h4m12 0h4" stroke="#aa9aab" stroke-width=".8" opacity=".68"/>
+<!-- Remote islands, their masonry hard-edged above and ragged under the cloud line. -->
+<path d="M146 460l56-15 32-32 58 2 20-26 103 4 38 18 56 10 24 24 44 14-50 13-65 9-44 25-66 63-28-14-36-57-53-24-77-7z" fill="url(#distant)" opacity=".73"/>
+<path d="M270 401v-55h11l1-20 9 20h12v52m38 0v-33l16-9 17 7v36m38 1v-49l12-6v-17l5-14 6 14v18l13 7v41" fill="#495870"/>
+<path d="M1224 480l18-15 83-20 22-24 34-4 22-21 73-3 28 17 42 17 81 25-66 18-96 15-38 40-48 53-18-22-29-44-35-24z" fill="#645f7a" opacity=".78"/>
+<path d="M1351 419v-53l12-10v-16l7-21 7 21v17l11 9v49m29-18v-46l14-10 14 9v48m20 6v-27l28-17 27 19v27" fill="#666780"/>
+<path d="M678 493l43-8 42-14 41 2 14-16 45 4 42 9 35 13-63 7-22 22-36 35-18 17-28-32-37-26-52-6zM1148 521l34-12 30-7 31 1 48 10-53 16-14 25-28 15-18-25z" fill="#82748c" opacity=".75"/>
+<g fill="none" stroke="#d2b799" stroke-width="2" opacity=".68">
+ <path d="M280 355v11m8-11v8m62 9v7m9-7v7m72-24v8M1371 374v11m10-11v8m50-27v9m9-8v8m53 15v7m11-6v6"/>
+ <path d="M240 449l75-20 111-5 75 13m788 22 85-22 85-3 65 15"/>
+</g>
+<!-- Cloud banks; the rigging and deck stay crisp over the soft lower sky. -->
+<path d="M0 505c121-2 160 32 270 21 164-16 265 22 404 36 208 20 289-42 486-32 151 7 246 47 440 17V900H0z" fill="url(#mist)" opacity=".7" filter="url(#cloud)"/>
+<path d="M-30 581c113-18 251-9 363 34 85 33 183 46 267 37 147-15 247-57 389-58 168-2 211 69 363 51 84-10 164-38 256-24M-40 701c179-49 280-20 403 25 187 68 261 23 469-18 172-34 297 12 452 33 107 14 248-48 349-20" fill="none" stroke="#ac8eaa" opacity=".33" stroke-width="30" filter="url(#soft)"/>
+<path d="M0 626c163-21 263 34 384 72 147 45 287 38 448-5 111-30 189-67 331-59 102 6 146 39 227 38 64 0 145-30 210-22v250H0z" fill="#38405e" opacity=".54" filter="url(#cloud)"/>
+<!-- The Alcyon: ribbed corvette, not a featureless silhouette. -->
+<path d="M584 504l75 22 182-1 214-18 156-37 135-61-32 62-77 57-88 47-105 34-173 27-133-5-69-27-48-45z" fill="#101626" stroke="#1c2335" stroke-width="10"/>
+<path d="M582 496c71 30 196 31 309 20 130-11 218-23 316-52l125-57-26 49-62 48-84 47-99 39-132 31-129 7-105-25-63-48z" fill="url(#hull)" stroke="#213040" stroke-width="4"/>
+<path d="M646 553c163 18 385-7 542-64m-515 82c182 18 376-13 485-55m-449 75c123 18 289-8 402-40m-363 58c107 13 218-7 321-36" fill="none" stroke="#b38b6d" stroke-width="2.6" opacity=".61"/>
+<path d="M594 497c83 25 192 22 297 14 154-11 262-37 326-54 42-13 78-30 111-48" fill="none" stroke="#d0a97b" stroke-width="5.5"/>
+<path d="M797 612l7 14 96-3 81-13 8-11m50-1 9 3 35-12 12-10" fill="none" stroke="#886b65" stroke-width="4"/>
+<path d="M745 516l2-32 60-8 44 7 4 26m-105-26 84 1M914 507l4-34 63-11 49 9 3 20m-106-21 87 2M1145 475l5-30 53-14 22 11" fill="#332b35" stroke="#a27e65" stroke-width="3"/>
+<g fill="#e7a86f" stroke="#543e43" stroke-width="4">
+ <ellipse cx="747" cy="551" rx="8" ry="5"/><ellipse cx="782" cy="553" rx="8" ry="5"/><ellipse cx="823" cy="552" rx="8" ry="5"/>
+ <ellipse cx="876" cy="548" rx="8" ry="5"/><ellipse cx="937" cy="542" rx="8" ry="5"/><ellipse cx="1003" cy="527" rx="8" ry="5"/>
+ <ellipse cx="1061" cy="515" rx="8" ry="5"/><ellipse cx="1123" cy="499" rx="8" ry="5"/>
+</g>
+<g fill="none" stroke="#26293c" stroke-linecap="round">
+ <path d="M773 525l9-245m139 238 17-313m150 283 13-215" stroke-width="8"/>
+ <path d="M719 345l141-7m8-51 152-10m23 58 112-16M739 396l112-12m33-45 153-21m14 52 95-13" stroke-width="6"/>
+ <path d="M782 282 633 510m149-228 147 228m9-305L811 513m127-308 148 274m15-207 123 172m-123-172-74 211" stroke-width="1.7"/>
+ <path d="M784 281l155-75 162 65m-349 66l144-59 136 29m-204 93 71-61 155 32" stroke="#c5a988" stroke-width="1.3" opacity=".72"/>
+</g>
+<path d="M875 285q69-17 139-9c-10 21-1 51 17 66-54-16-98-17-146-2 8-18 4-36-10-55z" fill="url(#canvas)" stroke="#b0937e" stroke-width="1.1"/>
+<path d="M887 345q64-24 129-19c-6 28 7 55 25 70-58-17-103-12-145 5 5-18 2-38-9-56z" fill="url(#canvas)" stroke="#9e8179" stroke-width="1.1"/>
+<path d="M735 347q50-19 114-11c-8 14-1 36 8 45-52-13-83-2-111 10 3-17-1-30-11-44zM1054 334q49-13 94-16c-6 20 0 35 10 44-39-5-74 0-98 9 3-15 1-27-6-37z" fill="url(#canvas)" stroke="#9e8179" stroke-width="1.1"/>
+<g fill="none" stroke="#e5c4a0" opacity=".52">
+ <path d="M911 280q19 32 11 51m19-56q12 22 14 50m16-52q10 26 15 54m-66 16q17 22 13 48m32-57q11 28 12 52m17-53q6 30 19 52m-249-43q13 14 10 36m26-41q10 13 12 32m285-37q9 12 8 25m13-27q5 14 10 24"/>
+</g>
+<path d="M938 218q26-18 53-13l-11 13 15 4q-31-1-57 9" fill="#b58776" stroke="#e7c7a6" stroke-width="1.4"/>
+<path d="M597 521c15 16 28 37 24 62l-41-13-16-48m714-40c-5 21-22 34-42 45l20-10" fill="#6c6374" opacity=".7"/>
+<!-- Mooring tower, suspended quay and keeper's lamps. -->
+<path d="M0 108l48 27 38 61 19 88 60 51 18 65 48 46 50 98-18 30 60 60 36 77-37 80L282 900H0z" fill="url(#stone)" stroke="#303b50" stroke-width="2"/>
+<path d="M0 159l33 12 22 45 5 107 73 49 24 70 70 56 18 40-53 26-23 117-88 115H0z" fill="#172236"/>
+<path d="M0 190l54 45 18 103 54 68 12 47 61 51 35 78M41 370l-5 94 51 49-16 107m109-4-46 84-27 79m94-178-36 93" fill="none" stroke="#776985" opacity=".36" stroke-width="3"/>
+<path d="M30 494l78-1 105 53 47 11 16-17 41 11 44 10 46 6 69-5 96 16 28 26-75 52-149 111-89 95H0z" fill="url(#dock)" stroke="#493d4c" stroke-width="4"/>
+<path d="M0 714c166-74 347-120 561-130l40 23L401 773 286 900H0z" fill="#2b2538"/>
+<path d="M4 775c164-77 347-141 574-178m-474 303c126-103 293-220 484-293m-323 283c134-124 201-195 331-278M0 839c180-87 323-151 592-236m-419 298c151-117 277-224 418-295" fill="none" stroke="#8d6462" stroke-width="3" opacity=".61"/>
+<path d="M0 752l456-131m-368 177l332-113m-257 193l169-71m-237 55 272-127m-88 116 25-13" fill="none" stroke="#211c30" stroke-width="3"/>
+<path d="M16 531l198 61 102 15 88-6 82-8 77 9m-436 13 132 32 84-3 120-22 105-16" fill="none" stroke="#a97967" stroke-width="3.5"/>
+<g fill="#282432" stroke="#846657" stroke-width="3">
+ <path d="M133 645l-6-122 17-5 15 5-4 122zM283 662l-4-112 14-6 15 5-3 109zM448 646l-3-88 11-7 13 4-2 84zM544 623l1-69 11-4 10 4-5 55z"/>
+ <path d="M287 548l7-138 13-14 13 10-9 142zm17-132 89-5 9 9-4 8-94 3z"/>
+</g>
+<path d="M151 547c48 35 83 41 131 26m24 3c57 26 105 14 144-1m18-1c34 10 59 8 80-8M559 563c56 17 92-1 133-28 27-17 52-28 80-24" fill="none" stroke="#cfac85" stroke-width="3.8"/>
+<path d="M318 414c42-46 85-43 117-23 37 22 82 48 132 37l48-13" fill="none" stroke="#3b3449" stroke-width="4"/>
+<path d="M398 424v33m-8 1 19 1 6 9-6 33-18-2-5-31z" fill="#282532" stroke="#9c7d68" stroke-width="2.1"/>
+<ellipse cx="400" cy="481" rx="69" ry="60" fill="url(#lantern)" opacity=".72"/>
+<path d="M394 470l13 1-3 23h-9z" fill="#f3c48e"/>
+<ellipse cx="151" cy="537" rx="51" ry="36" fill="url(#lantern)" opacity=".38"/>
+<path d="M44 471l119 63m-88-46 27 8m-48-13 19 11M494 621c18 9 47 7 69-2" stroke="#c89a75" stroke-width="2" fill="none" opacity=".46"/>
+<path d="M0 0h1600v900H0z" fill="url(#lines)" opacity=".45"/>
+</svg>

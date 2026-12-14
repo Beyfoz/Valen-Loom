@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>The last of the singing whales</title>
+<desc>Original environment plate for Vaelen Loom. A pale star whale wears a broken harpoon in its flank. Ribs of earlier whales fade into cloud above the tiny brass rail of the Alcyon.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081427"/><stop offset=".47" stop-color="#294356"/><stop offset="1" stop-color="#766f8c"/></linearGradient>
+ <radialGradient id="plume"><stop stop-color="#91bdc3" stop-opacity=".68"/><stop offset=".48" stop-color="#63899d" stop-opacity=".31"/><stop offset="1" stop-color="#446d7c" stop-opacity="0"/></radialGradient>
+ <linearGradient id="bone" x2=".8" y2=".6"><stop stop-color="#d5c9ca"/><stop offset=".43" stop-color="#81949f"/><stop offset="1" stop-color="#3d5166"/></linearGradient>
+ <linearGradient id="hide" x2=".15" y2="1"><stop stop-color="#35586c"/><stop offset=".37" stop-color="#6f9ca4"/><stop offset=".62" stop-color="#c5c6c7"/><stop offset="1" stop-color="#8f99a8"/></linearGradient>
+ <linearGradient id="flipper" x2=".75" y2="1"><stop stop-color="#a8bdc2"/><stop offset=".65" stop-color="#586f84"/><stop offset="1" stop-color="#39495e"/></linearGradient>
+ <linearGradient id="rail" x2="0" y2="1"><stop stop-color="#a17f6b"/><stop offset=".3" stop-color="#654c55"/><stop offset="1" stop-color="#241f35"/></linearGradient>
+ <radialGradient id="song"><stop stop-color="#f8d3ad" stop-opacity=".65"/><stop offset=".3" stop-color="#dab399" stop-opacity=".26"/><stop offset="1" stop-color="#9d9aad" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+ <path d="M0 0h1600v900H0z" fill="url(#sky)"/>
+ <ellipse cx="903" cy="299" rx="737" ry="426" fill="url(#plume)"/>
+ <path d="M-25 371c155-29 237-78 389-86 143-8 230 31 387 9 170-24 353-99 552-74 103 13 222 21 337-30M-10 498c227-73 386-87 560-50 128 27 174 58 371 24 126-22 246-38 429-21 92 8 189 24 283 2" fill="none" stroke="#adbfcc" stroke-width="36" opacity=".34" filter="url(#blur)"/>
+ <path d="M-9 654c206-45 281 29 468 54 219 29 297-78 494-101 164-19 376 54 662 17M-32 754c248-57 402-46 572 14s290 17 487-40c209-59 377 19 630 8" fill="none" stroke="#a196b3" stroke-width="55" opacity=".58" filter="url(#blur)"/>
+ <g fill="#c8d7d1">
+ <circle cx="466" cy="89" r="1.2"/><circle cx="561" cy="42" r="1.8"/><circle cx="688" cy="65" r="1.2"/><circle cx="659" cy="145" r="1.3"/><circle cx="844" cy="55" r="1.1"/><circle cx="962" cy="126" r="1.3"/><circle cx="1082" cy="69" r="1.6"/><circle cx="1176" cy="112" r="1"/><circle cx="1268" cy="53" r="1.4"/><circle cx="1408" cy="122" r="1.6"/><circle cx="1511" cy="94" r="1"/>
+ </g>
+ <!-- Far ribs: lighter upper edge, darker cavities, cloud swallowing their roots. -->
+ <g fill="url(#bone)" opacity=".37">
+  <path d="M1127 461c48-108 128-157 241-162 25-2 74 9 110 52-55-27-134-18-203 24-43 26-75 64-96 109l-42 19z"/>
+  <path d="M1231 549c26-70 64-123 142-144 65-19 142-8 201 27-66-12-123 0-168 29-34 22-60 56-75 92l-32 28z"/>
+  <path d="M1515 555c13-41 39-66 89-79v24c-25 19-40 38-42 71z"/>
+  <path d="M758 546c36-57 71-71 111-84 50-16 82-13 110-2-29-2-62 7-103 29-27 15-46 34-56 58z"/>
+ </g>
+ <!-- Living form: long jaw, far fin and taper into a forked tail. -->
+ <path d="M342 402c-38-37-64-69-81-103 55 21 106 33 151 36-39-21-60-45-84-83 72 16 145 77 191 91 45 14 100 7 162-21 85-38 189-72 321-70 83 2 156 27 226 71 64 41 134 76 139 126 2 25-22 46-70 49-46 2-82-9-147-17-80-9-133 24-218 43-107 23-212 19-301-12-65-23-104-58-151-85-60-34-103-32-149-25-63 11-126 18-169 3 28-14 40-30 80-53z" fill="url(#hide)" stroke="#4c7284" stroke-width="5"/>
+ <path d="M537 360c64 13 111-4 183-37 84-37 190-63 286-59 82 3 153 26 208 68 42 32 107 69 119 95-63-41-103-54-194-65-166-19-250 43-418 42-85 0-128-12-184-44z" fill="#426d7f" opacity=".67"/>
+ <path d="M594 429c124 63 213 73 334 54 77-11 149-30 232-24 77 5 160 27 192 3-14 25-48 38-78 34-51-6-94-16-142-12-113 8-164 58-307 55-114-2-188-38-231-73z" fill="#d0c7ca" opacity=".48"/>
+ <path d="M664 406c107 23 203 10 292-11 79-19 146-24 204-9 36 10 68 24 104 32m-698-31c48 21 108 28 165 27m-25 55c108 30 180 22 303-8 86-21 129-19 205-4l69 10 55-11" stroke="#edf0e3" stroke-opacity=".46" stroke-width="2.2" fill="none"/>
+ <path d="M903 493c-52 40-99 83-170 112-66 28-105 34-180 25 36-21 79-65 115-100 35-33 82-64 111-72" fill="url(#flipper)" stroke="#566579" stroke-width="3"/>
+ <path d="M608 618c67-32 148-85 197-124m-145 105c76-32 124-70 156-94" fill="none" stroke="#c3c4c6" stroke-width="2" opacity=".52"/>
+ <path d="M1257 421c18-3 32 2 37 10-10 5-27 7-39 1z" fill="#354a5b"/>
+ <ellipse cx="1274" cy="428" rx="5.6" ry="3.3" fill="#dbd6d4"/>
+ <path d="M1296 453c19 6 36 6 50-1m-151 15 68 9 58-6m-156 5 62 12" fill="none" stroke="#566177" stroke-width="2.4"/>
+ <g fill="#adc7c9" opacity=".65">
+  <circle cx="870" cy="301" r="3"/><circle cx="904" cy="289" r="2"/><circle cx="940" cy="286" r="2.7"/><circle cx="985" cy="284" r="2.3"/><circle cx="1030" cy="294" r="3.1"/><circle cx="1070" cy="309" r="2.5"/><circle cx="1109" cy="317" r="2.2"/><circle cx="1159" cy="334" r="2.1"/><circle cx="1195" cy="349" r="3"/><circle cx="1234" cy="371" r="2.6"/>
+ </g>
+ <!-- A harpoon with a small bronze tablet. The inscription is not legible from the deck. -->
+ <path d="M1009 395l27-7 13 14-10 17-28-3-13-7z" fill="#624e62" opacity=".78"/>
+ <path d="M1026 405l-81-77-133-104 5-8 137 103 80 74z" fill="#3c3547" stroke="#b1998a" stroke-width="2.3"/>
+ <path d="M901 290l-14 18 29 18 12-17z" fill="#ae826e" stroke="#e0b598" stroke-width="1.8"/>
+ <path d="M895 305l23 13m-19-18 25 14m-44-44-50-42" fill="none" stroke="#bca093" stroke-width="1.7" opacity=".7"/>
+ <ellipse cx="1173" cy="460" rx="294" ry="104" fill="url(#song)" opacity=".51"/>
+ <g fill="none" stroke="#e9c2a0" opacity=".46">
+  <path d="M1064 485c98-57 258-51 402-20m-382 38c114-39 267-35 407-6m-374 34c118-27 248-24 374-2" stroke-width="2"/>
+ </g>
+ <!-- The foreground rib rises higher than the ship's mast. -->
+ <path d="M-54 723C4 523 17 398 110 247 164 160 249 89 340 73c-52 40-121 94-163 177-55 107-73 263-65 426L71 900H0z" fill="url(#bone)" stroke="#8fa8ae" stroke-width="3"/>
+ <path d="M-11 718c63-178 61-348 151-491 28-44 66-82 109-111-44 55-70 103-86 173-28 122-34 265-27 373l-44 79z" fill="#486276"/>
+ <path d="M81 572c17-147 47-283 102-378 22-37 44-62 72-83m-192 527c17-45 34-72 43-105" fill="none" stroke="#c8c8c9" stroke-width="3" opacity=".54"/>
+ <path d="M13 514l39-61 8-72 33-49 14-61 29-26m-67 386 15-71-9-41 23-75" fill="none" stroke="#607787" stroke-width="4" opacity=".68"/>
+ <!-- Rail and quarterdeck make clear the scale of the drifting animal. -->
+ <path d="M1600 634l-131 38-184 23-165 39-176 60-115 106h771z" fill="url(#rail)" stroke="#3b3044" stroke-width="3"/>
+ <path d="M1600 637c-106 48-271 62-425 94-100 21-194 54-274 104m699-173c-114 42-280 53-430 93-104 28-192 54-268 106m15-33-16-46 14-8 17 37m96-39-11-67 15-5 11 63m92-31-8-64 15-4 12 61m100-20-4-68 14-4 8 65m95-15 3-63 15-3 1 57m95-16 6-59 16-6-2 59" fill="none" stroke="#c8a07f" stroke-width="5.5"/>
+ <path d="M926 794c121-57 278-91 424-114 97-15 193-36 250-57" fill="none" stroke="#4a3e50" stroke-width="10"/>
+ <path d="M926 790c121-57 278-91 424-114 97-15 193-36 250-57" fill="none" stroke="#ddb699" stroke-width="3"/>
+</svg>

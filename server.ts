@@ -1,4 +1,5 @@
 import express from 'express';
+import { createServer } from 'node:http';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -8,13 +9,79 @@ import sharp from 'sharp';
 import { ZipArchive } from 'archiver';
 import { SCENE_IMAGE_PROMPTS } from './src/data/sceneImagePrompts';
 
-dotenv.config();
+dotenv.config({ quiet: true });
+
+// Serve a built game by default, even with no environment file. Online tools
+// require an explicit local server setting, never just an inherited API key.
+const production = !process.argv.includes('--dev');
+const host = process.env.HOST || '127.0.0.1';
+const isLoopbackHost = host === '127.0.0.1' || host === '::1' || host === 'localhost';
+const onlineEnabled = isLoopbackHost && process.env.VAELEN_ENABLE_ONLINE === '1' &&
+  Boolean(process.env.GEMINI_API_KEY?.trim());
+const devArtEnabled = isLoopbackHost && !production && process.env.DEV_ART === '1';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-app.use(express.json({ limit: '16mb' }));
+app.set('env', production ? 'production' : 'development');
+app.disable('x-powered-by');
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  next();
+});
+app.get('/api/capabilities', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ online: onlineEnabled, devArt: devArtEnabled });
+});
+
+const devArtPaths = ['/dev/scene-art', '/dev/scene-art/upload', '/dev/scenes-zip'];
+let quotaWindow = Date.now();
+let requestsInWindow = 0;
+app.use('/api', (req, res, next) => {
+  const cleanPath = req.path.toLowerCase().replace(/\/+$/, '');
+  const wantsDev = cleanPath === '/dev' || cleanPath.startsWith('/dev/');
+  if (wantsDev && (!devArtEnabled || !devArtPaths.includes(cleanPath))) {
+    return res.status(404).json({ error: 'NOT_FOUND' });
+  }
+  if (req.method !== 'POST') return next();
+  if (req.get('sec-fetch-site') === 'cross-site') {
+    return res.status(403).json({ error: 'CROSS_SITE_REQUEST' });
+  }
+  const wantsOnline = cleanPath !== '/dev/scene-art/upload';
+  if (wantsOnline && !onlineEnabled) return res.status(503).json({ error: 'ONLINE_DISABLED' });
+  if (!req.is('application/json')) {
+    return res.status(415).json({ error: 'JSON_REQUIRED' });
+  }
+  if (!wantsOnline) return next();
+  const now = Date.now();
+  if (now - quotaWindow >= 60_000) {
+    quotaWindow = now;
+    requestsInWindow = 0;
+  }
+  if (requestsInWindow >= 12) {
+    res.setHeader('Retry-After', String(Math.ceil((60_000 - (now - quotaWindow)) / 1000)));
+    return res.status(429).json({ error: 'LOCAL_RATE_LIMIT' });
+  }
+  requestsInWindow++;
+  return next();
+});
+const parseJson = express.json({ limit: '96kb' });
+const parseUpload = express.json({ limit: '12mb' });
+app.use('/api', (req, res, next) => (
+  devArtEnabled && req.path === '/dev/scene-art/upload' ? parseUpload : parseJson
+)(req, res, (error?: { status?: number }) => {
+  if (error) {
+    const status = error.status === 413 ? 413 : 400;
+    res.status(status).json({ error: status === 413 ? 'BODY_TOO_LARGE' : 'INVALID_JSON' });
+    return;
+  }
+  if (req.method === 'POST' && (!req.body || typeof req.body !== 'object' || Array.isArray(req.body))) {
+    res.status(400).json({ error: 'OBJECT_REQUIRED' });
+    return;
+  }
+  next();
+}));
 app.use('/scenes', express.static(path.resolve(__dirname, 'public/scenes')));
 
 const imageBase64Cache: Record<string, string> = {};
@@ -174,6 +241,7 @@ function getImageBase64(imagePath?: string): string {
 }
 
 function getGenAI() {
+  if (!onlineEnabled) throw new Error('Online tools are disabled');
   return new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY,
     httpOptions: {
@@ -1515,7 +1583,7 @@ function updateManifestWithScene(sceneId: string): { version: number; totalReady
 
 // Dev Studio: Scene Art generation endpoint
 app.post('/api/dev/scene-art', async (req, res) => {
-  const isDevArt = process.env.DEV_ART === '1' || process.env.NODE_ENV !== 'production';
+  const isDevArt = devArtEnabled;
   if (!isDevArt) {
     return res.status(403).json({ error: 'Dev art generation disabled in production' });
   }
@@ -1676,7 +1744,7 @@ app.post('/api/dev/scene-art', async (req, res) => {
 
 // Dev Studio: Manual Scene Art upload endpoint
 app.post('/api/dev/scene-art/upload', async (req, res) => {
-  const isDevArt = process.env.DEV_ART === '1' || process.env.NODE_ENV !== 'production';
+  const isDevArt = devArtEnabled;
   if (!isDevArt) {
     return res.status(403).json({ error: 'Dev art upload disabled in production' });
   }
@@ -1735,7 +1803,7 @@ app.post('/api/dev/scene-art/upload', async (req, res) => {
 
 // Dev Studio: Download zip of all public/scenes files
 app.get('/api/dev/scenes-zip', (_req, res) => {
-  const isDevArt = process.env.DEV_ART === '1' || process.env.NODE_ENV !== 'production';
+  const isDevArt = devArtEnabled;
   if (!isDevArt) {
     return res.status(403).json({ error: 'Dev art download disabled in production' });
   }
@@ -1762,24 +1830,32 @@ app.get('/api/dev/scenes-zip', (_req, res) => {
 
 async function startServer() {
   const port = Number(process.env.PORT) || 3000;
+  const httpServer = createServer(app);
 
-  if (process.env.NODE_ENV === 'production') {
+  app.use('/api', (_req, res) => res.status(404).json({ error: 'NOT_FOUND' }));
+
+  if (production) {
     const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+    const indexPath = path.join(distPath, 'index.html');
+    if (!fs.existsSync(indexPath)) {
+      throw new Error('No built game found. Run npm run build before npm start.');
+    }
+    app.get('*', (req, res, next) => {
+      if (path.extname(req.path) || !req.accepts('html')) return next();
+      res.sendFile(indexPath);
     });
   } else {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true, hmr: false, ws: false },
+      server: { middlewareMode: true, ws: { server: httpServer } },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   }
 
-  app.listen(port, '0.0.0.0', () => {
-    console.log(`Vaelen Loom server listening on http://0.0.0.0:${port}`);
+  httpServer.listen(port, host, () => {
+    console.log(`Vaelen Loom server listening on ${host}:${port}`);
   });
 }
 

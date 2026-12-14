@@ -1,623 +1,256 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { WORLDS } from '../src/worlds';
 import { vaelenStory } from '../src/worlds/vaelen.story';
 import { astralStory } from '../src/worlds/astral.story';
 import { vaelenWorld } from '../src/worlds/vaelen';
-import { vesperaWorld } from '../src/worlds/vespera';
 import { astralWorld } from '../src/worlds/astral';
-import { StoryPack } from '../src/worlds/storyKit';
-import { WorldModule } from '../src/types';
-import { getDefaultWorldCodex } from '../src/data/codexData';
+import type { StoryPack } from '../src/worlds/storyKit';
+import type { WorldModule } from '../src/types';
+import { allItems, inspectDefinitions, outcomes, trustEnvelope, type Diagnostic } from './storyDefinitions';
+import { replayRoute, searchWorld, type SearchOptions, type Step } from './storyTraversal';
 
-// ANSI terminal colors
-const RED = '\x1b[31m';
-const YELLOW = '\x1b[33m';
-const GREEN = '\x1b[32m';
-const CYAN = '\x1b[36m';
-const BOLD = '\x1b[1m';
-const RESET = '\x1b[0m';
-const DIM = '\x1b[2m';
+const publicDir = fileURLToPath(new URL('../public/', import.meta.url));
+const overlays: Record<string, [StoryPack, WorldModule]> = {
+  vaelen: [vaelenStory, vaelenWorld],
+  astral: [astralStory, astralWorld],
+};
 
-/**
- * Явный список концовок поражения, исключаемых из проверки недостижимости.
- * Эти сцены инициируются движком при падении ОЗ или Рассудка до 0.
- */
-export const IGNORED_DEFEAT_ENDINGS = new Set<string>([
-  'v_ending_defeat_hp',
-  'v_ending_defeat_sanity',
-  'vesp_ending_defeat_hp',
-  'vesp_ending_defeat_sanity',
-  'astral_ending_defeat_hp',
-  'astral_ending_defeat_sanity',
-]);
+const isDefeat = (type?: string) => type === 'defeat_health' || type === 'defeat_sanity';
+const cited = (steps: Step[]) =>
+  steps.map(s => (s.kind === 'choice' ? '' : s.kind + ':') + s.id + (s.roll ? '(d20=' + s.roll + ')' : '')).join(' → ');
 
-export interface WorldValidationReport {
-  worldId: string;
-  worldTitle: string;
-  totalScenes: number;
+/** Structural pass over the effective world, plus references from unapplied patches. */
+export function validateWorld(worldId: string, world: WorldModule, pack?: StoryPack, baseWorld?: WorldModule) {
+  const issues = inspectDefinitions(world);
+  const error = (code: string, source: string, message: string) =>
+    issues.push({ code, source, message, level: 'error' });
+  const sceneIds = new Set(Object.keys(world.scenes));
+  const graph = [];
+  let readySceneFiles = 0;
+  let choices = 0;
+  let hotspots = 0;
+  let checks = 0;
+  if (world.id !== worldId || (pack && pack.worldId !== worldId)) error('world-id', worldId, world.id);
+  if (!sceneIds.has(world.startSceneId)) error('missing-start', worldId, world.startSceneId);
+  for (const [from, to] of Object.entries(pack?.redirects ?? {}))
+    if (!sceneIds.has(to)) error('broken-redirect', from, to);
+  for (const [id, patch] of Object.entries(pack?.patches ?? {})) {
+    if (!baseWorld?.scenes[id] && !pack?.scenes?.[id]) error('broken-patch', worldId, id);
+    // appendChoices overwrites earlier entries; detect duplicates before merge.
+    for (const group of [patch.prependChoices, patch.appendChoices, patch.replaceChoices]) {
+      const keys = new Set<string>();
+      for (const c of group ?? []) {
+        if (keys.has(c.id)) error('duplicate-patch-id', id, c.id);
+        keys.add(c.id);
+      }
+    }
+  }
+  for (const chapter of world.chapters ?? [])
+    if (!sceneIds.has(chapter.startSceneId)) error('missing-chapter-start', chapter.id, chapter.startSceneId);
+  for (const ending of world.endingsList ?? [])
+    if (!sceneIds.has(ending.id)) error('missing-ending', worldId, ending.id);
 
-  // Ошибки (Критические, код выхода 1)
-  deadLinks: Array<{ fromScene: string; choiceId?: string; targetId: string; type: string }>;
-  missingChapterStarts: Array<{ chapterId: string; chapterTitle: string; startSceneId: string }>;
-  deadEndScenes: string[];
-  missingEndingScenes: string[];
-  invalidRedirects: string[];
-  missingImages: Array<{ location: string; imagePath: string }>;
+  function image(url: string | undefined, source: string) {
+    if (!url || /^(https?:|data:)/i.test(url)) return;
+    const clean = url.split(/[?#]/)[0].replace(/^\/+/, '');
+    const resolved = path.resolve(publicDir, clean);
+    if (!resolved.startsWith(path.resolve(publicDir) + path.sep) || !fs.statSync(resolved, { throwIfNoEntry: false })?.isFile())
+      error('missing-image', source, url);
+  }
 
-  // Предупреждения (Жёлтые, код выхода 0)
-  unreachableScenes: string[];
-  ignoredDefeatScenes: string[];
-  missingFlags: string[];
-  missingItems: string[];
-  endingsWithoutEndingFlag: string[];
-  invalidPatches: string[];
-  missingCodexFlags: Array<{ entryId: string; title: string; unlockFlag: string }>;
-
-  // Информационные счётчики (не ошибки)
-  readyScenesCount: number;
+  image(world.coverImage, worldId);
+  for (const e of world.endingsList ?? []) image(e.cgUrl, e.id);
+  for (const i of allItems(world)) image(i.illustrationUrl, i.id);
+  for (const [id, node] of Object.entries(world.scenes)) {
+    if (/^[A-Za-z0-9_-]+$/.test(id) && fs.existsSync(path.resolve(publicDir, 'scenes', id + '.webp'))) readySceneFiles++;
+    image(node.localImage, id);
+    image(node.cgIllustration?.url, id);
+    image(node.activeSpeaker?.avatarUrl, id);
+    choices += node.choices.length;
+    hotspots += node.hotspots?.length ?? 0;
+    checks += (node.hotspots ?? []).filter(h => h.check).length;
+    // Do not call an item-only scene dead here: the concrete explorer checks all moves.
+    for (const c of node.choices) {
+      if (c.skillCheck) checks++;
+      const where = id + '/' + c.id;
+      const targets = [c.targetSceneId, c.skillCheck?.passTargetSceneId, c.skillCheck?.failTargetSceneId];
+      for (const [index, target] of targets.entries()) {
+        if (index && target === undefined) continue;
+        if (!target || !sceneIds.has(target)) error('missing-target', where, ['default', 'pass', 'fail'][index] + ': ' + target);
+      }
+      for (const [i, result] of outcomes(c).entries()) graph.push({
+        from: id, choice: c.id, to: result.targetSceneId,
+        ...(c.skillCheck ? { roll: i ? 'fail' : 'pass' } : {}),
+        ...(c.condition ? { when: c.condition } : {}),
+      });
+    }
+  }
+  const structural = trustEnvelope(world);
+  const unreachable = [...sceneIds].filter(id => !structural.has(id) && !isDefeat(world.scenes[id].endingType));
+  for (const id of unreachable) error('disconnected-scene', id, 'Нет даже структурного пути от старта');
+  const scenes = Object.values(world.scenes);
+  const endings = scenes.filter(s => s.isEnding && !isDefeat(s.endingType)).map(s => s.id);
+  const defeats = scenes.filter(s => s.isEnding && isDefeat(s.endingType)).map(s => s.id);
+  return {
+    worldId, worldTitle: world.title, start: world.startSceneId, totalScenes: sceneIds.size, readySceneFiles,
+    endings, defeats, chapters: world.chapters?.map(c => [c.id, c.startSceneId]) ?? [],
+    choices, hotspots, checks, codex: world.codex?.length ?? 0, graph, unreachable, issues,
+  };
 }
 
-export function validateWorld(
-  worldId: string,
-  world: WorldModule,
-  pack?: StoryPack,
-  baseWorld?: WorldModule
-): WorldValidationReport {
-  const report: WorldValidationReport = {
-    worldId,
-    worldTitle: world.title,
-    totalScenes: Object.keys(world.scenes).length,
-    deadLinks: [],
-    missingChapterStarts: [],
-    deadEndScenes: [],
-    missingEndingScenes: [],
-    invalidRedirects: [],
-    missingImages: [],
-    unreachableScenes: [],
-    ignoredDefeatScenes: [],
-    missingFlags: [],
-    missingItems: [],
-    endingsWithoutEndingFlag: [],
-    invalidPatches: [],
-    missingCodexFlags: [],
-    readyScenesCount: 0,
-  };
-
-  for (const sId of Object.keys(world.scenes)) {
-    const sceneWebp = path.resolve(process.cwd(), 'public', 'scenes', `${sId}.webp`);
-    if (fs.existsSync(sceneWebp)) {
-      report.readyScenesCount++;
+export function auditWorld(world: WorldModule, options: SearchOptions = {}, overlay?: [StoryPack, WorldModule], id = world.id) {
+  const staticReport = validateWorld(id, world, overlay?.[0], overlay?.[1]);
+  const issues = staticReport.issues;
+  const search = searchWorld(world, options);
+  for (const [scene, steps] of Object.entries(search.routes)) {
+    try {
+      if (replayRoute(world, steps).currentSceneId !== scene) throw Error('Конечная сцена не совпала');
+    } catch (e) {
+      issues.push({ level: 'error', code: 'invalid-witness', source: scene, message: String(e) });
     }
   }
-
-  const sceneIds = new Set(Object.keys(world.scenes));
-
-  // 1. Проверка патчей и редиректов в StoryPack (если применимо)
-  if (pack && baseWorld) {
-    if (pack.patches) {
-      for (const patchSceneId of Object.keys(pack.patches)) {
-        if (!baseWorld.scenes[patchSceneId] && !pack.scenes?.[patchSceneId]) {
-          report.invalidPatches.push(patchSceneId);
-        }
-      }
-    }
-    if (pack.redirects) {
-      for (const [from, to] of Object.entries(pack.redirects)) {
-        if (!sceneIds.has(to)) {
-          report.invalidRedirects.push(`${from} -> ${to}`);
-        }
-      }
-    }
-  }
-
-  // 2. Сбор всех выставляемых флагов и выдаваемых предметов
-  const flagsSet = new Set<string>();
-  const itemsProvided = new Set<string>();
-
-  // Начальный инвентарь мира
-  if (world.initialInventory) {
-    world.initialInventory.forEach((item) => itemsProvided.add(item.id));
-  }
-
-  // Флаги пресетов глав
-  if (world.chapters) {
-    for (const ch of world.chapters) {
-      if (ch.devPreset?.flags) {
-        ch.devPreset.flags.forEach((f) => flagsSet.add(f));
-      }
-    }
-  }
-
-  // Обход всех сцен для сбора наград, флагов и проверки мёртвых ссылок
-  for (const [sceneId, scene] of Object.entries(world.scenes)) {
-    // Хотспоты
-    if (scene.hotspots) {
-      for (const h of scene.hotspots) {
-        if (h.rewardFlag) flagsSet.add(h.rewardFlag);
-        if (h.rewardItem) itemsProvided.add(h.rewardItem.id);
-      }
-    }
-
-    // Выборы
-    const choices = scene.choices || [];
-    for (const choice of choices) {
-      // 1) targetSceneId
-      if (!sceneIds.has(choice.targetSceneId)) {
-        report.deadLinks.push({
-          fromScene: sceneId,
-          choiceId: choice.id,
-          targetId: choice.targetSceneId,
-          type: 'targetSceneId',
-        });
-      }
-
-      // 2) skillCheck targets
-      if (choice.skillCheck) {
-        if (choice.skillCheck.passTargetSceneId && !sceneIds.has(choice.skillCheck.passTargetSceneId)) {
-          report.deadLinks.push({
-            fromScene: sceneId,
-            choiceId: choice.id,
-            targetId: choice.skillCheck.passTargetSceneId,
-            type: 'skillCheck.passTargetSceneId',
-          });
-        }
-        if (choice.skillCheck.failTargetSceneId && !sceneIds.has(choice.skillCheck.failTargetSceneId)) {
-          report.deadLinks.push({
-            fromScene: sceneId,
-            choiceId: choice.id,
-            targetId: choice.skillCheck.failTargetSceneId,
-            type: 'skillCheck.failTargetSceneId',
-          });
-        }
-        if (choice.skillCheck.passEffect?.flagsSet) {
-          choice.skillCheck.passEffect.flagsSet.forEach((f) => flagsSet.add(f));
-        }
-        if (choice.skillCheck.passEffect?.itemsAdded) {
-          choice.skillCheck.passEffect.itemsAdded.forEach((i) => itemsProvided.add(i.id));
-        }
-        if (choice.skillCheck.failEffect?.flagsSet) {
-          choice.skillCheck.failEffect.flagsSet.forEach((f) => flagsSet.add(f));
-        }
-        if (choice.skillCheck.failEffect?.itemsAdded) {
-          choice.skillCheck.failEffect.itemsAdded.forEach((i) => itemsProvided.add(i.id));
-        }
-      }
-
-      // 3) effect flags and items
-      if (choice.effect?.flagsSet) {
-        choice.effect.flagsSet.forEach((f) => flagsSet.add(f));
-      }
-      if (choice.effect?.itemsAdded) {
-        choice.effect.itemsAdded.forEach((i) => itemsProvided.add(i.id));
-      }
-    }
-
-    // Проверка на сцены-тупики (нет выборов и сцена не помечена как концовка)
-    const isEndingScene = scene.isEnding === true || Boolean(scene.endingType);
-    if (choices.length === 0 && !isEndingScene) {
-      report.deadEndScenes.push(sceneId);
-    }
-  }
-
-  // 3. Проверка startSceneId глав в world.chapters
-  if (world.chapters) {
-    for (const chapter of world.chapters) {
-      if (!sceneIds.has(chapter.startSceneId)) {
-        report.missingChapterStarts.push({
-          chapterId: chapter.id,
-          chapterTitle: chapter.title,
-          startSceneId: chapter.startSceneId,
-        });
-      }
-    }
-  }
-
-  // 4. Проверка endingsList
-  if (world.endingsList) {
-    for (const ending of world.endingsList) {
-      const scene = world.scenes[ending.id];
-      if (!scene) {
-        report.missingEndingScenes.push(ending.id);
-      } else if (!scene.isEnding && !scene.endingType) {
-        report.endingsWithoutEndingFlag.push(ending.id);
-      }
-    }
-  }
-
-  // 5. Анализ достижимости сцен из startSceneId
-  const reachable = new Set<string>();
-  if (sceneIds.has(world.startSceneId)) {
-    reachable.add(world.startSceneId);
-    const queue = [world.startSceneId];
-
-    while (queue.length > 0) {
-      const current = queue.shift()!;
-      const scene = world.scenes[current];
-      if (!scene) continue;
-
-      for (const c of scene.choices || []) {
-        const targets = [
-          c.targetSceneId,
-          c.skillCheck?.passTargetSceneId,
-          c.skillCheck?.failTargetSceneId,
-        ].filter((t): t is string => Boolean(t && sceneIds.has(t)));
-
-        for (const t of targets) {
-          if (!reachable.has(t)) {
-            reachable.add(t);
-            queue.push(t);
-          }
-        }
-      }
-    }
-  } else {
-    report.deadLinks.push({
-      fromScene: 'WORLD_ROOT',
-      targetId: world.startSceneId,
-      type: 'world.startSceneId',
+  for (const trap of search.traps) issues.push({
+    level: 'error', code: trap.kind, source: trap.scene,
+    message: 'Нет продолжения к финалу без отката: ' + cited(trap.route) + ' | ' + trap.blocked.join('; '),
+  });
+  for (const x of search.rewardsOnRepeat) issues.push({
+    level: 'warning', code: 'repeated-reward', source: x.scene + '/' + x.source, message: x.item,
+  });
+  for (const [group, unknown] of Object.entries(search.uncovered)) {
+    if (group === 'defeats' || !unknown.length) continue;
+    const proven = search.status === 'exhaustive';
+    issues.push({
+      level: proven && ['scenes', 'endings', 'chapters'].includes(group) ? 'error' : 'warning',
+      code: proven ? 'unreachable-in-forward-model' : 'not-witnessed',
+      source: group, message: unknown.join(', '),
     });
   }
-
-  for (const sId of sceneIds) {
-    if (!reachable.has(sId)) {
-      const scene = world.scenes[sId];
-      const isDefeatEnding =
-        IGNORED_DEFEAT_ENDINGS.has(sId) ||
-        scene?.endingType === 'defeat_health' ||
-        scene?.endingType === 'defeat_sanity';
-
-      if (isDefeatEnding) {
-        report.ignoredDefeatScenes.push(sId);
-      } else {
-        report.unreachableScenes.push(sId);
-      }
-    }
+  for (const [key, count] of Object.entries(search.checks)) {
+    if (!count.pass || !count.fail) issues.push({ level: 'warning', code: 'd20-partial', source: key,
+      message: `Проверено успехов: ${count.pass}, провалов: ${count.fail}` });
   }
-
-  // 6. Проверка требуемых флагов и предметов в условиях и реактивных страницах
-  const missingFlagsSet = new Set<string>();
-  const missingItemsSet = new Set<string>();
-
-  for (const scene of Object.values(world.scenes)) {
-    // Реактивные страницы
-    if (scene.reactivePages) {
-      for (const rp of scene.reactivePages) {
-        if (rp.requiredFlags) {
-          rp.requiredFlags.forEach((f) => {
-            if (!flagsSet.has(f)) missingFlagsSet.add(f);
-          });
-        }
-        if (rp.anyFlags) {
-          rp.anyFlags.forEach((f) => {
-            if (!flagsSet.has(f)) missingFlagsSet.add(f);
-          });
-        }
-        if (rp.forbiddenFlags) {
-          rp.forbiddenFlags.forEach((f) => {
-            if (!flagsSet.has(f)) missingFlagsSet.add(f);
-          });
-        }
-        if (rp.hasItem && !itemsProvided.has(rp.hasItem)) {
-          missingItemsSet.add(rp.hasItem);
-        }
-        if (rp.hasItemsAll) {
-          rp.hasItemsAll.forEach((i) => {
-            if (!itemsProvided.has(i)) missingItemsSet.add(i);
-          });
-        }
-      }
-    }
-
-    // Выборы
-    for (const c of scene.choices || []) {
-      if (c.condition) {
-        if (c.condition.requiredFlags) {
-          c.condition.requiredFlags.forEach((f) => {
-            if (!flagsSet.has(f)) missingFlagsSet.add(f);
-          });
-        }
-        if (c.condition.anyFlags) {
-          c.condition.anyFlags.forEach((f) => {
-            if (!flagsSet.has(f)) missingFlagsSet.add(f);
-          });
-        }
-        if (c.condition.forbiddenFlags) {
-          c.condition.forbiddenFlags.forEach((f) => {
-            if (!flagsSet.has(f)) missingFlagsSet.add(f);
-          });
-        }
-        if (c.condition.hasItem && !itemsProvided.has(c.condition.hasItem)) {
-          missingItemsSet.add(c.condition.hasItem);
-        }
-        if (c.condition.hasItemsAll) {
-          c.condition.hasItemsAll.forEach((i) => {
-            if (!itemsProvided.has(i)) missingItemsSet.add(i);
-          });
-        }
-      }
-    }
-
-    // Хотспоты
-    if (scene.hotspots) {
-      for (const h of scene.hotspots) {
-        if (h.requiredFlag && !flagsSet.has(h.requiredFlag)) {
-          missingFlagsSet.add(h.requiredFlag);
-        }
-        if (h.requiredItem && !itemsProvided.has(h.requiredItem)) {
-          missingItemsSet.add(h.requiredItem);
-        }
-      }
-    }
+  for (const stat of ['health', 'sanity'] as const) {
+    const floor = search.vitals[stat].lowerBound;
+    if (floor !== null && floor > search.minimumObserved[stat])
+      issues.push({ level: 'error', code: 'invalid-stat-bound', source: stat, message: 'Измеренное значение ниже расчётной границы' });
   }
-
-  report.missingFlags = Array.from(missingFlagsSet);
-  report.missingItems = Array.from(missingItemsSet);
-
-  // 6. Проверка Кодекса: флаги unlockFlag, которые нигде не выставляются
-  const codexEntries = world.codex && world.codex.length > 0
-    ? world.codex
-    : getDefaultWorldCodex(worldId) || [];
-
-  for (const entry of codexEntries) {
-    if (entry.unlockFlag && !flagsSet.has(entry.unlockFlag)) {
-      report.missingCodexFlags.push({
-        entryId: entry.id,
-        title: entry.title,
-        unlockFlag: entry.unlockFlag,
-      });
-    }
-  }
-
-  // 7. Проверка существования файлов изображений в public/
-  const checkImageExists = (imagePath: string | undefined, locationDesc: string) => {
-    if (!imagePath) return;
-    if (imagePath.startsWith('data:') || imagePath.startsWith('http://') || imagePath.startsWith('https://')) return;
-    const cleanPath = imagePath.replace(/^\/+/, '');
-    const fullPath = path.resolve(process.cwd(), 'public', cleanPath);
-    if (!fs.existsSync(fullPath)) {
-      report.missingImages.push({
-        location: locationDesc,
-        imagePath,
-      });
-    }
-  };
-
-  checkImageExists(world.coverImage, `Обложка мира (${world.id}.coverImage)`);
-
-  for (const [sId, scene] of Object.entries(world.scenes)) {
-    if (scene.localImage) {
-      checkImageExists(scene.localImage, `Сцена ${sId} (localImage)`);
-    }
-    if (scene.cgIllustration?.url) {
-      checkImageExists(scene.cgIllustration.url, `Сцена ${sId} (cgIllustration.url)`);
-    }
-  }
-
-  if (world.endingsList) {
-    for (const ending of world.endingsList) {
-      if (ending.cgUrl) {
-        checkImageExists(ending.cgUrl, `Концовка ${ending.id} (cgUrl)`);
-      }
-    }
-  }
-
-  return report;
-}
-
-/**
- * Печать красивой таблицы результатов проверки для отдельного мира
- */
-function printWorldTable(report: WorldValidationReport): { errorCount: number; warningCount: number } {
-  const errorCount =
-    report.deadLinks.length +
-    report.missingChapterStarts.length +
-    report.deadEndScenes.length +
-    report.missingEndingScenes.length +
-    report.invalidRedirects.length +
-    report.missingImages.length;
-
-  const warningCount =
-    report.unreachableScenes.length +
-    report.missingFlags.length +
-    report.missingItems.length +
-    report.endingsWithoutEndingFlag.length +
-    report.invalidPatches.length +
-    report.missingCodexFlags.length;
-
-  console.log(`${BOLD}${CYAN}╔══════════════════════════════════════════════════════════════════════════════════════╗${RESET}`);
-  console.log(
-    `${BOLD}${CYAN}║${RESET}  ${BOLD}МИР: ${report.worldId.toUpperCase()} («${report.worldTitle}»)${RESET}`.padEnd(95) +
-      `${BOLD}${CYAN}║${RESET}`
-  );
-  console.log(
-    `${BOLD}${CYAN}║${RESET}  ${DIM}Всего сцен: ${report.totalScenes}${RESET}`.padEnd(95) +
-      `${BOLD}${CYAN}║${RESET}`
-  );
-  console.log(`${BOLD}${CYAN}╠══════════════════════════════════════════════════════════════════════╦═══════════════╦════════╣${RESET}`);
-  console.log(
-    `${BOLD}${CYAN}║${RESET} ${BOLD}${'Категория проверки'.padEnd(68)}${RESET} ${BOLD}${CYAN}║${RESET} ${BOLD}${'Статус'.padEnd(13)}${RESET} ${BOLD}${CYAN}║${RESET} ${BOLD}${'Кол-во'.padEnd(6)}${RESET} ${BOLD}${CYAN}║${RESET}`
-  );
-  console.log(`${BOLD}${CYAN}╠══════════════════════════════════════════════════════════════════════╬═══════════════╬════════╣${RESET}`);
-
-  const rows: Array<{ label: string; count: number; isError: boolean }> = [
-    { label: 'Мёртвые ссылки (targetSceneId, pass, fail, startSceneId)', count: report.deadLinks.length, isError: true },
-    { label: 'Несуществующие startSceneId глав (world.chapters)', count: report.missingChapterStarts.length, isError: true },
-    { label: 'Сцены-тупики (0 выборов, не помечены как концовка)', count: report.deadEndScenes.length, isError: true },
-    { label: 'Несуществующие сцены для ID из endingsList', count: report.missingEndingScenes.length, isError: true },
-    { label: 'Ошибочные редиректы StoryPack', count: report.invalidRedirects.length, isError: true },
-    { label: 'Отсутствующие файлы изображений в public/', count: report.missingImages.length, isError: true },
-    { label: 'Недостижимые сцены (за вычетом концовок поражения)', count: report.unreachableScenes.length, isError: false },
-    { label: 'Флаги условий, нигде не выставляемые (flagsSet/хотспоты)', count: report.missingFlags.length, isError: false },
-    { label: 'Предметы условий, нигде не выдаваемые (hasItem/инвентарь)', count: report.missingItems.length, isError: false },
-    { label: 'Флаги Кодекса (unlockFlag), нигде не выставляемые', count: report.missingCodexFlags.length, isError: false },
-    { label: 'Сцены из endingsList без флага isEnding/endingType', count: report.endingsWithoutEndingFlag.length, isError: false },
-    { label: 'Патчи StoryPack для несуществующих сцен', count: report.invalidPatches.length, isError: false },
-  ];
-
-  for (const r of rows) {
-    let status = `${GREEN}✓ ОК${RESET}         `;
-    if (r.count > 0) {
-      if (r.isError) {
-        status = `${RED}❌ ОШИБКА${RESET}     `;
-      } else {
-        status = `${YELLOW}⚠️ ВНИМАНИЕ${RESET}   `;
-      }
-    }
-    const countStr = r.count > 0 ? (r.isError ? `${RED}${r.count}${RESET}` : `${YELLOW}${r.count}${RESET}`) : `${GREEN}0${RESET}`;
-    console.log(
-      `${BOLD}${CYAN}║${RESET} ${r.label.padEnd(68)} ${BOLD}${CYAN}║${RESET} ${status} ${BOLD}${CYAN}║${RESET} ${countStr.padEnd(15)} ${BOLD}${CYAN}║${RESET}`
+  // An authored edge could intentionally point to a defeat independently of
+  // damage. A positive floor only rules out automatic redirects, never such edges.
+  const excludedDefeats = search.uncovered.defeats.filter(id => {
+    const stat = world.scenes[id].endingType === 'defeat_health' ? 'health' : 'sanity';
+    return search.status === 'exhaustive' || (
+      (search.vitals[stat].lowerBound ?? 0) > 0 && id !== world.startSceneId &&
+      !staticReport.graph.some(e => e.to === id) &&
+      !allItems(world).some(i => i.useAction?.targetSceneId === id)
     );
-  }
-
-  console.log(`${BOLD}${CYAN}╚══════════════════════════════════════════════════════════════════════╩═══════════════╩════════╝${RESET}`);
-
-  // Отдельный вывод критических ошибок (КРАСНЫЙ)
-  if (errorCount > 0) {
-    console.log(`\n  ${BOLD}${RED}❌ ОШИБКИ (КРИТИЧЕСКИЕ, код 1) — [${errorCount}]:${RESET}`);
-    if (report.missingImages.length > 0) {
-      console.log(`     ${RED}Отсутствующие файлы изображений в public/:${RESET}`);
-      for (const mi of report.missingImages) {
-        console.log(`       • ${mi.location} -> "${mi.imagePath}" (файл не найден)`);
-      }
-    }
-    if (report.deadLinks.length > 0) {
-      console.log(`     ${RED}Мёртвые ссылки:${RESET}`);
-      for (const d of report.deadLinks) {
-        console.log(`       • [${d.type}] Сцена "${d.fromScene}" -> выбор "${d.choiceId || '—'}" -> несуществующая сцена "${d.targetId}"`);
-      }
-    }
-    if (report.missingChapterStarts.length > 0) {
-      console.log(`     ${RED}Несуществующие сцены старта глав:${RESET}`);
-      for (const ch of report.missingChapterStarts) {
-        console.log(`       • Глава "${ch.chapterTitle}" (${ch.chapterId}) -> startSceneId "${ch.startSceneId}" отсутствует`);
-      }
-    }
-    if (report.deadEndScenes.length > 0) {
-      console.log(`     ${RED}Сцены-тупики:${RESET}`);
-      for (const de of report.deadEndScenes) {
-        console.log(`       • Сцена "${de}" не имеет выборов и не помечена как концовка`);
-      }
-    }
-    if (report.missingEndingScenes.length > 0) {
-      console.log(`     ${RED}Отсутствующие сцены концовок:${RESET}`);
-      for (const me of report.missingEndingScenes) {
-        console.log(`       • В endingsList указан ID "${me}", но сцены с таким ID нет в world.scenes`);
-      }
-    }
-    if (report.invalidRedirects.length > 0) {
-      console.log(`     ${RED}Ошибочные редиректы:${RESET}`);
-      for (const ir of report.invalidRedirects) {
-        console.log(`       • ${ir}`);
-      }
-    }
-  } else {
-    console.log(`  ${GREEN}✓ Критических ошибок нет (0 ошибок)${RESET}`);
-  }
-
-  // Отдельный вывод предупреждений (ЖЁЛТЫЙ)
-  if (warningCount > 0) {
-    console.log(`\n  ${BOLD}${YELLOW}⚠️  ПРЕДУПРЕЖДЕНИЯ (код 0) — [${warningCount}]:${RESET}`);
-    if (report.unreachableScenes.length > 0) {
-      console.log(`     ${YELLOW}Недостижимые сцены из startSceneId:${RESET}`);
-      for (const u of report.unreachableScenes) {
-        console.log(`       • "${u}"`);
-      }
-    }
-    if (report.missingFlags.length > 0) {
-      console.log(`     ${YELLOW}Флаги, требуемые условиями, но нигде не выставляемые:${RESET}`);
-      for (const f of report.missingFlags) {
-        console.log(`       • флаг "${f}"`);
-      }
-    }
-    if (report.missingItems.length > 0) {
-      console.log(`     ${YELLOW}Предметы, требуемые условиями, но нигде не выдаваемые:${RESET}`);
-      for (const it of report.missingItems) {
-        console.log(`       • предмет "${it}"`);
-      }
-    }
-    if (report.missingCodexFlags.length > 0) {
-      console.log(`     ${YELLOW}Флаги Кодекса (unlockFlag), нигде не выставляемые:${RESET}`);
-      for (const mc of report.missingCodexFlags) {
-        console.log(`       • запись "${mc.title}" (${mc.entryId}) -> unlockFlag: "${mc.unlockFlag}"`);
-      }
-    }
-    if (report.endingsWithoutEndingFlag.length > 0) {
-      console.log(`     ${YELLOW}Сцены из endingsList, не помеченные флагом isEnding / endingType:${RESET}`);
-      for (const e of report.endingsWithoutEndingFlag) {
-        console.log(`       • Сцена "${e}" есть в сюжете, но у неё отсутствует isEnding: true`);
-      }
-    }
-    if (report.invalidPatches.length > 0) {
-      console.log(`     ${YELLOW}Патчи для несуществующих сцен:${RESET}`);
-      for (const p of report.invalidPatches) {
-        console.log(`       • патч сцены "${p}"`);
-      }
-    }
-  } else {
-    console.log(`  ${GREEN}✓ Предупреждений нет (0 предупреждений)${RESET}`);
-  }
-
-  if (report.ignoredDefeatScenes.length > 0) {
-    console.log(`  ${DIM}ℹ Концовки поражения (игнорируются по списку): ${report.ignoredDefeatScenes.join(', ')}${RESET}`);
-  }
-  console.log(`  ${DIM}ℹ Готовых кадров сцен (public/scenes): ${report.readyScenesCount} из ${report.totalScenes}${RESET}`);
-
-  console.log('\n');
-  return { errorCount, warningCount };
+  });
+  const uncertainDefeats = search.uncovered.defeats.filter(id => !excludedDefeats.includes(id));
+  return { ...staticReport, search, excludedDefeats, uncertainDefeats };
 }
 
-/**
- * Запуск полной валидации по всем трём мирам
- */
-export function runValidation(): boolean {
-  console.log(`\n${BOLD}================================================================================${RESET}`);
-  console.log(`${BOLD}     ВАЛИДАЦИЯ СЮЖЕТА И СВЯЗНОСТИ МИРОВ (STORY INTEGRITY VALIDATION)           ${RESET}`);
-  console.log(`${BOLD}================================================================================${RESET}\n`);
+export type WorldValidationReport = ReturnType<typeof auditWorld>;
+const scope = [
+  'Структурно проверены все загруженные сцены, включая обе ветви d20. Обычная новая игра, только движение вперёд.',
+  'Обход вызывает игровой движок. Представители d20: по одному значению на каждый возможный бинарный исход; повтор использует сохранённый бросок.',
+  'Ключ: сцена, параметры, доверие, инвентарь с количествами и зарядами, флаги, статусы задач и тайников, броски, посещённые локации для Кодекса.',
+  'Терминальные состояния объединены по сцене после учёта знаний и задач. Журнал, время, интерфейс, откаты, NG+, импорт и ручные переходы отладчика не моделируются.',
+  'exhaustive — исчерпаны нормализованные состояния этой модели; bounded — есть нераскрытая граница. Не найденный при ограничении путь не доказывает невозможность.',
+  'Автоматические поражения учитываются отдельно от авторских развязок. Маршруты повторены движком, не браузером.',
+  'Нижние границы HP и рассудка получены с ослабленными условиями и запасом на урон от предметов. Положительная граница исключает обнуление в обычной игре; ноль не доказывает его.',
+];
 
-  const worldsToTest = [
-    { id: 'vaelen', world: WORLDS.vaelen, pack: vaelenStory, base: vaelenWorld },
-    { id: 'vespera', world: WORLDS.vespera, pack: undefined, base: vesperaWorld },
-    { id: 'astral', world: WORLDS.astral, pack: astralStory, base: astralWorld },
-  ];
+export function collectReports(options: SearchOptions = {}) {
+  const worlds = Object.entries(WORLDS).map(([id, world]) => auditWorld(world, options, overlays[id], id));
+  const issues: Diagnostic[] = worlds.flatMap(r => r.issues);
+  const errors = issues.filter(x => x.level === 'error').length;
+  return { schema: 1, scope, errors, warnings: issues.length - errors, worlds };
+}
 
-  let totalErrors = 0;
-  let totalWarnings = 0;
-  let totalScenesChecked = 0;
-  let totalReadyScenes = 0;
-
-  for (const item of worldsToTest) {
-    const report = validateWorld(item.id, item.world, item.pack, item.base);
-    totalScenesChecked += report.totalScenes;
-    totalReadyScenes += report.readyScenesCount;
-    const { errorCount, warningCount } = printWorldTable(report);
-    totalErrors += errorCount;
-    totalWarnings += warningCount;
-  }
-
-  console.log(`${BOLD}================================================================================${RESET}`);
-  console.log(`${BOLD}ИТОГОВЫЙ РЕЗУЛЬТАТ ВАЛИДАЦИИ:${RESET}`);
-  console.log(`  • Проверено миров: ${BOLD}${worldsToTest.length}${RESET}`);
-  console.log(`  • Проверено сцен: ${BOLD}${totalScenesChecked}${RESET}`);
-  console.log(`  • Готовых кадров сцен (public/scenes): ${BOLD}${totalReadyScenes} из ${totalScenesChecked}${RESET} ${DIM}(информационно)${RESET}`);
-  console.log(`  • Критических ошибок: ${totalErrors > 0 ? `${BOLD}${RED}${totalErrors}${RESET}` : `${BOLD}${GREEN}0${RESET}`}`);
-  console.log(`  • Предупреждений: ${totalWarnings > 0 ? `${BOLD}${YELLOW}${totalWarnings}${RESET}` : `${BOLD}${GREEN}0${RESET}`}`);
-  console.log(`${BOLD}================================================================================${RESET}\n`);
-
-  if (totalErrors > 0) {
-    console.error(
-      `${BOLD}${RED}❌ СБОРКА ОСТАНОВЛЕНА: Найдено ${totalErrors} критических ошибок сюжета! Мёртвые ссылки или тупики.${RESET}\n`
+type Reports = ReturnType<typeof collectReports>;
+export function markdown(report: Reports, detailed = true): string {
+  const lines = ['# Проверка сюжетов', '', ...report.scope.map(s => '- ' + s)];
+  for (const world of report.worlds) {
+    const { search: s } = world;
+    const count = (ids: string[]) => ids.filter(id => !!s.routes[id]).length;
+    const missing = (ids: string[]) => ids.length ? ids.join(', ') : 'нет';
+    const regular = Object.keys(s.routes).length - count(world.defeats);
+    lines.push('', '## ' + world.worldTitle + ' (' + world.worldId + ')', '',
+      `- Сцен без поражений: ${regular}/${world.totalScenes - world.defeats.length}. Развязок: ${count(world.endings)}/${world.endings.length}. Автопоражений: ${count(world.defeats)}/${world.defeats.length}.`,
+      `- ${s.status}: раскрыто ${s.expanded} из лимита ${s.bounds.maxStates}, переходов ${s.transitions}, повторных входов ${s.revisits}, повторных состояний ${s.deduplicated}.`,
+      `- Глубина: ${s.deepest}/${s.bounds.maxDepth}. Граница: ${s.frontier}, из неё по глубине: ${s.stoppedAtDepth}.`,
+      `- Выборы: ${world.choices - s.uncovered.choices.length}/${world.choices}. Тайники: ${world.hotspots - s.uncovered.hotspots.length}/${world.hotspots}. Кодекс: ${world.codex - s.uncovered.codex.length}/${world.codex}. Проверки d20: ${Object.keys(s.checks).length}/${world.checks}.`,
+      `- Тупики и закрытые ветви: ${s.traps.length}. Структурно недостижимы: ${missing(world.unreachable)}.`,
+      `- Нижняя граница HP: ${s.vitals.health.lowerBound ?? 'нет оценки'}, рассудка: ${s.vitals.sanity.lowerBound ?? 'нет оценки'}.`,
+      `- Минимумы, фактически встреченные в обходе: HP ${s.minimumObserved.health}, рассудок ${s.minimumObserved.sanity}.`,
+      `- Поражения, недостижимые в модели новой игры: ${missing(world.excludedDefeats)}.`,
+      `- Поражения, достижимость которых неизвестна: ${missing(world.uncertainDefeats)}.`,
     );
-    return false;
+    for (const issue of world.issues) lines.push(`- **${issue.level}** ${issue.code} / ${issue.source}: ${issue.message}`);
+    if (detailed) {
+      lines.push('', '### Маршруты к финалам', '');
+      for (const scene of [...world.endings, ...world.defeats]) {
+        if (s.routes[scene]) lines.push(`- ${scene}: ${cited(s.routes[scene]) || 'старт'}`);
+      }
+      for (const r of s.rewardsOnRepeat) lines.push(`- Повторная награда ${r.item}: ${cited(r.route)}`);
+    }
   }
-
-  console.log(
-    `${BOLD}${GREEN}✓ ПРОВЕРКА ПРОЙДЕНА: 0 критических ошибок сюжета. Все ссылки корректны!${RESET}\n`
-  );
-  return true;
+  lines.push('', `Ошибок: ${report.errors}. Предупреждений: ${report.warnings}.`, '');
+  return lines.join('\n');
 }
 
-if (process.argv[1]?.endsWith('validateStory.ts')) {
-  const success = runValidation();
-  process.exit(success ? 0 : 1);
+function dot(report: Reports): string {
+  const lines = ['digraph Story {', 'rankdir=LR;', 'node [fontname="Arial"];'];
+  const quote = (s: string) => JSON.stringify(s);
+  for (const w of report.worlds) {
+    const node = (id: string) => quote(w.worldId + '/' + id);
+    lines.push('subgraph ' + quote('cluster_' + w.worldId) + ' {', 'label=' + quote(w.worldTitle) + ';');
+    for (const id of Object.keys(WORLDS[w.worldId].scenes)) {
+      const shape = w.endings.includes(id) ? 'doublecircle' : w.defeats.includes(id) ? 'octagon' : id === w.start ? 'box' : 'ellipse';
+      const style = w.search.routes[id] ? 'solid' : 'dashed';
+      lines.push(`${node(id)} [label=${quote(id)},shape=${shape},style=${style}];`);
+    }
+    for (const e of w.graph) {
+      const label = e.choice + (e.roll ? ' / ' + e.roll : '') + (e.when ? ' *' : '');
+      lines.push(`${node(e.from)} -> ${node(e.to)} [label=${quote(label)}];`);
+    }
+    lines.push('}');
+  }
+  return lines.concat('}', '').join('\n');
+}
+
+type CliOptions = SearchOptions & { out?: string; json?: boolean };
+export function runValidation(options: CliOptions = {}): boolean {
+  const report = collectReports(options);
+  if (options.out) {
+    fs.mkdirSync(options.out, { recursive: true });
+    for (const [name, data] of Object.entries({
+      'story-validation.json': JSON.stringify(report, null, 2) + '\n',
+      'story-validation.md': markdown(report),
+      'story-graph.dot': dot(report),
+    })) fs.writeFileSync(path.join(options.out, name), data);
+  }
+  console.log(options.json ? JSON.stringify(report) : markdown(report, false));
+  return report.errors === 0;
+}
+
+function parseArgs(args: string[]): CliOptions {
+  const options: CliOptions = {};
+  for (let i = 0; i < args.length; i++) {
+    switch (args[i]) {
+      case '--json': options.json = true; break;
+      case '--max-states': options.maxStates = Number(args[++i]); break;
+      case '--max-depth': options.maxDepth = Number(args[++i]); break;
+      case '--out':
+        if (!args[++i] || args[i].startsWith('--')) throw new Error('Укажите каталог после --out');
+        options.out = args[i]; break;
+      default: throw new Error('Неизвестный параметр: ' + args[i]);
+    }
+  }
+  return options;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exitCode = runValidation(parseArgs(process.argv.slice(2))) ? 0 : 1;
 }

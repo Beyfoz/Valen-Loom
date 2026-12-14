@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Vaelen Loom — Интерактивная RPG-новелла",
   "short_name": "Vaelen Loom",
-  "description": "Бесконечный нарративный движок интерактивной новеллы: 3 мира, ветвящийся сюжет, реликвии и ИИ-Оракул.",
+  "description": "Три мира, ветвящиеся истории и выборы, которые меняют судьбы героев.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,16 +10,17 @@
   "theme_color": "#0B0F17",
   "icons": [
     {
-      "src": "/images/preset_world_eldoria_1791455431121.webp",
+      "src": "/icons/vaelen-192.png",
       "sizes": "192x192",
-      "type": "image/webp",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/preset_world_eldoria_1791455431121.webp",
+      "src": "/icons/vaelen-512.png",
       "sizes": "512x512",
-      "type": "image/webp",
+      "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "lang": "ru"
 }

@@ -1,0 +1,632 @@
+/* Local OFL fonts: typography is independent of the network and API settings. */
+@font-face {
+  font-family: 'Cormorant';
+  src: url('/fonts/Cormorant.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('/fonts/Lora-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('/fonts/Lora-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+.loom-stage {
+  --utility: 'Segoe UI', system-ui, sans-serif;
+  --ivory: #f7f0dd;
+  --etched: #dcc38e;
+  --shadow-ink: #080e12;
+  --pale-ink: #c1c9ca;
+  height: 100dvh;
+  isolation: isolate;
+}
+.loom-stage [data-world="vespera"] { --etched: #eabe85; --shadow-ink: #160f0c; }
+.loom-stage [data-world="astral"] { --etched: #d8ccab; --shadow-ink: #090f21; }
+.loom-stage button:focus-visible { outline: 2px solid #ffdfa2; outline-offset: 3px; }
+.loom-catalogue, .loom-gallery {
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  isolation: isolate;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ivory);
+  background: var(--shadow-ink);
+}
+.loom-catalogue button, .loom-gallery button { cursor: pointer; touch-action: manipulation; }
+.loom-catalogue-plate, .loom-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.loom-catalogue-plate {
+  inset: 0 0 0 14%;
+  z-index: -1;
+}
+.loom-backdrop > img, .loom-catalogue-plate img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 48%;
+}
+.loom-backdrop > img[data-printed="true"], .loom-catalogue-plate img { transform: scale(1.095); }
+.loom-backdrop[data-scene^="v_prologue"] img[data-printed="true"] { object-position: 58% 58%; }
+.loom-catalogue-plate img { animation: ink-in .4s ease-out; }
+.loom-crossfade { animation: ink-in .44s ease-out; }
+@keyframes ink-in { from { opacity: 0; } to { opacity: 1; } }
+.loom-catalogue-plate::after, .loom-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.loom-catalogue-plate::after {
+  background:
+    linear-gradient(90deg, var(--shadow-ink) 0%, color-mix(in srgb, var(--shadow-ink) 87%, transparent) 14%, transparent 58%),
+    linear-gradient(0deg, var(--shadow-ink), transparent 32%, transparent 78%, #040709b3);
+}
+.loom-backdrop::after {
+  background: linear-gradient(0deg, #070b10e6, transparent 46%, transparent 85%, #080c10a6);
+}
+.loom-art-note {
+  position: absolute;
+  right: 2rem;
+  top: 6rem;
+  z-index: 1;
+  max-width: 80vw;
+  background: #080c10e6;
+  padding: .5rem 1rem;
+  color: var(--pale-ink);
+  font: .85rem var(--utility);
+}
+.loom-catalogue-inner {
+  width: min(100%, 2200px);
+  min-height: 100%;
+  padding: max(1.75rem, env(safe-area-inset-top)) min(6vw, 8rem) max(3.8vh, env(safe-area-inset-bottom));
+  margin: auto;
+  display: grid;
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
+  gap: 2.5rem;
+}
+.loom-masthead, .loom-imprint, .loom-tools, .loom-tools button, .loom-enter, .loom-enter button, .loom-spines, .loom-spines button, .loom-gallery header {
+  display: flex;
+  align-items: center;
+}
+.loom-masthead, .loom-gallery header { justify-content: space-between; }
+.loom-imprint {
+  gap: .75rem;
+  font: 400 clamp(1.4rem, 2.5vw, 2.45rem)/1 var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: .105em;
+  white-space: nowrap;
+}
+.loom-imprint svg { color: var(--etched); width: 1.24em; height: auto; }
+.loom-tools {
+  gap: clamp(.85rem, 2.3vw, 3rem);
+  font: 500 .9rem var(--utility);
+  text-shadow: 0 2px 6px #000;
+}
+.loom-tools button {
+  min-height: 44px;
+  min-width: 44px;
+  gap: .6rem;
+  color: #ece5d7;
+  justify-content: center;
+}
+.loom-tools svg, .loom-enter svg, .loom-gallery svg, .loom-slot svg, .loom-close svg {
+  color: var(--etched);
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.55;
+}
+.loom-tools button:hover, .loom-quiet:hover { color: #fff; text-decoration: underline; text-underline-offset: .4em; }
+.loom-title-page { align-self: center; width: min(53%, 45rem); }
+.loom-title-copy { animation: ink-in .24s ease-out; }
+.loom-kicker {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  color: var(--etched);
+  font: 500 clamp(.74rem, .9vw, .94rem) var(--utility);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.loom-kicker::before {
+  content: '';
+  width: clamp(2.5rem, 4vw, 6rem);
+  height: 1px;
+  background-color: currentColor;
+}
+.loom-title-page h1, .loom-gallery h2, .loom-catalogue-overlay h2 {
+  text-wrap: balance;
+  font: 400 clamp(3.3rem, 6.15vw, 7.5rem)/.97 var(--font-heading);
+  margin: .28em 0;
+  letter-spacing: -.026em;
+  text-shadow: 0 3px 14px #0008;
+}
+.loom-blurb {
+  color: #e0dfd6;
+  text-shadow: 0 2px 5px #000;
+  max-width: 40ch;
+  font: 400 clamp(1rem, 1.22vw, 1.28rem)/1.67 var(--font-prose);
+  text-wrap: pretty;
+}
+.loom-enter { margin-top: clamp(1.5rem, 4vh, 3.8rem); gap: 1.3rem; flex-wrap: wrap; }
+.loom-enter button:first-child {
+  min-height: 56px;
+  min-width: min(235px, 100%);
+  padding: .85rem 1.6rem;
+  gap: 1.7rem;
+  justify-content: space-between;
+  background: #e3c68c;
+  color: #151718;
+  font: 500 1.04rem var(--font-prose);
+  border-left: 3px solid #f4dea9;
+  transition: background-color .18s ease-out;
+}
+.loom-enter button:first-child:hover { background-color: #f2dba8; }
+.loom-enter svg { color: currentColor; width: 1.45rem; transition: translate .2s; }
+.loom-enter button:first-child:hover svg { translate: 4px; }
+.loom-quiet, .loom-bookmark {
+  min-height: 44px;
+  font: .92rem/1.5 var(--utility);
+  color: var(--pale-ink);
+}
+.loom-bookmark { min-height: unset; margin-top: .9rem; }
+.loom-spines { gap: clamp(2rem, 5vw, 6rem); width: max-content; }
+.loom-spines button {
+  position: relative;
+  min-height: 58px;
+  padding: .6rem 0;
+  border-top: 1px solid #b3986559;
+  gap: .85rem;
+  color: #c3c4bd;
+  font: clamp(1.4rem, 2.2vw, 2.6rem)/1.1 var(--font-heading);
+  letter-spacing: .04em;
+  transition: color .2s, border-color .2s;
+}
+.loom-spines button:hover { color: white; }
+.loom-spines button[aria-pressed=true] { border-color: var(--etched); color: var(--ivory); }
+.loom-spines button[aria-pressed=true]::before {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  top: -4px;
+  left: 0;
+  background-color: var(--etched);
+}
+.loom-spine-index { color: var(--etched); font: .7rem var(--utility); letter-spacing: .13em; }
+.loom-catalogue-overlay {
+  position: fixed;
+  inset: 0;
+  background: #04070acc;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+.loom-catalogue-overlay section {
+  position: relative;
+  width: min(100%, 34rem);
+  max-height: 100%;
+  overflow-y: auto;
+  background: #10191e;
+  border-block: 1px solid #876d43;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+.loom-catalogue-overlay h2, .loom-gallery h2 { font-size: clamp(1.85rem, 4vw, 2.7rem); margin: 0 44px 1.2rem 0; }
+.loom-catalogue-overlay p { line-height: 1.65; }
+.loom-catalogue-overlay .loom-quiet { margin-top: .6rem; color: var(--etched); }
+.loom-close, .loom-gallery-view > button:not(.loom-gallery-image) {
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+.loom-catalogue-overlay .loom-close { position: absolute; top: .7rem; right: .7rem; }
+.loom-slot { position: relative; display: grid; width: 100%; gap: .28rem; text-align: left; border-top: 1px solid #ffffff26; padding: 1rem 2rem 1rem 0; }
+.loom-slot:hover { color: var(--etched); }
+.loom-slot span { font-size: .88rem; color: var(--pale-ink); }
+.loom-slot svg { position: absolute; top: calc(50% - 10px); right: .3rem; }
+.loom-gallery { z-index: 55; display: flex; flex-direction: column; padding: 1rem 4vw; background: #070d11f7; }
+.loom-gallery h2 { margin: 0; }
+.loom-gallery-view { display: grid; flex: 1; min-height: 0; grid-template-columns: 44px 1fr 44px; align-items: center; }
+.loom-gallery-view > button:disabled { visibility: hidden; }
+.loom-gallery-image { height: 100%; min-height: 0; cursor: zoom-in !important; }
+.loom-gallery-image img { width: 100%; height: 100%; max-height: calc(100dvh - 200px); object-fit: contain; }
+.loom-gallery footer { display: grid; gap: .35rem; padding: 1rem 0 0; text-align: center; }
+.loom-gallery footer > p { font: clamp(1.3rem, 3vw, 2rem)/1.1 var(--font-heading); }
+.loom-gallery footer span { color: var(--etched); font: .8rem/1.3 var(--utility); }
+.loom-gallery[data-full=true] { padding: 0; }
+.loom-gallery[data-full=true] header { position: absolute; right: 0; top: 0; z-index: 5; background: #070d11c9; }
+.loom-gallery[data-full=true] h2 { display: none; }
+.loom-gallery[data-full=true] .loom-gallery-image { cursor: zoom-out !important; }
+.loom-gallery[data-full=true] .loom-gallery-image img { max-height: 100dvh; }
+@media (max-width: 870px) {
+  .loom-tools button span { display: none; }
+  .loom-tools { gap: 0; }
+  .loom-title-page { width: min(70%, 36rem); }
+  .loom-title-page h1 { font-size: clamp(2.8rem, 7.7vw, 5rem); }
+  .loom-catalogue-plate::after { background: linear-gradient(90deg, var(--shadow-ink), transparent 85%), linear-gradient(0deg, var(--shadow-ink), transparent 50%, #05090c88); }
+}
+@media (max-aspect-ratio: 9/10), (max-width: 640px) {
+  .loom-catalogue-plate { inset: 0 0 auto; height: min(66vh, 145vw); }
+  .loom-catalogue-plate::after { background: linear-gradient(0deg, var(--shadow-ink), transparent 48%, transparent 74%, #05090cdd); }
+  .loom-catalogue-inner { padding: max(12px, env(safe-area-inset-top)) 5.3vw max(1rem, env(safe-area-inset-bottom)); gap: 1.6rem; }
+  .loom-imprint { gap: .38rem; font-size: clamp(1rem, 5vw, 1.8rem); letter-spacing: .07em; }
+  .loom-tools button { min-width: 40px; }
+  .loom-title-page { width: 100%; align-self: end; padding-top: clamp(9rem, 29vh, 70vw); }
+  .loom-title-page h1 { font-size: clamp(2.65rem, 11vw, 4.9rem); margin-block: .32em; }
+  .loom-kicker { font-size: .68rem; }
+  .loom-blurb { font-size: clamp(.94rem, 3vw, 1.16rem); }
+  .loom-enter { gap: .5rem 1.5rem; margin-top: 1.35rem; }
+  .loom-enter button:first-child { min-height: 48px; min-width: min(100%, 12rem); padding: .75rem 1.25rem; font-size: 1rem; }
+  .loom-spines { width: 100%; justify-content: space-between; gap: .75rem; }
+  .loom-spines button { font-size: clamp(1.22rem, 5.4vw, 1.75rem); min-height: 52px; gap: .35rem; }
+  .loom-spine-index { font-size: .65rem; }
+  .loom-gallery { padding-inline: .5rem; }
+  .loom-gallery-view { grid-template-columns: 30px 1fr 30px; }
+  .loom-gallery-view > button:not(.loom-gallery-image) { max-width: 30px; }
+}
+@media (max-width: 365px) {
+  .loom-imprint { font-size: .92rem; }
+  .loom-tools button { min-width: 35px; }
+  .loom-spine-index { display: none; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .loom-catalogue-inner { gap: .85rem; padding: .5rem 5vw; }
+  .loom-title-page { width: 65%; align-self: center; padding-top: 0; }
+  .loom-title-page h1 { font-size: clamp(1.8rem, 5vw, 3.2rem); }
+  .loom-blurb { font-size: .9rem; line-height: 1.4; max-width: 46ch; }
+  .loom-imprint { font-size: 1.1rem; }
+  .loom-enter { margin-top: .7rem; }
+  .loom-enter button:first-child { min-height: 42px; padding: .5rem 1rem; font-size: .95rem; }
+  .loom-spines button { min-height: 40px; font-size: 1.28rem; }
+  .loom-bookmark { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loom-stage *, .loom-stage *::before, .loom-stage *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Reader chrome. The middle track is the unobscured art viewport; feedback
+   never shares the click surface of a passage, action, or investigation. */
+.loom-stage { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+.loom-stage[data-world="vespera"] { --etched: #eabe85; --shadow-ink: #160f0c; }
+.loom-stage[data-world="astral"] { --etched: #d8ccab; --shadow-ink: #090f21; }
+.loom-overlook > :not(.loom-backdrop) { visibility: hidden; }
+.loom-hud {
+  grid-area: 1 / 1;
+  background: linear-gradient(180deg, #04090de8, #050b10b3 68%, transparent);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) .7rem env(safe-area-inset-left);
+}
+.loom-hud .loom-chapter button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  white-space: normal;
+  padding-inline: .5rem 1.4rem;
+  text-shadow: 0 2px 6px black;
+}
+.loom-chapter button > svg { position: absolute; right: 0; top: .7rem; color: var(--etched); }
+.loom-chapter button > span {
+  color: #e9e4d7;
+  max-width: 100%;
+  line-height: 1.4;
+  font-size: .88rem;
+}
+.loom-chapter button > span:first-child { font-size: clamp(1.05rem, 1.6vw, 1.4rem); line-height: 1.15; color: #f0d7a4; }
+.loom-commands button.rounded-full {
+  border-radius: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--ivory);
+  box-shadow: none;
+}
+.loom-commands button.rounded-full:hover { background-color: #e8c58821; color: var(--etched); }
+.loom-commands button.rounded-full > svg { width: 20px; height: 20px; stroke-width: 1.5; filter: drop-shadow(0 1px 3px #000); }
+.loom-commands button.rounded-full span { box-shadow: none; animation: none; }
+.loom-hud .loom-tooltip { background-color: #091116; font: .83rem/1.5 var(--utility) !important; color: var(--ivory); }
+.loom-hud [role=meter]:first-child .loom-tooltip { left: 0; translate: 0; }
+.loom-commands .group:last-child .loom-tooltip { left: auto; right: 0; translate: 0; }
+@media (min-width: 640px) {
+  .loom-head-row {
+    display: grid;
+    grid-template-columns: minmax(110px, 1fr) min(49vw, 34rem) minmax(174px, 1fr);
+    gap: .75rem;
+  }
+}
+@media (min-width: 1000px) {
+  .loom-head-row {
+    grid-template-columns: minmax(138px, 1fr) min(44vw, 37rem) minmax(348px, 1fr);
+    gap: .75rem;
+  }
+}
+@media (min-width: 360px) {
+  .loom-commands button.rounded-full { height: 42px; width: 42px; }
+}
+.loom-dialogue {
+  grid-area: 3 / 1;
+  padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  padding-bottom: max(2.4vh, env(safe-area-inset-bottom));
+}
+.loom-reader-tools {
+  display: flex;
+  max-width: 100%;
+  justify-content: flex-end;
+  pointer-events: auto;
+  margin-bottom: 1.25rem;
+  color: #e4dfd4;
+  background-color: color-mix(in srgb, var(--shadow-ink) 94%, transparent);
+}
+.loom-reader-tools > button {
+  font: .86rem var(--utility);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .52rem;
+  min-height: 42px;
+  min-width: 44px;
+  padding: .5rem 1rem;
+  cursor: pointer;
+}
+.loom-reader-tools > button:hover,
+.loom-reader-tools > button[aria-pressed=true] { color: #ffe2ae; background: #e2bc6929; }
+.loom-reader-tools > button[aria-pressed=true] { box-shadow: inset 0 -2px var(--etched); }
+.loom-reader-tools svg { width: 17px; height: 17px; color: var(--etched); stroke-width: 1.7; }
+.loom-reader-tools button[data-action=explore] {
+  background: var(--etched);
+  color: var(--shadow-ink);
+}
+.loom-reader-tools button[data-action=explore] svg { color: currentColor; }
+.loom-reader-tools button[data-action=explore]:hover { background: #fee0a8; }
+.loom-frame {
+  --frame-budget: calc(100dvh - 175px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  background-color: color-mix(in srgb, var(--shadow-ink) 97%, transparent);
+  color: var(--ivory);
+  border-top: 1px solid #c0a570;
+  box-shadow: 0 10px 24px #0004;
+  max-height: min(56dvh, var(--frame-budget));
+}
+.loom-frame[data-expanded=true] { max-height: min(70dvh, var(--frame-budget)); }
+.loom-speaker {
+  position: absolute;
+  top: 0;
+  left: 1.35rem;
+  transform: translateY(-50%);
+  max-width: 94%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  padding: .3rem .9rem;
+  font: 400 1.12rem/1.2 var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--etched);
+  background: var(--shadow-ink);
+  z-index: 1;
+}
+.loom-speaker + .loom-reaction { max-width: 42%; overflow: hidden; }
+.loom-body { padding: clamp(18px, 3.2vh, 30px) 2rem .75rem; }
+.loom-page { gap: .65rem; }
+.loom-prose {
+  max-width: min(40rem, 100%);
+  min-height: min(6.4rem, 15dvh);
+  padding-block: .15rem .3rem;
+  color: var(--ivory);
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+.loom-prose > div { color: inherit; letter-spacing: .003em; line-height: 1.65; }
+.loom-prose > div > p { text-wrap: pretty; }
+.loom-footer {
+  border-top: 1px solid #dfbf7d30;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.loom-footer > span { font: .85rem var(--utility); color: var(--pale-ink); }
+.loom-footer button { min-height: 44px; padding: 5px 0 5px 1.1rem; color: var(--etched); font-size: 1rem; }
+.loom-footer button:hover { color: #fce4b5; }
+.loom-footer button > span + span { animation: none; margin-left: .35rem; }
+.loom-options { width: 100%; max-width: unset; overscroll-behavior: contain; }
+.loom-options [data-choice-id] { min-height: 44px; padding: .45rem .7rem; align-items: center; }
+.loom-options [data-choice-id]:not(:disabled):hover { background-color: #e3c88a15; }
+.loom-options [data-choice-id]:focus-visible { outline-offset: -2px; }
+.loom-options [data-choice-id] p { overflow-wrap: anywhere; line-height: 1.45; }
+.loom-numeral { color: var(--etched); min-width: 1.8rem; font: 1.15rem/1.35 var(--font-heading); }
+.loom-glyphs { color: var(--etched); padding-left: .4rem; }
+.loom-glyphs > span svg { color: currentColor; stroke-width: 1.7; }
+.loom-glyphs > div > span { font-size: .8rem; }
+.loom-guide { background-color: #0e171c; bottom: 0; max-height: unset; overflow-y: auto; }
+.loom-quote p { color: var(--pale-ink); font-size: .9rem; line-height: 1.5; }
+.loom-quote button { min-height: 34px; min-width: 34px; color: var(--etched); border: none; box-shadow: none; background-color: transparent; }
+.loom-quote button svg { width: 19px; height: 19px; }
+.loom-hint { font-size: .86rem; background: #1f2225; border: 0; box-shadow: none; }
+.loom-hint button { min-width: 32px; min-height: 32px; display: grid; place-items: center; }
+@media (max-width: 740px) {
+  .loom-dialogue { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); padding-bottom: env(safe-area-inset-bottom); }
+  .loom-dialogue > div { max-width: 100% !important; }
+  .loom-reader-tools { margin-right: .55rem; margin-bottom: 1.15rem; }
+  .loom-reader-tools > button { padding: .55rem; }
+  .loom-reader-tools > button:not([data-action=explore]) span { display: none; }
+  .loom-reader-tools > button[data-action=explore] { padding-inline: .9rem; }
+  .loom-reader-tools svg { height: 18px; width: 18px; }
+  .loom-body { padding: 1.5rem 1.3rem .35rem; }
+  .loom-speaker { left: .65rem; font-size: 1rem; }
+  .loom-footer button { min-height: 48px; font-size: .94rem; }
+  .loom-prose { min-height: min(6rem, 15dvh); }
+  .loom-options [data-choice-id] { padding: .3rem 0; gap: .45rem; }
+  .loom-numeral { min-width: 1.25rem; font-size: 1rem; }
+  .loom-glyphs { gap: .3rem; padding-left: 0; flex-direction: column-reverse; }
+  .loom-glyphs > div > span { font-size: .73rem; }
+  .loom-quote { gap: .3rem; }
+  .loom-quote p { font-size: .84rem; }
+}
+@media (max-width: 359px) {
+  .loom-reader-tools > button { min-width: 38px; }
+  .loom-body { padding-inline: .9rem; }
+}
+@media (max-height: 550px) {
+  .loom-hud { padding-bottom: .3rem; }
+  .loom-hud > div { padding-top: 4px; }
+  .loom-hud [role=meter] { width: 42px; height: 42px; }
+  .loom-hud [role=meter] > span { font-size: .89rem; }
+  .loom-dialogue { padding-bottom: env(safe-area-inset-bottom); }
+  .loom-reader-tools { margin-bottom: .55rem; }
+  .loom-reader-tools > button { min-height: 38px; }
+  .loom-frame { --frame-budget: calc(100dvh - 123px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .loom-frame:has(.loom-speaker) { margin-top: .5rem; }
+  .loom-body { padding: .85rem 1.4rem 0; }
+  .loom-page { gap: .2rem; }
+  .loom-prose { min-height: 0; }
+  .loom-prose > div { line-height: 1.45; }
+  .loom-footer button { min-height: 38px; }
+  .loom-hint { display: none; }
+  .loom-quote { margin-bottom: .15rem; padding-bottom: .15rem; }
+  .loom-quote p { -webkit-line-clamp: 1; align-self: center; }
+  .loom-guide { top: 0; }
+  .loom-options > div { padding: 0; }
+  .loom-options [data-choice-id] { min-height: 39px; padding-block: .24rem; }
+}
+.loom-toast {
+  grid-area: 2 / 1;
+  position: relative;
+  z-index: 20;
+  justify-self: end;
+  align-self: start;
+  max-width: min(calc(100vw - 1.75rem), 25rem);
+  margin-right: max(.875rem, env(safe-area-inset-right));
+  padding: 0;
+  max-height: min(100%, 16rem);
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--shadow-ink) 94%, transparent);
+  color: #e5e3db;
+  font: 400 .9rem/1.45 var(--font-prose);
+  border-left: 2px solid #d5bd85;
+  overscroll-behavior: contain;
+}
+.loom-toast > div { display: grid; gap: .4rem; padding: .8rem 2.85rem .8rem .85rem; }
+.loom-toast button { cursor: pointer; color: var(--etched); text-align: left; min-height: 32px; }
+.loom-toast svg { width: 18px; height: 18px; color: var(--etched); flex-shrink: 0; }
+.loom-toast p, .loom-toast button { display: flex; gap: .55rem; align-items: center; }
+.loom-toast button:not(.loom-toast-close) { text-decoration: underline; text-underline-offset: .3em; }
+.loom-toast-close { position: absolute; top: 0; right: 0; width: 42px; height: 42px; justify-content: center; }
+@media (max-height: 550px) {
+  .loom-toast { font-size: .84rem; line-height: 1.32; max-width: min(90vw, 37rem); }
+  .loom-toast > div { gap: .2rem; padding-block: .48rem; }
+  .loom-toast-close { width: 36px; height: 36px; }
+}
+.loom-offline {
+  display: inline-flex;
+  gap: .38rem;
+  align-items: center;
+  font: .81rem/1 var(--utility);
+  letter-spacing: normal;
+  text-transform: none;
+  color: #e2c491;
+}
+.loom-install {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: .8rem;
+  width: 100%;
+  color: var(--etched);
+  border: 1px solid #d6b97866;
+  font: .94rem var(--utility);
+  cursor: pointer;
+}
+.loom-install:hover { background-color: #dfc4821a; }
+@media (max-width: 1150px) {
+  .loom-offline > span:not(.sr-only) { display: none; }
+}
+@media (max-width: 430px) {
+  .loom-imprint, .loom-head-row > div:first-child { position: relative; }
+  .loom-imprint .loom-offline { position: absolute; top: calc(100% + .55rem); left: 0; }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  .loom-catalogue-inner { gap: .7rem; }
+  .loom-title-page { padding-top: clamp(5rem, 19dvh, 12rem); }
+  .loom-title-page h1 { font-size: clamp(2.2rem, 10.1vw, 3.6rem); }
+  .loom-blurb { line-height: 1.5; }
+}
+
+/* The drawer is a second page of the same book, not a row of floating cards. */
+.loom-drawer > [role=dialog] {
+  background-color: var(--shadow-ink);
+  color: var(--ivory);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.loom-drawer #loom-drawer-title { background: transparent; padding-block: .7rem; border-color: #e5c27b47; }
+.loom-drawer #loom-drawer-title h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); font-weight: normal; color: var(--ivory); }
+.loom-drawer #loom-drawer-title svg { color: var(--etched); }
+.loom-drawer #loom-drawer-title button { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+.loom-drawer button { cursor: pointer; touch-action: manipulation; }
+.loom-drawer button:disabled { cursor: default; }
+.loom-drawer button:focus-visible { outline-offset: -2px; }
+.loom-settings { font: .95rem/1.5 var(--utility); }
+.loom-settings > section, .loom-settings > fieldset { border-bottom: 1px solid #e5c27b35; padding: 0 0 1.1rem; }
+.loom-settings legend, .loom-settings h3 { margin-bottom: .7rem; font: 1rem/1.4 var(--font-prose); color: var(--ivory); }
+.loom-settings small { display: block; color: var(--pale-ink); margin-top: .55rem; font-size: .85rem; }
+.loom-pick > div { display: flex; flex-wrap: wrap; gap: .3rem; }
+.loom-pick button, .loom-more-tools button {
+  min-height: 44px;
+  padding: .48rem .6rem;
+  flex: 1 1 max-content;
+  font: .9rem var(--utility);
+  background-color: #ffffff0d;
+  border-radius: 0;
+  color: var(--pale-ink);
+  border: none;
+}
+.loom-pick button:hover, .loom-more-tools button:hover { color: var(--ivory); background-color: #fff3cc21; }
+.loom-pick button[aria-pressed=true] { color: #141615; background: var(--etched); }
+.loom-settings .loom-motion-note { display: none; }
+@media (prefers-reduced-motion: reduce) { .loom-settings .loom-motion-note { display: block; } }
+.loom-check, .loom-slider, .loom-help-toggle { min-height: 38px; display: flex; gap: .75rem; align-items: center; }
+.loom-check { cursor: pointer; }
+.loom-slider { margin-top: .42rem; }
+.loom-help-toggle { color: var(--etched); font-size: .91rem; }
+.loom-slider input[type=range] { flex: 1; min-width: 0; cursor: pointer; padding: 10px 0; accent-color: var(--etched); }
+.loom-check input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--etched); }
+.loom-slider span { min-width: 4.5rem; text-align: right; color: var(--pale-ink); font-variant-numeric: tabular-nums; }
+.loom-settings .loom-more-tools button svg { color: var(--etched); }
+.loom-inventory .loom-tabs, .loom-inventory .loom-order > div { display: flex; flex-wrap: wrap; gap: .15rem; }
+.loom-inventory .loom-tabs button, .loom-inventory .loom-order button { min-height: 36px; font: .83rem/1.3 var(--utility) !important; color: #ded8c4; }
+.loom-inventory .loom-tabs button { padding-inline: .5rem; }
+.loom-inventory .loom-order button { padding-inline: .45rem; }
+.loom-inventory .loom-order span { display: none; }
+.loom-compact { grid-template-rows: max-content max-content; }
+.loom-compact > div { height: auto; overflow: visible; }
+.loom-compact > div + div { border: 0; background: transparent; box-shadow: none !important; padding: 0; }
+.loom-compact > div + div > div > div:first-child:has(img) { max-height: 9rem; }
+@media (hover: none) { .loom-hotkeys { display: none; } }
+@media (max-height: 550px) {
+  .loom-drawer #loom-drawer-title { padding-block: .15rem; }
+  .loom-drawer .loom-inventory { overflow-y: auto; }
+  .loom-compact { flex: none; overflow-y: visible; }
+}

@@ -1,3 +1,4 @@
+import { getServerCapabilities } from '../services/serverCapabilities';
 import { OracleModelTier, WorldModule, GameSaveState } from '../types';
 
 export interface EnrichResponse {
@@ -19,6 +20,7 @@ export async function enrichSceneText(params: {
   isEnding?: boolean;
   endingTitle?: string;
 }): Promise<EnrichResponse | null> {
+  if (!(await getServerCapabilities()).online) return null;
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 6000);
@@ -59,6 +61,10 @@ export async function askOracle(params: {
   state: GameSaveState;
   currentSceneText: string;
 }): Promise<{ reply: string; modelUsed: string; latencyMs: number }> {
+  if (!(await getServerCapabilities()).online) {
+    return { reply: 'Оракул отключён в локальной игре. Для прохождения он не нужен.',
+      modelUsed: 'offline', latencyMs: 0 };
+  }
   const activeQuest = params.state.quests.find((q) => q.status === 'active') || params.state.quests[0];
   const currentScene = params.world.scenes[params.state.currentSceneId];
 
@@ -137,6 +143,9 @@ export async function getQuickInstinct(params: {
   questObjective: string;
   inventoryNames?: string[];
 }): Promise<{ insight: string; latencyMs: number }> {
+  if (!(await getServerCapabilities()).online) {
+    return { insight: 'Сверьтесь с журналом и осмотрите место: подсказки есть в самой истории.', latencyMs: 0 };
+  }
   try {
     const res = await fetch('/api/instinct/quick', {
       method: 'POST',

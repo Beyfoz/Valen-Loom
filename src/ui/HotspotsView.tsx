@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import { X, Search, Scroll } from 'lucide-react';
-import { SceneHotspot, HeroAttributes } from '../types';
+import type { SceneHotspot, HeroAttributes, HotspotStatus } from '../types';
+import { getWorld } from '../worlds';
+import { canInspectHotspot, isHotspotVisible } from '../engine/hotspotAvailability';
+import { isCodexEntryUnlocked } from '../data/codexData';
 import { ATTRIBUTE_NAMES } from './tags';
 import { SoundManager } from './SoundManager';
 import { useGameStore } from '../store/gameStore';
 
 interface HotspotsViewProps {
   hotspots: SceneHotspot[];
-  hotspotsStatus: Record<string, 'uninspected' | 'inspected' | 'found'>;
+  hotspotsStatus: Record<string, HotspotStatus>;
   attributes: HeroAttributes;
   onInspectHotspot: (hotspot: SceneHotspot) => void;
   onClose: () => void;
@@ -20,22 +23,37 @@ export const HotspotsView: React.FC<HotspotsViewProps> = ({
   onInspectHotspot,
   onClose,
 }) => {
-  const { openCodexWithEntry } = useGameStore();
-  const [selectedHotspot, setSelectedHotspot] = useState<SceneHotspot | null>(null);
+  const { state, worldId, openCodexWithEntry } = useGameStore();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const visible = hotspots.filter(spot => isHotspotVisible(spot, state));
+  const selectedHotspot = visible.find(spot => spot.id === selectedId);
+  const status = selectedHotspot && hotspotsStatus[selectedHotspot.id];
+  const found = status === 'found';
+  const failed = status === 'failed';
+  const check = selectedHotspot?.check;
+  const modifier = check ? Math.floor(((attributes[check.attribute] ?? 10) - 10) / 2) : 0;
+  const die = selectedHotspot && state.choiceRolls?.[state.currentSceneId + '::spot:' + selectedHotspot.id];
+  const linkedEntry = found && selectedHotspot && getWorld(worldId).codex?.find(entry =>
+    (selectedHotspot.codexId ? entry.id === selectedHotspot.codexId
+      : !!selectedHotspot.rewardFlag && entry.unlockFlag === selectedHotspot.rewardFlag)
+    && isCodexEntryUnlocked(entry, state)
+  );
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col justify-between pointer-events-none animate-fadeIn">
+    <div role="dialog" aria-modal="true" aria-label="Осмотр места" className="fixed inset-0 z-40 flex flex-col justify-between animate-fadeIn">
       {/* Top Header Bar: Obsidian panel with tarnished brass border */}
       <div className="pointer-events-auto p-3 sm:p-4 flex items-center justify-between bg-[#121016]/90 backdrop-blur-md border-b border-[#4A3A22]">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rotate-45 bg-[#B8924A]" />
           <h3 className="text-xs sm:text-sm font-heading font-bold uppercase tracking-wider text-[#E6DCC3]">
-            Взор исследователя · Тайные ориентиры локации
+            Осмотр места
           </h3>
         </div>
         <button
+          data-action="close-explorer"
+          aria-label="Вернуться к диалогу"
           onClick={onClose}
-          className="p-1 bg-[#1A1720] border border-[#4A3A22] hover:border-[#8A6B3A] text-[#A89E88] hover:text-[#E6DCC3] transition"
+          className="grid place-items-center w-11 h-11 bg-[#1A1720] border border-[#4A3A22] hover:border-[#8A6B3A] text-[#A89E88] hover:text-[#E6DCC3] transition"
           title="Вернуться к диалогу"
         >
           <X className="w-4 h-4" />
@@ -44,7 +62,7 @@ export const HotspotsView: React.FC<HotspotsViewProps> = ({
 
       {/* Interactive Markers: 14-16px double concentric brass rings with gentle breathing */}
       <div className="relative flex-1 pointer-events-auto overflow-hidden">
-        {hotspots.map((h) => {
+        {visible.map((h) => {
           const status = hotspotsStatus[h.id] || 'uninspected';
           const isSelected = selectedHotspot?.id === h.id;
 
@@ -60,12 +78,15 @@ export const HotspotsView: React.FC<HotspotsViewProps> = ({
               <button
                 onClick={() => {
                   SoundManager.playClick();
-                  setSelectedHotspot(h);
+                  setSelectedId(h.id);
                 }}
-                className={`relative w-4 h-4 rounded-full flex items-center justify-center transition-all duration-300 ${
+                data-hotspot-id={h.id}
+                aria-label={h.name}
+                aria-pressed={isSelected}
+                className={`relative before:absolute before:-inset-3.5 w-4 h-4 rounded-full flex items-center justify-center transition-all duration-300 ${
                   status === 'found'
                     ? 'border border-[#C9A55C] bg-[#B8924A]/30'
-                    : status === 'inspected'
+                    : status === 'failed'
                     ? 'border border-[#4A3A22] bg-[#1A1720]'
                     : 'border-2 border-[#C9A55C] bg-[#E0B25A]/20 hotspot-ring hover:scale-125'
                 } ${isSelected ? 'ring-2 ring-[#C9A55C] scale-125' : ''}`}
@@ -76,7 +97,7 @@ export const HotspotsView: React.FC<HotspotsViewProps> = ({
                   className={`w-1.5 h-1.5 rounded-full ${
                     status === 'found'
                       ? 'bg-[#C9A55C]'
-                      : status === 'inspected'
+                      : status === 'failed'
                       ? 'bg-[#6E6657]'
                       : 'bg-[#B8924A]'
                   }`}
@@ -95,7 +116,7 @@ export const HotspotsView: React.FC<HotspotsViewProps> = ({
       </div>
 
       {/* Bottom Detail Card (Obsidian & Brass Placard) */}
-      <div className="pointer-events-auto p-4 max-w-2xl mx-auto w-full mb-16">
+      <div className="pointer-events-auto p-2 sm:p-4 max-w-2xl mx-auto w-full max-h-[58dvh] overflow-y-auto overscroll-contain">
         <div className="brass-panel p-4 shadow-2xl backdrop-blur-xl">
           {selectedHotspot ? (
             <div className="space-y-3">
@@ -104,64 +125,57 @@ export const HotspotsView: React.FC<HotspotsViewProps> = ({
                   <h4 className="text-sm sm:text-base font-bold text-[#E6DCC3] font-heading tracking-wide">
                     {selectedHotspot.name}
                   </h4>
-                  <p className="text-xs sm:text-sm text-[#A89E88] font-prose mt-1 leading-relaxed">
-                    {selectedHotspot.description}
+                  <p className="text-base text-[#DBD1BD] font-prose mt-1 leading-relaxed" aria-live="polite">
+                    {found ? selectedHotspot.foundText
+                      : failed ? selectedHotspot.failText || 'Ничего не удалось разглядеть.'
+                      : selectedHotspot.description}
                   </p>
                 </div>
                 <span className="text-[10px] font-heading px-2 py-0.5 uppercase tracking-wider border border-[#4A3A22] bg-[#1A1720] text-[#B8924A]">
-                  {hotspotsStatus[selectedHotspot.id] === 'found'
-                    ? 'Найдено'
-                    : hotspotsStatus[selectedHotspot.id] === 'inspected'
-                    ? 'Осмотрено'
-                    : 'Не исследовано'}
+                  {found ? 'Найдено' : failed ? 'Неудача' : 'Можно осмотреть'}
                 </span>
               </div>
 
-              {selectedHotspot.check && (
-                <div className="p-2 bg-[#121016] border border-[#4A3A22] text-[11px] font-heading text-[#A89E88] flex items-center justify-between">
-                  <span>
-                    Требуется проверка: {ATTRIBUTE_NAMES[selectedHotspot.check.attribute].ru}
-                  </span>
-                  <span className="text-[#C9A55C] font-bold">
-                    КС {selectedHotspot.check.dc} (Ваше: {attributes[selectedHotspot.check.attribute]})
+              {check && (
+                <div className="p-2 bg-[#121016] border border-[#4A3A22] text-xs font-heading text-[#CDBF9F] flex flex-wrap gap-1 items-center justify-between">
+                  <span>{ATTRIBUTE_NAMES[check.attribute].ru} · {found || failed ? 'Проверка завершена' : 'Одна попытка'}</span>
+                  <span className="text-[#E8CF8A] font-bold">
+                    {(found || failed) && die ? die : 'd20'} {modifier >= 0 ? '+' : '−'} {Math.abs(modifier)}
+                    {(found || failed) && die ? ' = ' + (die + modifier) : ''} · КС {check.dc}
                   </span>
                 </div>
               )}
 
-              {/* Action Button */}
-              <div className="pt-2 flex justify-end gap-2 border-t border-[#4A3A22]">
-                {/* 4. "В Кодексе" button if hotspot has linked codexId */}
-                {selectedHotspot.codexId && (
+              <div className="pt-2 flex flex-wrap justify-end gap-2 border-t border-[#4A3A22]">
+                {linkedEntry && (
                   <button
                     type="button"
                     onClick={() => {
-                      SoundManager.playClick();
-                      openCodexWithEntry(selectedHotspot.codexId);
+                      openCodexWithEntry(linkedEntry.id);
                       onClose();
                     }}
-                    className="px-3 py-1.5 bg-[#1A1720] border border-[#8A6B3A] hover:border-[#C9A55C] text-[#E8CF8A] hover:text-[#FFF1C5] font-heading font-bold text-xs uppercase tracking-wider transition flex items-center gap-1.5 active:translate-y-px cursor-pointer"
+                    className="min-h-11 px-3 py-1.5 bg-[#1A1720] border border-[#8A6B3A] hover:border-[#C9A55C] text-[#E8CF8A] hover:text-[#FFF1C5] font-heading font-bold text-xs uppercase tracking-wider transition flex items-center gap-1.5 active:translate-y-px cursor-pointer"
                   >
                     <Scroll className="w-3.5 h-3.5 text-[#C9A55C]" />
                     <span>В Кодексе</span>
                   </button>
                 )}
                 <button
+                  data-action="inspect"
                   onClick={() => onInspectHotspot(selectedHotspot)}
-                  disabled={hotspotsStatus[selectedHotspot.id] === 'found'}
-                  className="px-4 py-1.5 bg-[#1A1720] border border-[#8A6B3A] hover:border-[#C9A55C] disabled:opacity-50 text-[#C9A55C] font-heading font-bold text-xs uppercase tracking-wider transition flex items-center gap-1.5 active:translate-y-px"
+                  disabled={!canInspectHotspot(selectedHotspot, state)}
+                  className="min-h-11 px-4 py-1.5 bg-[#1A1720] border border-[#8A6B3A] hover:border-[#C9A55C] disabled:opacity-50 text-[#C9A55C] font-heading font-bold text-xs uppercase tracking-wider transition flex items-center gap-1.5 active:translate-y-px"
                 >
                   <Search className="w-3.5 h-3.5" />
                   <span>
-                    {hotspotsStatus[selectedHotspot.id] === 'found'
-                      ? 'Уже исследовано'
-                      : 'Исследовать точку'}
+                    {found ? 'Уже осмотрено' : failed ? 'Повторить нельзя' : 'Осмотреть'}
                   </span>
                 </button>
               </div>
             </div>
           ) : (
-            <div className="text-center py-2 text-xs font-prose text-[#A89E88] italic">
-              Выберите мерцающее латунное кольцо на полотне локации, чтобы осмотреть скрытый тайник.
+            <div className="text-center py-2 text-base font-prose text-[#CDBF9F] italic">
+              Выберите светящееся кольцо. Сначала вы увидите описание, затем решите, осматривать ли место.
             </div>
           )}
         </div>
