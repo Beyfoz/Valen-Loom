@@ -1,6 +1,6 @@
 /**
  * Visual Artifacts & Relic Grimoire Art Generator for Vaelen Loom
- * Provides high-fidelity dark-fantasy SVG vector illustrations for every item and relic.
+ * Original WebP plates, vector inventory icons and a fallback for unknown items.
  */
 import { Item, ItemRarity } from '../types';
 
@@ -628,6 +628,8 @@ export const ITEM_ILLUSTRATIONS: Record<string, string> = {
   'item-opiate-tonic': SVG_OPIATE_TONIC,
   'key-lodge-cipher': SVG_LODGE_KEY,
   'relic-whistle': SVG_WHISTLE,
+  'item-father-tube': '/items/item-father-tube.webp',
+  'item-zero-tube': '/items/item-zero-tube.webp',
 };
 
 /**

@@ -456,7 +456,8 @@ export function searchWorld(world: WorldModule, options: SearchOptions = {}): Se
       hotspots: scenes.flatMap(s => (s.hotspots ?? []).filter(h => !available.has(s.id + '/hotspot/' + h.id)).map(h => s.id + '/' + h.id)),
       reactivePages: scenes.flatMap(s => (s.reactivePages ?? []).map((_, i) => s.id + '#' + i).filter(id => !reactive.has(id))),
       codex: (world.codex ?? []).filter(c => codexFirstScene[c.id] === undefined).map(c => c.id),
-      chapters: (world.chapters ?? []).filter(c => !routes[c.startSceneId]).map(c => c.id),
+      chapters: (world.chapters ?? []).filter(c =>
+        !routes[c.startSceneId] && !c.alternateStartSceneIds?.some(id => !!routes[id])).map(c => c.id),
     },
     checks, rewardsOnRepeat: [...repeated.values()], codexFirstScene,
     acquiredItems: [...items].sort(), questStates: [...quests].sort(),

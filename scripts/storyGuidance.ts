@@ -19,6 +19,9 @@ function distances(world: WorldModule) {
         for (const flag of e?.flagsSet ?? []) add(sources, '+' + flag, scene.id);
         for (const flag of e?.flagsUnset ?? []) add(sources, '-' + flag, scene.id);
         for (const item of e?.itemsAdded ?? []) add(sources, 'i:' + item.id, scene.id);
+        // A relationship reward paid *after* entering a terminal cannot
+        // supply the trust needed to open that very choice (or another).
+        if (world.scenes[result.targetSceneId]?.isEnding) continue;
         if ((e?.relationshipDelta ?? 0) > 0) add(sources, 'trust+', scene.id);
         if ((e?.relationshipDelta ?? 0) < 0) add(sources, 'trust-', scene.id);
       }
@@ -55,20 +58,22 @@ interface Goal {
 export function guideGoals(world: WorldModule, target?: string): Goal[] {
   const field = distances(world);
   const goals: Goal[] = [];
-  function addGoal(key: string, scene: string, condition: ChoiceCondition & Partial<ReactivePage>, priority: number) {
+  function addGoal(key: string, scene: string, condition: ChoiceCondition & Partial<ReactivePage>, priority: number, entry?: ChoiceCondition & Partial<ReactivePage>) {
     const destination = field('scene:' + scene);
     const needs: Array<{ met: Predicate; suppliers: Map<string, number>[] }> = [];
     function need(met: Predicate, ...names: string[]) {
       needs.push({ met, suppliers: names.map(field) });
     }
-    const c = condition;
-    for (const id of [...(c.hasItemsAll ?? []), ...(c.hasItem ? [c.hasItem] : [])])
-      need(s => s.inventory.some(i => i.id === id && i.quantity > 0), 'i:' + id);
-    for (const flag of c.requiredFlags ?? []) need(s => !!s.flags[flag], '+' + flag);
-    for (const flag of c.forbiddenFlags ?? []) need(s => !s.flags[flag], '-' + flag);
-    if (c.anyFlags?.length) need(s => c.anyFlags!.some(f => !!s.flags[f]), ...c.anyFlags.map(f => '+' + f));
-    if (c.minRelationship !== undefined) need(s => s.companionRelationship >= c.minRelationship!, 'trust+');
-    if (c.maxRelationship !== undefined) need(s => s.companionRelationship <= c.maxRelationship!, 'trust-');
+    for (const c of [condition, entry]) {
+      if (!c) continue;
+      for (const id of [...(c.hasItemsAll ?? []), ...(c.hasItem ? [c.hasItem] : [])])
+        need(s => s.inventory.some(i => i.id === id && i.quantity > 0), 'i:' + id);
+      for (const flag of c.requiredFlags ?? []) need(s => !!s.flags[flag], '+' + flag);
+      for (const flag of c.forbiddenFlags ?? []) need(s => !s.flags[flag], '-' + flag);
+      if (c.anyFlags?.length) need(s => c.anyFlags!.some(f => !!s.flags[f]), ...c.anyFlags.map(f => '+' + f));
+      if (c.minRelationship !== undefined) need(s => s.companionRelationship >= c.minRelationship!, 'trust+');
+      if (c.maxRelationship !== undefined) need(s => s.companionRelationship <= c.maxRelationship!, 'trust-');
+    }
     goals.push({
       key, priority: priority + needs.length,
       score(s) {
@@ -101,8 +106,17 @@ export function guideGoals(world: WorldModule, target?: string): Goal[] {
       addGoal(scene.id + '/hotspot/' + h.id, scene.id, {
         hasItem: h.requiredItem, requiredFlags: h.requiredFlag ? [h.requiredFlag] : [],
       }, 30);
-    for (const [i, p] of (scene.reactivePages ?? []).entries())
-      addGoal(scene.id + '#' + i, scene.id, p, 10);
+    for (const [i, p] of (scene.reactivePages ?? []).entries()) {
+      // A late memory needs both the early event and a legal route through
+      // the final gate. Rank that conjunction instead of running to the
+      // nearest (often locked) entrance. The engine is still the sole judge.
+      if (scene.isEnding) {
+        for (const from of Object.values(world.scenes)) for (const c of from.choices)
+          if (c.targetSceneId === scene.id || c.skillCheck?.passTargetSceneId === scene.id ||
+            c.skillCheck?.failTargetSceneId === scene.id)
+            addGoal(scene.id + '#' + i, from.id, p, 5, c.condition);
+      } else addGoal(scene.id + '#' + i, scene.id, p, 10);
+    }
   }
   return goals.sort((a, b) => b.priority - a.priority);
 }

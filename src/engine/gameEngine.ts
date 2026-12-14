@@ -1,3 +1,4 @@
+import { getLocalStorage } from '../services/browserStorage';
 import { commitHotspotRoll } from './choiceRolls';
 import { passesCheck } from './skillCheck';
 import {
@@ -9,7 +10,7 @@ import {
   SceneHotspot,
   ChapterSnapshot,
 } from '../types';
-import { getWorld, WORLDS } from '../worlds';
+import { WORLDS } from '../worlds';
 import { isSaveObject, SAVE_FILE_LIMIT, validateSavePayload } from './saveValidation';
 
 // Reuse native ICU formatting when replaying thousands of story transitions.
@@ -447,9 +448,11 @@ export function applyChoice(
 
   const newSnapshots: Record<string, ChapterSnapshot> = { ...(currentState.chapterSnapshots || {}) };
 
-  // If entering a chapter's startSceneId and snapshot does not exist yet, take snapshot of state at chapter start
+  // A branch may enter via another explicitly authored door. Keep the actual first
+  // arrival, even when the player later visits the nominal start of this chapter.
   if (world.chapters && world.chapters.length > 0) {
-    const enteredChapter = world.chapters.find((c) => c.startSceneId === targetSceneId);
+    const enteredChapter = world.chapters.find((c) => c.startSceneId === targetSceneId)
+      ?? world.chapters.find((c) => c.alternateStartSceneIds?.includes(targetSceneId));
     if (enteredChapter && !newSnapshots[enteredChapter.id]) {
       newSnapshots[enteredChapter.id] = {
         sceneId: targetSceneId,
@@ -939,10 +942,15 @@ function readBoundedSave(data: string): unknown {
 }
 
 export function loadSaveSlot(worldId: string): GameSaveState | null {
-  if (typeof localStorage === 'undefined' || !Object.hasOwn(WORLDS, worldId)) return null;
+  if (!Object.hasOwn(WORLDS, worldId)) return null;
   let data: string | null = null;
   try {
-    data = localStorage.getItem(`${SAVE_STORAGE_KEY_PREFIX}${worldId}`);
+    const storage = getLocalStorage();
+    if (!storage) {
+      if (typeof window !== 'undefined') saveIssues.set(worldId, 'unavailable');
+      return null;
+    }
+    data = storage.getItem(`${SAVE_STORAGE_KEY_PREFIX}${worldId}`);
     if (!observedSaves.has(worldId)) observedSaves.set(worldId, data);
     return data ? migrateSaveState(readBoundedSave(data), WORLDS[worldId]) : null;
   } catch {
@@ -953,11 +961,15 @@ export function loadSaveSlot(worldId: string): GameSaveState | null {
 }
 
 export function writeSaveSlot(state: GameSaveState): void {
-  if (typeof localStorage === 'undefined') return;
   const { worldId } = state;
   try {
+    const storage = getLocalStorage();
+    if (!storage) {
+      if (typeof window !== 'undefined') saveIssues.set(worldId, 'unavailable');
+      return;
+    }
     const key = `${SAVE_STORAGE_KEY_PREFIX}${worldId}`;
-    const current = localStorage.getItem(key);
+    const current = storage.getItem(key);
     if (!observedSaves.has(worldId)) loadSaveSlot(worldId);
     if (observedSaves.get(worldId) !== current) {
       // Do not replace progress written elsewhere by a stale tab.
@@ -975,7 +987,7 @@ export function writeSaveSlot(state: GameSaveState): void {
       saveIssues.set(worldId, 'unavailable');
       return;
     }
-    localStorage.setItem(key, serialized);
+    storage.setItem(key, serialized);
     observedSaves.set(worldId, serialized);
     saveIssues.delete(worldId);
   } catch {
@@ -985,39 +997,38 @@ export function writeSaveSlot(state: GameSaveState): void {
 
 export const BEFORE_ROLLBACK_SLOT_PREFIX = 'vaelen_loom_before_rollback_';
 
-export function saveBeforeRollbackSlot(worldId: string, state: GameSaveState, chapterNumber: string): void {
+export function saveBeforeRollbackSlot(worldId: string, state: GameSaveState, chapterNumber: string): boolean {
   try {
-    if (typeof localStorage === 'undefined') return;
-    const payload = {
-      state,
-      chapterNumber,
-      savedAt: Date.now(),
-    };
-    localStorage.setItem(`${BEFORE_ROLLBACK_SLOT_PREFIX}${worldId}`, JSON.stringify(payload));
-  } catch (e) {
-    console.error('Failed to save before rollback slot:', e);
+    const storage = getLocalStorage();
+    if (!storage) return false;
+    const payload = JSON.stringify({ state, chapterNumber, savedAt: Date.now() });
+    if (payload.length > SAVE_FILE_LIMIT) return false;
+    const key = `${BEFORE_ROLLBACK_SLOT_PREFIX}${worldId}`;
+    storage.setItem(key, payload);
+    return storage.getItem(key) === payload;
+  } catch {
+    return false;
   }
 }
 
 export function loadBeforeRollbackSlot(
   worldId: string
 ): { state: GameSaveState; chapterNumber: string; savedAt: number } | null {
+  if (!Object.hasOwn(WORLDS, worldId)) return null;
   try {
-    if (typeof localStorage === 'undefined') return null;
-    const raw = localStorage.getItem(`${BEFORE_ROLLBACK_SLOT_PREFIX}${worldId}`);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      const world = getWorld(worldId);
-      return {
-        state: migrateSaveState(parsed.state, world),
-        chapterNumber: parsed.chapterNumber || '',
-        savedAt: parsed.savedAt || Date.now(),
-      };
-    }
-  } catch (e) {
-    console.error('Failed to load before rollback slot:', e);
+    const raw = getLocalStorage()?.getItem(`${BEFORE_ROLLBACK_SLOT_PREFIX}${worldId}`);
+    if (!raw) return null;
+    const parsed = readBoundedSave(raw);
+    if (!isSaveObject(parsed)) return null;
+    return {
+      state: migrateSaveState(parsed.state, WORLDS[worldId]),
+      chapterNumber: typeof parsed.chapterNumber === 'string' ? parsed.chapterNumber : '',
+      savedAt: typeof parsed.savedAt === 'number' && Number.isFinite(parsed.savedAt) ? parsed.savedAt : Date.now(),
+    };
+  } catch {
+    // An unreadable backup is not deleted and never replaces an active save.
+    return null;
   }
-  return null;
 }
 
 /**
@@ -1045,7 +1056,12 @@ export function rollbackToChapterSnapshot(
   }
 
   // 1. Auto-save current state before rollback
-  saveBeforeRollbackSlot(world.id, currentState, targetChapter.number);
+  const backupSaved = saveBeforeRollbackSlot(world.id, currentState, targetChapter.number);
+  if (!backupSaved && typeof window !== 'undefined') {
+    saveIssues.set(world.id, 'unavailable');
+    return { nextState: currentState, success: false,
+      message: 'Не удалось сохранить копию до отката. Сначала скачайте текущее сохранение.' };
+  }
 
   // 2. Identify chapters to keep in snapshots: keep targetChapter and preceding chapters only
   const chapterList = world.chapters || [];

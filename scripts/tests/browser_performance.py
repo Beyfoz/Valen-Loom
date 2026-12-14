@@ -78,7 +78,8 @@ async def run(browser, args, slow):
 
     async def sample(label):
         await page.wait_for_timeout(300)
-        await devtools.send("HeapProfiler.collectGarbage")
+        for _ in range(2):
+            await devtools.send("HeapProfiler.collectGarbage")
         raw = await devtools.send("Performance.getMetrics")
         counters = {v["name"]: int(v["value"]) for v in raw["metrics"] if v["name"] in (
             "JSHeapUsedSize", "Nodes", "Documents", "JSEventListeners", "LayoutCount", "RecalcStyleCount")}
@@ -101,12 +102,23 @@ async def run(browser, args, slow):
     async def cycle():
         for label, marker in [("Кодекс тайн", '[aria-label="Кодекс мира"]'),
                               ("Инвентарь", '[role="dialog"] [aria-label^="Выбрать "]')]:
-            button = page.get_by_role("button", name=label, exact=True)
-            overlay = page.locator(marker).first
-            await button.click()
-            await overlay.wait_for()
+            # Return only coordinates and booleans across the CDP boundary.
+            # Keeping element handles for detached modals contaminates GC samples.
+            handle = await page.wait_for_function("""label => {
+              for (const btn of document.querySelectorAll('button[aria-label]')) {
+                if (btn.getAttribute('aria-label') !== label || !btn.offsetHeight) continue;
+                const r = btn.getBoundingClientRect();
+                const x = r.x + r.width / 2, y = r.y + r.height / 2;
+                if (btn.contains(document.elementFromPoint(x, y))) return [x, y];
+              }
+              return false;
+            }""", arg=label, timeout=6000)
+            point = await handle.json_value()
+            await handle.dispose()
+            await page.mouse.click(*point)
+            await page.wait_for_function("s => !!document.querySelector(s)", arg=marker, timeout=6000)
             await page.keyboard.press("Escape")
-            await overlay.wait_for(state="hidden")
+            await page.wait_for_function("s => !document.querySelector(s)", arg=marker, timeout=6000)
 
     started = perf_counter()
     elapsed = lambda: round((perf_counter() - started) * 1000)
@@ -124,6 +136,10 @@ async def run(browser, args, slow):
         result["sceneReadyMs"] = elapsed()
         result["paintMs"] = await page.evaluate("""() =>
           Object.fromEntries(performance.getEntriesByType('paint').map(e => [e.name,Math.round(e.startTime)]))""")
+        heading = page.locator("h1").first
+        if await heading.is_visible():
+            await page.keyboard.press("Space")
+            await heading.wait_for(state="hidden", timeout=6000)
         await sample("scene")
         await cycle()  # pay one-time font, icon, component and Codex read-state costs
         await sample("warm")

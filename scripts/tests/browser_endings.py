@@ -3,6 +3,8 @@
 Prerequisites: see browser_smoke.py. Python 3.10+; from the project root:
   python scripts/tests/browser_endings.py
   python scripts/tests/browser_endings.py --worlds vaelen --size 390x844
+  python scripts/tests/browser_endings.py --defeat
+  python scripts/tests/browser_endings.py --zero-hour
 
 A normal playthrough reaches the final fork in each world. Subsequent branches
 start in fresh contexts with a copy of that browser's actual saved slot; the
@@ -92,6 +94,43 @@ BRANCHES = {
     ],
 }
 
+# A separate fresh run. Returning to the depths is intentional: the second
+# trip must keep the original d20 even when the new RNG input is the opposite.
+HEALTH_DEFEAT = [
+    ("c_vault_ask_brother", "v_prologue_crossing"),
+    ("c_crossing_row_hard", "v_causeway_entrance", 20),
+    ("c_causeway_stealth", "v_parapet_ambush", 1),
+    ("c_parapet_strike", "v_sluice_antechamber"),
+    ("c_sluice_coral_mine", "v_coral_catacombs"),
+    ("c_coral_to_mine_shaft", "v_salt_mine_shaft", 1),
+    ("c_mine_ride_cart", "v_scriptorium_entry"),
+    ("c_script_deep_vaults", "v_drowned_scriptorium_depths"),
+    ("c_depths_to_crypt", "v_forgotten_crypt", 1),
+    ("c_crypt_oath_shard", "v_scriptorium_archives"),
+    ("c_archives_to_depths", "v_drowned_scriptorium_depths"),
+    ("c_depths_to_crypt", "v_forgotten_crypt", 1),
+    ("c_crypt_leave_respect", "v_abyssal_chasm"),
+    ("c_approach_sentinel_fight", "v_sentinel_combat"),
+    ("c_boss_strike_neck", "v_ending_defeat_hp", 1),
+]
+DEFEATS = {
+    "vaelen": [HEALTH_DEFEAT],
+    "vespera": [
+        ROUTES["vespera"][:2] + [
+            ("c_catacomb_shoot_guards", "vesp_guards_firefight"),
+            ("c_vesp_stand_surety", "vesp_steam_valve_puzzle"),
+            ("c_valve_brute", "vesp_inquisitor_chamber"),
+            ("c_boss_combat_shoot", "vesp_ending_defeat_hp"),
+        ],
+        ROUTES["vespera"][:2] + [
+            ("c_catacomb_overload_pipe", "vesp_steam_valve_puzzle"),
+            ("c_vesp_bridge_list", "vesp_inquisitor_chamber", 1),
+            ("c_boss_bargain_sacrifice", "vesp_ending_defeat_sanity"),
+        ],
+    ],
+}
+ZERO_HOUR = {"vespera": [[("c_vesp_ending_zero_hour", "vesp_ending_sabotage")]]}
+
 
 def walk(game, world, steps):
     for choice, destination, *die in steps:
@@ -100,15 +139,27 @@ def walk(game, world, steps):
             check(not game.page.locator('[data-choice-id="c_crypt_take_blade"]').is_visible(),
                   "the blade is available after choosing the oath")
         if die:
-            game.roll(die[0])
+            before = game.save(world)
+            key = before["currentSceneId"] + "::" + choice
+            prior = before.get("choiceRolls", {}).get(key)
+            game.roll(21 - die[0] if prior is not None else die[0])
         game.choose(choice)
         if die:
             modal = game.page.get_by_role("dialog", name="Проверка характеристики")
             game.activate(modal.get_by_role("button", name="Продолжить", exact=True))
         state = game.scene(destination, world)
         if die:
-            key = state["history"][-2] + "::" + choice
             check(state["choiceRolls"].get(key) == die[0], f"wrong committed roll: {key}")
+            game.report["checks"].append(f"{key}: d20={die[0]}, prior={prior}, HP={state['stats']['health']}")
+        if destination.endswith("_defeat_hp"):
+            check(state["stats"]["health"] == 0, "HP defeat without zero HP")
+        if destination.endswith("_defeat_sanity"):
+            check(state["stats"]["sanity"] == 0, "sanity defeat without zero sanity")
+        if destination == "vesp_ending_sabotage":
+            alternative = choice == "c_vesp_ending_zero_hour"
+            check(bool(state["flags"].get("vesp_zero_hour")) == alternative and
+                  bool(state["flags"].get("vesp_emergency_stop")) != alternative,
+                  "Vespera's two resolutions are not distinguished")
         if destination == "v_sentinel_defeated":
             check(state["flags"].get("eirik_at_peace") and game.control("explore").is_visible(),
                   "peaceful resolution should unlock the Marshal's badge")
@@ -119,18 +170,30 @@ def main():
     parser.add_argument("--dist", type=Path, default=Path("dist"))
     parser.add_argument("--out", type=Path, default=Path("test-results/endings"))
     parser.add_argument("--chromium", default=os.environ.get("CHROMIUM_PATH"))
-    parser.add_argument("--worlds", nargs="+", choices=list(ROUTES), default=list(ROUTES))
+    parser.add_argument("--worlds", nargs="+", choices=list(ROUTES))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--defeat", action="store_true", help="only the separate defeat routes")
+    mode.add_argument("--zero-hour", action="store_true", help="Vespera's alternate sabotage resolution")
     parser.add_argument("--size", default="1366x768")
     args = parser.parse_args()
+    branches = DEFEATS if args.defeat else ZERO_HOUR if args.zero_hour else BRANCHES
+    worlds = args.worlds or list(branches)
+    if not set(worlds).issubset(branches):
+        parser.error(f"this mode supports only: {', '.join(branches)}")
+    if args.out == Path("test-results/endings"):
+        if args.defeat:
+            args.out = Path("test-results/defeat")
+        if args.zero_hour:
+            args.out = Path("test-results/zero-hour")
     if not (args.dist / "index.html").is_file():
         parser.error("build the app first (npm run build) or specify --dist")
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=args.chromium, headless=True,
                                      args=["--disable-background-networking", "--disable-dev-shm-usage", "--disable-gpu"])
         summary = dict(chromium=browser.version, runs=[])
-        for world in args.worlds:
+        for world in worlds:
             checkpoint = None
-            for branch in BRANCHES[world]:
+            for branch in branches[world]:
                 ending = branch[-1][1]
                 game = Playthrough(browser, args, args.size, reduced=True, storage_state=checkpoint)
                 game.report.update(world=world, expected=ending, fromCheckpoint=bool(checkpoint))
@@ -138,8 +201,9 @@ def main():
                     if checkpoint is None:
                         game.open(world=world)
                         game.snapshot(world + "-intro")
-                        walk(game, world, ROUTES[world])
-                        checkpoint = game.context.storage_state()
+                        if not args.defeat:
+                            walk(game, world, ROUTES[world])
+                            checkpoint = game.context.storage_state()
                     else:
                         game.page.goto(URL, wait_until="load")
                         game.scene(ROUTES[world][-1][1], world)
@@ -159,7 +223,7 @@ def main():
                     summary["runs"].append(game.report)
                     (args.out / "report.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False),
                                                           encoding="utf-8")
-                if checkpoint is None:
+                if checkpoint is None and not args.defeat:
                     break  # underlying common path failed; don't duplicate the same error
         browser.close()
         if any(run["errors"] for run in summary["runs"]):

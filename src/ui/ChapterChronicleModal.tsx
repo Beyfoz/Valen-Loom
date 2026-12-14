@@ -352,13 +352,13 @@ export const ChapterChronicleModal: React.FC<ChapterChronicleModalProps> = ({
                         </div>
 
                         {/* Starting location */}
-                        {world.scenes[selectedChapter.startSceneId] && (
+                        {world.scenes[selectedSnapshot.sceneId] && (
                           <div className="flex items-center gap-2 text-xs text-[#BAAC93] pt-1">
                             <MapPin className="w-3.5 h-3.5 text-[#C9A55C] shrink-0" />
                             <span>
                               Стартовая локация:{' '}
                               <strong className="text-[#EFE6CF]">
-                                {world.scenes[selectedChapter.startSceneId].location || world.title}
+                                {world.scenes[selectedSnapshot.sceneId].location || world.title}
                               </strong>
                             </span>
                           </div>

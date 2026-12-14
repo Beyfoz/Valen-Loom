@@ -27,7 +27,7 @@ export const vaelenWorld: WorldModule = {
     disposition: 'Protagonist',
     visualDescriptor:
       'tall scarred inquisitor knight in blackened riveted plate armor with corroded brass pauldrons, ragged damp leather cloak',
-    statusNote: 'Помнит день, когда цитадель ушла под воду. Ищет искупления.',
+    statusNote: 'Помнит, как вода поднялась до моста. Что случилось потом, никак не может вспомнить.',
   },
   initialCompanion: {
     id: 'char-sera',
@@ -77,6 +77,8 @@ export const vaelenWorld: WorldModule = {
       cgUrl: '/images/preset_world_eldoria_1791455431121.webp',
     },
   ],
+  // These optional flag previews follow one ordinary route via the barracks.
+  // They are not save data. Tests replay the route from the crypt without a jump.
   chapters: [
     {
       id: 'vaelen_ch1',
@@ -90,28 +92,30 @@ export const vaelenWorld: WorldModule = {
       number: 'Глава II',
       title: 'Механизмы Утонувших',
       startSceneId: 'v_sluice_antechamber',
-      devPreset: { flags: ['sluice_opened', 'knows_tide_mechanism', 'oyvin_friend', 'knows_eirik_name'] },
+      devPreset: { flags: ['trusted_sera_early', 'knows_lullaby', 'gate_opened_key'] },
     },
     {
       id: 'vaelen_ch3',
       number: 'Глава III',
       title: 'Шепчущий Скрипторий',
       startSceneId: 'v_scriptorium_entry',
-      devPreset: { flags: ['scriptorium_unlocked', 'read_salt_tablets', 'mara_remembered', 'knows_crown_truth', 'knows_archive_plan', 'read_ledger'] },
+      alternateStartSceneIds: ['v_scriptorium_archives'],
+      devPreset: { flags: ['trusted_sera_early', 'knows_lullaby', 'gate_opened_key', 'found_barracks', 'knows_eirik_name'] },
     },
     {
       id: 'vaelen_ch4',
       number: 'Глава IV',
       title: 'Врата Бездны',
       startSceneId: 'v_abyssal_chasm',
-      devPreset: { flags: ['reached_abyss', 'sentinel_awoken', 'shard_lullaby', 'knows_eirik_name'] },
+      alternateStartSceneIds: ['v_bridge_eve'],
+      devPreset: { flags: ['trusted_sera_early', 'knows_lullaby', 'gate_opened_key', 'found_barracks', 'knows_eirik_name'] },
     },
     {
       id: 'vaelen_ch5',
       number: 'Глава V',
       title: 'Сердце Прилива',
       startSceneId: 'v_inner_sanctum_approach',
-      devPreset: { flags: ['sentinel_conquered', 'sanctum_unsealed', 'heard_king', 'knows_crown_truth', 'knows_eirik_name'] },
+      devPreset: { flags: ['trusted_sera_early', 'knows_lullaby', 'gate_opened_key', 'found_barracks', 'knows_eirik_name', 'sentinel_recalled', 'eirik_at_peace'] },
     },
   ],
   initialInventory: [
@@ -193,10 +197,10 @@ export const vaelenWorld: WorldModule = {
     {
       id: 'quest-frozen-tides',
       title: 'Корона застывших вод',
-      objective: 'Найти Астролябию Короля Приливов в недрах Затопленной Цитадели.',
+      objective: 'Добраться до Астролябии Короля Приливов в затопленном Велене.',
       status: 'active',
       journalEntry:
-        'Я очнулся в склепе у Волнолома. За воротами город, в котором я вырос. На мосту я оставил Эйрика.',
+        'Кто-то стучит, как у нас в казарме. Пора вставать на вахту.',
       subQuests: [
         {
           id: 'sub-causeway',
@@ -210,7 +214,7 @@ export const vaelenWorld: WorldModule = {
         },
         {
           id: 'sub-sentinel',
-          text: 'Одолеть или обойти Полого Стража у Врат Бездны',
+          text: 'Перейти мост и открыть Врата',
           status: 'active',
         },
         {
@@ -735,19 +739,19 @@ export const vaelenWorld: WorldModule = {
         {
           at: 0,
           requiredFlags: ['oyvin_friend'],
-          forbiddenFlags: ['found_barracks', 'knows_sentinel_pressure_valve', 'sold_memory_market'],
+          forbiddenFlags: ['found_barracks', 'knows_sentinel_pressure_valve', 'sold_memory_market', 'left_memory_market'],
           text: 'Из водостока доносится голос Ойвина: «А кислые-то самые вкусные, а?» Впервые в жизни ты не знаешь, что на это ответить.',
         },
         {
           at: 0,
           requiredFlags: ['oyvin_coerced'],
-          forbiddenFlags: ['found_barracks', 'knows_sentinel_pressure_valve', 'sold_memory_market'],
+          forbiddenFlags: ['found_barracks', 'knows_sentinel_pressure_valve', 'sold_memory_market', 'left_memory_market'],
           text: 'Ойвин захлопывает калитку так, что на пол летят куски старого раствора. Сера стряхивает крошки с твоего плеча.',
         },
         {
           at: 0,
           requiredFlags: ['mara_slain'],
-          forbiddenFlags: ['found_barracks', 'knows_sentinel_pressure_valve', 'sold_memory_market'],
+          forbiddenFlags: ['found_barracks', 'knows_sentinel_pressure_valve', 'sold_memory_market', 'left_memory_market'],
           text: 'У самого входа Сера садится на ступеньку и достаёт из рукава белый черепок. Ты даже не видел, когда она успела его подобрать.',
         }
       ],
@@ -1238,7 +1242,7 @@ export const vaelenWorld: WorldModule = {
         'deep submerged vault with rows of sealed lead containers under black water, glowing phosphorescent water plants, diver knight silhouette',
       actionFocus: 'Кейлен ныряет за запечатанным свинцовым тубусом архива',
       narrative: [
-        'Вода поднимает плащ до плеч. Ты отцепляешь пряжку и накидываешь его на ближайшую полку. К железному торцу полки прилип кусок промокшей бумаги. На нём одна надпись: «Доспех Стража. Схема».',
+        'В воде плащ раздувается колоколом. Ты заправляешь мокрые полы за пояс. К торцу ближайшей полки прилип клочок бумаги. Чернила расплылись, но две строчки ещё можно разобрать: «Доспех Стража. Схема».',
         'Сера выуживает со дна кожаный тубус. Крышка крепко притёрта. На ней тот же номер, что и на полке.',
         'За полками есть выход на карниз над мостом. Кувыркаясь в струе, мимо тебя проходит золотой листок. В проломе под водой блестят такие же. Ты видел эту позолоту на дверях крипты Вальдемара.',
       ],
@@ -1483,7 +1487,7 @@ export const vaelenWorld: WorldModule = {
         id: 'cg_hollow_sentinel_reveal',
         title: 'Пробуждение Полого Стража',
         subtitle: 'Древний рыцарь цитадели преграждает путь к трону',
-        url: '/images/preset_world_eldoria_1791453485261.webp',
+        url: '/scenes/v_abyssal_chasm.webp',
       },
       narrative: [
         'Мост к Вратам остался без перил. Справа внизу вода уходит в воронку, слева с её дна бьёт белый свет. Тени от твоих рук ложатся на свод.',
@@ -1558,6 +1562,7 @@ export const vaelenWorld: WorldModule = {
               questId: 'quest-frozen-tides',
               subQuestId: 'sub-sentinel',
               status: 'completed',
+              newJournal: 'Чертёж не подвёл. Из доспехов вышел воздух. Врата открываются.',
             },
           },
         },
@@ -1620,6 +1625,7 @@ export const vaelenWorld: WorldModule = {
               questId: 'quest-frozen-tides',
               subQuestId: 'sub-sentinel',
               status: 'completed',
+              newJournal: 'Страж пал. Теперь можно пройти к трону.',
             },
           },
         },
@@ -1714,22 +1720,21 @@ export const vaelenWorld: WorldModule = {
       choices: [
         {
           id: 'c_lantern_pass',
-          text: 'Поклониться очищенному Стражу и войти в Тронный Зал',
-          targetSceneId: 'v_inner_sanctum_approach',
+          text: '«Спасибо, Эйрик». Склонить голову в ответ',
+          targetSceneId: 'v_sentinel_defeated',
           tag: 'DIALOGUE',
           approach: 'Diplomatic',
           effect: {
-            sanityDelta: 25,
-            relationshipDelta: 3,
-            companionToast: 'Сера восхищена милосердием и силой фонаря (+3)',
-            flagsSet: ['sentinel_redeemed'],
-            notification: 'Полый Страж искуплен! Вы получили благословение стража (+25 Sanity).',
             questUpdate: {
               questId: 'quest-frozen-tides',
               subQuestId: 'sub-sentinel',
               status: 'completed',
-              newJournal: 'Приливный Фонарь очистил душу Полого Стража от векового морока.',
+              newJournal: 'Путь через мост свободен. За Вратами слышен ход Астролябии.',
             },
+            sanityDelta: 25,
+            relationshipDelta: 3,
+            flagsSet: ['sentinel_redeemed', 'eirik_at_peace'],
+            notification: 'Он делает шаг в сторону, освобождая тебе дорогу.',
           },
         },
       ],
@@ -1753,19 +1758,19 @@ export const vaelenWorld: WorldModule = {
       choices: [
         {
           id: 'c_fork_pass',
-          text: 'Ступить по осколкам поверженного стража прямо к створкам Тронного Зала',
-          targetSceneId: 'v_inner_sanctum_approach',
+          text: 'Подойти к тому месту, где стоял Страж',
+          targetSceneId: 'v_sentinel_defeated',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
           effect: {
-            flagsSet: ['sentinel_shattered'],
-            notification: 'Полый Страж разбит акустическим резонансом!',
             questUpdate: {
               questId: 'quest-frozen-tides',
               subQuestId: 'sub-sentinel',
               status: 'completed',
-              newJournal: 'Обсидиановый камертон расколол монолитную броню Стража на тысячи осколков.',
+              newJournal: 'Путь через мост свободен. За Вратами слышен ход Астролябии.',
             },
+            flagsSet: ['sentinel_shattered', 'sentinel_killed_combat'],
+            notification: 'Под подошвой хрустит соль.',
           },
         },
       ],
@@ -1797,20 +1802,20 @@ export const vaelenWorld: WorldModule = {
       choices: [
         {
           id: 'c_sacrifice_pass',
-          text: 'Шагнуть сквозь врата с опустевшим, но свободным сердцем',
-          targetSceneId: 'v_inner_sanctum_approach',
+          text: 'Попросить брата сберечь её лицо',
+          targetSceneId: 'v_sentinel_defeated',
           tag: 'SACRIFICE',
           approach: 'Surrender',
           effect: {
-            sanityDelta: -30,
-            flagsSet: ['memory_sacrificed'],
-            notification: 'Воспоминание отдано. Рассудок пошатнулся (-30 Sanity), но путь открыт без крови.',
             questUpdate: {
               questId: 'quest-frozen-tides',
               subQuestId: 'sub-sentinel',
               status: 'completed',
-              newJournal: 'Вы отдали воспоминание о доме, чтобы пробудить в Страже остатки рыцарской чести.',
+              newJournal: 'Путь через мост свободен. За Вратами слышен ход Астролябии.',
             },
+            sanityDelta: -30,
+            flagsSet: ['memory_sacrificed', 'eirik_at_peace'],
+            notification: 'В памяти остались руки матери. Лицо теперь помнит только Эйрик.',
           },
         },
       ],
@@ -1827,8 +1832,8 @@ export const vaelenWorld: WorldModule = {
       actionFocus: 'Кейлен и Сера идут вдоль прозрачных водных стен, любуясь бездной',
       narrative: [
         'Ты идёшь между двух стен из морской воды. Медуза величиной с блюдце плывёт за твоим пальцем до самого конца коридора. Там кончается море и начинаются ступени.',
-        'Над ступенями медленно вращаются золотые кольца Астролябии. Человек в серой мантии держит под ними раскрытую тетрадь. При каждом обороте ставит точку.',
-        'Сера называет её по имени раньше, чем женщина успевает повернуться. Мелиор Ксайн, прима Соляного Архива.',
+        'Над ступенями медленно вращаются золотые кольца Астролябии. Женщина в серой мантии держит под ними раскрытую тетрадь. При каждом обороте ставит точку.',
+        'Сера называет её по имени ещё до того, как та оборачивается. Мелиор Ксайн, прима Соляного Архива.',
       ],
       reactivePages: [
         {
@@ -1844,12 +1849,11 @@ export const vaelenWorld: WorldModule = {
       ],
       choices: [
         {
-          id: 'c_approach_astrolabe',
-          text: 'Взойти по базальтовым ступеням к парящей Астролябии',
-          targetSceneId: 'v_astrolabe_dais',
-          tag: 'AUDACIOUS',
-          approach: 'Audacious',
-          actionFocusPrompt: 'two characters ascending black basalt dais towards a spinning complex golden astrolabe glowing with immense celestial power',
+          id: 'c_sanctum_to_prima',
+          text: 'Подняться по ступеням к Мелиор',
+          targetSceneId: 'v_throne_prima',
+          tag: 'DIALOGUE',
+          approach: 'Diplomatic',
         },
       ],
     },
@@ -1867,7 +1871,7 @@ export const vaelenWorld: WorldModule = {
         id: 'cg_astrolabe_climax',
         title: 'Астролябия Короля Приливов',
         subtitle: 'Две ладони на внутреннем кольце',
-        url: '/images/preset_world_eldoria_1791453485261.webp',
+        url: '/scenes/v_astrolabe_dais.webp',
       },
       narrative: [
         'На троне за Астролябией сидит скелет в венце. Правая рука вытянута над подлокотником, будто король всё ещё ждёт, когда ты подойдёшь.',
@@ -1902,7 +1906,7 @@ export const vaelenWorld: WorldModule = {
           at: 0,
           requiredFlags: ['sided_meliora'],
           forbiddenFlags: ['heard_king'],
-          text: '«Согласен», написала Мелиор. Руки у тебя пока свободны.',
+          text: 'В тетради рядом с твоим именем появляется слово «Согласен». Мелиор промокает чернила. Руки у тебя пока свободны.',
         },
         {
           at: 'end',
@@ -1944,6 +1948,13 @@ export const vaelenWorld: WorldModule = {
           tag: 'ENDING',
           approach: 'Arcane',
           condition: { minSanity: 40 },
+          effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              status: 'completed',
+              newJournal: 'Я принимаю пост Держателя. Записываю своё имя, пока помню. Кейлен Вэнс.',
+            },
+          },
           actionFocusPrompt: 'character grasping the spinning golden astrolabe rings, golden and azure energy flowing into knight eyes and armor',
         },
         {
@@ -1952,6 +1963,13 @@ export const vaelenWorld: WorldModule = {
           targetSceneId: 'v_ending_dam_break',
           tag: 'ENDING',
           approach: 'Audacious',
+          effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              status: 'completed',
+              newJournal: 'Я решил разбить кольца. Знаю, до каких домов может дойти волна.',
+            },
+          },
           actionFocusPrompt: 'knight swinging heavy war-pick with immense power to shatter the glowing golden astrolabe mechanism in an explosion of light',
         },
         {
@@ -1961,6 +1979,13 @@ export const vaelenWorld: WorldModule = {
           tag: 'ENDING',
           approach: 'Diplomatic',
           condition: { hasItem: 'relic-lantern', minRelationship: 2 },
+          effect: {
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              status: 'completed',
+              newJournal: 'Мы с Серой решили запечатать кольца. Спящие останутся в соли.',
+            },
+          },
           actionFocusPrompt: 'two characters weaving complex ritual hand signs and using glowing lantern to weave an impenetrable azure barrier around the throne',
         },
       ],
@@ -1990,7 +2015,7 @@ export const vaelenWorld: WorldModule = {
         {
           at: 3,
           requiredFlags: ['sided_meliora'],
-          text: 'На третий прилив Мелиор приносит перечень гаваней, которые следует беречь в первую очередь. Ты обводишь пером все три. На четвёртый она подаёт тебе уже обведённый список.',
+          text: 'На третий прилив Мелиор просит отметить, какую гавань спасать первой. Ты обводишь пером все три. На четвёртый прилив у первой уже стоит галочка. Почерк Мелиор.',
         },
         {
           at: 3,
@@ -2017,7 +2042,7 @@ export const vaelenWorld: WorldModule = {
       actionFocus: 'Золотая Астролябия разлетается на тысячи осколков под сокрушительным ударом',
       narrative: [
         'Ты бьёшь по тонкой спице. Она сгибается почти без звука. Грохот приходит потом, когда освобождённый Эльтар касается моря.',
-        'С первого этажа до самой верхней башни в городе разом открываются окна. Ветер выносит на волю сорок тысяч голосов. Многие успевают выговорить только одно слово.',
+        'От нижних улиц до самой верхней башни в городе разом распахиваются окна. Ветер выносит на волю тысячи голосов. Многие успевают выговорить только одно слово.',
         'Сера тащит тебя к лодке Жниц. На вёслах до Волнолома не дойти, и вы цепляетесь за железную скобу у ступеней. Волна проносит над вами перевёрнутую колокольню.',
         'На рассвете море отступает. Из Трёх Гаваней первой приплывает вывеска пекарни. Потом перевёрнутая детская кроватка. Сера всё смотрит на воду. Она ждёт лодок.',
       ],
@@ -2078,14 +2103,14 @@ export const vaelenWorld: WorldModule = {
       location: 'Тёмные глубины Велена',
       isEnding: true,
       endingType: 'defeat_health',
-      endingTitle: 'Поглощение Пучиной (Смерть Тела)',
+      endingTitle: 'Поглощение Пучиной',
       endingEpilogue: 'До конца пути не хватило сил. Раны оказались смертельными.',
       localImage: '/images/preset_world_eldoria_1791453485261.webp',
       visualPrompt:
         'dark somber image of shattered knight armor sinking down into black abyssal water surrounded by glowing bioluminescent deep sea creatures',
       actionFocus: 'Кейлен теряет силы и погружается в холодные объятия приливной тьмы',
       narrative: [
-        'Сера обхватывает тебя за пояс и пробует сдвинуть с места. Ты хотел бы сказать ей, за какую пряжку потянуть, чтобы сбросить нагрудник.',
+        'Нога соскальзывает с края ступени. Вода тут же смыкается над головой. Сера хватает тебя за пояс. Ты хотел бы сказать ей, за какую пряжку потянуть, чтобы сбросить нагрудник.',
         'Вместо этого у тебя изо рта выходит маленький пузырёк. Ты видишь, как он поднимается мимо её щеки.',
       ],
       choices: [],
@@ -2098,7 +2123,7 @@ export const vaelenWorld: WorldModule = {
       location: 'Омут Потерянных Душ',
       isEnding: true,
       endingType: 'defeat_sanity',
-      endingTitle: 'Утопление в Безумии (Крах Разума)',
+      endingTitle: 'Голоса в соли',
       endingEpilogue: 'Из всех голосов, звучащих в соли, ты больше не различаешь собственный.',
       localImage: '/images/preset_world_eldoria_1791453485261.webp',
       visualPrompt:

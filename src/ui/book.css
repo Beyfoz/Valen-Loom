@@ -630,3 +630,69 @@
   .loom-drawer .loom-inventory { overflow-y: auto; }
   .loom-compact { flex: none; overflow-y: visible; }
 }
+
+/* A readable line of feedback above the reader bar, even on a short phone.
+   This budget is fixed, not observed in JS: a toast must never move a choice. */
+@media (max-height: 680px) {
+  .loom-toast { font-size: .84rem; line-height: 1.32; }
+  .loom-toast > div { gap: .2rem; padding-block: .4rem; }
+  .loom-toast-close { width: 36px; height: 36px; }
+}
+@media (max-height: 680px) and (max-width: 639px) and (orientation: portrait) {
+  .loom-frame { --frame-budget: calc(100dvh - 211px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .loom-frame { --frame-budget: calc(100dvh - 164px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+}
+@media (max-height: 550px) and (max-width: 639px) and (orientation: landscape) {
+  .loom-frame { --frame-budget: calc(100dvh - 179px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+}
+
+/* In portrait the lamp belongs to the gesture. Use the space above the
+   opaque page rather than cutting off the entire source of the light. */
+.loom-backdrop[data-scene="v_prologue_salt_vault"] > img[src*="/scenes/"] { object-position: 50% 77%; }
+@media (orientation: portrait) {
+  .loom-backdrop[data-scene="v_prologue_salt_vault"] > img[src*="/scenes/"] {
+    height: calc(100% - min(15dvh, 128px));
+    object-position: 48% 50%;
+  }
+}
+
+.loom-missing-plate { margin: auto; text-align: center; padding: 1.25rem 0; color: var(--pale-ink); }
+.loom-key-plate {
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: env(safe-area-inset-top) max(1rem,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(1rem,env(safe-area-inset-left));
+  background: #070d12;
+  color: var(--ivory);
+}
+.loom-key-plate header, .loom-key-plate footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 74rem;
+  width: 100%;
+  margin: 0 auto;
+}
+.loom-key-plate header { color: var(--etched); font: .9rem var(--utility); padding-block: .4rem; }
+.loom-key-plate > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.loom-key-plate footer { padding-block: 1rem; }
+.loom-key-plate h2 { font: clamp(1.35rem, 3vw, 2rem)/1.07 var(--font-heading); }
+.loom-key-plate p { margin-top: .35rem; color: var(--pale-ink); font-size: .92rem; }
+.loom-key-plate footer button { display: flex; align-items: center; gap: .75rem; min-height: 44px; cursor: pointer; color: var(--etched); }
+@media (max-width: 550px) and (orientation: portrait) {
+  .loom-key-plate { grid-template-rows: auto minmax(0, 1fr) auto; padding-inline: 0; }
+  .loom-key-plate header, .loom-key-plate footer { padding-inline: 1rem; }
+  .loom-key-plate footer { flex-direction: column; align-items: flex-start; }
+  .loom-key-plate footer button { align-self: flex-end; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .loom-key-plate { grid-template: auto 1fr / minmax(0, 1fr) min(33%, 17rem); gap: 1rem; }
+  .loom-key-plate > img, .loom-key-plate > div { grid-area: 1 / 1 / 3; }
+  .loom-key-plate header { grid-area: 1 / 2; font-size: .78rem; }
+  .loom-key-plate footer { grid-area: 2 / 2; flex-direction: column; align-items: flex-start; overflow-y: auto; }
+}

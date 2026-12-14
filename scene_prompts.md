@@ -375,181 +375,181 @@
 - Орион Скиталец: tall serene monk in flowing pearl-white and violet robes woven from comet silk, wearing an illuminated bronze astrolabe diadem on forehead
 
 ### astral_deck_scene
-- Глава: Глава I: Паруса из Северного Сияния | Локация: Палуба небесного корвета «Алкион»
+- Глава: Ночь первая: Ветер в двух ярусах | Локация: Ходовой мостик «Алкиона»
 - Файл: public/scenes/astral_deck_scene.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. magnificent celestial fantasy galleon sailing through violet clouds and floating crystalline islands, sails made of shimmering auroras, captain woman at brass helm. Location: Палуба небесного корвета «Алкион». Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A two-masted sky corvette under green aurora silk sails crosses the last roofs above the clouds. Adult captain Lyra in a midnight blue coat with gold trim holds the brass wheel; her silk scarf and rigging trail in the same wind. Location: Ходовой мостик «Алкиона». Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_whale_graveyard
-- Глава: Глава I: Кости Левиафанов | Локация: Кладбище Звёздных Китов
+- Глава: Ночь вторая: Белый фарватер | Локация: Кладбище звёздных китов
 - Файл: public/scenes/astral_whale_graveyard.webp
 - Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. hauntingly beautiful celestial scene of enormous glowing whale skeleton arching over floating isles amidst nebulae, ship gliding silently beneath. Location: Кладбище Звёздных Китов. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_plasma_dive
-- Глава: Глава I: Огненное Скольжение | Локация: Плазменный вихрь Алкиона
+- Глава: Ночь вторая: Нижний ход | Локация: Под Кладбищем
 - Файл: public/scenes/astral_plasma_dive.webp
 - Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. thrilling action scene of celestial ship buffeted by solar winds and blazing cosmic fire, crew lashing down rigging against the storm. Location: Плазменный вихрь Алкиона. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_crystal_salvage
-- Глава: Глава I: Слеза Метеора | Локация: Остов звёздного кита
+- Глава: Ночь вторая: Что осталось от бакена | Локация: Внутри китового ребра
 - Файл: public/scenes/astral_crystal_salvage.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. radiant blue celestial crystal pulsating with pure cosmic light in the heart of an ancient star whale fossil, drifting ether dust, no people. Location: Остов звёздного кита. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. An old navigation buoy wedged in the fossil rib of a sky whale. Red tide stripe on its weathered crate, intact medicine vial, small resonating crystal in the palm of a navigator wearing pearl and violet silk robes. The crystal is separate from the blue pendant. Location: Внутри китового ребра. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_spire_approach
-- Глава: Глава II: Остров Селестия | Локация: Остров Селестия, Обсерваторный Шпиль
+- Глава: Ночь пятая: Зеркала Селестии | Локация: Терраса Обсерваторного Шпиля
 - Файл: public/scenes/astral_spire_approach.webp
 - Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. breathtaking floating island crowned with ancient white marble observatory spire surrounded by spinning planetary rings and brass mirrors. Location: Остров Селестия, Обсерваторный Шпиль. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_spire_aligned
-- Глава: Глава II: Созвездия Истины | Локация: Купол Обсерваторного Шпиля
+- Глава: Ночь пятая: Проход на карте | Локация: Купол Обсерваторного Шпиля
 - Файл: public/scenes/astral_spire_aligned.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. vast celestial hologram of the galaxy filling the dome room, glowing blue constellations pointing path through dark nebula vortex. Location: Купол Обсерваторного Шпиля. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. Dark observatory dome, two small points of light on the marble floor unfolding into a luminous three-dimensional relief map of a reef. A narrow passage through the rocks rises from the floor between the boots of a sky captain. Location: Купол Обсерваторного Шпиля. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_gates_leviathan
-- Глава: Ночь шестая: Врата Эфира и Разлом Тишины | Локация: Врата Эфира — Разлом Тишины
+- Глава: Ночь шестая: Врата Эфира | Локация: Разлом Тишины
 - Файл: public/scenes/astral_gates_leviathan.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. titanic celestial leviathan dragon curled around cosmic gateway of ancient silver arches and blue aurora rift, starlight aura. Location: Врата Эфира — Разлом Тишины. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. One pale stone arch on the Ether Reef; beside it the plated back of a sleeping celestial leviathan curves like a second arch. A two-masted sky corvette is tiny by comparison; a wisp of wind still moves beneath the great scales. Location: Разлом Тишины. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_leviathan_combat
-- Глава: Глава III: Битва в Невесомости | Локация: Врата Эфира
+- Глава: Ночь шестая: Цена прохода | Локация: Внутри арки
 - Файл: public/scenes/astral_leviathan_combat.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. dramatic space naval battle, ship firing blazing balistas at majestic star leviathan, solar flare explosions illuminating ship deck. Location: Врата Эфира. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A female captain raises one hand to halt her crew. Through smoke in a pale arch, a great scaled fin draws aside, revealing a tiny sky whale sheltering in a crevice. Location: Внутри арки. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_leviathan_prism
-- Глава: Глава III: Песнь Гармонии | Локация: Врата Эфира
+- Глава: Ночь шестая: Луч на чешуе | Локация: У основания Врат
 - Файл: public/scenes/astral_leviathan_prism.webp
 - Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. peaceful majestic cosmic communion, captain with prism singing ethereal light song, star dragon leaning huge head down towards ship softly. Location: Врата Эфира. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_leviathan_shard
-- Глава: Глава III: Сверхновая Вспышка | Локация: Врата Эфира
+- Глава: Ночь шестая: Вспышка | Локация: У правой опоры Врат
 - Файл: public/scenes/astral_leviathan_shard.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. blinding brilliant flash of gold and blue light from comet shard illuminating the entire astral void as dragon recoils in awe. Location: Врата Эфира. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. An adult captain shields her eyes against a bright reflection from a small intact triangular blue stone in her hand; a vast scaled celestial whale turns away beside the pale arch. Location: У правой опоры Врат. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_leviathan_sacrifice
-- Глава: Глава III: Дар Звёздного Света | Локация: Врата Эфира
+- Глава: Ночь шестая: Два ломтика | Локация: Бушприт «Алкиона»
 - Файл: public/scenes/astral_leviathan_sacrifice.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. emotional scene of captain standing on ship prow offering glowing starlight from her chest to the majestic cosmic dragon, bittersweet atmosphere. Location: Врата Эфира. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. Lyra balancing on the bowsprit in her midnight blue coat, face reflected in the dark eye of an enormous ancient whale. A soft winter kitchen and a single coil of apple peel fade in that reflection. Location: Бушприт «Алкиона». Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_beacon_dais
-- Глава: Глава IV: Погасший Маяк Первородных | Локация: Остров Небесный Предел, Вершина Маяка
+- Глава: Ночь седьмая: Три рисунка | Локация: Подножие каменной чаши
 - Файл: public/scenes/astral_beacon_dais.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. grand mythological climax atop highest floating peak, ancient golden brazier beacon surrounded by empty constellation sockets under infinite starfield. Location: Остров Небесный Предел, Вершина Маяка. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A captain crouches beneath the lip of a weathered stone basin, inspecting shallow carvings beneath three radial channels: a tower above small boats, a sailing ship, a handful of stars. Empty triangular recess, copper light from below. Location: Подножие каменной чаши. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_ending_beacon
-- Глава: Финал: Гавань Первородных Звёзд | Локация: Осиянный Небесный Предел | КОНЦОВКА
+- Глава: Эпилог. Гавань Первородных Звёзд | Локация: Верхняя галерея Маяка
 - Файл: public/scenes/astral_ending_beacon.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. breathtaking triumphant sunrise across celestial multiverse, glowing bridge of starlight connecting floating islands, fleets of ships arriving happily. Location: Осиянный Небесный Предел. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A single working sky lighthouse at first light sends a golden beam from one timber pier to another; tug lines slacken as the barges fill their sails, ordinary port buildings high above a sea of clouds. Location: Верхняя галерея Маяка. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_ending_merge
-- Глава: Финал: Песнь Левиафанов | Локация: Космический Дрейф | КОНЦОВКА
+- Глава: Эпилог. Песнь Левиафанов | Локация: Старый причал Небесного Предела
 - Файл: public/scenes/astral_ending_merge.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. mythic transcendent scene of the ship and captain transformed into shimmering starlight constellation gliding alongside cosmic whales. Location: Космический Дрейф. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A captain in dark blue at the wheel of a transparent two-masted corvette made of wind. Through the deck, sunlit apple trees and the masts of ships seeking help. A small cloth bag tied to a spoke. Other crew out of frame. Location: Старый причал Небесного Предела. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_ending_constellations
-- Глава: Финал: Возрождение Созвездий | Локация: Новый Небосвод | КОНЦОВКА
+- Глава: Эпилог. Новые созвездия | Локация: Верхний причал Селестии
 - Файл: public/scenes/astral_ending_constellations.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. spectacular cosmic dawn with dozens of new radiant constellations blooming in the night sky like golden lotus flowers over floating islands. Location: Новый Небосвод. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A white star lights up over one port and twin stars over another. A navigator holds an obsolete folded map, above moving islands with new landmarks reflected on rooftop panes. Location: Верхний причал Селестии. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_ending_defeat_hp
-- Глава: Поражение: Падение в Бездну | Локация: Бездонная пустота эфира | КОНЦОВКА
+- Глава: Эпилог. Падение | Локация: Под нижней кромкой облаков
 - Файл: public/scenes/astral_ending_defeat_hp.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. tragic somber painting of burning shattered celestial sails falling down into endless purple starless void. Location: Бездонная пустота эфира. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A wet rope leading up to a single brass ship bell. Hands supporting the exhausted captain at the rail; above her the white edge of a bank of cloud and dark roots hanging beneath the islands. Location: Под нижней кромкой облаков. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_ending_defeat_sanity
-- Глава: Поражение: Забвение в Пустоте | Локация: Шёпот звёздного холода | КОНЦОВКА
+- Глава: Эпилог. Сбитый счёт | Локация: Мостик «Алкиона»
 - Файл: public/scenes/astral_ending_defeat_sanity.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. hallucinatory cosmic artwork of captain drifting with eyes full of cold white stars, fading into pure void. Location: Шёпот звёздного холода. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. An exhausted female captain folds a chart on the bridge under a single cold star directly over the bow. A crew member calls from the rail, face half hidden in the shadows. Location: Мостик «Алкиона». Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_prologue_harbor
-- Глава: Ночь первая: Гавань, где гаснет первая звезда | Локация: Нижние доки Гавани Шпиля
+- Глава: Ночь первая: Правое крыло | Локация: Нижние доки Гавани Шпиля
 - Файл: public/scenes/astral_prologue_harbor.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. floating celestial harbor at twilight, wooden docks tethered to flying islands, a distant star winking out in a silver hawk constellation, young female captain clutching a comet shard talisman, ether mist, atmospheric. Location: Нижние доки Гавани Шпиля. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. Timber sky docks at dusk. White shirts rise from a broken clothesline as a neighbouring courtyard drops two storeys. Above the rooftops, the outline of a silver hawk with six bright stars still visible and a conspicuous dark gap on its right wing. Location: Нижние доки Гавани Шпиля. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_prologue_crew
-- Глава: Ночь первая: Экипаж «Алкиона» | Локация: Кают-компания «Алкиона»
+- Глава: Ночь первая: Первая вахта | Локация: Кают-компания «Алкиона»
 - Файл: public/scenes/astral_prologue_crew.webp
 - Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. cramped brass-trimmed ship cabin illuminated by glowing glass spheres, three crew members gathered around a star chart table, young navigator girl, weathered boatswain, cheeky engineer, tense camaraderie. Location: Кают-компания «Алкиона». Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_aurora_drift
-- Глава: Ночь первая: Зов в сиянии | Локация: Эфирный шлейф Серебряного Потока
+- Глава: Ночь первая: Паузы | Локация: Серебряный Поток
 - Файл: public/scenes/astral_aurora_drift.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. skiff cutting through glowing green and violet celestial aurora, waves of starlight reflecting on brass hull, ghostly whale silhouette singing in the ether clouds, breathtaking, serene. Location: Эфирный шлейф Серебряного Потока. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A two-masted sky corvette gliding through green and violet aurora; faint undulations echo a distant whale song, reflections along the brass rails, almost motionless sails. Location: Серебряный Поток. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_whale_song
-- Глава: Ночь вторая: Последняя из спевших | Локация: Сердце Кладбища Звёздных Китов
+- Глава: Ночь вторая: Последняя из певчих | Локация: В глубине Кладбища
 - Файл: public/scenes/astral_whale_song.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. colossal dying star whale drifting among giant glowing ribcages in a nebula, a charred harpoon with a bronze plate lodged in its flank, faint golden ether rippling from its song, a small celestial skiff and a tense young captain at the rail, mournful, cinematic, painterly. Location: Сердце Кладбища Звёздных Китов. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. An old female star whale turns on her side amid giant rib bones; a dark broken shaft with a bronze nameplate lies in the old scar above her fin. Captain Lyra in a blue coat looks down from the rail of a sky corvette. Location: В глубине Кладбища. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_lotus_arrival
-- Глава: Ночь третья: Острова Забвения | Локация: Архипелаг Цветущих Лотосов
+- Глава: Ночь третья: Тихая пристань | Локация: Острова Забвения
 - Файл: public/scenes/astral_lotus_arrival.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. lush ethereal floating islands overgrown with giant violet and indigo lotus blossoms, sweet fragrant mist, glowing lanterns in willows, velvet pavilion at water edge, mysterious elegant matriarch awaiting on silk cushions. Location: Архипелаг Цветущих Лотосов. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A floating garden above pink mist, five points in the dim constellation, leaves as wide as boats, two silver-striped rescue launches, a silver-haired healer mending a white sheet beside a stairway of woven roots. Location: Острова Забвения. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_lotus_feast
-- Глава: Ночь третья: Пир усыплённых сердец | Локация: Шатёр Матушки Лотос
+- Глава: Ночь третья: Вторая чашка | Локация: Лазарет Матушки Лотос
 - Файл: public/scenes/astral_lotus_feast.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. opulent interior of floating pavilion, brass censers pouring violet smoke, crystal goblet with glowing nectar, aged wise woman pouring elixir, captain holding glowing pendant, melancholy feast. Location: Шатёр Матушки Лотос. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A field infirmary under a cloth canopy, six narrow cots with boots lined up beneath them. The healer places two small cups side by side, one with clear dew, the other with a tiny torn sail below a film of ice. Location: Лазарет Матушки Лотос. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_lotus_dream
-- Глава: Ночь третья: Морок об отце | Локация: Озеро Иллюзий / Палуба сна
+- Глава: Ночь третья: Полосатая подкладка | Локация: Лазарет, у окна
 - Файл: public/scenes/astral_lotus_dream.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. surreal dreamscape of floating starry ocean, ghost of a weathered sea captain with a dragon harpoon standing in mist, young female captain reaching out, collapsing ethereal reflections, waking dawn. Location: Озеро Иллюзий / Палуба сна. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A rescue scene reflected in an ordinary cup beside the infirmary window. A captain with bandaged wrists and striped coat lining by an empty winch drum; sailors hauling a basket of children aboard. Fragments of melting ice frame the memory. Location: Лазарет, у окна. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_siren_strait
-- Глава: Ночь четвёртая: Пролив Сирен | Локация: Пролив Поющих Рифов
+- Глава: Ночь четвёртая: Голос у левого борта | Локация: Пролив Сирен
 - Файл: public/scenes/astral_siren_strait.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. dramatic night skiff navigating between jagged floating obsidian reefs, luminous siren-like ether apparitions hovering over water, companion gripping rail in agony, glowing sapphire eyes, stormy celestial skies. Location: Пролив Поющих Рифов. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A sky corvette sails between hollow dark rock spires. Currents of air leave blue vibrating traces in the narrow cracks; the navigator in pearl and violet silk holds the rail in distress. No humanoid apparitions. Location: Пролив Сирен. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_admiral_ambush
-- Глава: Ночь четвёртая: Засада Серебряного Флота | Локация: Выход из Пролива Сирен / Борт дредноута «Вектор»
+- Глава: Ночь четвёртая: Число на рукаве | Локация: Выход из пролива, борт «Алкиона»
 - Файл: public/scenes/astral_admiral_ambush.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. massive brass-armored celestial battleship looming out of the ether mists, spotlights targeting a small skiff, stern aristocratic admiral in silver-embroidered naval coat standing on bridge rail, tense standoff. Location: Выход из Пролива Сирен / Борт дредноута «Вектор». Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. The huge flank of an armoured flagship towers over a two-masted corvette. An admiral with greying temples rolls up a cuff beside the speaking horn being lowered from the upper gallery. Location: Выход из пролива, борт «Алкиона». Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_selestia_garden
-- Глава: Ночь пятая: Сады Звёздных Имён | Локация: Парящие террасы Селестии
+- Глава: Ночь пятая: Три голоса | Локация: Сад звёздных имён
 - Файл: public/scenes/astral_selestia_garden.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. floating marble celestial observatory gardens, glowing celestial flora, giant brass astrolabes, a wise mechanical owl perched on starlight sundial, ethereal and sacred. Location: Парящие террасы Селестии. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. Three small stone basins in a garden of whispering trees. A polished copper clockwork owl accepts a fallen metal feather on the rail; an adult captain stands at its side, a navigator waits at the upper door. Location: Сад звёздных имён. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_observatory_truth
-- Глава: Ночь пятая: Карта Памяти | Локация: Купол Великой Астролябии
+- Глава: Ночь пятая: Карта памяти | Локация: Верхняя площадка Шпиля
 - Файл: public/scenes/astral_observatory_truth.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. inside a giant domed celestial observatory, holographic star chart revealing ether beast lineages, companion trembling as starlight projects a whale silhouette over his human body, shocking reveal. Location: Купол Великой Астролябии. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A bronze lamp turned across a chart on the floor, casting the shadow of a whale calf from the tall navigator in pearl and violet silk. A copper owl lifts a thin record plate from a drawer. Location: Верхняя площадка Шпиля. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_orion_confession
-- Глава: Ночь пятая: Исповедь Сиэля | Локация: Балкон Звёздного Горизонта
+- Глава: Ночь пятая: Штурман по найму | Локация: Балкон Шпиля
 - Файл: public/scenes/astral_orion_confession.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. melancholic balcony over endless purple cosmos, young man glowing with ethereal whale markings, holding a spool of golden celestial thread, crying tears of starlight, emotional catharsis. Location: Балкон Звёздного Горизонта. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A tired navigator in pearl and violet silk robes holds a small tangle of gold thread on an observatory balcony. A deep groove around his finger looks like a ring; tree leaves move below the railing. Location: Балкон Шпиля. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_leviathan_truth
-- Глава: Ночь шестая: Врата Эфира и Разлом Тишины | Локация: Врата Эфира — Разум Звёздного Дракона
+- Глава: Ночь шестая: Один шрам | Локация: У головы Левиафана
 - Файл: public/scenes/astral_leviathan_truth.webp
 - Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. deep spiritual dreamscape inside celestial whale cosmic mind, constellation veins pulsing with starlight, majestic ancient wounded dragon opening huge gentle eyes. Location: Врата Эфира — Разум Звёздного Дракона. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_gates_beyond
-- Глава: Ночь шестая: Врата Эфира и Разлом Тишины | Локация: За Вратами Эфира — Створы Небесного Предела
+- Глава: Ночь шестая: За Рифом | Локация: Рейд у Небесного Предела
 - Файл: public/scenes/astral_gates_beyond.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. ship emerging past titanic cosmic gateway into calm breathtaking starlight sea beneath soaring lighthouse peak, imperial dreadnought waiting quietly in shadow. Location: За Вратами Эфира — Створы Небесного Предела. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. White stairs winding from the high wharf to a floating lighthouse. A sky corvette has just cleared the reef, followed in single file by tugboats, barges and finally a dark armoured flagship. Location: Рейд у Небесного Предела. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_admiral_final
-- Глава: Ночь шестая: Врата Эфира и Разлом Тишины | Локация: Флагман «Вектор» — Кают-компания Адмирала
+- Глава: Ночь шестая: Условия буксировки | Локация: Штурманская рубка «Вектора»
 - Файл: public/scenes/astral_admiral_final.webp
 - Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. iron dreadnought officers wardroom, austere silver admiral standing before star chart table, young female captain and companion, tense diplomatic atmosphere. Location: Флагман «Вектор» — Кают-компания Адмирала. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_beacon_ascent
-- Глава: Ночь седьмая: Вершина Первой Звезды | Локация: Колыбель Вьярэля — Алтарь Маяка
+- Глава: Ночь седьмая: Один огонь | Локация: Колыбель на вершине Маяка
 - Файл: public/scenes/astral_beacon_ascent.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. apex of floating star lighthouse, crystalline dais under open cosmos where the dying Hawk star pulsates faint golden pulse. Location: Колыбель Вьярэля — Алтарь Маяка. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A weathered stone bowl high above the docks, three shallow channels, a single rough triangular socket. The last light of the Hawk reflected inside; the lower barges draw close enough to hear their bells. Location: Колыбель на вершине Маяка. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_ending_return
-- Глава: Эпилог: Рассвет Звёздных Китов | Локация: Возрождённый Архипелаг | КОНЦОВКА
+- Глава: Эпилог. Песнь Возвращения | Локация: Колыбель, на рассвете
 - Файл: public/scenes/astral_ending_return.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. magnificent dawn with golden star whale leaping across skies of restored floating islands, ship sailing alongside joyful crew. Location: Возрождённый Архипелаг. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. A blue whale calf rolls onto its side just beyond the lighthouse rail at dawn. The empty coat and pocket watch of the navigator lie on weathered stone steps among loose strands of gold. Location: Колыбель, на рассвете. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_ending_fleet
-- Глава: Эпилог: Железный Порядок Серебряного Флота | Локация: Селестия под флагами Империи | КОНЦОВКА
+- Глава: Эпилог. Век Серебра | Локация: Нижние доки Гавани Шпиля
 - Файл: public/scenes/astral_ending_fleet.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. iron dreadnoughts patrolling skies around secured star spire, industrial cold order, admiral saluting captain. Location: Селестия под флагами Империи. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. The low wooden port rises level with its neighbours as taut cables connect its piers to the flagship. A gloved harbour worker watches the pulley beside a ledger of fees. Cool light, no imperial insignia. Location: Нижние доки Гавани Шпиля. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
 
 ### astral_ending_free_sky
-- Глава: Эпилог: Ветер Свободного Неба | Локация: Бескрайний Дрейфующий Эфир | КОНЦОВКА
+- Глава: Эпилог. Ветер свободного неба | Локация: Над движущимися островами
 - Файл: public/scenes/astral_ending_free_sky.webp
-- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, crystalline sailing skiffs, mythological fantasy illustration. wild untamed skies with scattered fragments of islands floating freely, ship flying into infinite horizon with billowing sails. Location: Бескрайний Дрейфующий Эфир. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.
+- Промт: masterpiece illuminated celestial myth art, luminous starlight gold leaf filigree, glowing cyan cosmic nebulas, floating celestial archipelagos in violet void, mythological fantasy illustration. Two intact inhabited islands glide slowly apart over a bank of cloud, a light towboat crossing the widening distance. Main sails billow to one side as the familiar line of rooftops slides past. Location: Над движущимися островами. Wide cinematic 16:9 composition, no text, no watermark, no UI frames.

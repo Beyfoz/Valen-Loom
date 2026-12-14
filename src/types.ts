@@ -240,6 +240,8 @@ export interface ChapterInfo {
   number: string;
   title: string;
   startSceneId: string;
+  /** Other actual entry points for chapter saves, never synthetic jump targets. */
+  alternateStartSceneIds?: string[];
   devPreset?: { flags: string[] };
 }
 

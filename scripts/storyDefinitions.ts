@@ -195,7 +195,7 @@ export function inspectDefinitions(world: WorldModule): Diagnostic[] {
   idCheck('hotspots', scenes.flatMap(s => (s.hotspots ?? []).map(h => h.id)));
   idCheck('codex', (world.codex ?? []).map(e => e.id));
   idCheck('chapters', (world.chapters ?? []).map(c => c.id));
-  idCheck('chapterStarts', (world.chapters ?? []).map(c => c.startSceneId));
+  idCheck('chapterStarts', (world.chapters ?? []).flatMap(c => [c.startSceneId, ...(c.alternateStartSceneIds ?? [])]));
   idCheck('endings', (world.endingsList ?? []).map(e => e.id));
   idCheck('initialInventory', world.initialInventory.map(i => i.id));
   idCheck('quests', world.initialQuests.map(q => q.id));

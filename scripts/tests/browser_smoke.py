@@ -60,7 +60,7 @@ class Playthrough:
         page.on("requestfailed", lambda req: self.error(f"{req.failure}: {urlsplit(req.url).path}"))
         page.on("console", self.console)
         # A supported preference, not a save. Avoid timing each letter of a page.
-        page.add_init_script('localStorage.setItem("vaelen_typewriter_speed_ms","0")')
+        page.add_init_script('try {localStorage.setItem("vaelen_typewriter_speed_ms","0")} catch {}')
 
     def error(self, text):
         self.report["errors"].append(text)
@@ -131,7 +131,8 @@ class Playthrough:
         self.page.evaluate("d => {Math.random = () => (d - 0.5) / 20}", value)
 
     def dismiss_chapter(self):
-        heading = self.page.locator("h1").filter(has_text=re.compile(r"Глава|Пролог|Эпилог", re.I))
+        heading = self.page.locator("h1").filter(
+            has_text=re.compile(r"Глава|Пролог|Эпилог|Ночь|Финал|Поражение", re.I))
         if heading.first.is_visible():
             if self.touch:
                 heading.first.tap()
@@ -182,9 +183,11 @@ class Playthrough:
         destination = (self.button("Выбрать другой мир") if ending
                        else self.page.locator("[data-choice-id]").first)
         for _ in range(32):
+            # Closing the inspection panel can briefly unmount both controls
+            # while the legitimate list is filtered (e.g. Oyvin's gate law).
+            self.control("advance").or_(destination).first.wait_for()
             if destination.is_visible():
                 return
-            self.control("advance").wait_for()
             if self.touch:
                 self.activate(self.control("advance"))
             else:

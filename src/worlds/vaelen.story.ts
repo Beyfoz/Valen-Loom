@@ -35,6 +35,11 @@ export const vaelenStory: StoryPack = {
           effect: {
             sanityDelta: -3,
             flagsSet: ['asked_about_eirik'],
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              status: 'active',
+              newJournal: 'Остался ли Эйрик на мосту? Я помню только, как отпустил его плащ.',
+            },
             notification: 'Ты первым делом спросил о брате.',
           },
         },
@@ -47,6 +52,11 @@ export const vaelenStory: StoryPack = {
           effect: {
             relationshipDelta: -1,
             flagsSet: ['suspects_archive'],
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              status: 'active',
+              newJournal: 'Архив разбудил меня после трёх веков сна. Почему именно сегодня?',
+            },
             companionToast: 'Сера убирает руку.',
             notification: 'Ты потребовал объяснений.',
           },
@@ -61,6 +71,11 @@ export const vaelenStory: StoryPack = {
             relationshipDelta: 2,
             sanityDelta: 5,
             flagsSet: ['trusted_sera_early'],
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              status: 'active',
+              newJournal: 'Сера Никс помогла мне выбраться из саркофага. Не знаю, сколько бы я там пролежал без неё.',
+            },
             companionToast: '«Только не тяните. Я вас не удержу».',
             notification: 'Сера помогла тебе встать.',
           },
@@ -115,7 +130,7 @@ export const vaelenStory: StoryPack = {
         {
           at: 0,
           requiredFlags: ['trusted_sera_early'],
-          text: 'У самых ступеней Сера оступается на мокром камне. На этот раз ты успеваешь подать ей руку. Наверх вы выбираетесь, не разжимая пальцев.',
+          text: 'На первой ступеньке у саркофага Сера поскальзывается. Ты еле стоишь на ногах, а подхватить её всё-таки успеваешь. Из склепа вы выходите, держась за руки.',
         }
       ],
       choices: [
@@ -493,15 +508,28 @@ export const vaelenStory: StoryPack = {
         },
       ],
       narrative: [
-        'На одной чаше весов у Ростовщика гирька, на другой пузырёк. Внутри, на самом донышке, мальчик стоит на цыпочках и пытается дотянуться до щеколды.',
-        'Когда Ростовщик снимает пробку, мальчик вырастает и выходит из дома. Чашка весов подскакивает. Купец с досадой ловит её на лету.',
-        '[Соляной Ростовщик|neutral] «Убыль при хранении. Извольте по такому случаю платить вперёд».',
+        'Над прилавком Ростовщика качаются весы. На одной чаше гирька, на другой пузырёк.',
       ],
       reactivePages: [
         {
           at: 'end',
+          forbiddenFlags: ['sold_memory_market', 'knows_sentinel_pressure_valve', 'left_memory_market'],
+          text: 'Внутри, на самом донышке, мальчик встаёт на цыпочки и тянется к щеколде. Пока купец вытаскивает пробку, мальчик успевает вырасти и выйти из дома. Чаша весов подскакивает.',
+        },
+        {
+          at: 'end',
+          forbiddenFlags: ['sold_memory_market', 'knows_sentinel_pressure_valve', 'left_memory_market'],
+          text: '[Соляной Ростовщик|neutral] «Убыль при хранении. Извольте по такому случаю платить вперёд».',
+        },
+        {
+          at: 'end',
+          anyFlags: ['sold_memory_market', 'knows_sentinel_pressure_valve', 'left_memory_market'],
+          text: 'Дом в пузырьке уже пуст. Дверь осталась нараспашку. Купец капает сургуч на пробку.',
+        },
+        {
+          at: 'end',
           requiredFlags: ['mem_apples_given'],
-          forbiddenFlags: ['sold_memory_market', 'knows_sentinel_pressure_valve'],
+          forbiddenFlags: ['sold_memory_market', 'knows_sentinel_pressure_valve', 'left_memory_market'],
           text: '[Соляной Ростовщик|smiling] «Эйдернские яблоки? Запах остался, вкус уже продали. Ойвину, поди. У него на них целая полка».',
         },
         {
@@ -583,6 +611,7 @@ export const vaelenStory: StoryPack = {
           targetSceneId: 'v_sluice_antechamber',
           tag: 'CAUTIOUS',
           approach: 'Shadow',
+          effect: { flagsSet: ['left_memory_market'] },
         },
       ],
     },
@@ -1335,7 +1364,7 @@ export const vaelenStory: StoryPack = {
         },
         {
           id: 'c_defeated_honor_fallen',
-          text: 'Преклонить колено на месте последней вахты брата',
+          text: 'Преклонить колено у черты, которую провёл брат',
           targetSceneId: 'v_inner_sanctum_approach',
           tag: 'SACRIFICE',
           approach: 'Surrender',
@@ -1377,7 +1406,7 @@ export const vaelenStory: StoryPack = {
         {
           at: 'end',
           requiredFlags: ['knows_archive_plan'],
-          text: 'Мелиор переворачивает лист. «Держатель не вернётся». Почерк ты теперь узнаёшь даже вверх ногами.',
+          text: 'Под картой знакомые слова: «Держатель не вернётся». Почерк Мелиор ты теперь узнаёшь даже вверх ногами.',
         },
         {
           at: 'end',
@@ -1435,10 +1464,10 @@ export const vaelenStory: StoryPack = {
             failMessage: '«Следующего будет искать другой архивист. Я отвечаю за этот прилив».',
             passEffect: {
               flagsSet: ['meliora_swayed'],
-              notification: '«Следующего у нас нет». Мелиор велит Жницам отойти.',
+              notification: 'Мелиор велит Жницам отойти.',
             },
             failEffect: {
-              notification: '«Я отвечаю за этот прилив». Мелиор указывает на внутреннее кольцо.',
+              notification: 'Мелиор указывает на внутреннее кольцо.',
             },
           },
         },
@@ -1457,7 +1486,7 @@ export const vaelenStory: StoryPack = {
         },
         {
           id: 'c_prima_combat',
-          text: 'Силой проложить дорогу сквозь строй Жниц',
+          text: 'Силой прорваться сквозь строй Жниц (−15 здоровья)',
           targetSceneId: 'v_astrolabe_dais',
           tag: 'AUDACIOUS',
           approach: 'Audacious',
@@ -1525,6 +1554,11 @@ export const vaelenStory: StoryPack = {
           effect: {
             sanityDelta: 25,
             flagsSet: ['heard_king'],
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              status: 'active',
+              newJournal: 'Для обратного хода нужны Колыбельная, Присяга и Имя. За первый оборот кольца заберут у меня всё прошлое.',
+            },
             notification: 'Король умолкает. Ты вновь слышишь ход колец.',
           },
         },
@@ -1573,7 +1607,7 @@ export const vaelenStory: StoryPack = {
         {
           at: 5,
           requiredFlags: ['found_pilgrim_letter'],
-          text: 'Поутру Сера несёт на берег письмо из разбитой бригантины. Она ещё не знает, кому его отдать, но знает, какую зарубку искать на дверном косяке.',
+          text: 'Сера нащупывает в кармане письмо из разбитой бригантины. Она ещё не знает, кому его отдать, но знает, какую зарубку искать на дверном косяке.',
         },
         {
           at: 'end',
@@ -1627,7 +1661,6 @@ export const vaelenStory: StoryPack = {
   },
 
   patches: {
-
 
     // Патч v_causeway_entrance
 
@@ -1821,18 +1854,6 @@ export const vaelenStory: StoryPack = {
         },
       ],
     },
-    // Патч v_inner_sanctum_approach: путь через Приму Мелиор
-    v_inner_sanctum_approach: {
-      replaceChoices: [
-        {
-          id: 'c_sanctum_to_prima',
-          text: 'Подняться по ступеням к Мелиор',
-          targetSceneId: 'v_throne_prima',
-          tag: 'DIALOGUE',
-          approach: 'Diplomatic',
-        },
-      ],
-    },
 
     // Патч v_astrolabe_dais: истинный финал, эхо короля и вахта
     v_astrolabe_dais: {
@@ -1853,6 +1874,12 @@ export const vaelenStory: StoryPack = {
             sanityDelta: 50,
             relationshipDelta: 5,
             flagsSet: ['ending_returned_memory'],
+            itemsRemoved: ['shard-lullaby', 'shard-oath', 'shard-name'],
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              status: 'completed',
+              newJournal: 'Вставлю три осколка в кольца. Сера возьмётся за противовес. На случай, если завтра я не узнаю свой почерк, подпишусь. Кейлен Вэнс.',
+            },
             notification: 'Первые капли воды срываются с колец.',
           },
         },
@@ -1868,6 +1895,12 @@ export const vaelenStory: StoryPack = {
           },
           effect: {
             flagsSet: ['ending_vance_watch'],
+            itemsRemoved: ['key-causeway-seal'],
+            questUpdate: {
+              questId: 'quest-frozen-tides',
+              status: 'completed',
+              newJournal: 'Эйрик заступил на вахту триста лет назад. Сегодня я его сменю.',
+            },
             notification: 'Ты передаёшь Сере печать Ордена.',
           },
         },
@@ -1883,104 +1916,11 @@ export const vaelenStory: StoryPack = {
       ],
     },
 
-    // Патч исходов босса: перенаправление к v_sentinel_defeated
-    v_sentinel_relic_lantern: {
-      replaceChoices: [
-        {
-          id: 'c_lantern_pass',
-          text: '«Спасибо, Эйрик». Склонить голову в ответ',
-          targetSceneId: 'v_sentinel_defeated',
-          tag: 'DIALOGUE',
-          approach: 'Diplomatic',
-          effect: {
-            questUpdate: {
-              questId: 'quest-frozen-tides',
-              subQuestId: 'sub-sentinel',
-              status: 'completed',
-              newJournal: 'Путь через мост свободен. За Вратами слышен ход Астролябии.',
-            },
-            sanityDelta: 25,
-            relationshipDelta: 3,
-            flagsSet: ['sentinel_redeemed', 'eirik_at_peace'],
-            notification: 'Он делает шаг в сторону, освобождая тебе дорогу.',
-          },
-        },
-      ],
-    },
-
-    v_sentinel_relic_fork: {
-      replaceChoices: [
-        {
-          id: 'c_fork_pass',
-          text: 'Подойти к тому месту, где стоял Страж',
-          targetSceneId: 'v_sentinel_defeated',
-          tag: 'AUDACIOUS',
-          approach: 'Audacious',
-          effect: {
-            questUpdate: {
-              questId: 'quest-frozen-tides',
-              subQuestId: 'sub-sentinel',
-              status: 'completed',
-              newJournal: 'Путь через мост свободен. За Вратами слышен ход Астролябии.',
-            },
-            flagsSet: ['sentinel_shattered', 'sentinel_killed_combat'],
-            notification: 'Под подошвой хрустит соль.',
-          },
-        },
-      ],
-    },
-
-    v_sentinel_sacrifice: {
-      replaceChoices: [
-        {
-          id: 'c_sacrifice_pass',
-          text: 'Попросить брата сберечь её лицо',
-          targetSceneId: 'v_sentinel_defeated',
-          tag: 'SACRIFICE',
-          approach: 'Surrender',
-          effect: {
-            questUpdate: {
-              questId: 'quest-frozen-tides',
-              subQuestId: 'sub-sentinel',
-              status: 'completed',
-              newJournal: 'Путь через мост свободен. За Вратами слышен ход Астролябии.',
-            },
-            sanityDelta: -30,
-            flagsSet: ['memory_sacrificed', 'eirik_at_peace'],
-            notification: 'В памяти остались руки матери. Лицо теперь помнит только Эйрик.',
-          },
-        },
-      ],
-    },
   },
 
   redirects: {},
 
   endingsList: [
-    {
-      id: 'v_ending_tide_lord',
-      title: 'Владыка Застывших Вод',
-      description: 'Держатель спасает Три Гавани. Цену за это он платит с каждым приливом.',
-      hint: 'Перед решением у Астролябии сохрани не меньше 40 рассудка.',
-      endingType: 'victory',
-      cgUrl: '/images/preset_world_eldoria_1791455431121.webp',
-    },
-    {
-      id: 'v_ending_dam_break',
-      title: 'Разрушитель Дамбы',
-      description: 'Узники соли свободны. Волна от падения Эльтара достигает Трёх Гаваней.',
-      hint: 'Разбей Астролябию, если готов рискнуть берегом ради спящих.',
-      endingType: 'destruction',
-      cgUrl: '/images/preset_world_eldoria_1791453485261.webp',
-    },
-    {
-      id: 'v_ending_seal_ward',
-      title: 'Печать Вечного Отлива',
-      description: 'Сера запечатывает кольца светом фонаря. Берег уцелел, но до спящих больше не добраться.',
-      hint: 'К моменту выбора понадобятся приливный фонарь и доверие Серы не ниже 2.',
-      endingType: 'sacrifice',
-      cgUrl: '/images/preset_world_eldoria_1791455431121.webp',
-    },
     {
       id: 'v_ending_return',
       title: 'Возвращённая Память',

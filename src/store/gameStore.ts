@@ -1,3 +1,4 @@
+import { readPreference, writePreference } from '../services/browserStorage';
 import { carryRunRolls, getChoiceRoll, recordChoiceRoll, type CommittedCheck } from '../engine/choiceRolls';
 import { canInspectHotspot } from '../engine/hotspotAvailability';
 import { passesCheck, resolveSkillChoice } from '../engine/skillCheck';
@@ -287,54 +288,22 @@ const lastSave = Object.keys(WORLDS)
 const initialWorld = getWorld(lastSave?.worldId ?? 'vaelen');
 const initialSave = ensureCodexTrackingInitialized(initialWorld.id, lastSave || createInitialState(initialWorld));
 
-// Read localStorage settings
-const storedAiArtEnabled =
-  typeof localStorage !== 'undefined'
-    ? localStorage.getItem('vaelen_ai_art_enabled') === 'true'
-    : false;
-const storedEnableAtmosphere = (() => {
-  if (typeof localStorage === 'undefined') return storedAiArtEnabled;
-  const raw = localStorage.getItem('vaelen_enable_atmosphere');
-  if (raw === 'true') return true;
-  if (raw === 'false') return false;
-  return storedAiArtEnabled;
-})();
-const storedTagsLang =
-  (typeof localStorage !== 'undefined'
-    ? (localStorage.getItem('vaelen_tags_lang') as 'ru' | 'en')
-    : 'ru') || 'ru';
-const storedBadgeHints =
-  typeof localStorage !== 'undefined'
-    ? localStorage.getItem('vaelen_badge_hints') !== 'false'
-    : true;
-const storedSeenBadgePrompt =
-  typeof localStorage !== 'undefined'
-    ? localStorage.getItem('vaelen_seen_badge_prompt') === 'true'
-    : false;
-const storedInventoryViewMode =
-  (typeof localStorage !== 'undefined'
-    ? (localStorage.getItem('vaelen_inventory_view_mode') as 'classic' | 'new')
-    : 'classic') || 'classic';
-const storedChoiceDisplayMode =
-  (typeof localStorage !== 'undefined'
-    ? (localStorage.getItem('vaelen_choice_display_mode') as 'manual' | 'auto')
-    : 'manual') || 'manual';
-const storedNotificationVerbosity =
-  (typeof localStorage !== 'undefined'
-    ? (localStorage.getItem('vaelen_notification_verbosity') as NotificationVerbosity)
-    : 'brief') || 'brief';
-const storedFontSize: 'sm' | 'base' | 'lg' = (() => {
-  if (typeof localStorage === 'undefined') return 'base';
-  const raw = localStorage.getItem('vaelen_font_size');
-  return raw === 'sm' || raw === 'base' || raw === 'lg' ? raw : 'base';
-})();
-const storedTypewriterSpeedMs: number = (() => {
-  if (typeof localStorage === 'undefined') return 20;
-  const raw = localStorage.getItem('vaelen_typewriter_speed_ms');
-  if (raw === null) return 20;
-  const parsed = parseInt(raw, 10);
-  return Number.isFinite(parsed) && parsed >= 0 && parsed <= 60 ? parsed : 20;
-})();
+// Preferences are always optional: blocked browser storage must not stop play.
+const storedAiArtEnabled = readPreference('vaelen_ai_art_enabled') === 'true';
+const atmosphereSetting = readPreference('vaelen_enable_atmosphere');
+const storedEnableAtmosphere = atmosphereSetting === null ? storedAiArtEnabled : atmosphereSetting === 'true';
+const storedTagsLang = readPreference('vaelen_tags_lang') === 'en' ? 'en' : 'ru';
+const storedBadgeHints = readPreference('vaelen_badge_hints') !== 'false';
+const storedSeenBadgePrompt = readPreference('vaelen_seen_badge_prompt') === 'true';
+const storedInventoryViewMode = readPreference('vaelen_inventory_view_mode') === 'new' ? 'new' : 'classic';
+const storedChoiceDisplayMode = readPreference('vaelen_choice_display_mode') === 'auto' ? 'auto' : 'manual';
+const notificationMode = readPreference('vaelen_notification_verbosity');
+const storedNotificationVerbosity = notificationMode === 'important' || notificationMode === 'detailed' ? notificationMode : 'brief';
+const fontSizeSetting = readPreference('vaelen_font_size');
+const storedFontSize = fontSizeSetting === 'sm' || fontSizeSetting === 'lg' ? fontSizeSetting : 'base';
+const typewriterSetting = Number.parseInt(readPreference('vaelen_typewriter_speed_ms') ?? '', 10);
+const storedTypewriterSpeedMs = Number.isFinite(typewriterSetting) && typewriterSetting >= 0 && typewriterSetting <= 60
+  ? typewriterSetting : 20;
 
 export const useGameStore = create<GameStoreState>((set, get) => ({
   worldId: initialSave.worldId,
@@ -351,9 +320,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
   // AI Art settings and state
   aiArtEnabled: storedAiArtEnabled,
   setAiArtEnabled: (aiArtEnabled: boolean) => {
-    try {
-      localStorage.setItem('vaelen_ai_art_enabled', String(aiArtEnabled));
-    } catch {}
+    writePreference('vaelen_ai_art_enabled', String(aiArtEnabled));
     set({ aiArtEnabled });
   },
   aiArtQuality: 'fast',
@@ -1220,53 +1187,37 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
   },
 
   setEnableAtmosphere: (val: boolean) => {
-    try {
-      localStorage.setItem('vaelen_enable_atmosphere', String(val));
-    } catch {}
+    writePreference('vaelen_enable_atmosphere', String(val));
     set({ enableAtmosphere: val });
   },
 
   setTagsLanguage: (lang: 'ru' | 'en') => {
-    try {
-      localStorage.setItem('vaelen_tags_lang', lang);
-    } catch {}
+    writePreference('vaelen_tags_lang', lang);
     set({ tagsLanguage: lang });
   },
 
   setFontSize: (fontSize: 'sm' | 'base' | 'lg') => {
-    try {
-      localStorage.setItem('vaelen_font_size', fontSize);
-    } catch {}
+    writePreference('vaelen_font_size', fontSize);
     set({ fontSize });
   },
   setTypewriterSpeedMs: (typewriterSpeedMs: number) => {
-    try {
-      localStorage.setItem('vaelen_typewriter_speed_ms', String(typewriterSpeedMs));
-    } catch {}
+    writePreference('vaelen_typewriter_speed_ms', String(typewriterSpeedMs));
     set({ typewriterSpeedMs });
   },
   setShowChoiceBadgeHints: (showChoiceBadgeHints: boolean) => {
-    try {
-      localStorage.setItem('vaelen_badge_hints', String(showChoiceBadgeHints));
-    } catch {}
+    writePreference('vaelen_badge_hints', String(showChoiceBadgeHints));
     set({ showChoiceBadgeHints });
   },
   setHasSeenBadgeHelpPrompt: (hasSeenBadgeHelpPrompt: boolean) => {
-    try {
-      localStorage.setItem('vaelen_seen_badge_prompt', String(hasSeenBadgeHelpPrompt));
-    } catch {}
+    writePreference('vaelen_seen_badge_prompt', String(hasSeenBadgeHelpPrompt));
     set({ hasSeenBadgeHelpPrompt });
   },
   setInventoryViewMode: (inventoryViewMode: 'classic' | 'new') => {
-    try {
-      localStorage.setItem('vaelen_inventory_view_mode', inventoryViewMode);
-    } catch {}
+    writePreference('vaelen_inventory_view_mode', inventoryViewMode);
     set({ inventoryViewMode });
   },
   setChoiceDisplayMode: (choiceDisplayMode: 'manual' | 'auto') => {
-    try {
-      localStorage.setItem('vaelen_choice_display_mode', choiceDisplayMode);
-    } catch {}
+    writePreference('vaelen_choice_display_mode', choiceDisplayMode);
     set({ choiceDisplayMode });
   },
 
@@ -1499,9 +1450,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
   },
 
   setNotificationVerbosity: (notificationVerbosity: NotificationVerbosity) => {
-    try {
-      localStorage.setItem('vaelen_notification_verbosity', notificationVerbosity);
-    } catch {}
+    writePreference('vaelen_notification_verbosity', notificationVerbosity);
     set({ notificationVerbosity });
   },
 

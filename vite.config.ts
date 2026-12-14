@@ -26,7 +26,7 @@ function offlineBundle(): Plugin {
     async closeBundle() {
       const files = (await allFiles(out)).filter(name =>
         name === 'index.html' || name === 'manifest.json' ||
-        /^(assets|images|scenes|fonts|icons)\//.test(name) && !name.endsWith('.map')
+        /^(assets|images|scenes|fonts|icons|items)\//.test(name) && !name.endsWith('.map')
       ).sort();
       const worker = await readFile(new URL('./scripts/service-worker.js', import.meta.url), 'utf8');
       const hash = createHash('sha256').update(worker);

@@ -241,3 +241,30 @@ test('evidence situated behind its own gate is impossible, but a detour or hidde
   const r = searchWorld(w);
   assert.deepEqual(r.routes.vault.map(s => s.id), ['sooner', 'later', 'locked']);
 });
+
+test('book chapter groups match the UI, and authored alternative entrances keep the first real arrival', () => {
+  for (const w of Object.values(WORLDS)) {
+    const groups = new Set(w.chapters!.map(c => c.number));
+    for (const s of Object.values(w.scenes).filter(s => !s.isEnding))
+      assert.ok(groups.has(s.chapterTitle.split(':')[0].trim()), s.id);
+    for (const c of w.chapters!) for (const entrance of [c.startSceneId, ...(c.alternateStartSceneIds ?? [])])
+      assert.equal(w.scenes[entrance].chapterTitle.split(':')[0].trim(), c.number, entrance);
+  }
+  const w = fixture(node('start', [choice('via_detour', 'detour'), choice('via_main', 'main')]),
+    node('main', [choice('explore', 'detour'), choice('finish', 'end')]),
+    node('detour', [choice('leave', 'main')]));
+  w.chapters = [
+    { id: 'one', number: 'I', title: 'Выход', startSceneId: 'start' },
+    { id: 'two', number: 'II', title: 'Вход', startSceneId: 'main', alternateStartSceneIds: ['detour'] },
+  ];
+  for (const first of ['detour', 'main']) {
+    const s = createInitialState(w);
+    const entered = stepRoute(w, s, availableSteps(w, s).find(x => x.to === first)!)!;
+    const later = stepRoute(w, entered, availableSteps(w, entered).find(x => x.to !== 'end')!)!;
+    assert.equal(later.chapterSnapshots!.two.sceneId, first);
+  }
+  w.chapters[1].alternateStartSceneIds = ['start', 'missing'];
+  const issues = auditWorld(w).issues;
+  assert.ok(issues.some(i => i.code === 'missing-chapter-start' && i.source === 'two'));
+  assert.ok(issues.some(i => i.source === 'chapterStarts'));
+});

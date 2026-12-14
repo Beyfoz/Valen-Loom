@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState, useSyncExternalStore } from 'react';
 import { X, Search, Scroll } from 'lucide-react';
 import type { SceneHotspot, HeroAttributes, HotspotStatus } from '../types';
 import { getWorld } from '../worlds';
@@ -7,6 +7,8 @@ import { isCodexEntryUnlocked } from '../data/codexData';
 import { ATTRIBUTE_NAMES } from './tags';
 import { SoundManager } from './SoundManager';
 import { useGameStore } from '../store/gameStore';
+import { getSceneArtUrl, subscribeToSceneArtManifest } from '../services/sceneArtManifest';
+import './exploration.css';
 
 interface HotspotsViewProps {
   hotspots: SceneHotspot[];
@@ -24,7 +26,21 @@ export const HotspotsView: React.FC<HotspotsViewProps> = ({
   onClose,
 }) => {
   const { state, worldId, openCodexWithEntry } = useGameStore();
+  const world = getWorld(worldId);
+  const artUrl = useSyncExternalStore(subscribeToSceneArtManifest,
+    () => getSceneArtUrl(world.scenes[state.currentSceneId], world));
+  // Only bespoke prints have coordinates registered to the artwork. A preset
+  // backdrop is decorative; it should not be magnified as evidence.
+  const [unavailable, setUnavailable] = useState('');
+  const [aspect, setAspect] = useState(1.6);
+  const hasPlate = artUrl.startsWith('/scenes/') && artUrl !== unavailable;
+  const details = useRef<HTMLDivElement>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const select = (id: string) => {
+    SoundManager.playClick();
+    setSelectedId(id);
+    if (details.current) details.current.scrollTop = 0;
+  };
   const visible = hotspots.filter(spot => isHotspotVisible(spot, state));
   const selectedHotspot = visible.find(spot => spot.id === selectedId);
   const status = selectedHotspot && hotspotsStatus[selectedHotspot.id];
@@ -33,14 +49,14 @@ export const HotspotsView: React.FC<HotspotsViewProps> = ({
   const check = selectedHotspot?.check;
   const modifier = check ? Math.floor(((attributes[check.attribute] ?? 10) - 10) / 2) : 0;
   const die = selectedHotspot && state.choiceRolls?.[state.currentSceneId + '::spot:' + selectedHotspot.id];
-  const linkedEntry = found && selectedHotspot && getWorld(worldId).codex?.find(entry =>
+  const linkedEntry = found && selectedHotspot && world.codex?.find(entry =>
     (selectedHotspot.codexId ? entry.id === selectedHotspot.codexId
       : !!selectedHotspot.rewardFlag && entry.unlockFlag === selectedHotspot.rewardFlag)
     && isCodexEntryUnlocked(entry, state)
   );
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Осмотр места" className="fixed inset-0 z-40 flex flex-col justify-between animate-fadeIn">
+    <div role="dialog" aria-modal="true" aria-label="Осмотр места" className="fixed inset-0 z-40 flex flex-col justify-between animate-fadeIn loom-explore" data-plate={hasPlate}>
       {/* Top Header Bar: Obsidian panel with tarnished brass border */}
       <div className="pointer-events-auto p-3 sm:p-4 flex items-center justify-between bg-[#121016]/90 backdrop-blur-md border-b border-[#4A3A22]">
         <div className="flex items-center gap-2">
@@ -60,8 +76,22 @@ export const HotspotsView: React.FC<HotspotsViewProps> = ({
         </button>
       </div>
 
-      {/* Interactive Markers: 14-16px double concentric brass rings with gentle breathing */}
-      <div className="relative flex-1 pointer-events-auto overflow-hidden">
+      {/* Keep the complete plate and its markers in the same coordinate
+          system, regardless of viewport crop, rotation or placard height. */}
+      <div className="relative flex-1 pointer-events-auto overflow-hidden loom-explore-stage">
+        <div
+          className={hasPlate ? 'loom-explore-plate' : 'contents'}
+          style={hasPlate ? { aspectRatio: aspect, width: 'min(100%, ' + (aspect * 100) + 'cqh)' } : undefined}
+        >
+        {hasPlate && (
+          <img
+            src={artUrl}
+            draggable={false}
+            alt=""
+            onLoad={e => setAspect(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
+            onError={() => setUnavailable(artUrl)}
+          />
+        )}
         {visible.map((h) => {
           const status = hotspotsStatus[h.id] || 'uninspected';
           const isSelected = selectedHotspot?.id === h.id;
@@ -76,10 +106,7 @@ export const HotspotsView: React.FC<HotspotsViewProps> = ({
               className="absolute -translate-x-1/2 -translate-y-1/2 group"
             >
               <button
-                onClick={() => {
-                  SoundManager.playClick();
-                  setSelectedId(h.id);
-                }}
+                onClick={() => select(h.id)}
                 data-hotspot-id={h.id}
                 aria-label={h.name}
                 aria-pressed={isSelected}
@@ -113,13 +140,14 @@ export const HotspotsView: React.FC<HotspotsViewProps> = ({
             </div>
           );
         })}
+        </div>
       </div>
 
       {/* Bottom Detail Card (Obsidian & Brass Placard) */}
-      <div className="pointer-events-auto p-2 sm:p-4 max-w-2xl mx-auto w-full max-h-[58dvh] overflow-y-auto overscroll-contain">
+      <div ref={details} className="loom-explore-info pointer-events-auto p-2 sm:p-4 max-w-2xl mx-auto w-full max-h-[58dvh] overflow-y-auto overscroll-contain">
         <div className="brass-panel p-4 shadow-2xl backdrop-blur-xl">
           {selectedHotspot ? (
-            <div className="space-y-3">
+            <div className="loom-explore-text space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <h4 className="text-sm sm:text-base font-bold text-[#E6DCC3] font-heading tracking-wide">
@@ -175,10 +203,35 @@ export const HotspotsView: React.FC<HotspotsViewProps> = ({
             </div>
           ) : (
             <div className="text-center py-2 text-base font-prose text-[#CDBF9F] italic">
-              Выберите светящееся кольцо. Сначала вы увидите описание, затем решите, осматривать ли место.
+              {hasPlate ? 'Выберите кольцо на рисунке или название в списке. Решить, проводить ли осмотр, можно после описания.'
+                : 'Выберите светящееся кольцо. Сначала вы увидите описание, затем решите, осматривать ли место.'}
             </div>
           )}
+          {hasPlate && (
+            <ul className="loom-explore-index" aria-label="Места на рисунке">
+              {visible.map(h => (
+                <li key={h.id}>
+                  <button
+                    type="button"
+                    aria-pressed={selectedId === h.id}
+                    onClick={() => select(h.id)}
+                  >
+                    {h.name}
+                    {hotspotsStatus[h.id] === 'found' && <span>Найдено</span>}
+                    {hotspotsStatus[h.id] === 'failed' && <span>Неудача</span>}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
+        {hasPlate && selectedHotspot && (
+          <div className="loom-explore-lens" aria-hidden="true">
+            <img src={artUrl} alt="" draggable={false}
+              style={{ transform: 'translate(-' + selectedHotspot.position.x + '%, -' + selectedHotspot.position.y + '%)' }}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>The Ether Reef</title>
+<desc>Original environment plate for Vaelen Loom. Two dark arches almost coincide: an eroded stone gate and the sleeping leviathan blocking its wind passage.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101326"/><stop offset=".48" stop-color="#384564"/><stop offset="1" stop-color="#9d8fa1"/></linearGradient>
+ <radialGradient id="opening"><stop stop-color="#ece3ce" stop-opacity=".85"/><stop offset=".42" stop-color="#b9bcca" stop-opacity=".34"/><stop offset="1" stop-color="#8797a0" stop-opacity="0"/></radialGradient>
+ <linearGradient id="stone" x2=".92" y2=".79"><stop stop-color="#b7a3a2"/><stop offset=".37" stop-color="#77788e"/><stop offset="1" stop-color="#38405b"/></linearGradient>
+ <linearGradient id="walls" x2=".85" y2="1"><stop stop-color="#57607b"/><stop offset=".41" stop-color="#33445e"/><stop offset="1" stop-color="#171f39"/></linearGradient>
+ <linearGradient id="beast" x2=".3" y2="1"><stop stop-color="#a29092"/><stop offset=".23" stop-color="#6e7488"/><stop offset=".5" stop-color="#435c73"/><stop offset="1" stop-color="#242b49"/></linearGradient>
+ <linearGradient id="ridge" x2=".1" y2="1"><stop stop-color="#b4a1a1"/><stop offset=".26" stop-color="#7c8294"/><stop offset="1" stop-color="#3b556e"/></linearGradient>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#b8a6b8"/><stop offset=".5" stop-color="#827d9e"/><stop offset="1" stop-color="#444765"/></linearGradient>
+ <filter id="silk"><feGaussianBlur stdDeviation="11"/></filter>
+</defs>
+ <path d="M0 0h1600v900H0z" fill="url(#sky)"/>
+ <ellipse cx="876" cy="415" rx="691" ry="387" fill="url(#opening)"/>
+ <path d="M-50 214c291-3 401 103 648 69 189-26 342-75 484-58 215 27 340 9 542-35m-1661 224c314-43 418 11 615 37 151 20 321-58 496-41 125 11 323 48 552 4" fill="none" stroke="#bcb0be" stroke-width="37" opacity=".27" filter="url(#silk)"/>
+ <path d="M1009 107v21m-10-10h20" stroke="#e8cfb4" stroke-width="1.5"/><circle cx="1009" cy="117" r="3" fill="#f3d9b8"/>
+ <g fill="#cccbd0" opacity=".66"><circle cx="361" cy="102" r="1.2"/><circle cx="473" cy="31" r="1.4"/><circle cx="608" cy="134" r=".9"/><circle cx="719" cy="58" r="1.4"/><circle cx="863" cy="92" r="1.3"/><circle cx="1056" cy="45" r="1"/><circle cx="1238" cy="83" r="1.5"/><circle cx="1361" cy="116" r="1.6"/><circle cx="1472" cy="74" r="1.3"/></g>
+ <!-- The one stone gate. Rough structural ribs and the narrow opening to the right of the false arch. -->
+ <path d="M814 548l8-58 7-84 37-92 22-46 61-63 63-26 59 7 28 18 42 13 52 60 39 85 5 78 7 89-58 48-110 43 2-84-5-134-14-55-39-69-30-16-30-4-42 12-36 37-23 74-6 69 11 73z" fill="url(#stone)" stroke="#686881" stroke-width="5"/>
+ <path d="M979 209l50-22 52 3 21 17 42 13 51 59 37 82 10 126-40 41-15-151-33-76-41-44-44-14-21-19-41 9m-142 152 39-66 37-41-11 20-30 47-20 100-4 86-47 15 20-72z" fill="#b5a3aa" opacity=".47"/>
+ <path d="M800 533l15-33 10-63 21-74 17-44 34-56 46-48 21-1 35-27 53 5 29 21 50 10 61 67 31 68 13 117m-365 21 3-80 22-82 31-52 39-28 25-5 32 14 42 43 24 65 15 131" fill="none" stroke="#c3abb1" stroke-width="2.8" opacity=".62"/>
+ <path d="M861 425l25 16 24-9m-37-54 31 13 29-20m-36-44 32 21 33-14m-18-62 34 15 14 33m14-75 11 29 31 17m22-71-14 40 29 29m29-48-15 44 31 25m28-35-32 31 35 33m13 8-24 26 39 38m-26 7-13 34 33 33m-354 18 24-12 17 16" fill="none" stroke="#595a73" stroke-width="3.1" opacity=".92"/>
+ <!-- Cobalt sea of cloud and falling chunks of the reef beneath it. -->
+ <path d="M0 582c224-24 326 89 542 85 211-4 343-79 499-50 149 28 354 59 559 9v274H0z" fill="url(#mist)" opacity=".81" filter="url(#silk)"/>
+ <path d="M986 649l53-41 92-26 111 18 102-23 70 15 85 41 83 105-129-29-85 28-109 95-30-46-34-49-91-28z" fill="url(#walls)" stroke="#454b68" stroke-width="3"/>
+ <path d="M1000 651l130-55 91 19 120-29 37 21-44 18-100 35-69 27-51-4-20 21-44-17z" fill="#8d7f91" opacity=".72"/>
+ <path d="M-20 555l122-21 124 29 107-22 85 20 71 56 113 37-119 53-62 42-38 87-49-66-25-49-93-17-97-45-142 16z" fill="url(#walls)" stroke="#485373" stroke-width="3"/>
+ <path d="M0 571 103 548l121 37 101-26 79 25 86 55-121-11-40 10-68-10-44 34-139-20L0 648z" fill="#7c7f9a"/>
+ <!-- The false arch: scales flake off its crown, an eye is only a hairline below the bulk. -->
+ <path d="M-40 625c113-53 172-126 239-199 64-70 113-126 203-157 57-20 108-22 161-16 82 10 130 40 186 91 66 62 72 117 131 166 53 44 111 50 219 59l64 32-87 30-140-17-82-36-60-59-38-68-46-55-68-43-79-11-75 10-58 27-60 43-59 70-104 91L69 693z" fill="url(#beast)" stroke="#495870" stroke-width="5"/>
+ <path d="M89 574c72-65 121-136 190-204 73-73 150-112 267-104 92 6 137 37 197 91 36 33 66 103 89 125 34 34 58 54 100 76-61-19-110-54-153-106-78-107-166-155-263-157-103-3-186 48-221 83l-77 79z" fill="url(#ridge)" opacity=".87"/>
+ <path d="M218 463l-31 16 26-44 50-42 36-4 7 16-23 2-41 38zm83-75-22 2 23-42 48-32 37 1-15 31-42 15zm78-47-10-13 30-40 58-19 34 18-23 15-51 8zm89-32 22-36 55-9 47 29-35 17-49-1zm93 4 25-35 56 13 35 38-41 11-43-11zm83 24 30-33 50 30 20 39-38 1zm66 47 27-28 46 36 11 41-43-19zm62 55 18-28 44 55-1 41-28-30zm48 66 14-22 41 49 19 39-38-25zm48 43 18-18 46 30 23 25-47-7z" fill="url(#ridge)" stroke="#c0a3a0" stroke-width="2.1" opacity=".9"/>
+ <path d="M182 556c100-86 146-162 251-203 112-44 248-17 329 94 35 47 74 105 132 129m-726-4 113-99m-58 131 102-102m3-70 32-49 57-24m16 18 50-31 66 12m34 24 60-8 54 41m31 37 25-4 35 26" fill="none" stroke="#24354f" stroke-width="3.2" opacity=".79"/>
+ <path d="M914 562l58 6 27 15 77-1 38 15-46 13-118-6-44-25z" fill="#586b82" stroke="#6b7287" stroke-width="2.9"/>
+ <path d="M968 582c18-4 31-1 43 2-11 4-28 6-43 1" fill="#343a59"/>
+ <path d="M975 582c14 0 22 1 32 3" fill="none" stroke="#c9aa9b" stroke-width="1.6"/>
+ <!-- The last thin current through the gap. No clue particles blend into HUD buttons. -->
+ <path d="M498 631c78-45 155-87 222-112 58-23 106-19 161-35m-307 164c97-64 176-92 233-103m-188 110c70-39 140-68 187-79" stroke="#d3d6c7" stroke-width="2.1" fill="none" opacity=".61"/>
+ <path d="M-23 798c273-92 421 14 600 27 151 10 283-30 456-75 191-49 380 36 588 48v102H-23z" fill="#575472" filter="url(#silk)" opacity=".7"/>
+ <!-- The Alcyon is deliberately tiny, retaining its bronze rail and dark sails. -->
+ <path d="M640 623l66 14 87-6 64-18-18 22-42 12-71 7-67-11z" fill="#2f293f" stroke="#9d806f" stroke-width="2.6"/>
+ <path d="M718 639l4-75m52 67 8-91m-77 57 34-9m19-8 51-8m-89-6 62-26m-61 25-63 72m124-95 61 75" stroke="#403b4f" stroke-width="2.4" fill="none"/>
+ <path d="M755 580l46-8 9 21-51 7zm-52 18 35-10 5 19-33 7z" fill="#826f80" stroke="#bda29e" stroke-width="1.3"/>
+ <path d="M782 545l24-4-8 7 7 3-26 2z" fill="#b58776"/>
+ <g fill="#ffc388"><ellipse cx="702" cy="642" rx="3" ry="1.6"/><ellipse cx="724" cy="644" rx="3" ry="1.6"/><ellipse cx="747" cy="645" rx="3.1" ry="1.6"/><ellipse cx="770" cy="642" rx="3" ry="1.5"/></g>
+ <path d="M-40 841c343-40 486-24 780 24 271 45 390-35 601-74 101-19 177-12 282 13" fill="none" stroke="#89738f" stroke-width="40" opacity=".52" filter="url(#silk)"/>
+</svg>

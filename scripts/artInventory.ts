@@ -48,13 +48,43 @@ const plates = readdirSync('public/images').filter(f => f.endsWith('.webp')).sor
   };
 });
 const pages = worlds.flatMap(w => w.scenes);
+const illustrated = (dir: 'scenes' | 'items') => readdirSync('public/' + dir).filter(name => name.endsWith('.webp')).sort().map(file => {
+  const name = '/' + dir + '/' + file;
+  const bytes = readFileSync('public' + name);
+  const id = file.slice(0, -5);
+  if (dir === 'scenes' && !ready.has(id)) issues.push('Scene plate not registered: ' + name);
+  if (dir === 'items' && ITEM_ILLUSTRATIONS[id] !== name) issues.push('Unlinked item plate: ' + name);
+  // All original plates are WebP, in one of the three standard encodings.
+  const tag = bytes.toString('ascii', 12, 16);
+  const dimensions = tag === 'VP8X'
+    ? [bytes.readUIntLE(24, 3) + 1, bytes.readUIntLE(27, 3) + 1]
+    : tag === 'VP8 '
+      ? [bytes.readUInt16LE(26) & 16383, bytes.readUInt16LE(28) & 16383]
+      : tag === 'VP8L'
+        ? [(bytes.readUInt32LE(21) & 16383) + 1, (bytes.readUInt32LE(21) >> 14 & 16383) + 1]
+        : [];
+  if (!dimensions.length || !dimensions[0] || !dimensions[1] || bytes.toString('ascii', 8, 12) !== 'WEBP')
+    issues.push('Invalid WebP: ' + name);
+  return { file: name, bytes: bytes.length, sha256: digest(bytes), dimensions,
+    version: dir === 'items' ? undefined : Array.isArray(records) ? 1 : records[id] ?? null };
+});
+const scenePlates = illustrated('scenes');
+const itemPlates = illustrated('items');
+const allRaster = [...plates, ...scenePlates, ...itemPlates];
+for (const [id, file] of Object.entries(ITEM_ILLUSTRATIONS)) {
+  if (file.startsWith('/items/') && !itemPlates.some(p => p.file === file)) issues.push('Missing item plate: ' + id);
+}
+const distinct = new Set(allRaster.map(p => p.sha256));
+if (distinct.size !== allRaster.length)
+  issues.push('Duplicate illustration. Share a reference rather than copying the same file.');
 const summary = {
   scenes: pages.length, readyFiles: pages.filter(s => s.dedicated).length,
   uniqueFallbacks: new Set(pages.map(s => s.fallback)).size,
-  rasterFiles: plates.length, rasterBytes: plates.reduce((n, p) => n + p.bytes, 0),
+  itemFiles: itemPlates.length, rasterFiles: allRaster.length, rasterBytes: allRaster.reduce((n, p) => n + p.bytes, 0),
   cgScenes: pages.filter(s => s.cg).length, reusedCg: pages.filter(s => s.cg && s.cg === s.fallback).length,
 };
-const contents = JSON.stringify({ summary, plates, worlds, vectorItemKeys: Object.keys(ITEM_ILLUSTRATIONS).sort(), issues }, null, 2) + '\n';
+const vectorItemKeys = Object.entries(ITEM_ILLUSTRATIONS).filter(([, path]) => path.startsWith('data:image/svg')).map(([id]) => id).sort();
+const contents = JSON.stringify({ summary, plates, scenePlates, itemPlates, worlds, vectorItemKeys, issues }, null, 2) + '\n';
 if (process.argv.includes('--check')) {
   if (readFileSync(inventoryPath, 'utf8') !== contents) issues.push('Inventory changed; regenerate and review.');
 } else writeFileSync(inventoryPath, contents);

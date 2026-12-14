@@ -48,7 +48,8 @@ export function validateWorld(worldId: string, world: WorldModule, pack?: StoryP
     }
   }
   for (const chapter of world.chapters ?? [])
-    if (!sceneIds.has(chapter.startSceneId)) error('missing-chapter-start', chapter.id, chapter.startSceneId);
+    for (const id of [chapter.startSceneId, ...(chapter.alternateStartSceneIds ?? [])])
+      if (!sceneIds.has(id)) error('missing-chapter-start', chapter.id, id);
   for (const ending of world.endingsList ?? [])
     if (!sceneIds.has(ending.id)) error('missing-ending', worldId, ending.id);
 

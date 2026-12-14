@@ -13,17 +13,54 @@ const scenes = {
   harbor: 'astral_prologue_harbor',
   beacon: 'astral_beacon_ascent',
   whale: 'astral_whale_song',
+  reef: 'astral_gates_leviathan',
 };
+async function dryInk(png, seed) {
+  const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width, height, channels } = info;
+  const jitter = () => {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    return (seed >>> 0) / 4294967296;
+  };
+  const tooth = [3, 10, 31, 77].map(span => {
+    const stride = Math.ceil(width / span) + 2;
+    const field = new Float32Array(stride * (Math.ceil(height / span) + 2));
+    for (let i = 0; i < field.length; i++) field[i] = jitter() * 2 - 1;
+    return (x, y) => {
+      const fx = (x % span) / span, fy = (y % span) / span;
+      const i = Math.floor(y / span) * stride + Math.floor(x / span);
+      return (field[i] * (1 - fx) + field[i + 1] * fx) * (1 - fy) +
+        (field[i + stride] * (1 - fx) + field[i + stride + 1] * fx) * fy;
+    };
+  });
+  for (let y = 0, i = 0; y < height; y++) {
+    for (let x = 0; x < width; x++, i += channels) {
+      const brightness = (data[i] + data[i + 1] + data[i + 2]) / 765;
+      const grain = (tooth[0](x, y) * 4 + tooth[1](x, y) * 3 +
+        tooth[2](x, y) * 4 + tooth[3](x, y) * 3 +
+        (jitter() + jitter() - 1) * 13) * (.8 + Math.min(brightness, 1 - brightness));
+      for (let k = 0; k < channels; k++) data[i + k] =
+        Math.max(0, Math.min(255, Math.round(data[i + k] + grain)));
+    }
+  }
+  return sharp(data, { raw: { width, height, channels } }).webp({ quality: 91, effort: 6 });
+}
+
 try {
-  const out = resolve(root, 'public/scenes');
+  const out = process.env.PLATE_DIR || resolve(root, 'public/scenes');
   await mkdir(out, { recursive: true });
+  const selection = new Set(process.argv.slice(2));
   for (const [source, id] of Object.entries(scenes)) {
+    if (selection.size && !selection.has(source)) continue;
     const png = resolve(temp, id + '.png');
     execFileSync('inkscape', [resolve(root, `artwork/astral_${source}.svg`),
       `--export-filename=${png}`], {
       env: { ...process.env, XDG_CONFIG_HOME: temp }, stdio: 'pipe',
     });
-    await sharp(png).webp({ quality: 90, effort: 6 }).toFile(resolve(out, id + '.webp'));
+    const image = await dryInk(png, 902 + id.length * 71);
+    await image.toFile(resolve(out, id + '.webp'));
   }
 } finally {
   await rm(temp, { recursive: true, force: true });

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="800" viewBox="0 0 1300 800">
+<title>Astral character reference: Lyra Solis and Orion</title>
+<desc>Study sheet for the captain and navigator. Eye, hair, travel clothing, scarf, sextant and small bronze wheel for continuity, not an in-game scene.</desc>
+<defs>
+ <linearGradient id="warm" x2=".8" y2="1"><stop stop-color="#65536b"/><stop offset="1" stop-color="#252e49"/></linearGradient>
+ <linearGradient id="cold" x2=".8" y2="1"><stop stop-color="#34384f"/><stop offset="1" stop-color="#687a92"/></linearGradient>
+ <linearGradient id="skin" x2=".86" y2=".38"><stop stop-color="#f6c6a0"/><stop offset=".49" stop-color="#ba7c70"/><stop offset="1" stop-color="#6f495e"/></linearGradient>
+ <linearGradient id="opal" x2="1" y2=".55"><stop stop-color="#f3d9cb"/><stop offset=".47" stop-color="#beacbe"/><stop offset="1" stop-color="#686d87"/></linearGradient>
+ <linearGradient id="blue" x2=".7" y2="1"><stop stop-color="#344b70"/><stop offset=".48" stop-color="#202d4e"/><stop offset="1" stop-color="#161c33"/></linearGradient>
+ <linearGradient id="silk" x2=".25" y2="1"><stop stop-color="#f2e7db"/><stop offset=".37" stop-color="#c1b6c4"/><stop offset="1" stop-color="#686f91"/></linearGradient>
+ <linearGradient id="brass" x2="1" y2=".3"><stop stop-color="#87684f"/><stop offset=".38" stop-color="#ead09b"/><stop offset=".63" stop-color="#c49566"/><stop offset="1" stop-color="#80575e"/></linearGradient>
+</defs>
+ <path d="M0 0h650v800H0z" fill="url(#warm)"/><path d="M650 0h650v800H650z" fill="url(#cold)"/>
+ <path d="M0 632h1300v168H0z" fill="#222b45" opacity=".8"/>
+ <path d="M650 66v568m-621 0h1242" stroke="#c5a997" stroke-width="1.75" opacity=".46"/>
+ <!-- Lyra. Hair tied down for high winds; age shown in the brow and sunward cheek. -->
+ <path d="M112 634l19-169 55-69 82-33 113-23 74 28 67 70 41 196z" fill="url(#blue)" stroke="#24233c" stroke-width="4"/>
+ <path d="M228 377c-52 11-128 22-143 90 18-21 45-28 68-22-21 18-34 40-30 72 31-37 72-57 145-76z" fill="#8d546a" stroke="#b3848f" stroke-width="3"/>
+ <path d="M257 344l126-43 27 89-62 46-78-55z" fill="url(#skin)" stroke="#6b4e60" stroke-width="3"/>
+ <path d="M275 88c-59 8-102 44-103 108-1 48 20 85 61 119l-11-40 57 21 78-42 68-76c-8-56-50-90-94-91z" fill="#2a283d" stroke="#625065" stroke-width="4"/>
+ <path d="M225 153c-18 25-16 63-4 103 9 29 33 51 65 71 32 19 63 17 89-3 15-12 30-45 38-64l-12-43 9-22-14-44c-25-38-68-42-103-36-28 3-53 17-68 38z" fill="url(#skin)" stroke="#725061" stroke-width="3"/>
+ <path d="M214 232c-21-19-32 5-23 23 7 15 21 22 33 16m173-68 27 41-15 9-13-5" fill="url(#skin)" stroke="#875b67" stroke-width="2.2"/>
+ <path d="M231 191c-6-25 16-52 47-66 37-16 73-16 119 18-2-29-27-48-54-57-47-15-107-5-134 27-25 32-27 79-6 114l22 4z" fill="#2c3049" stroke="#87657a" stroke-width="3"/>
+ <path d="M202 177c-4-46 38-85 94-90m-79 83c11-41 56-67 118-74m-114 54c32-38 94-54 142-35m-166 87c10 26 15 34 31 44" fill="none" stroke="#8a6e80" opacity=".74" stroke-width="1.9"/>
+ <path d="M224 247c-46 13-65 71-52 107 11 31 46 28 57 14-13-15-25-39-13-64 8-16 26-31 31-49z" fill="#292941" stroke="#624e66" stroke-width="3"/>
+ <path d="M181 330c8-41 34-66 56-75m-58 96c14 9 35 13 48 10" fill="none" stroke="#a57a84" opacity=".69" stroke-width="2"/>
+ <path d="M274 192c17-17 42-16 61-5m30 7 25 3m-115 13c17-9 37-6 53 3m37-3c11-7 21-4 31 4" fill="none" stroke="#4c3b52" stroke-width="4" stroke-linecap="round"/>
+ <path d="M277 214c18-8 32-7 45 0-13 6-29 8-45 0m93-1c9-3 18-2 24 2-8 4-15 3-24-2" fill="#ead7c4"/>
+ <g fill="#446277"><ellipse cx="307" cy="213" rx="5.6" ry="6.3"/><ellipse cx="382" cy="214" rx="4" ry="5.4"/></g>
+ <path d="M342 224c-1 12 1 24 10 31 8 2 15-1 20-6m-36 32c14 1 30-1 46-8-12-1-26-3-39 1m4 20c9 2 24-1 30-8" fill="none" stroke="#91575f" stroke-width="2.5" stroke-linecap="round"/>
+ <g fill="#a96c6d" opacity=".68"><circle cx="293" cy="236" r="2"/><circle cx="309" cy="237" r="1.5"/><circle cx="322" cy="242" r="1.5"/><circle cx="333" cy="239" r="2"/><circle cx="372" cy="234" r="1.6"/><circle cx="385" cy="237" r="1.7"/></g>
+ <path d="M222 345l41-28 47 28 76 9 30-37 28 45-21 35-77 21-93-27z" fill="#ad6674" stroke="#bb8c94" stroke-width="3"/>
+ <path d="M242 344c28 35 102 56 166 32m-149-31c38 17 100 30 134 16m-158 45-24 13-23 17m240-45 45 38 25 39" fill="none" stroke="#ddb1a8" stroke-width="2.2" opacity=".78"/>
+ <path d="M211 408l47 29 31 196M413 401l-52 43-16 189m-173-184-14 186m326-190 24 184" fill="none" stroke="#b48b69" stroke-width="4"/>
+ <g fill="#c6a26b"><circle cx="323" cy="460" r="5"/><circle cx="327" cy="497" r="5"/><circle cx="330" cy="534" r="5"/><circle cx="334" cy="573" r="5"/><circle cx="338" cy="611" r="5"/></g>
+ <g fill="none" stroke="#b49d75" stroke-width="1.6"><path d="M178 516l36-24 19 29-20 23m170-58 26-19 31 8m-31-8 7 37"/><path d="M182 580l21-19 40 22m161-19 22-23 27 12"/></g>
+ <path d="M397 554l45 2 46 28-14 47-77 3-18-22z" fill="#4a3e50" stroke="#be9170" stroke-width="3"/>
+ <path d="M405 572l53-2 22 16-27 8-59-5z" fill="#82616b" stroke="#c3997c" stroke-width="2.5"/>
+ <!-- Orion. The diadem belongs to his order; it is a weathered ring, never a halo. -->
+ <path d="M733 633l35-139 67-77 60-36 116-36 79 21 95 64 41 203z" fill="url(#silk)" stroke="#6e6c8a" stroke-width="4"/>
+ <path d="M860 350c-44-44-53-116-24-184 23-58 68-87 141-85 66 2 114 37 132 108 11 51 1 108-39 165l-66 47-102 3z" fill="url(#silk)" stroke="#b5acbc" stroke-width="4"/>
+ <path d="M872 278c-18-55-1-118 42-144 53-33 105-28 142 6 36 34 42 100 29 140l-54 83-70 31-66-36z" fill="#3c3b55" stroke="#87819b" stroke-width="4"/>
+ <path d="M934 332l93-34 28 81-45 52-67-49z" fill="url(#opal)" stroke="#86778b" stroke-width="3"/>
+ <path d="M901 160c31-41 97-52 143-14 22 17 31 47 29 79l-9 48-21 47-42 36-32 3-37-28-28-44-14-60z" fill="url(#opal)" stroke="#83788a" stroke-width="2.8"/>
+ <path d="M892 202c8-40 30-63 63-70 32-6 64-4 93 17-17-35-58-49-91-46-41 4-67 23-82 57m172 4 29 61 1 23" fill="none" stroke="#ddd3d5" stroke-width="3" opacity=".76"/>
+ <path d="M899 188c49-15 108-17 163 4m-151 11c49-13 103-15 144 3" fill="none" stroke="url(#brass)" stroke-width="5"/>
+ <circle cx="978" cy="182" r="21" fill="url(#brass)" stroke="#f4d0a6" stroke-width="2.6"/>
+ <circle cx="978" cy="182" r="15" fill="#5b5873" stroke="#b78a70" stroke-width="1.8"/>
+ <path d="M978 168v28m-14-14h28m-22-8 17 16m-16-1 15-14" stroke="#e3c296" stroke-width="1.5"/>
+ <path d="M909 228c18-10 38-9 55-1m27-1c15-8 33-9 48-1m-127 15c15-4 30-4 45 1m39-1c11-5 24-6 35 0" fill="none" stroke="#776984" stroke-width="3" stroke-linecap="round"/>
+ <g fill="#676981"><ellipse cx="939" cy="242" rx="5" ry="3.5"/><ellipse cx="1020" cy="241" rx="4.3" ry="3.1"/></g>
+ <path d="M977 241c-2 11-8 26-15 37 5 5 18 2 23-1m-25 21c13 3 26 2 36-3m-29 12 19-1m-19 26 18 2 16-8" fill="none" stroke="#947785" stroke-width="2.2"/>
+ <path d="M898 382l44-25 62 60 66-59 25 24-37 60-62 28-40-26z" fill="#8f809d" stroke="#c1b2c4" stroke-width="3"/>
+ <path d="M782 482l48 35 24 116m-16-171 27 55 18 116m230-215-38 55-15 97-36 63m110-191-39 145-36 47" fill="none" stroke="#897f9e" stroke-width="4.7"/>
+ <path d="M881 446l50 39 61 49 48-44 42-52m-168 108 41 20 41 14 55-24m-147 37 55 26 53 5 71-20" fill="none" stroke="#e9c7a6" stroke-width="2.2" opacity=".76"/>
+ <g fill="#e1c096"><circle cx="931" cy="485" r="3"/><circle cx="992" cy="534" r="4"/><circle cx="1040" cy="490" r="3"/><circle cx="955" cy="567" r="3"/><circle cx="1051" cy="556" r="3"/></g>
+ <!-- Neutral swatches and detail views: scarf/gold stitch; sextant; hood closure; order ring. -->
+ <path d="M48 677h149v70H48z" fill="#2d4062"/><path d="M219 677h93v70h-93z" fill="#a65c73"/>
+ <path d="M69 724l29-21 30 9 26-13 16 24m-44-11 0 22" fill="none" stroke="#e0b07e" stroke-width="2.2"/>
+ <g transform="translate(417 716)" fill="none" stroke="url(#brass)" stroke-width="4">
+  <path d="M-30-34l51 56M-37 26l55-4 41-34M-37 26q33 42 96-38M-29-31Q5-47 38-22"/>
+  <path d="M16 21l8 13m-10-12 24 5m-6-15 19 6m-7-13 11 5m-80 17-16-11"/>
+ </g>
+ <path d="M707 677h148v70H707z" fill="#c1b6c4"/><path d="M873 677h93v70h-93z" fill="#827491"/>
+ <path d="M727 736l25-36 26 28 22-25 31 33" fill="none" stroke="#a38377" stroke-width="3"/>
+ <g transform="translate(1104 714)">
+  <circle r="39" fill="url(#brass)" stroke="#d9b795" stroke-width="3"/><circle r="30" fill="#5b5873" stroke="#9e7764" stroke-width="3"/>
+  <path d="M0-29v58m-29-29h58m-21-20-17 40m-20-42 47 40" fill="none" stroke="#e3c296" stroke-width="2"/>
+  <circle r="8" fill="#b59074"/>
+ </g>
+</svg>

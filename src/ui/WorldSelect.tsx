@@ -156,7 +156,7 @@ export const WorldSelect: React.FC<WorldSelectProps> = ({ onClose, isInitialScre
       {panel === 'gallery' && (
         <GalleryModal
           world={world}
-          visitedSceneIds={progress?.history || []}
+          visitedSceneIds={progress ? [...progress.history, progress.currentSceneId] : []}
           unlockedCGs={progress?.unlockedCGs || []}
           onClose={() => setPanel(null)}
         />
@@ -182,7 +182,7 @@ export const WorldSelect: React.FC<WorldSelectProps> = ({ onClose, isInitialScre
             ) : (
               <>
                 <h2 id="bookmarks-title">Начать заново?</h2>
-                <p>Текущее прохождение «{world.title}» будет заменено. Открытые концовки и иллюстрации останутся.</p>
+                <p>Текущее прохождение «{world.title}» будет заменено. Открытые концовки и ключевые иллюстрации останутся.</p>
                 <div className="loom-enter">
                   <button type="button" onClick={() => enter(picked, true)}>Начать заново</button>
                   <button type="button" className="loom-quiet" onClick={() => setPanel(null)}>Отмена</button>

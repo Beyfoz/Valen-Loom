@@ -46,6 +46,9 @@
  <path d="M280 355v11m8-11v8m62 9v7m9-7v7m72-24v8M1371 374v11m10-11v8m50-27v9m9-8v8m53 15v7m11-6v6"/>
  <path d="M240 449l75-20 111-5 75 13m788 22 85-22 85-3 65 15"/>
 </g>
+<!-- A washing line on the subsiding island, with one sheet lifted by the wind. -->
+<path d="M259 413v-40m124-15v40m-124-20q57 12 95-5" fill="none" stroke="#656986" stroke-width="2.1"/>
+<path d="M281 383l14-4 9 2 5 10-6 2-3-4-1 14-13 1-1-12-5 2-3-6zM321 384l18-3-1 21-16 0zM375 364l17-4 6 6 13-2-4 11-13-1-1 14-12-1 3-14-10 2z" fill="#dbd0c8" opacity=".8"/>
 <!-- Cloud banks; the rigging and deck stay crisp over the soft lower sky. -->
 <path d="M0 505c121-2 160 32 270 21 164-16 265 22 404 36 208 20 289-42 486-32 151 7 246 47 440 17V900H0z" fill="url(#mist)" opacity=".7" filter="url(#cloud)"/>
 <path d="M-30 581c113-18 251-9 363 34 85 33 183 46 267 37 147-15 247-57 389-58 168-2 211 69 363 51 84-10 164-38 256-24M-40 701c179-49 280-20 403 25 187 68 261 23 469-18 172-34 297 12 452 33 107 14 248-48 349-20" fill="none" stroke="#ac8eaa" opacity=".33" stroke-width="30" filter="url(#soft)"/>
@@ -63,16 +66,16 @@
  <ellipse cx="1061" cy="515" rx="8" ry="5"/><ellipse cx="1123" cy="499" rx="8" ry="5"/>
 </g>
 <g fill="none" stroke="#26293c" stroke-linecap="round">
- <path d="M773 525l9-245m139 238 17-313m150 283 13-215" stroke-width="8"/>
- <path d="M719 345l141-7m8-51 152-10m23 58 112-16M739 396l112-12m33-45 153-21m14 52 95-13" stroke-width="6"/>
- <path d="M782 282 633 510m149-228 147 228m9-305L811 513m127-308 148 274m15-207 123 172m-123-172-74 211" stroke-width="1.7"/>
- <path d="M784 281l155-75 162 65m-349 66l144-59 136 29m-204 93 71-61 155 32" stroke="#c5a988" stroke-width="1.3" opacity=".72"/>
+ <path d="M921 518l17-313m150 283 13-215" stroke-width="8"/>
+ <path d="M868 287l152-10m23 58 112-16M884 339l153-21m14 52 95-13" stroke-width="6"/>
+ <path d="M938 205 633 510m305-305L811 513m127-308 148 274m15-207 123 172m-123-172-74 211" stroke-width="1.7"/>
+ <path d="M751 400l187-195 163 66m-263 88 58-81 136 29m-204 93 71-61 155 32" stroke="#c5a988" stroke-width="1.3" opacity=".72"/>
 </g>
 <path d="M875 285q69-17 139-9c-10 21-1 51 17 66-54-16-98-17-146-2 8-18 4-36-10-55z" fill="url(#canvas)" stroke="#b0937e" stroke-width="1.1"/>
 <path d="M887 345q64-24 129-19c-6 28 7 55 25 70-58-17-103-12-145 5 5-18 2-38-9-56z" fill="url(#canvas)" stroke="#9e8179" stroke-width="1.1"/>
-<path d="M735 347q50-19 114-11c-8 14-1 36 8 45-52-13-83-2-111 10 3-17-1-30-11-44zM1054 334q49-13 94-16c-6 20 0 35 10 44-39-5-74 0-98 9 3-15 1-27-6-37z" fill="url(#canvas)" stroke="#9e8179" stroke-width="1.1"/>
+<path d="M1054 334q49-13 94-16c-6 20 0 35 10 44-39-5-74 0-98 9 3-15 1-27-6-37z" fill="url(#canvas)" stroke="#9e8179" stroke-width="1.1"/>
 <g fill="none" stroke="#e5c4a0" opacity=".52">
- <path d="M911 280q19 32 11 51m19-56q12 22 14 50m16-52q10 26 15 54m-66 16q17 22 13 48m32-57q11 28 12 52m17-53q6 30 19 52m-249-43q13 14 10 36m26-41q10 13 12 32m285-37q9 12 8 25m13-27q5 14 10 24"/>
+ <path d="M911 280q19 32 11 51m19-56q12 22 14 50m16-52q10 26 15 54m-66 16q17 22 13 48m32-57q11 28 12 52m17-53q6 30 19 52M1085 329q9 12 8 25m13-27q5 14 10 24"/>
 </g>
 <path d="M938 218q26-18 53-13l-11 13 15 4q-31-1-57 9" fill="#b58776" stroke="#e7c7a6" stroke-width="1.4"/>
 <path d="M597 521c15 16 28 37 24 62l-41-13-16-48m714-40c-5 21-22 34-42 45l20-10" fill="#6c6374" opacity=".7"/>
@@ -96,5 +99,11 @@
 <path d="M394 470l13 1-3 23h-9z" fill="#f3c48e"/>
 <ellipse cx="151" cy="537" rx="51" ry="36" fill="url(#lantern)" opacity=".38"/>
 <path d="M44 471l119 63m-88-46 27 8m-48-13 19 11M494 621c18 9 47 7 69-2" stroke="#c89a75" stroke-width="2" fill="none" opacity=".46"/>
+<!-- Illustrated interaction target: the keeper's ticket is held by a spring clip. -->
+<path d="M512 566l45-17 37 15-49 25z" fill="#2f2c42" opacity=".6"/>
+<path d="M509 559l48-15 28 15-46 22z" fill="#846757" stroke="#d3a481" stroke-width="2"/>
+<path d="M519 556l36-10 20 12-36 17z" fill="#dcc5a4" stroke="#f1dabb" stroke-width="1.2"/>
+<path d="M531 558l24-7m-17 13 24-9m-17 13 16-7" fill="none" stroke="#816d70" opacity=".77" stroke-width=".8"/>
+<path d="M539 549l10-4 8 3-10 4z" fill="#b18262" stroke="#e9c398" stroke-width="1"/>
 <path d="M0 0h1600v900H0z" fill="url(#lines)" opacity=".45"/>
 </svg>
