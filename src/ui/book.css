@@ -1113,7 +1113,7 @@
   .loom-backdrop[data-scene="astral_ending_return"] ~ .loom-toast { max-width: 25vw; }
 }
 
-.loom-backdrop:is([data-scene="astral_whale_graveyard"], [data-scene="v_scriptorium_archives"], [data-scene="vesp_vent_trail"], [data-scene="v_salt_chapel"], [data-scene="vesp_steam_valve_puzzle"], [data-scene="astral_admiral_final"]):has(> img[src*="/scenes/"]) {
+.loom-backdrop:is([data-scene="astral_whale_graveyard"], [data-scene="v_scriptorium_archives"], [data-scene="vesp_vent_trail"], [data-scene="v_salt_chapel"], [data-scene="vesp_steam_valve_puzzle"], [data-scene="astral_admiral_final"], [data-scene="astral_spire_aligned"], [data-scene="v_king_echo"], [data-scene="vesp_guards_firefight"]):has(> img[src*="/scenes/"]) {
   position: relative;
   grid-area: 2 / 1;
   min-height: 0;
@@ -1122,10 +1122,10 @@
   container-type: size;
   background: radial-gradient(ellipse at 50% 62%, #3c414d, #131c26 84%);
 }
-.loom-backdrop:is([data-scene="astral_whale_graveyard"], [data-scene="v_scriptorium_archives"], [data-scene="vesp_vent_trail"], [data-scene="v_salt_chapel"], [data-scene="vesp_steam_valve_puzzle"], [data-scene="astral_admiral_final"]):has(> img[src*="/scenes/"])::after {
+.loom-backdrop:is([data-scene="astral_whale_graveyard"], [data-scene="v_scriptorium_archives"], [data-scene="vesp_vent_trail"], [data-scene="v_salt_chapel"], [data-scene="vesp_steam_valve_puzzle"], [data-scene="astral_admiral_final"], [data-scene="astral_spire_aligned"], [data-scene="v_king_echo"], [data-scene="vesp_guards_firefight"]):has(> img[src*="/scenes/"])::after {
   opacity: .14;
 }
-.loom-backdrop:is([data-scene="astral_whale_graveyard"], [data-scene="v_scriptorium_archives"], [data-scene="vesp_vent_trail"], [data-scene="v_salt_chapel"], [data-scene="vesp_steam_valve_puzzle"], [data-scene="astral_admiral_final"]) > img[src*="/scenes/"] {
+.loom-backdrop:is([data-scene="astral_whale_graveyard"], [data-scene="v_scriptorium_archives"], [data-scene="vesp_vent_trail"], [data-scene="v_salt_chapel"], [data-scene="vesp_steam_valve_puzzle"], [data-scene="astral_admiral_final"], [data-scene="astral_spire_aligned"], [data-scene="v_king_echo"], [data-scene="vesp_guards_firefight"]) > img[src*="/scenes/"] {
   max-width: 290cqh;
   max-height: 90cqw;
   object-fit: cover;
@@ -1135,7 +1135,7 @@
   object-position: 47% 42%;
 }
 @media (orientation: portrait), (max-height: 450px) and (orientation: landscape) {
-  .loom-backdrop:is([data-scene="astral_whale_graveyard"], [data-scene="v_scriptorium_archives"], [data-scene="vesp_vent_trail"], [data-scene="v_salt_chapel"], [data-scene="vesp_steam_valve_puzzle"], [data-scene="astral_admiral_final"]) > img[src*="/scenes/"] {
+  .loom-backdrop:is([data-scene="astral_whale_graveyard"], [data-scene="v_scriptorium_archives"], [data-scene="vesp_vent_trail"], [data-scene="v_salt_chapel"], [data-scene="vesp_steam_valve_puzzle"], [data-scene="astral_admiral_final"], [data-scene="astral_spire_aligned"], [data-scene="v_king_echo"], [data-scene="vesp_guards_firefight"]) > img[src*="/scenes/"] {
     object-fit: contain;
     object-position: center;
   }

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>The Selestia observatory, chart of the Ether Reef</title>
+<desc>Two converging beams project a miniature reef above the dark stone floor. Cloud banks cling to blue rock faces on both sides of a single illuminated gap.</desc>
+<defs>
+<radialGradient id="room"><stop stop-color="#394658"/><stop offset="1" stop-color="#121527"/></radialGradient>
+<linearGradient id="floor" x2=".1" y2="1"><stop stop-color="#353f53"/><stop offset="1" stop-color="#141a2a"/></linearGradient>
+<linearGradient id="rock" x2=".27" y2="1"><stop stop-color="#a1d3d5"/><stop offset=".25" stop-color="#709eae"/><stop offset="1" stop-color="#2a3c61"/></linearGradient>
+<radialGradient id="haze"><stop stop-color="#d0eddf" stop-opacity=".64"/><stop offset="1" stop-color="#8eaecc" stop-opacity="0"/></radialGradient>
+<radialGradient id="dot"><stop stop-color="#ffe4a0"/><stop offset=".19" stop-color="#edbf80" stop-opacity=".84"/><stop offset="1" stop-color="#dc9c68" stop-opacity="0"/></radialGradient>
+<g id="facet">
+<path fill="url(#rock)" stroke="#a9d8d0" stroke-width="2" d="M0 115 26 70 48 61 74 1 98 42 129 51 149 103 178 122 138 139 126 186 63 174 47 142Z"/>
+<path fill="#496780" d="m74 1 9 86 43 99-63-12-16-32 19-30Z"/>
+<path fill="#213754" opacity=".8" d="m98 42 31 9 20 52 29 19-40 17-12 47-23-90Z"/>
+<path fill="none" stroke="#c1dfd7" opacity=".63" d="m14 100 48 9 38-35 47 26M38 81l25 6 36-32 28 8M7 120l58 6 43-31 50 16"/>
+</g>
+</defs>
+<path fill="url(#room)" d="M0 0h1600v900H0z"/>
+<g fill="none" stroke="#887467">
+<ellipse cx="800" cy="111" rx="625" ry="180" stroke-width="4" opacity=".66"/>
+<ellipse cx="800" cy="113" rx="609" ry="169" opacity=".44"/>
+<path stroke-width="8" opacity=".37" d="M360 0Q174 181 106 568M537 0Q429 228 454 524M1080 0q130 230 82 524M1238 0q200 180 260 555"/>
+<path opacity=".6" stroke-width="3" d="M656 0 618 208M946 0l38 208M298 253q502 154 1004 0M219 385q571 110 1167 0"/>
+</g>
+<path fill="url(#floor)" d="M0 561Q800 418 1600 561v339H0z"/>
+<g fill="none" stroke="#87bbc2" opacity=".46" stroke-width="1.5">
+<path d="M88 900 531 488M280 900l372-412M511 900l235-421M730 900l69-422M912 900l-36-422M1152 900l-194-419M1387 900l-340-406M1590 900l-430-407"/>
+<path d="M134 557Q800 495 1487 555M78 598Q800 527 1530 598M49 653Q800 579 1565 653M0 725Q800 639 1600 725M0 818Q800 725 1600 818"/>
+</g>
+<g fill="#cfaa7b">
+<path opacity=".09" d="m161 312 19-2 550 426-15 2ZM1434 331l-16-5-537 410 14 2Z"/>
+<circle cx="723" cy="737" r="52" fill="url(#dot)"/><circle cx="887" cy="737" r="52" fill="url(#dot)"/>
+<circle cx="723" cy="737" r="5" fill="#ffdfaa"/><circle cx="887" cy="737" r="5" fill="#ffdfaa"/>
+</g>
+<ellipse cx="804" cy="511" rx="687" ry="222" fill="url(#haze)"/>
+<g opacity=".88">
+<use href="#facet" transform="translate(330 300) scale(1.7 1.16)"/>
+<use href="#facet" transform="translate(528 320) scale(1.61 1.26)"/>
+<use href="#facet" transform="translate(841 306) scale(1.85 1.23)"/>
+<use href="#facet" transform="translate(1041 330) scale(1.25 .97)"/>
+</g>
+<g fill="#b2cdd8" opacity=".22">
+<path d="M215 505q30-42 98-31 21-42 95-33 42-38 104-17 63-28 109 1 94-7 130 40 14 36-90 55l-399 42q-93-10-47-57Z"/>
+<path d="M831 473q52-62 115-37 33-38 104-32 72-20 114 28 75-7 88 35 93 7 94 44-31 30-111 39l-342-21q-91-21-62-56Z"/>
+</g>
+<g opacity=".96">
+<use href="#facet" transform="translate(206 333) scale(1.8 1.4)"/>
+<use href="#facet" transform="translate(428 356) scale(1.94 1.48)"/>
+<use href="#facet" transform="translate(867 364) scale(1.6 1.4)"/>
+<use href="#facet" transform="translate(1019 361) scale(2.07 1.38)"/>
+</g>
+<path fill="none" stroke="#bdded4" stroke-width="2" opacity=".82" stroke-dasharray="2 12" stroke-linecap="round" d="M838 667q-49-91-38-145t45-93q23-37 45-51"/>
+<path fill="none" stroke="#baddd0" opacity=".65" d="M765 566q-8-45 19-93t58-81m21 172q-36-54-11-104t52-76"/>
+<ellipse cx="450" cy="574" rx="290" ry="76" fill="url(#haze)" opacity=".72"/>
+<ellipse cx="1128" cy="572" rx="278" ry="64" fill="url(#haze)" opacity=".54"/>
+<g fill="#172032" stroke="#514d52" stroke-width="4">
+<path d="M0 133 105 209 131 691 100 766 0 822zM1600 130l-106 82-25 479 31 75 100 56z"/>
+<path d="M117 780q184-49 377-66l-31 59-323 61zM1482 780q-183-49-373-66l30 59 321 61z" opacity=".46"/>
+</g>
+<path fill="none" stroke="#b7987b" stroke-width="3" opacity=".52" d="m121 539 30-23 27-143-36-62m1339 226-28-24-25-141 39-66"/>
+</svg>

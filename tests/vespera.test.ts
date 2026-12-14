@@ -226,3 +226,14 @@ test('Vespera: two distinct local item paintings; no Vane sheet in the starting 
     assert.deepEqual([format, width, height], ['webp', 480, 480]);
   }
 });
+
+test('Vespera: court receives a short emergency request before the full statement', () => {
+  const confront = play([...workshop, ...bridge, ...call]);
+  assert.equal(confront.currentSceneId, 'vesp_cathedral_dais');
+  assert.match(visible(confront), /Если отдашь это судье, приложи свою карточку/);
+  const judicial = play(['c_vesp_ending_justice'], confront);
+  assert.match(visible(judicial), /В полночь.*срочное ходатайство об отсрочке.*отправляют следом/);
+  const outgoing = judicial.flags.vesp_public_inquiry;
+  assert.ok(outgoing);
+  assert.ok(!play([stop], confront).flags.vesp_public_inquiry);
+});

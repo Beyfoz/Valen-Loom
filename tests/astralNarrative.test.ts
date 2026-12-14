@@ -39,6 +39,20 @@ const shortCrossing = ['c_harbor_toast_wind', 'c_crew_choose_kryazh', 'c_astral_
 const finales = ['c_end_return_song', 'c_end_fleet_pact', 'c_end_free_sky', 'c_end_beacon_ignite',
   'c_end_merge_song', 'c_end_constellations_rebirth'];
 
+test('Archipelago: the dive shows Lyra ordering a rescue with her injured hand still bandaged', () => {
+  const dive = go(start(), ...shortCrossing.slice(0, 4));
+  assert.equal(dive.currentSceneId, 'astral_spire_approach');
+  assert.match(pages(dive), /Клади сходни.*здоровой рукой.*Две ночи/);
+  assert.doesNotMatch(pages(dive), /Вор|Флот|Двое суток возили/);
+  const surface = go(start(), ...toWhale.slice(0, 3), 'c_graveyard_fly_spire');
+  assert.equal(surface.currentSceneId, dive.currentSceneId);
+  assert.match(pages(surface), /Двое суток возили/);
+  assert.doesNotMatch(pages(surface), /Клади сходни/);
+  const late = go(start(), ...toSpire);
+  assert.equal(late.currentSceneId, dive.currentSceneId);
+  assert.doesNotMatch(pages(late), /Клади сходни|Двое суток возили/);
+});
+
 test('Archipelago: six genuine decisions survive one trip to the dais and use one and only one shard', () => {
   const before = go(start(), ...toBeacon);
   const onDais = go(before, 'c_end_inspect_ancient_dais');

@@ -1,12 +1,12 @@
 {
   "summary": {
     "scenes": 105,
-    "readyFiles": 40,
+    "readyFiles": 43,
     "sharedScenes": 2,
-    "uniqueFallbacks": 13,
+    "uniqueFallbacks": 14,
     "itemFiles": 2,
-    "rasterFiles": 53,
-    "rasterBytes": 24593918,
+    "rasterFiles": 56,
+    "rasterBytes": 25999716,
     "cgScenes": 2,
     "reusedCg": 0
   },
@@ -86,7 +86,7 @@
       "bytes": 244748,
       "sha256": "0dfee38178858b578b5ab2305bf3c40c625be447f43bd5fbc6e7e29bcc7fa37b",
       "mirror": "src/assets/images/preset_world_neoverse_1791455441242.webp",
-      "referencedAsFallback": 4
+      "referencedAsFallback": 3
     }
   ],
   "scenePlates": [
@@ -231,6 +231,16 @@
       "version": 5
     },
     {
+      "file": "/scenes/astral_spire_aligned.webp",
+      "bytes": 410368,
+      "sha256": "43b272d9be05d2090e01c4843c0096f17aef518b251277275f6298e4720dc5cc",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "version": 1
+    },
+    {
       "file": "/scenes/astral_whale_graveyard.webp",
       "bytes": 438512,
       "sha256": "71f858b47aaa2f931c890dce6767f08b3d4f5f68118edf9b1a6eea4a64d7f32d",
@@ -351,6 +361,16 @@
       "version": 1
     },
     {
+      "file": "/scenes/v_king_echo.webp",
+      "bytes": 414148,
+      "sha256": "ade5f527b5d1c2070f555d9947528b31dde80f24a27dbb77582253b21a73587e",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
       "file": "/scenes/v_prologue_crossing.webp",
       "bytes": 659094,
       "sha256": "a587b50cb33c1cc5f9566c523ad6b808f37dcbbfff9a4860047d4ef6a557e6e3",
@@ -444,6 +464,16 @@
       "file": "/scenes/vesp_ending_sabotage.webp",
       "bytes": 532976,
       "sha256": "a17acd7d33fa1646783eefa1321e0172b541149e409297d71887bc8fa5244cef",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/vesp_guards_firefight.webp",
+      "bytes": 581282,
+      "sha256": "11a1aeb2e3f206c494ae23618348389fc8e5d2f1a83a8d18ea7870ef327a39db",
       "dimensions": [
         1600,
         1000
@@ -860,7 +890,7 @@
           "id": "v_king_echo",
           "location": "Алтарь Астролябии — Резонанс Короны",
           "fallback": "/images/preset_world_eldoria_1791453485261.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/v_king_echo.webp",
           "priority": "sequence"
         },
         {
@@ -925,7 +955,7 @@
           "id": "vesp_guards_firefight",
           "location": "Будка караула · 21:36",
           "fallback": "/images/preset_world_neoverse_1791453496951.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/vesp_guards_firefight.webp",
           "priority": "sequence"
         },
         {
@@ -973,7 +1003,7 @@
         {
           "id": "vesp_cathedral_dais",
           "location": "За циферблатом Собора Шестерён · 23:58",
-          "fallback": "/images/preset_world_neoverse_1791455441242.webp",
+          "fallback": "/scenes/vesp_cathedral_dais.webp",
           "dedicated": "/scenes/vesp_cathedral_dais.webp",
           "priority": "first"
         },
@@ -1059,7 +1089,7 @@
           "id": "astral_spire_aligned",
           "location": "Купол Обсерваторного Шпиля",
           "fallback": "/images/preset_world_astral_1791453508871.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/astral_spire_aligned.webp",
           "priority": "sequence"
         },
         {

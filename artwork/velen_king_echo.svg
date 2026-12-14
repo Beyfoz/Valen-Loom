@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>Ауреан III у Астролябии: роспись долга</title>
+<defs>
+ <linearGradient id="stone" x2="1" y2="1"><stop stop-color="#151b29"/><stop offset=".5" stop-color="#43505a"/><stop offset="1" stop-color="#202535"/></linearGradient>
+ <linearGradient id="dais" x2=".28" y2="1"><stop stop-color="#5a555e"/><stop offset=".6" stop-color="#2e3442"/><stop offset="1" stop-color="#131a27"/></linearGradient>
+ <linearGradient id="bronze" x2="1" y2=".4"><stop stop-color="#514248"/><stop offset=".27" stop-color="#a88967"/><stop offset=".48" stop-color="#d8bb82"/><stop offset=".67" stop-color="#8f7966"/><stop offset="1" stop-color="#5a5264"/></linearGradient>
+ <linearGradient id="face" x2="1" y2=".7"><stop stop-color="#b39a90"/><stop offset=".32" stop-color="#e0c3a5"/><stop offset=".55" stop-color="#a18b8b"/><stop offset="1" stop-color="#605567"/></linearGradient>
+ <linearGradient id="coat" x2=".8" y2=".58"><stop stop-color="#282f42"/><stop offset=".41" stop-color="#62616a"/><stop offset=".68" stop-color="#40445a"/><stop offset="1" stop-color="#1b2232"/></linearGradient>
+ <radialGradient id="dusk" cx=".49" cy=".46"><stop offset=".34" stop-color="#0e1620" stop-opacity="0"/><stop offset="1" stop-color="#111725" stop-opacity=".77"/></radialGradient>
+ <radialGradient id="salt"><stop stop-color="#c1afa0" stop-opacity=".2"/><stop offset="1" stop-color="#89a2ad" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M0 0h1600v1000H0Z" fill="#192130"/>
+<path d="M107 658V251Q152 126 391 50q240 76 285 201v407zM910 652V251q45-125 285-201 239 76 284 201v401z" fill="#232d3a" stroke="#525762" stroke-width="24"/>
+<path d="M137 652V257q40-112 254-183 203 71 253 183v398m297-10V256q49-116 254-181 213 68 254 183v389" fill="none" stroke="#737583" stroke-width="3" opacity=".55"/>
+<path d="M139 276h521m-522 206 494-4m-493 86 499-5m286-287 528 5m-512 204 510 2m-503 75 501 8" fill="none" stroke="#171e2b" stroke-width="12"/>
+<path d="M0 595l595-59 439 1 566 82v381H0z" fill="url(#dais)"/>
+<path d="M0 732q735-157 1600 0m-1600 102q780-162 1600 0m-1600 110q799-164 1600-9" fill="none" stroke="#222630" stroke-width="19"/>
+<path d="M0 720q735-157 1600 0m-1600 103q780-162 1600 0" fill="none" stroke="#7b737a" stroke-width="4" opacity=".52"/>
+<!-- Empty stone bears the geometrical form of the earlier throne. -->
+<path d="M522 687V338q42-173 287-252 267 98 287 250v349z" fill="url(#stone)" stroke="#242936" stroke-width="16"/>
+<path d="M559 670V346q57-179 248-226 207 65 254 224v326z" fill="#282d3c" stroke="#6b6972" stroke-width="5"/>
+<path d="M591 621V374q79-159 219-205 165 44 221 202v251z" fill="#3b414a" stroke="#252b38" stroke-width="11"/>
+<path d="m623 608 21-203 163-158 159 158 24 204" fill="none" stroke="#717682" stroke-width="7" opacity=".5"/>
+<path d="M514 610l-102 21-28 58 202 33 25-65m471-48 103 29 24 58-204 25-30-63" fill="url(#stone)" stroke="#464852" stroke-width="9"/>
+<ellipse cx="784" cy="440" rx="415" ry="335" fill="url(#salt)"/>
+<!-- The echo is a person, not a fountain of light. Black bands reach his elbows. -->
+<path d="M597 398q39-89 122-114l47 8 98-3 100 48 78 196-32 174-103 43-258-12-47-87-36-102z" fill="url(#coat)" stroke="#292d3a" stroke-width="8"/>
+<path d="M695 625q117 33 264 13l45 88-76 68-236-7-111-82z" fill="#484758" stroke="#242c3c" stroke-width="7"/>
+<path d="m734 284-38 46 73 43 63-75-22-29z" fill="url(#face)"/>
+<path d="M754 280q-45-26-58-83l21-63 63-38 78 24 41 63-14 75-36 49-46 17z" fill="url(#face)" stroke="#484357" stroke-width="5"/>
+<path d="m705 223-16-29 12-55 28-43 50-16 56 10 57 40 14 51-18 25-14-36-39-29-79 13-38 45z" fill="#776e75" stroke="#423c52" stroke-width="4"/>
+<path d="m707 186 31-28 38-3m39 5 31 1 25 25m-116 15 14 11 19 1m32-4 18-10 15 9m-49 10-10 23 15 9m-35 22 22-5 28 7m-40 16 21 9m-55-39 16 6m86-8 12-18m-15-64 4-9" fill="none" stroke="#61505f" stroke-width="4" stroke-linecap="round"/>
+<path d="M724 213q19 15 36 13m68-5 20-6m-68 30 18-6m-45 47 27 16m54-1 24-19" fill="none" stroke="#dfbea6" stroke-width="3" opacity=".63"/>
+<path d="m705 144-4-44 40 15 26-21 26 23 29-20 27 26 25-13 9 42-71-17-36 3-37 13z" fill="url(#bronze)" stroke="#625466" stroke-width="5"/>
+<path d="m713 137 41-15 64-4 52 19m-130-15 10 13m36-16 2 14m39-13 9 12" fill="none" stroke="#dfc18d" stroke-width="3" opacity=".79"/>
+<path d="m687 331 58 26 24 41 58-30 47-37 37 19-64 66-55 35-27-42-25 16-61-65z" fill="#3b3d51" stroke="#8c7f7e" stroke-width="4"/>
+<path d="M601 410q-26 74-24 146l58 88 91-25 72-33-4-62-61 7-75 21 6-100z" fill="url(#coat)" stroke="#2b3042" stroke-width="6"/>
+<path d="M954 390q36 28 52 87l40 92-58 67-103-36-37-35 20-56 54 28 37-3-21-99z" fill="url(#coat)" stroke="#2b3042" stroke-width="6"/>
+<g transform="translate(-49 5)">
+<path d="m674 561 37-72 70-61 34-13 9 10-28 25 36-9 10 10-40 24 31-5 7 11-38 22 17-3 6 11-59 40-40 64z" fill="url(#face)" stroke="#645565" stroke-width="4"/>
+<path d="m749 454 32-19 24 50-31 34-22-21 11-17z" fill="#171c2a" stroke="#544755" stroke-width="3"/>
+<path d="m751 535 16-8m33-62 24-15m-22 40 20-11" fill="none" stroke="#d1af98" stroke-width="2.5" opacity=".71"/>
+</g>
+<g transform="translate(43 7)">
+<path d="m944 558-59-75-52-52-34-12-10 8 25 25-35-9-9 11 39 24-29-6-7 11 38 25-17-5-7 10 51 24 60 66z" fill="url(#face)" stroke="#645565" stroke-width="4"/>
+<path d="m826 438 26 10 33 33-31 45-27-19 19-28z" fill="#181d2b" stroke="#585060" stroke-width="3"/>
+<path d="m874 535 20 24m-82-87 12 7m-14 7 14 8m-8 17 10 7" fill="none" stroke="#d1af98" stroke-width="2.5" opacity=".71"/>
+</g>
+<g fill="#b9a082"><circle cx="727" cy="349" r="4"/><circle cx="748" cy="363" r="4"/><circle cx="854" cy="349" r="4"/><circle cx="880" cy="336" r="4"/></g>
+<!-- Rings occupy the foreground; their rivets now carry restrained reflected light. -->
+<path d="M74 813Q349 626 708 662q455 11 823 207" fill="none" stroke="#161b29" stroke-width="47"/>
+<path d="M74 806Q401 615 708 657q455 11 823 207M133 917q307-137 641-116 345-13 711 139" fill="none" stroke="url(#bronze)" stroke-width="23" stroke-linecap="round"/>
+<path d="M71 800Q393 614 711 652q451 12 823 211M130 910q309-137 644-115 347-13 716 139" fill="none" stroke="#b89973" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+<g fill="#e0bb83" stroke="#5b515c" stroke-width="2"><circle cx="241" cy="724" r="7"/><circle cx="387" cy="678" r="7"/><circle cx="525" cy="652" r="7"/><circle cx="671" cy="654" r="7"/><circle cx="830" cy="662" r="7"/><circle cx="988" cy="688" r="7"/><circle cx="1138" cy="718" r="7"/><circle cx="1289" cy="768" r="7"/><circle cx="1434" cy="821" r="7"/></g>
+<path d="M0 0h1600v1000H0Z" fill="url(#dusk)"/>
+</svg>

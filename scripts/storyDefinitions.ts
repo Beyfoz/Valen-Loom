@@ -10,6 +10,26 @@ export interface Diagnostic {
   message: string;
 }
 
+// A scene without common prose is safe only when a nonempty page is
+// unconditionally readable, or pure opposite checks on one flag cover
+// both outcomes. Do not treat item, trust, or compound gates as exhaustive.
+export function hasGuaranteedSceneText(narrative: string[], reactive: ReactivePage[] = []): boolean {
+  if (narrative.some(text => text.trim())) return true;
+  const shown = new Set<string>();
+  const hidden = new Set<string>();
+  for (const page of reactive) {
+    if (!page.text.trim() || page.anyFlags?.length || page.hasItem ||
+        page.hasItemsAll?.length || page.minRelationship !== undefined ||
+        page.maxRelationship !== undefined) continue;
+    const required = page.requiredFlags ?? [];
+    const forbidden = page.forbiddenFlags ?? [];
+    if (!required.length && !forbidden.length) return true;
+    if (required.length === 1 && !forbidden.length) shown.add(required[0]);
+    if (forbidden.length === 1 && !required.length) hidden.add(forbidden[0]);
+  }
+  return [...shown].some(flag => hidden.has(flag));
+}
+
 export function outcomes(choice: SceneChoice) {
   return choice.skillCheck
     ? [resolveSkillChoice(choice, true), resolveSkillChoice(choice, false)]
@@ -206,7 +226,8 @@ export function inspectDefinitions(world: WorldModule): Diagnostic[] {
     idCheck(id + '/choices', s.choices.map(c => c.id));
     if (s.endingType && !s.isEnding) error('missing-terminal-flag', id, s.endingType);
     if (s.isEnding && s.choices.length) warn('choices-after-ending', id, 'Интерфейс скрывает выборы в финале');
-    if (!s.narrative?.some(p => p.trim())) error('empty-scene', id, 'Нет основного текста');
+    if (!hasGuaranteedSceneText(s.narrative ?? [], s.reactivePages))
+      error('empty-scene', id, 'Нет текста, гарантированного для всех состояний');
     for (const h of s.hotspots ?? []) if (h.rewardFlag) flags.add(h.rewardFlag);
     for (const c of s.choices.flatMap(outcomes))
       for (const f of c.effect?.flagsSet ?? []) flags.add(f);

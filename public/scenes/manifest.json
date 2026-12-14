@@ -39,6 +39,9 @@
     "astral_ending_fleet": 1,
     "astral_ending_merge": 1,
     "astral_ending_constellations": 1,
-    "astral_ending_free_sky": 1
+    "astral_ending_free_sky": 1,
+    "v_king_echo": 1,
+    "astral_spire_aligned": 1,
+    "vesp_guards_firefight": 1
   }
 }
