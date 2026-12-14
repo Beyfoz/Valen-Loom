@@ -1,15 +1,20 @@
 """Serve the bundled Vaelen Loom build locally using only Python 3."""
 from argparse import ArgumentParser
 from functools import partial
+from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 from threading import Timer
 from urllib.parse import urlparse
-from urllib.request import urlopen
+from urllib.request import HTTPRedirectHandler, ProxyHandler, build_opener
 import webbrowser
 
 class PreviewHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, marker, **kwargs):
+        self.marker = marker
+        super().__init__(*args, **kwargs)
+
     def json_reply(self, value, code):
         payload = json.dumps(value).encode("utf-8")
         self.send_response(code)
@@ -23,10 +28,11 @@ class PreviewHandler(SimpleHTTPRequestHandler):
     def serve_api(self):
         path = urlparse(self.path).path
         if path == "/__vaelen_preview" and self.command in ("GET", "HEAD"):
-            payload = b"vaelen-loom-offline-v1"
+            payload = self.marker
             self.send_response(200)
             self.send_header("Content-Type", "text/plain; charset=utf-8")
             self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
             self.end_headers()
             if self.command == "GET":
                 self.wfile.write(payload)
@@ -51,11 +57,23 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         if not self.serve_api():
             self.send_error(405)
 
+    def send_head(self):
+        if urlparse(self.path).path == "/sw.js":
+            # Extraction order is not release order. Never let a timestamp from
+            # the previously running folder turn a new worker into a 304.
+            del self.headers["If-Modified-Since"]
+            del self.headers["If-None-Match"]
+        return super().send_head()
+
     def end_headers(self):
         self.send_header("X-Content-Type-Options", "nosniff")
         if urlparse(self.path).path == "/sw.js":
-            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Cache-Control", "no-store")
         super().end_headers()
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
 
 def main():
     parser = ArgumentParser()
@@ -70,17 +88,22 @@ def main():
     if not (directory / "index.html").is_file():
         parser.error("The dist folder with the game is missing. Build or extract it first.")
     try:
+        marker = b"vaelen-loom-offline-v2:" + sha256((directory / "sw.js").read_bytes()).hexdigest().encode("ascii")
+    except OSError:
+        parser.error("The dist folder is incomplete (sw.js missing or unreadable). Extract the complete archive.")
+    try:
         server = ThreadingHTTPServer(("127.0.0.1", args.port),
-                                     partial(PreviewHandler, directory=directory))
+                                     partial(PreviewHandler, directory=directory, marker=marker))
     except OSError:
         address = f"http://127.0.0.1:{args.port}/"
         try:
-            with urlopen(address + "__vaelen_preview", timeout=.6) as response:
-                same = response.read(40) == b"vaelen-loom-offline-v1"
+            opener = build_opener(ProxyHandler({}), NoRedirect())
+            with opener.open(address + "__vaelen_preview", timeout=.6) as response:
+                same = response.status == 200 and response.read(len(marker) + 1) == marker
         except OSError:
             same = False
         if not same:
-            parser.error(f"Could not use port {args.port}. Close the program already using it.")
+            parser.error(f"Could not use port {args.port}. Close the previous version of Vaelen Loom or the other program using it.")
         print(f"Vaelen Loom is already running: {address}", flush=True)
         if args.open:
             webbrowser.open(address)

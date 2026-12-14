@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"crypto/sha256"
 	"embed"
 	"errors"
 	"flag"
@@ -22,7 +23,15 @@ import (
 //go:embed all:dist
 var assets embed.FS
 
-func offlineHandler(root fs.FS) http.Handler {
+func buildMarker(root fs.FS) (string, error) {
+	worker, err := fs.ReadFile(root, "sw.js")
+	if err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("vaelen-loom-offline-v2:%x", sha256.Sum256(worker)), nil
+}
+
+func offlineHandler(root fs.FS, marker string) http.Handler {
 	files := http.FileServer(http.FS(root))
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
@@ -39,10 +48,17 @@ func offlineHandler(root fs.FS) http.Handler {
 			return
 		case "/__vaelen_preview":
 			w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-			_, _ = io.WriteString(w, "vaelen-loom-offline-v1")
+			w.Header().Set("Cache-Control", "no-store")
+			w.Header().Set("Content-Length", strconv.Itoa(len(marker)))
+			if r.Method == http.MethodGet {
+				_, _ = io.WriteString(w, marker)
+			}
 			return
 		case "/sw.js":
-			w.Header().Set("Cache-Control", "no-cache")
+			w.Header().Set("Cache-Control", "no-store")
+			r = r.Clone(r.Context())
+			r.Header.Del("If-Modified-Since")
+			r.Header.Del("If-None-Match")
 		}
 		if strings.HasPrefix(r.URL.Path, "/api/") {
 			http.NotFound(w, r)
@@ -65,15 +81,16 @@ func offlineHandler(root fs.FS) http.Handler {
 	})
 }
 
-func existingVaelen(base string) bool {
+func existingVaelen(base, marker string) bool {
 	client := &http.Client{Timeout: 500 * time.Millisecond}
+	client.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
 	resp, err := client.Get(base + "/__vaelen_preview")
 	if err != nil {
 		return false
 	}
 	defer resp.Body.Close()
-	body, err := io.ReadAll(io.LimitReader(resp.Body, 40))
-	return err == nil && resp.StatusCode == http.StatusOK && string(body) == "vaelen-loom-offline-v1"
+	body, err := io.ReadAll(io.LimitReader(resp.Body, int64(len(marker)+1)))
+	return err == nil && resp.StatusCode == http.StatusOK && string(body) == marker
 }
 
 func run() error {
@@ -89,15 +106,19 @@ func run() error {
 	if err != nil {
 		return err
 	}
+	marker, err := buildMarker(dist)
+	if err != nil {
+		return fmt.Errorf("Не удалось прочитать встроенную сборку: %w", err)
+	}
 	listener, err := net.Listen("tcp4", host)
 	if err != nil {
-		if !*headless && existingVaelen(base) {
+		if !*headless && existingVaelen(base, marker) {
 			return openBrowser(base + "/")
 		}
-		return fmt.Errorf("Порт %d занят или недоступен. Закройте предыдущий запуск игры или программу на этом порту", *port)
+		return fmt.Errorf("Порт %d занят или недоступен. Закройте предыдущую версию игры или другую программу на этом порту", *port)
 	}
 	server := &http.Server{
-		Handler: offlineHandler(dist), ReadHeaderTimeout: 5 * time.Second,
+		Handler: offlineHandler(dist, marker), ReadHeaderTimeout: 5 * time.Second,
 		IdleTimeout: 20 * time.Second, MaxHeaderBytes: 32 << 10,
 	}
 	done := make(chan error, 1)

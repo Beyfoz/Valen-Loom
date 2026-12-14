@@ -10,6 +10,13 @@
     "v_abyssal_chasm": 1,
     "v_astrolabe_dais": 2,
     "v_gate_echo_oyvin": 1,
-    "vesp_cathedral_dais": 1
+    "vesp_cathedral_dais": 1,
+    "astral_beacon_dais": 2,
+    "astral_prologue_crew": 1,
+    "astral_ending_beacon": 1,
+    "v_causeway_entrance": 1,
+    "v_sluice_antechamber": 2,
+    "vesp_inquisitor_chamber": 1,
+    "v_cloister_mara": 1
   }
 }

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>Шлюзовые катакомбы. Три остановившихся колеса</title>
+<defs>
+ <linearGradient id="stone" x2="28%" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#111e24"/><stop offset=".54" stop-color="#213639"/><stop offset="1" stop-color="#303f36"/></linearGradient>
+ <radialGradient id="blue"><stop stop-color="#a0dcce"/><stop offset=".3" stop-color="#56a39c"/><stop offset=".68" stop-color="#244b53"/><stop offset="1" stop-color="#101c26"/></radialGradient>
+ <linearGradient id="water" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#203d46"/><stop offset=".58" stop-color="#172c3c"/><stop offset="1" stop-color="#0d2028"/></linearGradient>
+ <linearGradient id="metal" x1="0" x2="1" y1="0" y2="86%" gradientUnits="objectBoundingBox"><stop stop-color="#624b39"/><stop offset=".28" stop-color="#baa479"/><stop offset=".46" stop-color="#636b51"/><stop offset=".64" stop-color="#303d39"/><stop offset="1" stop-color="#252a29"/></linearGradient>
+ <linearGradient id="amber" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#35262c"/><stop offset="1" stop-color="#b66b45"/></linearGradient>
+ <pattern id="brick" width="127" height="71" patternUnits="userSpaceOnUse"><path d="M0 1h127M0 37h127M32 1v36m67 0v34" fill="none" stroke="#71806a" stroke-width="1" opacity=".23"/><path d="M0 34h127M0 69h127M30 4v30m67 6v27" fill="none" stroke="#0a1416" opacity=".48"/></pattern>
+ <pattern id="ripple" width="260" height="82" patternUnits="userSpaceOnUse"><path d="M5 11h49m100 7h68M51 31h74m75 7h19M5 55h89m12 -2h18m47 14h72M28 75h26" fill="none" stroke="#7ab5a8" stroke-linecap="round" opacity=".15"/></pattern>
+ <g id="spoke">
+  <path d="M-19-213L18-214 11-35-16-38z" fill="url(#metal)" stroke="#20252a" stroke-width="4"/>
+  <path d="M-13-205l2 155m16-151l-1 75" fill="none" stroke="#a9a27b" stroke-width="2" opacity=".53"/>
+  <path d="M-26-257h51v22h-51z" fill="#6d6851" stroke="#243038" stroke-width="4"/>
+  <path d="M-16-254h29m-36 17h45" stroke="#969375" opacity=".63"/>
+  <circle cy="-202" r="5" fill="#343938" stroke="#a1a081" stroke-width="1.5"/>
+ </g>
+ <g id="wheel">
+  <circle r="238" fill="none" stroke="#0b151d" stroke-width="40"/>
+  <path d="M-126-202A238 238 0 0 1 232 58" fill="none" stroke="#586150" stroke-width="8"/>
+  <circle r="227" fill="none" stroke="url(#metal)" stroke-width="30"/>
+  <circle r="213" fill="none" stroke="#a1a084" stroke-width="2" opacity=".72"/>
+  <circle r="233" fill="none" stroke="#c1ab74" stroke-width="2" opacity=".53"/>
+  <use xlink:href="#spoke"/><use xlink:href="#spoke" transform="rotate(30)"/><use xlink:href="#spoke" transform="rotate(60)"/><use xlink:href="#spoke" transform="rotate(90)"/><use xlink:href="#spoke" transform="rotate(120)"/><use xlink:href="#spoke" transform="rotate(150)"/><use xlink:href="#spoke" transform="rotate(180)"/><use xlink:href="#spoke" transform="rotate(210)"/><use xlink:href="#spoke" transform="rotate(240)"/><use xlink:href="#spoke" transform="rotate(270)"/><use xlink:href="#spoke" transform="rotate(300)"/><use xlink:href="#spoke" transform="rotate(330)"/>
+  <path d="M-45-24l20-27h50l20 27v45L25 48h-49L-45 19z" fill="url(#metal)" stroke="#0b2025" stroke-width="6"/>
+  <circle r="32" fill="#6e7663" stroke="#a89e7a" stroke-width="2"/>
+  <circle r="19" fill="#1e3436" stroke="#374447" stroke-width="7"/>
+  <path d="M-20 1A21 21 0 0 1 7-20" fill="none" stroke="#bba778" stroke-width="3"/>
+ </g>
+ <clipPath id="vault"><path d="M215 840V380Q225 176 435 71L683-64 1234 183Q1331 245 1332 411V840z"/></clipPath>
+</defs>
+<path fill="#101b23" d="M0 0h1600v1000H0z"/>
+<path fill="url(#stone)" d="M0 0h1600v861H0z"/><path fill="url(#brick)" d="M0 0h1600v843H0z"/>
+<path d="M215 839V380Q225 176 435 71L683-64 1234 183Q1331 245 1332 411V840z" fill="#101f28" stroke="#0c161b" stroke-width="63"/>
+<g clip-path="url(#vault)">
+ <path d="M210-30h1140v880H210z" fill="url(#blue)"/>
+ <path d="M234 821L274 466Q300 278 725 90L1230 270 1338 667v150z" fill="url(#brick)" opacity=".8"/>
+ <path d="M641 39Q777 147 912 218L1207 451M493 82q107 102 254 164 160 66 284 205m-660-296q113 91 231 127t238 176" stroke="#809183" stroke-width="2" opacity=".34" fill="none"/>
+ <path d="M673 20L387 204q-87 59-85 177l-13 201m535-464L589 278q-48 38-42 96l-5 199m456-355L858 321q-35 22-38 115v188m277-331-95 122-3 222" stroke="#182d35" stroke-width="14" opacity=".7" fill="none"/>
+ <path d="M916 722V529q0-55 45-94 40 33 41 96v201m-147 5V576q0-61 40-92m120 64q14-32 31-49 50 42 49 103v128" fill="#1b303a" stroke="#637365" stroke-width="5"/>
+ <path d="M1070 737L1311 562m-242 158 225-162m-222 144 208-150m-207 132 188-137m-185 122 163-120m-160 104 140-103m-137 88 117-86m-112 69 92-68" fill="none" stroke="#75827a" stroke-width="3" opacity=".5"/>
+ <path d="M1092 721l-9-112m24 101-9-113m26 102-8-112m29 98-7-112m29 97-6-110m29 93-4-109m25 91-2-107m25 88-1-105" stroke="#131d28" stroke-width="5" opacity=".7"/>
+ <path d="M285 497L474 440l53 269 706-103 91 14v106H266z" fill="#59706b" opacity=".27"/>
+ <path d="M320 584h101v150H286zm777-73h119v214h-124z" fill="#2c3b39" opacity=".63"/>
+ <path d="M360 776V485L745 420l309 21 164 140v195z" fill="none" stroke="#213738" stroke-width="13" opacity=".67"/>
+ <path d="M392 497l20 21-4 231m729-216-4 214" fill="none" stroke="#a3a47d" stroke-width="2" opacity=".63"/>
+</g>
+<path d="M214 829V385Q226 162 481 40L593-25m218-30 434 229q101 62 108 214v441" fill="none" stroke="#435147" stroke-width="21"/>
+<path d="M219 827V382Q246 167 479 51L602-28m224-21 420 233q95 58 99 209v433" fill="none" stroke="#7e826f" opacity=".47" stroke-width="4"/>
+<path d="M0 748L187 697l111 21 131-16 253 20 154-13 238 4 175-28 151 42 200-37v310H0z" fill="url(#water)"/>
+<path d="M275 745l319-23 307 8 301-23 147 23-403 22-292 31-398 22zM381 845l429-62 279-10 56-23 167 2-213 62-140 6-321 81zM449 930l185-21 438-77-146 57-267 36-49 23z" fill="#52aca9" opacity=".23"/>
+<path d="M0 768h1600v232H0z" fill="url(#ripple)"/>
+<path d="M0 693V405Q14 236 107 169q97 60 100 243v341L71 724z" fill="#182427" stroke="#0b1c20" stroke-width="23"/>
+<path d="M45 699V417Q49 284 107 229q51 65 54 196v306z" fill="url(#amber)"/>
+<path d="M57 641L77 616h29l8 24zm36-141v108m59-86v159" fill="#433738" stroke="#b48b60" opacity=".75" stroke-width="3"/>
+<path d="M51 701l109 22m-102-28 88 15m-87-32 86 13m-83-33 86 13" stroke="#bd8652" stroke-width="3" opacity=".48"/>
+<path d="M1351 745V392l143-94 106 39v453z" fill="#16292c" stroke="#0d1b20" stroke-width="17"/>
+<path d="M1398 749V524q9-63 81-109 55 43 58 127v242z" fill="#10212a" stroke="#4a5449" stroke-width="12"/>
+<path d="M1402 719l128 28m-128-47 128 23m-129-41 129 20m-129-39 129 17m-129-36 129 16m-129-33 129 13" stroke="#51645f" stroke-width="4" opacity=".55"/>
+<path d="M1361 515q13-15 24-8l15 5 15-7q13-5 24 6l-1 30q-24-9-38 0-17-10-37-4zm39-3v29m-21 13 27 9 23 1m-15-9 16 9-16 9" fill="none" stroke="#b9bb9a" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<g transform="translate(1113 568) scale(.51 .57) rotate(-13)" opacity=".68"><use xlink:href="#wheel"/></g>
+<g transform="translate(914 555) scale(.72 .74) rotate(6)" opacity=".88"><use xlink:href="#wheel"/></g>
+<g transform="translate(592 575) scale(1.05 1.01) rotate(12)"><use xlink:href="#wheel"/></g>
+<!-- The closed intendant's chest lies at (560,750), held by the lower spokes. -->
+<path d="M501 729l69-16 45 14-63 23zM505 736l47 14v35l-46-13zM553 750l63-22-3 33-61 24z" fill="#797363" stroke="#213433" stroke-width="5"/>
+<path d="M507 735l46 14 62-21m-61 26v28m-31-59 46 12-1 44m12-59 14 3-65 21v34" fill="none" stroke="#b4a578" stroke-width="2"/>
+<path d="M578 749l15-4v14l-15 6z" fill="#353b35" stroke="#a89970" stroke-width="1.5"/>
+<path d="M265 808l189-7 9-6 28-1 24 5 38-6m-156 30 58 4 37-6 66 1 24-8 43-2 19-9 106-11m-161 51 84-10 43-9 73 1m-377 81 145-26 83-1 21-9 62-7m113-34 166-15" stroke="#90bdb0" opacity=".39" stroke-width="2" stroke-linecap="round" fill="none"/>
+<!-- Two travelers, knee-deep. The warm rim is reflected chapel light, not a second magical flame. -->
+<path d="M655 874q67-36 168-23-33 24-116 26zm178-30q41-23 89-24-15 17-70 29z" fill="#6f6852" opacity=".34"/>
+<g transform="translate(-424 -460) scale(1.59)">
+ <path d="M734 766q-7-13 3-25l12-5 10 5 4 13-7 12 13 9 12 30-7 26-18-1-8-22-6 19-27-4 11-26 2-17z" fill="#19262c" stroke="#525951" stroke-width="2"/>
+ <path d="M732 783q11 6 22 22m-18-64q15-9 24 3m-34 81 37 10" fill="none" stroke="#748376" stroke-width="2" opacity=".73"/>
+ <path d="M722 806l6-26 9-9 4 6-7 18-3 15zm20-62 7-3 10 5 1 5-11-3-7 4z" fill="#927c62"/>
+ <path d="M741 760l13 0m-7 12 9 8-7 25m-13-57 2 9m2-18 17 2" fill="none" stroke="#6b7265" stroke-width="1.4"/>
+ <path d="M727 786l5 4 4-2m-11 38 11 4 13-1m6 0 7 3 12-3" stroke="#7ea597" fill="none" opacity=".6" stroke-width="1.1"/>
+</g>
+<g transform="translate(-407 -432) scale(1.55)">
+ <path d="M810 716l7-10 11 2 4 12-4 12 7 11 12 38-23 10-19-4 1-37 8-20z" fill="#25272b" stroke="#6b665a" stroke-width="2"/>
+ <path d="M814 716q3-10 13-8l6 9-2 10-9 8-5-5 6-6 3-7-5-3-3 7z" fill="#966b5d"/>
+ <path d="M823 707q-11-3-14 9l2 9-6 15 3 8 8-7 1-13-5-9 6-9z" fill="#73503e" stroke="#a27c58" stroke-width="1.1"/>
+ <path d="M808 730l5 2-6 3 5 3-5 3 4 3m5-39-5 8" stroke="#bea47a" fill="none" stroke-width="1.1"/>
+ <path d="M811 739l8 9-4 36m-8 7 37-2m-13-50 13 28" stroke="#927567" stroke-width="2" fill="none"/>
+ <path d="M824 745l5-3 3 5-3 6-5-2z" fill="#9b895d" stroke="#48483d" stroke-width="1"/>
+ <path d="M819 749l-2 22-4 8m28 0-5-17m-23 26 15 0 10-4" stroke="#767667" fill="none" stroke-width="1.25"/>
+</g>
+<path d="M1408 288v176q16 22 17 57m-911-379-15 126 7 64m750-81 19 274m-1088-64 8 258" fill="none" stroke="#8ac4b2" opacity=".20" stroke-width="3"/>
+<path d="M490 148l5 106m906 105 3 98m-1122-92-9 109m1024 93 9 118" fill="none" stroke="#a6c4ac" opacity=".27" stroke-width="1.2"/>
+<path d="M0 886l111-19 104 30 170 8 21 22-98 38-50 35H0zm1600-29-102 7-47 31-210 37-29 44 28 24h360z" fill="#111f25" stroke="#283437" stroke-width="6"/>
+<path d="M35 919l109-10 46 15 79 4m1267-9-71 15-111 10m-1254 11 62-13 51 4m1272 9-56 11" fill="none" stroke="#636c56" opacity=".52" stroke-width="2"/>
+</svg>

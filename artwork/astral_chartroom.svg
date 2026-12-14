@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>The first watch aboard the Alcyon</title>
+<desc>Three crew silhouettes gather under a low lamp in the corvette chart room. Brass weights hold Idris's worn chart, whose torn edge stops before the Reef.</desc>
+<defs>
+ <linearGradient id="frame" x2=".28" y2="1"><stop stop-color="#293b59"/><stop offset=".4" stop-color="#222839"/><stop offset="1" stop-color="#171b30"/></linearGradient>
+ <linearGradient id="wood" x2=".32" y2="1"><stop stop-color="#7c655e"/><stop offset=".49" stop-color="#514251"/><stop offset="1" stop-color="#2e2e47"/></linearGradient>
+ <linearGradient id="paper" x2=".7" y2="1"><stop stop-color="#debf92"/><stop offset=".49" stop-color="#eed7b0"/><stop offset="1" stop-color="#af997f"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#fff5c9" stop-opacity=".85"/><stop offset=".2" stop-color="#ffd59f" stop-opacity=".58"/><stop offset=".6" stop-color="#db9f79" stop-opacity=".24"/><stop offset="1" stop-color="#b58894" stop-opacity="0"/></radialGradient>
+ <linearGradient id="brass" x2=".85" y2=".43"><stop stop-color="#624e61"/><stop offset=".32" stop-color="#edc58b"/><stop offset=".52" stop-color="#b8896f"/><stop offset="1" stop-color="#6e5967"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#111833"/><stop offset=".62" stop-color="#515378"/><stop offset="1" stop-color="#a497b7"/></linearGradient>
+ <linearGradient id="jacket" x2=".5" y2="1"><stop stop-color="#535f78"/><stop offset=".57" stop-color="#414460"/><stop offset="1" stop-color="#222c48"/></linearGradient>
+ <filter id="silk"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+ <path d="M0 0h1600v900H0z" fill="url(#frame)"/>
+ <!-- Curved ship ribs and planks follow the same navy hull as the exterior. -->
+ <path d="M71 0 0 242l110 8c87-121 251-165 440-185 201-20 440-22 649 28 162 38 322 107 401 192V0z" fill="#222b46"/>
+ <path d="M0 152C207 34 449 39 738 43c312 4 581 26 862 169M0 209c215-116 489-120 737-118 305 1 621 22 863 160M0 295c171-104 407-143 754-143 272 0 593 44 846 170" fill="none" stroke="#76647b" stroke-width="3" opacity=".55"/>
+ <g fill="#4a4052" stroke="#8f756e" stroke-width="3">
+   <path d="M185 0H120c38 66 66 147 61 227L78 900h100l87-645C274 137 241 51 185 0z"/>
+   <path d="M1470 0h-74c-51 63-75 145-66 236l132 664h99l-148-651c-14-87 5-163 57-249z"/>
+   <path d="M365 0h-47c33 72 56 152 51 226l-41 419 63 13 39-418c6-85-16-164-65-240z"/>
+   <path d="M1250 0h-58c-30 65-48 141-42 224l51 437 74-23-73-418c-5-78 12-155 48-220z"/>
+ </g>
+ <path d="M97 345l1166 3 227 24M35 437l1486 19M0 535c279 14 437 11 635 8 300-5 645-6 965 50" fill="none" stroke="#74657d" stroke-width="2.1" opacity=".48"/>
+ <path d="M251 295l110 17 106-11 110 20 231-5 234 9 225 31m-898 55 206 15 139-10 91 14 155 2 153-9" fill="none" stroke="#a27e7a" stroke-width="1.1" opacity=".6"/>
+ <!-- Night sky through one thick brass porthole. -->
+ <circle cx="1195" cy="271" r="127" fill="#212842" stroke="#362f49" stroke-width="16"/>
+ <circle cx="1195" cy="271" r="112" fill="url(#glass)" stroke="url(#brass)" stroke-width="13"/>
+ <circle cx="1195" cy="271" r="100" fill="none" stroke="#92757d" stroke-width="1.7"/>
+ <g fill="#ddd0cf"><circle cx="1150" cy="207" r="2"/><circle cx="1199" cy="240" r="1.1"/><circle cx="1234" cy="205" r="1.6"/><circle cx="1252" cy="255" r="1.1"/><circle cx="1141" cy="262" r="1.1"/></g>
+ <path d="M1103 310c51-14 112-13 182 12m-176-4c61-8 119-5 162 17" fill="none" stroke="#b49db6" opacity=".72" stroke-width="3"/>
+ <path d="M1195 160v221m-109-110h216" fill="none" stroke="#524d65" stroke-width="4"/>
+ <g fill="#d2a580"><circle cx="1195" cy="154" r="3.7"/><circle cx="1195" cy="389" r="3.7"/><circle cx="1080" cy="271" r="3.7"/><circle cx="1312" cy="271" r="3.7"/><circle cx="1114" cy="190" r="3.7"/><circle cx="1277" cy="190" r="3.7"/><circle cx="1114" cy="352" r="3.7"/><circle cx="1277" cy="352" r="3.7"/></g>
+ <!-- Crew in the warm rectangle. Their shapes are deliberately distinct even before dialogue. -->
+ <path d="M158 589l46-133 41-65 117-8 75 37 60 162-101 104-165-8z" fill="url(#jacket)" stroke="#333854" stroke-width="4"/>
+ <path d="M250 395c-14-50 13-98 59-107 53-10 92 20 91 72-2 34-15 61-45 71l-67 4z" fill="#9d747b" stroke="#64576f" stroke-width="3"/>
+ <path d="M243 362q-4-69 57-78 71-12 94 46l-17-12-47 10-42 26-9 30-22 5z" fill="#36334e" stroke="#82697a" stroke-width="3"/>
+ <path d="M291 397l39-17 58 16 31 37-48 31-77-15-45-24z" fill="#a96c81" stroke="#be8b92" stroke-width="3"/>
+ <path d="M302 401l78 20m-88 3 79 25m-66 48 52 15 37-26m-96-114 19-9 19 5m15 19 17-11" fill="none" stroke="#d3a79a" stroke-width="2.3" opacity=".78"/>
+ <path d="M564 554l45-141 44-54 106-33 86 31 99 72 53 130-139 67-222-10z" fill="#444559" stroke="#75627a" stroke-width="5"/>
+ <path d="M671 343c-11-40 7-102 44-118 56-23 108 2 128 46 14 32-1 75-24 96l-83 43-59-34z" fill="#927e87" stroke="#645a71" stroke-width="3"/>
+ <path d="M675 319c-13-33 3-76 39-91 29-11 80-6 109 26l-49 10-27 21-55 1z" fill="#ccd0c4" stroke="#736e7f" stroke-width="3"/>
+ <path d="M698 357l28-28 62 2 43 23-35 47-44 25-41-26z" fill="#b9b2b1" stroke="#797385" stroke-width="3"/>
+ <path d="M728 318c19-11 42-11 57 1m-56 49 34 21 21-13m-81 46-33 31-40 104m167-113 41 41 49 80" fill="none" stroke="#b19495" stroke-width="3.1"/>
+ <path d="M1092 594l17-105 52-55 98-20 85 43 91 152-83 59-184 16z" fill="url(#jacket)" stroke="#4d4a66" stroke-width="4"/>
+ <path d="M1161 444c-8-44 4-91 42-111 48-25 101-3 116 40 14 41-16 82-58 96l-57 2z" fill="#a5747d" stroke="#675473" stroke-width="3"/>
+ <path d="M1159 403c3-51 40-88 81-85 28 1 59 12 75 47l-28 3-40-15-40 12-25 42z" fill="#785666" stroke="#bc8981" stroke-width="3"/>
+ <path d="M1162 431l39 29 60-7 32-31 31 31-34 51-63 5-59-30z" fill="#735f87" stroke="#b18c9a" stroke-width="3"/>
+ <path d="M1184 418l20-10 17 2m25-3 27-9 13 9m-104 104 47 16m40-15 42 17 32 59" fill="none" stroke="#cda19a" stroke-width="2.6"/>
+ <!-- Shared table. The chart folds off towards the Reef without inventing a visible solution. -->
+ <path d="M322 516l671-32 331 58 274 358H15z" fill="url(#wood)" stroke="#b18a78" stroke-width="6"/>
+ <path d="M309 555l687-41 292 57 232 329m-1169-329-270 329m525-364-139 364m435-372 53 372m209-356 157 356" fill="none" stroke="#a58075" stroke-width="2.5" opacity=".72"/>
+ <path d="M386 583l565-35 244 73 113 184-252 40-611-15-97-55z" fill="#425365" stroke="#a39284" stroke-width="3"/>
+ <path d="M440 598l179 6 285-29 92 33 65 11 99 124-66 47-112 12-53 34-258-25-160-2-75 7-45-58z" fill="url(#paper)" stroke="#f2d6ae" stroke-width="3"/>
+ <path d="M461 652c162-26 289-41 541-38m-561 79 444-45 162 16m-637 72 540-60 154 29m-675 76c208-34 463-77 683-43M505 613l-55 186m152-200-14 215m112-222 12 216m102-228 42 228m88-209 75 192" fill="none" stroke="#76627a" stroke-width="1.3" opacity=".45"/>
+ <path d="M510 715l29-21 56 5 31-25 38 11 49-46 60-6 26 10 54-14 40 22 72-10 47 18 42 2 25 37-41 20-84-5-44 24-89-3-54 32-83-24-61 7-39-29-39 14z" fill="none" stroke="#705e72" stroke-width="3.1"/>
+ <path d="M506 716c57-3 85-24 155-12 46 8 107-20 142-16l41 0m-113 47-43 9-27 12m163-57 42-21 46 8m-7 7 28-14 16 12m-65 37 42 17 27-13m-491-44 34 11 19 2" fill="none" stroke="#986b7b" stroke-width="2.3"/>
+ <path d="M831 684l10-17 21 14-13 20-6 19-11 12 4-28z" fill="#5b4a60" stroke="#b6978e" stroke-width="1.7"/>
+ <path d="M410 642l36-14 43 15 6 30-36 25-43-10z" fill="url(#brass)" stroke="#765765" stroke-width="3"/>
+ <ellipse cx="451" cy="652" rx="26" ry="15" fill="#957169" stroke="#cba586" stroke-width="2"/>
+ <g fill="none" stroke="url(#brass)" stroke-width="7">
+  <path d="M997 736q58 7 83 63m-80-64 69-37m-67 38-25 60q14 15 30 18m61-116 30-14m-66 81 13 14 23 5"/>
+ </g>
+ <ellipse cx="997" cy="738" rx="9" ry="8" fill="#d0a47c" stroke="#735764" stroke-width="2.6"/>
+ <path d="M341 539q45 21 93 8l86 48 5 15-28 5-61-32-53-4-46 15-54-20zM836 511q41-17 75 10l38 44-18 17-49-33-52-6zM1210 552l-26 42-70 31-48-2-8-14 25-10 45-20 35-41z" fill="#ad8285" stroke="#745c75" stroke-width="2.4"/>
+ <!-- Pendant and a controlled amber pool that never makes the map illegible. -->
+ <ellipse cx="803" cy="449" rx="493" ry="363" fill="url(#halo)" opacity=".55"/>
+ <path d="M801 0v134m-18 5h36l41 45-14 82-26 28h-36l-31-30-13-72z" fill="none" stroke="#b28d78" stroke-width="5"/>
+ <ellipse cx="800" cy="220" rx="137" ry="135" fill="url(#halo)" opacity=".91"/>
+ <path d="M759 190l41-45 43 45-11 57-32 28-31-29z" fill="#ecc995" opacity=".86" stroke="#ffe0a6" stroke-width="3"/>
+ <path d="M787 180l13-35 14 36 21 9-24 43-11 42-12-42-21-43z" fill="#fff0b0"/>
+ <path d="M742 192h117m-102 57h88m-52-46h15" stroke="#503c52" stroke-width="3.4"/>
+ <g fill="#e1ae88" opacity=".64"><circle cx="648" cy="274" r="1.3"/><circle cx="895" cy="319" r="1.6"/><circle cx="714" cy="422" r="2"/><circle cx="538" cy="435" r="1.2"/><circle cx="813" cy="345" r="1.1"/><circle cx="925" cy="445" r="2"/></g>
+</svg>

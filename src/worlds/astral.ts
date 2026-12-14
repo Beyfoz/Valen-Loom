@@ -47,7 +47,7 @@ export const astralWorld: WorldModule = {
       description: 'Острова удерживает общий ветер. Каждая гавань по очереди отправляет смотрителей к Маяку.',
       hint: 'Посмотри, кто изображён у подножия башни.',
       endingType: 'victory',
-      cgUrl: '/images/preset_world_astral_1791455452771.webp',
+      cgUrl: '/scenes/astral_ending_beacon.webp',
     },
     {
       id: 'astral_ending_merge',
@@ -950,7 +950,7 @@ export const astralWorld: WorldModule = {
       isEnding: true,
       endingType: 'victory',
       endingTitle: 'Гавань Первородных Звёзд',
-      localImage: '/images/preset_world_astral_1791455452771.webp',
+      localImage: '/scenes/astral_ending_beacon.webp',
       visualPrompt: 'A single working sky lighthouse at first light sends a golden beam from one timber pier to another; tug lines slacken as the barges fill their sails, ordinary port buildings high above a sea of clouds',
       actionFocus: 'Луч Маяка доходит до причалов. Буксировочные тросы ложатся на палубы.',
       narrative: [

@@ -696,3 +696,52 @@
   .loom-key-plate header { grid-area: 1 / 2; font-size: .78rem; }
   .loom-key-plate footer { grid-area: 2 / 2; flex-direction: column; align-items: flex-start; overflow-y: auto; }
 }
+
+
+/* Keep the map and epilogue carvings within the unobscured middle track,
+   then crop to their focal area instead of the full viewport. */
+.loom-backdrop:is([data-scene="astral_beacon_dais"], [data-scene="astral_prologue_crew"]):has(> img[src*="/scenes/"]) {
+  position: relative;
+  grid-area: 2 / 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background: radial-gradient(ellipse at 50% 70%, #483b54, #0d1328 81%);
+}
+.loom-backdrop:is([data-scene="astral_beacon_dais"], [data-scene="astral_prologue_crew"]):has(> img[src*="/scenes/"])::after {
+  opacity: .14;
+}
+.loom-backdrop[data-scene="astral_beacon_dais"] > img[src*="/scenes/astral_beacon_dais.webp"] {
+  max-width: 425cqh;
+  max-height: 115cqw;
+  object-fit: cover;
+  object-position: 55% 56%;
+}
+.loom-backdrop[data-scene="astral_prologue_crew"] > img[src*="/scenes/astral_prologue_crew.webp"] {
+  max-width: 260cqh;
+  max-height: 74cqw;
+  object-fit: cover;
+  object-position: 50% 61%;
+}
+
+/* These wheels are separated across the plate. Keep the flooded hall wide
+   enough to read as three wheels, not a crop of one empty hub. */
+.loom-backdrop[data-scene="v_sluice_antechamber"]:has(> img[src*="/scenes/v_sluice_antechamber.webp"]) {
+  position: relative;
+  grid-area: 2 / 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background: radial-gradient(ellipse at 50% 68%, #243d41, #101c24 79%);
+}
+.loom-backdrop[data-scene="v_sluice_antechamber"]:has(> img[src*="/scenes/v_sluice_antechamber.webp"])::after {
+  opacity: .14;
+}
+.loom-backdrop[data-scene="v_sluice_antechamber"] > img[src*="/scenes/v_sluice_antechamber.webp"] {
+  max-width: 290cqh;
+  max-height: 74cqw;
+  object-fit: cover;
+  object-position: 50% 62%;
+}

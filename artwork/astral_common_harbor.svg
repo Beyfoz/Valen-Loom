@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>The common watch: first light</title>
+<desc>Looking out from the Beacon's upper gallery. One golden navigable current reaches ordinary docks across the cloud sea. Two cups, an oiler and books rest on the foreground landing.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#29283f"/><stop offset=".44" stop-color="#78647b"/><stop offset=".79" stop-color="#bd8f96"/><stop offset="1" stop-color="#e4b996"/></linearGradient>
+ <radialGradient id="dawn"><stop stop-color="#f9d5a5" stop-opacity=".94"/><stop offset=".43" stop-color="#e9b18b" stop-opacity=".44"/><stop offset="1" stop-color="#b78591" stop-opacity="0"/></radialGradient>
+ <linearGradient id="cloud" x2="0" y2="1"><stop stop-color="#dfbcac"/><stop offset=".5" stop-color="#9f88a6"/><stop offset="1" stop-color="#615b81"/></linearGradient>
+ <linearGradient id="rock" x2=".92" y2="1"><stop stop-color="#8f7888"/><stop offset=".58" stop-color="#55506e"/><stop offset="1" stop-color="#34334d"/></linearGradient>
+ <linearGradient id="board" x2=".7" y2="1"><stop stop-color="#8b6b72"/><stop offset=".42" stop-color="#5a4559"/><stop offset="1" stop-color="#3a334d"/></linearGradient>
+ <linearGradient id="metal" x2=".9" y2=".3"><stop stop-color="#625769"/><stop offset=".35" stop-color="#e2bb8f"/><stop offset=".55" stop-color="#b68479"/><stop offset="1" stop-color="#58495d"/></linearGradient>
+ <linearGradient id="shaft" x2="1" y2=".4"><stop stop-color="#ffe2a6" stop-opacity=".62"/><stop offset=".67" stop-color="#f3c58a" stop-opacity=".28"/><stop offset="1" stop-color="#ffe0a6" stop-opacity=".45"/></linearGradient>
+ <filter id="silk"><feGaussianBlur stdDeviation="11"/></filter>
+</defs>
+ <path d="M0 0h1600v900H0z" fill="url(#sky)"/>
+ <ellipse cx="1166" cy="447" rx="712" ry="354" fill="url(#dawn)"/>
+ <path d="M-25 210c323-34 434 18 685 42 204 20 329-44 510-48 109-3 243 22 433 1m-1619 168c252-44 401 20 637 31 230 12 396-51 584-35 149 13 253 9 426-47" stroke="#eac2b0" stroke-width="31" opacity=".34" fill="none" filter="url(#silk)"/>
+ <path d="M0 473c125-24 255-15 401 29 159 48 307 42 492 17 232-32 341-60 707 4v377H0z" fill="url(#cloud)" opacity=".85" filter="url(#silk)"/>
+ <path d="M0 585c99-30 184-32 309-3 160 38 272 36 426 15 221-31 305-72 518-45 145 18 239 14 377-32m-1645 186c163-39 289-7 452 13 208 25 378-35 582-56 224-24 395 31 595-6" fill="none" stroke="#e7bfb7" stroke-width="35" opacity=".52" filter="url(#silk)"/>
+ <!-- Working islands, irregular stone below and modest early morning port buildings up top. -->
+ <path d="M460 492l73-29 92-19 31 8 64-14 40 14 78 7 39 21-70 27-43 13-38 41-53 53-38-25-37-37-62-23-61-6zM1077 422l67-25 74-15 31 10 54-19 42 9 115 22 54 28-83 25-66 26-35 45-44 37-45-39-29-30-63-31-65-9z" fill="url(#rock)" stroke="#72617a" stroke-width="3"/>
+ <path d="M479 495l71-19 77-11 38 7 49-18 83 11 67 18-68 19-128 22-79-8-83-9zM1091 431l67-16 62-14 27 8 57-19 45 13 102 17 51 18-79 20-93 17-70-1-76-11z" fill="#ad8990" opacity=".68"/>
+ <g fill="#61556d" stroke="#9e7b85" stroke-width="2">
+  <path d="M542 483v-33l21-17 26 19v27zm55-3v-40l19-16 25 11v38zm63-13v-32l24-14 21 9v35zm53-1v-37l27-14 26 18v41z"/>
+  <path d="M1161 424v-31l23-18 23 14v29zm58-5v-49l27-18 26 19v42zm66-4v-44l29-19 26 15v52zm64 3v-34l25-13 22 15v40zm56 7v-34l17-11 25 15v36z"/>
+ </g>
+ <g fill="#f3c288">
+  <path d="M556 454h5v9h-5zm13 1h5v8h-5zm42-8h5v10h-5zm11-2h6v9h-6zm55-9h5v10h-5zm50 0h5v9h-5zm15 1h5v10h-5zm449-31h4v9h-4zm56-18h5v8h-5zm13-1h5v9h-5zm55-9h5v10h-5zm13 1h5v8h-5zm48 14h6v8h-6zm13-1h4v10h-4zm48 6h5v8h-5z"/>
+ </g>
+ <path d="M574 517l142-20 87-10 18 11-128 31-103 6zM1133 465l148-16 128-7 35 14-148 20-140 6z" fill="#725b74" stroke="#c29585" stroke-width="2.8"/>
+ <g fill="none" stroke="#604e67" stroke-width="3">
+  <path d="M604 531v26m41-32v24m57-37v24m58-34v22m430-49v22m47-28v23m53-30v24m75-33v27"/>
+  <path d="M780 522l36 21m417-65 37 22"/>
+ </g>
+ <!-- One civic beacon draws a navigable seam from dock to dock. -->
+ <path d="M215 470c234 49 403 91 532 52 161-48 270-53 487-45l105-20-64 8c-229-25-410 2-539 36-150 40-319-1-519-46z" fill="url(#shaft)" filter="url(#silk)"/>
+ <path d="M221 464c210 35 364 104 525 50 177-59 317-63 505-43l86-15" fill="none" stroke="#ffe0a2" stroke-width="4" opacity=".71"/>
+ <path d="M231 486l84 29 99 10 94 15 108 12 121-19 106-31 108-16 151-4 127 4 87-15" fill="none" stroke="#f6bd8b" stroke-width="2" opacity=".54"/>
+ <path d="M934 509l51 3 66-15-16 18-64 8-29-5zM1160 481l43-4 31-10-12 15-48 7zM763 540l46-8 49-20-10 14-39 17-40 5zM1019 590l59-7 67-17-24 27-69 11zM661 622l54 8 60-13-16 16-58 11zM1177 552l43-6 34-11-12 15-39 12z" fill="#5c4a62" stroke="#ca9f89" stroke-width="2.9"/>
+ <path d="M980 509l4-34m34 28 3-37m176 13 2-33m-381 87 2-37m265 88 4-50m25 46 3-49m-406 99 2-46m501-35 2-38" fill="none" stroke="#695065" stroke-width="2.7"/>
+ <path d="M969 488l21-11 8 26-28 1zm33-10 25-12 8 26-33 6zm184-27 21-8 5 24-27 5zm-381 57 21-13 10 24-27 8zm265 40 27-15 9 32-37 9zm34-5 25-12 5 25-30 15zm-409 57 26-20 9 30-34 10zm496-63 21-14 9 20-27 10z" fill="#e1af9c" stroke="#f0c4aa" stroke-width="1.25"/>
+ <path d="M716 583l12-3 11 4 11-6 7 16h-9l-7-6-4 15-10-2-2-12-9 5z" fill="#fff1db"/>
+ <!-- Gallery welcome, not a throne room: steps, tools and tea. -->
+ <path d="M0 17l98 1 101 76 57 175-23 199-77 78 30 134-186 99z" fill="#575269" stroke="#9d7c85" stroke-width="5"/>
+ <path d="M22 154l111-4 49 74-11 102-49 61-93-21z" fill="url(#metal)" stroke="#785c74" stroke-width="7"/>
+ <ellipse cx="107" cy="269" rx="109" ry="159" fill="url(#dawn)" opacity=".93"/>
+ <path d="M90 178l37 69-22 70-62-13-17-65z" fill="#facf9a" stroke="#e9ad83" stroke-width="5"/>
+ <path d="M47 196l40-13 25 55-17 53-32 8-25-51z" fill="#ffdec0"/>
+ <path d="M137 252l98 205m-116-172 35 137m-118 6 143 24 48-36m-192 79 133 2" fill="none" stroke="#a28586" stroke-width="5"/>
+ <path d="M-25 854l185-175 170-54 292 21 249 104 196 150H-25z" fill="url(#board)" stroke="#ac8a86" stroke-width="5"/>
+ <path d="M-31 870l294-122 153-14 199 1 267 114m-843 50 208-59 183-11 136 3 133 28m-530-185 201 36 290 0 151 36m-497-48-95 54-93 147" fill="none" stroke="#bb9188" stroke-width="3.1" opacity=".73"/>
+ <path d="M342 707l73-11 65 15 58-10 46 21-7 56-55 12-55-23-78 3-35-32z" fill="#5e4d67" stroke="#cd9b80" stroke-width="2.8"/>
+ <path d="M361 720l61-6 54 11 67-9 33 12-37 9-56-1-53-5-53 4z" fill="#dbc09c" stroke="#8e6e74" stroke-width="2.2"/>
+ <g fill="url(#metal)" stroke="#745c71" stroke-width="2">
+  <path d="M315 696l-14-29 49-4-7 41-21 2zm-15-27 2-14 44 0 4 11"/>
+  <path d="M580 728l-10-31 54-5-9 40-27 5zm-9-29-2-10 50-7 5 11"/>
+  <path d="M641 772l26-18 25 4 9 18 34 8-3 6-37 3-31 8-23-11z"/>
+ </g>
+ <g fill="none" stroke="#c69888" stroke-width="3"><path d="M348 668c28-14 25 20 3 21m270 7c30-13 20 19 1 21m45 37 16-5 9 6m39 29 17-10 17 1"/></g>
+ <path d="M317 650q-35-19-7-40t-3-37m280 99q-37-20-7-42t-7-41" fill="none" stroke="#e4c2b9" stroke-width="6" opacity=".38" filter="url(#silk)"/>
+</svg>

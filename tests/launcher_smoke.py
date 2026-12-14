@@ -6,12 +6,13 @@ This exercises the Python server and the shared Go server, not Windows UI/shell.
 import json
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import signal
 import socket
 import subprocess
 import sys
 import time
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from playwright.sync_api import sync_playwright
 
 def stop(process, address):
@@ -40,6 +41,15 @@ with socket.socket() as sock:
     port = str(sock.getsockname()[1])
 address = f"http://127.0.0.1:{port}/"
 launcher = str(Path(sys.argv[1]).resolve())
+
+def current_worker(address):
+    # A previous archive can have a newer disk timestamp after extraction.
+    # A missing future date must not cause a stale game shell to survive update.
+    request = Request(address + "sw.js", headers={"If-Modified-Since": "Fri, 01 Jan 2100 00:00:00 GMT"})
+    with urlopen(request, timeout=1) as response:
+        assert response.status == 200 and response.headers["Cache-Control"] == "no-store"
+        return response.read()
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(
         executable_path=os.environ.get("CHROMIUM_PATH"),
@@ -51,6 +61,24 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda error: errors.append(str(error)))
     server = start([sys.executable, "scripts/preview_build.py", "--port", port], address)
     try:
+        with urlopen(address + "__vaelen_preview", timeout=1) as marker_response:
+            marker = marker_response.read()
+        worker = current_worker(address)
+        assert marker.startswith(b"vaelen-loom-offline-v2:") and len(marker.split(b":")[1]) == 64
+        existing = subprocess.run(
+            [sys.executable, "scripts/preview_build.py", "--port", port],
+            timeout=10, capture_output=True, text=True,
+        )
+        assert existing.returncode == 0 and "already running" in existing.stdout, existing
+        with TemporaryDirectory() as old:
+            old = Path(old)
+            (old / "index.html").write_text("another release")
+            (old / "sw.js").write_text("// another release")
+            mismatch = subprocess.run(
+                [sys.executable, "scripts/preview_build.py", "--port", port, "--dist", str(old)],
+                timeout=10, capture_output=True, text=True,
+            )
+            assert mismatch.returncode != 0 and "previous version" in mismatch.stderr, mismatch
         page.goto(address, wait_until="networkidle")
         page.locator('[data-action="start-world"]').click()
         page.wait_for_function(
@@ -63,6 +91,9 @@ with sync_playwright() as pw:
 
     server = start([launcher, "-headless", "-port", port], address)
     try:
+        with urlopen(address + "__vaelen_preview", timeout=1) as marker_response:
+            assert marker_response.read() == marker, "Both launchers must embed the exact same build"
+        assert current_worker(address) == worker, "The service worker must update and match the current build"
         page.reload(wait_until="networkidle")
         page.wait_for_function(
             "document.querySelector('[data-action=start-world]') === null && document.querySelector('#root')?.textContent?.trim().length > 20"
@@ -73,4 +104,4 @@ with sync_playwright() as pw:
         stop(server, address)
     browser.close()
 
-print("PASS Python start/stop, embedded Go start/stop, same-browser save survives switching launchers")
+print("PASS Python and embedded Go start/stop, exact build identity, reject a second revision on occupied port, preserve save across launchers")

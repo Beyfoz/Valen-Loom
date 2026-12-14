@@ -14,6 +14,9 @@ const scenes = {
   beacon: 'astral_beacon_ascent',
   whale: 'astral_whale_song',
   reef: 'astral_gates_leviathan',
+  carvings: 'astral_beacon_dais',
+  chartroom: 'astral_prologue_crew',
+  common_harbor: 'astral_ending_beacon',
 };
 async function dryInk(png, seed) {
   const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -52,10 +55,12 @@ try {
   const out = process.env.PLATE_DIR || resolve(root, 'public/scenes');
   await mkdir(out, { recursive: true });
   const selection = new Set(process.argv.slice(2));
-  for (const [source, id] of Object.entries(scenes)) {
+  const originals = { ...scenes };
+  if (selection.has('sluices')) originals.sluices = 'v_sluice_antechamber';
+  for (const [source, id] of Object.entries(originals)) {
     if (selection.size && !selection.has(source)) continue;
     const png = resolve(temp, id + '.png');
-    execFileSync('inkscape', [resolve(root, `artwork/astral_${source}.svg`),
+    execFileSync('inkscape', [resolve(root, `artwork/${source === 'sluices' ? 'velen' : 'astral'}_${source}.svg`),
       `--export-filename=${png}`], {
       env: { ...process.env, XDG_CONFIG_HOME: temp }, stdio: 'pipe',
     });

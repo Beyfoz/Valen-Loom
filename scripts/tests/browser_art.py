@@ -34,6 +34,17 @@ def serve(root):
         def log_message(self, *_):
             pass
 
+        def send_head(self):
+            if urlsplit(self.path).path == '/sw.js':
+                del self.headers['If-Modified-Since']
+                del self.headers['If-None-Match']
+            return super().send_head()
+
+        def end_headers(self):
+            if urlsplit(self.path).path == '/sw.js':
+                self.send_header('Cache-Control', 'no-store')
+            super().end_headers()
+
         def do_GET(self):
             path = urlsplit(self.path).path
             if path == '/scenes/manifest.json':
