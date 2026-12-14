@@ -1298,7 +1298,7 @@ export const vaelenWorld: WorldModule = {
       location: 'Забытая Крипта Командора',
       localImage: '/images/preset_world_eldoria_1791453485261.webp',
       visualPrompt:
-        'solemn underwater crypt with grand marble effigy of high commander holding an intact runic broadsword, glowing blue algae',
+        'solemn underwater crypt with the ancient Commander lying in relief on a marble tomb; a separate sword lies across it near his fingers; kneeling knight with empty hands',
       actionFocus: 'Кейлен салютует мраморному надгробию древнего командора ордена',
       narrative: [
         'У ног каменного Вальдемара блестит потёртая ступенька. Каждый рыцарь Волнолома опускался на неё правым коленом. Твоё колено по старой памяти находит выемку.',
@@ -1319,7 +1319,7 @@ export const vaelenWorld: WorldModule = {
       choices: [
         {
           id: 'c_crypt_take_blade',
-          text: 'Принять клинок из рук Командора',
+          text: 'Принять клинок Командора',
           targetSceneId: 'v_abyssal_chasm',
           condition: { forbiddenFlags: ['shard_oath'] },
           hideIfLocked: true,

@@ -436,7 +436,7 @@ export const vaelenStory: StoryPack = {
           id: 'hotspot-vance-chest',
           name: 'Кованый сундук с соколом над волной',
           description: 'На крышке растопырил крылья медный сокол. Сквозь прореху в обивке видно что-то блестящее.',
-          position: { x: 70, y: 65 },
+          position: { x: 63, y: 61 },
           check: {
             attribute: 'perception',
             dc: 11,

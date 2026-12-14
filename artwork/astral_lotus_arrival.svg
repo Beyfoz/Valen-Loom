@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>At the island infirmary landing</title>
+<desc>Mother Lotus mends a broad white sheet on a woven stair. Two Fleet rescue boats are moored below; five lights remain in the Hawk.</desc>
+<defs>
+<linearGradient id="sky" x2=".12" y2="1"><stop stop-color="#343c52"/><stop offset=".62" stop-color="#7c7785"/><stop offset="1" stop-color="#b39ba2"/></linearGradient>
+<linearGradient id="root" x2=".15" y2="1"><stop stop-color="#8f8577"/><stop offset=".55" stop-color="#665857"/><stop offset="1" stop-color="#363948"/></linearGradient>
+<linearGradient id="cloth" x2=".16" y2="1"><stop stop-color="#ded7c9"/><stop offset="1" stop-color="#9897a4"/></linearGradient>
+<linearGradient id="leaf" x2=".1" y2="1"><stop stop-color="#6b827e"/><stop offset=".54" stop-color="#465f62"/><stop offset="1" stop-color="#293b4b"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#eed9ad" stop-opacity=".85"/><stop offset="1" stop-color="#d8c59d" stop-opacity="0"/></radialGradient>
+<g id="boat">
+<path d="M-184 16Q-129-35 42-19q108 7 162 44-86 26-217 27-118 0-171-36" fill="#313a50" stroke="#847d86" stroke-width="4"/>
+<path d="M-184 16q138 62 388 9l-57 48q-131 21-228 4-51-13-103-61Z" fill="#465065" stroke="#343a4b" stroke-width="5"/>
+<path d="M-160 39Q-31 81 177 47" fill="none" stroke="#b8b8ba" stroke-width="8"/>
+<path d="m-85 0 10 39m64-53 12 62m64-52 15 45" stroke="#7e7380" stroke-width="9"/>
+<path d="M-133 24q58 23 84-3l19-20" stroke="#a99b84" stroke-width="4" fill="none"/>
+</g></defs>
+<path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+<g fill="none" stroke="#ccc7c1" opacity=".29"><path d="m714 129 78-49 57 42 45 14 42 36 42-27 79-19m-208-4 5 64 50 32"/><path d="m714 129-47 38-59 7"/></g>
+<g fill="#e1dfd5"><circle cx="714" cy="129" r="3"/><circle cx="792" cy="80" r="3.6"/><circle cx="849" cy="122" r="2.8"/><circle cx="894" cy="136" r="3.1"/><circle cx="936" cy="172" r="2.8"/></g>
+<path fill="#d0bbc0" opacity=".28" d="M0 427q220 16 357-29 187-35 318 17 183-11 350 22 397-55 575-8v437H0Z"/>
+<path fill="#bbb2b9" opacity=".46" d="M0 552q227-56 429-30 118 36 402-6 309-59 769 35v349H0Z"/>
+<path fill="#554e62" d="M73 350q114-32 160-20l218 63-71 43-228-2-70-34Zm1014 12 188-78 224 47-27 53-247 46z"/>
+<!-- Botanical canopy and simple clinic tent -->
+<path fill="url(#leaf)" d="M0 0h615q-92 60-203 106-132 92-274 118L0 216zM1600 0h-403q-12 38 38 96 76 90 365 171Z"/>
+<g fill="none" stroke="#a2aaa0" opacity=".4" stroke-width="3"><path d="M0 205Q292 129 549 31M103 174l56-94M209 140l43-110m-32 109 155-11m1258 108q-253-103-378-203m204 151-35-96m0 79-102-13"/></g>
+<path fill="url(#root)" d="M385 576q74-97 281-142 178-32 318-10 166 32 243 100l-45 100-170 30-226-44-217 34z"/>
+<path fill="#877880" stroke="#575362" stroke-width="4" d="m685 431 24-156 121-42 124 48 36 158-159-31Z"/>
+<path fill="url(#cloth)" d="m709 275 120-62 125 68-126-35z"/>
+<path fill="#464354" d="m779 410 12-135 35-20 43 23 10 134z"/>
+<path fill="#b9a79c" d="m789 273-12 141-38 15q29-61 36-150m96-2 17 139 33 11q-33-76-41-145"/>
+<path stroke="#b79a83" fill="none" d="m709 271-106 255m352-249 109 230" opacity=".8"/>
+<g transform="translate(697 337)"><circle r="78" fill="url(#lamp)" opacity=".49"/><path d="M0-49v37m-13 8 12-13L14-3 10 21h-23z" fill="#776675" stroke="#c4b397" stroke-width="3"/><path d="M-6 2h12v14h-12z" fill="#dbcaac"/></g>
+<!-- Woven roots form sturdy irregular treads leading down to the dock -->
+<g fill="url(#root)" stroke="#4e4853" stroke-width="4">
+<path d="M687 428q-49 38-72 92l-91 163 47 20q60-81 101-160 32-64 75-105Z"/>
+<path d="M940 424q62 35 94 87l92 176-57 4-81-146q-42-68-104-109Z"/>
+<path d="M662 469q125-24 304 0l17 25q-222-26-343 15zM625 515q169-20 379 1l14 24q-260-21-411 10zM598 554q173-26 429 2l13 27q-286-20-460 8zM566 598q246-29 483 1l19 31q-305-27-520 9zM534 647q261-28 547 1l20 30q-309-22-592 9z"/>
+</g>
+<g fill="none" stroke="#b1a094" opacity=".6" stroke-width="2"><path d="M533 674q270-36 556-13M561 626q308-45 493-9M591 576q180-29 417-2M617 539q142-24 382-12M657 494q167-38 299-14"/></g>
+<!-- Healer, needle, and the long work of mending a field sheet -->
+<g transform="translate(809 478)">
+<path d="M-32 23q-35 19-53 79l-6 40 158 2-12-47Q43 51 24 31Z" fill="#605766" stroke="#453f4f" stroke-width="4"/>
+<path d="M-20 27q29 23 54 12l18 42-22 49-93-8 12-61z" fill="#7e737e"/>
+<path d="M-21 6q-8-30 15-42 23-11 41 13l-3 29-19 25-32-11Z" fill="#b89788" stroke="#65505b" stroke-width="3"/>
+<path d="M-28 5q-5-26 8-39 17-17 47-7l10 15-24 1-27 28-4 14z" fill="#b6aeac"/>
+<path d="m34-15 5 15-9 3m-10 8q5 4 11 2" fill="none" stroke="#704f56" stroke-width="2"/>
+<path d="M-61 77q-44 34-48 94l-49 42 181 7 96-49-33-64Q18 57-61 77Z" fill="url(#cloth)" stroke="#655e71" stroke-width="4"/>
+<path d="M-74 103-48 123-28 92m-73 63 58 26 74-22m-139 29 51 12 89-11m-49-69 72 8 28 37m-33-57 30 43" fill="none" stroke="#888598" stroke-width="3" opacity=".74"/>
+<path d="M-58 58q-32 59 9 44l35-22-10-12-24 9M46 59q29 27 3 35L14 76l6-12 27 12" fill="#ad8c80" stroke="#705964" stroke-width="3"/>
+<path d="M19 69q-39 12-16 31 25 21 51 2" fill="none" stroke="#e2d7bd" stroke-width="2"/>
+<path d="m17 74-20 14" stroke="#dad8ce" stroke-width="2"/>
+</g>
+<path fill="#524959" stroke="#998779" stroke-width="4" d="m0 816 306-128 896-6 151 95L609 900H0Z"/>
+<g fill="none" stroke="#93837e" stroke-width="2" opacity=".66"><path d="M40 811q276-94 376-105m-283 148q234-94 380-135m-244 163 291-152m-95 157 215-159m-22 146 139-153m27 126 78-130m110 93-8-89m91 61-28-63"/></g>
+<use href="#boat" transform="translate(444 717) rotate(-13) scale(.74)"/>
+<use href="#boat" transform="translate(1087 715) rotate(13) scale(.73)"/>
+<path fill="none" stroke="#b4a18c" stroke-width="5" d="M540 712q36 42 67 19m419-24q-74 37-108 28"/>
+</svg>

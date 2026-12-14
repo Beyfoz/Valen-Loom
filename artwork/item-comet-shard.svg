@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+<title>Lyra's blue shard and its travel pouch</title>
+<defs>
+<radialGradient id="bg"><stop stop-color="#4a5261"/><stop offset="1" stop-color="#222739"/></radialGradient>
+<linearGradient id="linen" x2=".28" y2="1"><stop stop-color="#b1a69b"/><stop offset=".46" stop-color="#8f7773"/><stop offset="1" stop-color="#4e455c"/></linearGradient>
+<linearGradient id="stone" x2=".3" y2="1"><stop stop-color="#b2d8e0"/><stop offset=".4" stop-color="#648ca5"/><stop offset="1" stop-color="#324363"/></linearGradient>
+<pattern id="weave" width="7" height="6" patternUnits="userSpaceOnUse"><path d="M0 1h7m-2 2v3M1 0v3" fill="none" stroke="#e1cfc3" stroke-opacity=".23" stroke-width=".7"/></pattern>
+<path id="pouch" d="M88 228Q105 180 158 115l-2-29q22-23 42-19 37 25 77 17l-15 41q5 52 33 94 18 42-3 72-40 43-107 44-80-9-110-54-10-24 15-53Z"/>
+</defs>
+<path fill="url(#bg)" d="M0 0h480v480H0z"/>
+<path d="M11 379q179-50 455-20M6 412q208-64 470-28m-452 64 82-29m305 14 69-2" stroke="#97919a" stroke-opacity=".13" stroke-width="2" fill="none"/>
+<ellipse cx="227" cy="329" rx="162" ry="48" fill="#222537" opacity=".6"/>
+<use href="#pouch" fill="url(#linen)" stroke="#4e4256" stroke-width="5"/><use href="#pouch" fill="url(#weave)"/>
+<path fill="#5b4b5e" d="M157 92q52 19 107 3l-9 24q-41 13-94-1z"/>
+<path d="M172 116q-11 60-47 107-20 36-9 65m73-159q-8 39-27 79m71-86q-9 39 13 74m-112 94q33 42 100 19m19-56q4 29-8 43" fill="none" stroke="#6b5562" stroke-width="4" stroke-linecap="round"/>
+<path d="M84 267q12 32 59 48m-22-87q28-37 47-88m83-7q12 69 36 96" fill="none" stroke="#cdb7a5" stroke-dasharray="3 5" stroke-width="2.2" opacity=".83"/>
+<path d="M156 113q52 19 99-2m-11 7q43-43 62-22 8 20-67 28m13-9q70 12 81-24 11-40 50-16 30 25-2 60-13 13-51 18" fill="none" stroke="#302a3b" stroke-width="8" stroke-linecap="round"/>
+<path d="M156 110q52 19 99-2m-11 7q43-43 62-22 8 20-67 28m13-9q70 12 81-24 11-40 50-16 30 25-2 60-13 13-51 18" fill="none" stroke="#bb9d88" stroke-width="4" stroke-linecap="round"/>
+<path d="m248 333 89-79 74 64-20 57-121 13-33-28z" fill="#202539" opacity=".88"/>
+<path d="m226 321 102-88 30 8 52 57-36 62-119 15-30-33z" fill="url(#stone)" stroke="#292f47" stroke-width="5"/>
+<path d="m226 321 103-88-22 69-52 73-30-33z" fill="#7099b3"/>
+<path d="m329 233 29 8 52 57-103 4z" fill="#a0c4d2"/>
+<path d="m307 302 103-4-36 62-119 15z" fill="#456481"/>
+<path d="m228 322 79-20 20-68m-20 68 70 13 32-17m-153 76 32-22 19-50" stroke="#b5cbd0" fill="none" stroke-width="2.2" opacity=".75"/>
+<path d="m336 253 13 12 3 12 19 8m-119 43 23-5 11-11 19 1m11 31 16-3 14-13" stroke="#d7e4dc" stroke-opacity=".53" fill="none" stroke-width="1.6"/>
+<path d="m372 355 16-25-30 6-37 25z" fill="#354661"/>
+</svg>

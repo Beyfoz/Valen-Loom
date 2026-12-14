@@ -60,7 +60,8 @@ const illustrated = (dir: 'scenes' | 'items') => readdirSync('public/' + dir).fi
   const bytes = readFileSync('public' + name);
   const id = file.slice(0, -5);
   if (dir === 'scenes' && !ready.has(id)) issues.push('Scene plate not registered: ' + name);
-  if (dir === 'items' && ITEM_ILLUSTRATIONS[id] !== name) issues.push('Unlinked item plate: ' + name);
+  if (dir === 'items' && !Object.values(ITEM_ILLUSTRATIONS).includes(name))
+    issues.push('Unlinked item plate: ' + name);
   // All original plates are WebP, in one of the three standard encodings.
   const tag = bytes.toString('ascii', 12, 16);
   const dimensions = tag === 'VP8X'

@@ -25,6 +25,7 @@ const originals = {
   vector_chart: ['astral_vector_chart', 'astral_admiral_final'],
   reef_chart: ['astral_spire_aligned', 'astral_spire_aligned'],
   selestia_garden: ['astral_selestia_garden', 'astral_selestia_garden'],
+  lotus_arrival: ['astral_lotus_arrival', 'astral_lotus_arrival'],
   song_merge: ['astral_ending_merge', 'astral_ending_merge'],
   constellations: ['astral_ending_constellations', 'astral_ending_constellations'],
   sluices: ['velen_sluices', 'v_sluice_antechamber'],

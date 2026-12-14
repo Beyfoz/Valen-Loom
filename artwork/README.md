@@ -50,3 +50,5 @@ Inkscape и зависимостями проекта. Следите за чи�
 R1.9: `node scripts/art/renderAstral.mjs king_echo reef_chart` — Ауреан у колец и объёмная карта Рифа; `node scripts/art/vesperaGuard.cjs` — караульная будка до выбора. Облачные эффекты и зерно встроены в локальный экспорт картин.
 
 R1.10: `node scripts/art/renderAstral.mjs scriptorium_entry selestia_garden` для Скриптория и сада; `node scripts/art/velenCrypt.cjs` для Крипты; `node scripts/art/vesperaTram.cjs` для трамвайного кольца.
+
+R1.11: `node scripts/art/renderAstral.mjs lotus_arrival`, `node scripts/art/velenBarracks.cjs`, `node scripts/art/vesperaTelegram.cjs` — три игровых листа. Предметные: `scripts/art/velenLantern.cjs`, `scripts/art/vesperaWhistle.cjs` и `artwork/item-comet-shard.svg`. Предметы не раскрывают применение до сюжетного события.

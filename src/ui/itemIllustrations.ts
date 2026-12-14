@@ -9,67 +9,6 @@ function createSvgDataUri(svg: string): string {
   return `data:image/svg+xml;utf8,${encodeURIComponent(clean)}`;
 }
 
-// 1. Lantern of the Ebbing Tide (Погасший приливный фонарь)
-const SVG_LANTERN = createSvgDataUri(`
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
-      <stop offset="0%" stop-color="#182A45" stop-opacity="0.8"/>
-      <stop offset="60%" stop-color="#0E131E" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#06070B" stop-opacity="1"/>
-    </radialGradient>
-    <radialGradient id="cyanCore" cx="50%" cy="55%" r="35%">
-      <stop offset="0%" stop-color="#E0F7FA"/>
-      <stop offset="35%" stop-color="#38BDF8"/>
-      <stop offset="70%" stop-color="#0284C7" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#0369A1" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FCD34D"/>
-      <stop offset="40%" stop-color="#D97706"/>
-      <stop offset="70%" stop-color="#92400E"/>
-      <stop offset="100%" stop-color="#451A03"/>
-    </linearGradient>
-    <filter id="flameBlur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="5" result="glow"/>
-      <feMerge>
-        <feMergeNode in="glow"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <rect width="256" height="256" fill="url(#bgGlow)"/>
-  <!-- Ambient mystical mist -->
-  <circle cx="128" cy="140" r="85" fill="url(#cyanCore)"/>
-  <!-- Hanging Loop -->
-  <ellipse cx="128" cy="38" rx="22" ry="14" fill="none" stroke="url(#brassGrad)" stroke-width="5"/>
-  <rect x="123" y="48" width="10" height="12" fill="url(#brassGrad)" rx="2"/>
-  <!-- Roof / Dome -->
-  <path d="M 88 78 Q 128 56 168 78 L 176 92 L 80 92 Z" fill="url(#brassGrad)"/>
-  <!-- Filigree Spire -->
-  <path d="M 128 54 L 132 64 L 124 64 Z" fill="#FDE68A"/>
-  <!-- Glass Enclosure -->
-  <rect x="88" y="92" width="80" height="88" rx="4" fill="#0A1828" opacity="0.6" stroke="#38BDF8" stroke-width="1.5"/>
-  <!-- Inner Tidal Flame -->
-  <g filter="url(#flameBlur)">
-    <path d="M 128 165 C 108 155 106 130 120 115 C 124 125 130 110 134 100 C 146 122 152 145 138 162 Z" fill="#38BDF8"/>
-    <path d="M 128 160 C 118 152 116 138 126 128 C 128 135 132 125 135 118 C 142 132 144 148 134 158 Z" fill="#E0F2FE"/>
-    <ellipse cx="128" cy="142" rx="6" ry="10" fill="#FFFFFF"/>
-  </g>
-  <!-- Ribs / Brass Grate -->
-  <line x1="90" y1="92" x2="90" y2="180" stroke="url(#brassGrad)" stroke-width="4"/>
-  <line x1="166" y1="92" x2="166" y2="180" stroke="url(#brassGrad)" stroke-width="4"/>
-  <line x1="114" y1="92" x2="114" y2="180" stroke="url(#brassGrad)" stroke-width="2.5" opacity="0.9"/>
-  <line x1="142" y1="92" x2="142" y2="180" stroke="url(#brassGrad)" stroke-width="2.5" opacity="0.9"/>
-  <!-- Base Chamber -->
-  <path d="M 76 180 L 180 180 L 172 206 L 84 206 Z" fill="url(#brassGrad)"/>
-  <rect x="80" y="206" width="96" height="8" rx="2" fill="#78350F"/>
-  <!-- Tidal Runes on Base -->
-  <circle cx="128" cy="193" r="5" fill="#38BDF8"/>
-  <path d="M 112 193 Q 120 188 128 193 Q 136 198 144 193" fill="none" stroke="#FDE68A" stroke-width="1.5"/>
-</svg>
-`);
-
 // 2. Obsidian Tuning Fork (Обсидиановый камертон)
 const SVG_TUNING_FORK = createSvgDataUri(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
@@ -395,24 +334,6 @@ const SVG_WIND_PRISM = createSvgDataUri(`
 </svg>
 `);
 
-// 13. Comet Shard (Осколок Упавшей Кометы)
-const SVG_COMET_SHARD = createSvgDataUri(`
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <defs>
-    <radialGradient id="bgComet" cx="50%" cy="50%" r="60%">
-      <stop offset="0%" stop-color="#36170B"/>
-      <stop offset="100%" stop-color="#0D0402"/>
-    </radialGradient>
-  </defs>
-  <rect width="256" height="256" fill="url(#bgComet)"/>
-  <!-- Fiery Meteorite Rock -->
-  <polygon points="128,40 180,85 200,160 145,215 80,190 60,110"
-           fill="#1C1917" stroke="#EA580C" stroke-width="3"/>
-  <!-- Glowing Plasma Veins -->
-  <path d="M 128 40 L 140 120 L 200 160 M 140 120 L 80 190" stroke="#F97316" stroke-width="4"/>
-  <circle cx="140" cy="120" r="10" fill="#FDE047"/>
-</svg>
-`);
 
 // 14. Ether Elixir (Астральный эликсир эфира)
 const SVG_ETHER_ELIXIR = createSvgDataUri(`
@@ -540,24 +461,6 @@ const SVG_LODGE_KEY = createSvgDataUri(`
 </svg>
 `);
 
-// 20. Wayne's Acoustic Whistle (Акустический свисток Вейна)
-const SVG_WHISTLE = createSvgDataUri(`
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <defs>
-    <radialGradient id="bgWhistle" cx="50%" cy="50%" r="60%">
-      <stop offset="0%" stop-color="#2B261A"/>
-      <stop offset="100%" stop-color="#0B0A06"/>
-    </radialGradient>
-  </defs>
-  <rect width="256" height="256" fill="url(#bgWhistle)"/>
-  <!-- Whistle Cylinder -->
-  <rect x="60" y="105" width="100" height="35" rx="5" fill="#B45309" stroke="#FDE68A" stroke-width="3"/>
-  <circle cx="175" cy="122" r="28" fill="#92400E" stroke="#FDE68A" stroke-width="3"/>
-  <rect x="110" y="100" width="15" height="10" fill="#1C1917"/>
-  <!-- Sound vibration lines -->
-  <path d="M 120 85 Q 140 70 160 85" fill="none" stroke="#FBBF24" stroke-width="2"/>
-</svg>
-`);
 
 // 21. Admiral's Signal Seal (Сигнальная Печать Адмирала)
 const SVG_ADMIRAL_SEAL = createSvgDataUri(`
@@ -600,7 +503,7 @@ const SVG_THREAD_OF_NAMES = createSvgDataUri(`
 // Map of canonical item illustrations
 export const ITEM_ILLUSTRATIONS: Record<string, string> = {
   // Vaelen World
-  'relic-lantern': SVG_LANTERN,
+  'relic-lantern': '/items/item-tide-lantern.webp',
   'relic-tuning-fork': SVG_TUNING_FORK,
   'item-salt-distillate': SVG_SALT_DISTILLATE,
   'key-causeway-seal': SVG_CAUSEWAY_SEAL,
@@ -614,7 +517,7 @@ export const ITEM_ILLUSTRATIONS: Record<string, string> = {
 
   // Astral World
   'relic-wind-prism': SVG_WIND_PRISM,
-  'relic-comet-shard': SVG_COMET_SHARD,
+  'relic-comet-shard': '/items/item-comet-shard.webp',
   'item-ether-elixir': SVG_ETHER_ELIXIR,
   'key-star-sextant': SVG_SEXTANT,
   'item-admiral-seal': SVG_ADMIRAL_SEAL,
@@ -627,7 +530,7 @@ export const ITEM_ILLUSTRATIONS: Record<string, string> = {
   'relic-wechsler-revolver': SVG_REVOLVER,
   'item-opiate-tonic': SVG_OPIATE_TONIC,
   'key-lodge-cipher': SVG_LODGE_KEY,
-  'relic-whistle': SVG_WHISTLE,
+  'relic-whistle': '/items/item-vane-whistle.webp',
   'item-father-tube': '/items/item-father-tube.webp',
   'item-zero-tube': '/items/item-zero-tube.webp',
 };
@@ -695,17 +598,16 @@ export function generateProceduralItemSvg(item: Partial<Item>): string {
   return createSvgDataUri(svg);
 }
 
-/**
- * Returns the best illustration for any item, prioritizing custom illustrationUrl,
- * then the item illustration map, then procedural dark-fantasy generator.
- */
+/** Prefer a shipped painting for the canonical ID, including old saves
+ * whose item still stores the earlier SVG. Do not fetch a replacement. */
+export function getLocalItemPlate(id?: string): string | undefined {
+  const local = id ? ITEM_ILLUSTRATIONS[id] : undefined;
+  return local?.startsWith('/items/') ? local : undefined;
+}
+
 export function getItemIllustration(item: Partial<Item>): string {
-  if (item.illustrationUrl && item.illustrationUrl.length > 5) {
-    return item.illustrationUrl;
-  }
-  const id = item.id || '';
-  if (ITEM_ILLUSTRATIONS[id]) {
-    return ITEM_ILLUSTRATIONS[id];
-  }
-  return generateProceduralItemSvg(item);
+  return getLocalItemPlate(item.id) ||
+    (item.illustrationUrl && item.illustrationUrl.length > 5 ? item.illustrationUrl : undefined) ||
+    (item.id ? ITEM_ILLUSTRATIONS[item.id] : undefined) ||
+    generateProceduralItemSvg(item);
 }

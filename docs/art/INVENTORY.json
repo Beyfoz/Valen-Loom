@@ -1,12 +1,12 @@
 {
   "summary": {
     "scenes": 105,
-    "readyFiles": 47,
+    "readyFiles": 50,
     "sharedScenes": 2,
     "uniqueFallbacks": 14,
-    "itemFiles": 2,
-    "rasterFiles": 60,
-    "rasterBytes": 28059252,
+    "itemFiles": 5,
+    "rasterFiles": 66,
+    "rasterBytes": 29819780,
     "cgScenes": 2,
     "reusedCg": 0
   },
@@ -184,6 +184,16 @@
       "file": "/scenes/astral_gates_leviathan.webp",
       "bytes": 423226,
       "sha256": "5b95f8366a2ceaeeacd027de55b2f22b434c0047f29ee2bbb13207e5a74a5e3d",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/astral_lotus_arrival.webp",
+      "bytes": 431732,
+      "sha256": "02b849c962ef3437edec3c957096eafd09097ae4516c0e748518a0de1d258049",
       "dimensions": [
         1600,
         900
@@ -461,6 +471,16 @@
       "version": 1
     },
     {
+      "file": "/scenes/v_tidewarden_barracks.webp",
+      "bytes": 600640,
+      "sha256": "7aafbb845ebdccee2c5ec91289a3b8e21fdde4e69f3479b771ff7f9a462acce6",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
       "file": "/scenes/vesp_catacombs_entry.webp",
       "bytes": 607780,
       "sha256": "693aab9fd27ad7707603e8f44d420b6aebcfea52b06e471c21c4b19bfbf4b9fd",
@@ -474,6 +494,16 @@
       "file": "/scenes/vesp_cathedral_dais.webp",
       "bytes": 528820,
       "sha256": "558643b10b7d1315bdf42a423689dcaf4b52164342b00aaaa1632dacc0769573",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/vesp_decoded_telegram.webp",
+      "bytes": 561324,
+      "sha256": "56b31475682d2404aec06dabe66fd1623d75f46fb5656986d1d2384d151bd098",
       "dimensions": [
         1600,
         1000
@@ -563,9 +593,36 @@
   ],
   "itemPlates": [
     {
+      "file": "/items/item-comet-shard.webp",
+      "bytes": 18054,
+      "sha256": "bcc522e3d1e7f47c39649e5512970770b1f47e2af33a1f547ef92f4f367c1b6c",
+      "dimensions": [
+        480,
+        480
+      ]
+    },
+    {
       "file": "/items/item-father-tube.webp",
       "bytes": 96538,
       "sha256": "4f299d64f38e70a100d45e8050ba0a23d18d7cde03e1d885b121cc4a1e308e2f",
+      "dimensions": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "/items/item-tide-lantern.webp",
+      "bytes": 77068,
+      "sha256": "3056e4b9eec1e17fe4217d330d13949c3ff5ce77e6d52deb0a46a9461a120afa",
+      "dimensions": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "/items/item-vane-whistle.webp",
+      "bytes": 71710,
+      "sha256": "8b6f901a06b5c59b030fe83e6c2f4df9dc09721fdb3e4e088ff6245e76989d6b",
       "dimensions": [
         480,
         480
@@ -846,7 +903,7 @@
           "id": "v_tidewarden_barracks",
           "location": "Казармы Ордена Волнолома — Покои Рыцарей",
           "fallback": "/images/preset_world_eldoria_1791453485261.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/v_tidewarden_barracks.webp",
           "priority": "sequence"
         },
         {
@@ -981,7 +1038,7 @@
           "id": "vesp_decoded_telegram",
           "location": "Телеграф Вейна · 20:51",
           "fallback": "/images/preset_world_neoverse_1791455441242.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/vesp_decoded_telegram.webp",
           "priority": "sequence"
         },
         {
@@ -1242,7 +1299,7 @@
           "id": "astral_lotus_arrival",
           "location": "Острова Забвения",
           "fallback": "/images/preset_world_astral_1791455452771.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/astral_lotus_arrival.webp",
           "priority": "sequence"
         },
         {
@@ -1361,15 +1418,12 @@
     "key-lodge-cipher",
     "key-star-sextant",
     "relic-chaplain-ring",
-    "relic-comet-shard",
     "relic-flambeau",
-    "relic-lantern",
     "relic-ocean-talisman",
     "relic-reverse-chronometer",
     "relic-salt-aegis",
     "relic-tuning-fork",
     "relic-wechsler-revolver",
-    "relic-whistle",
     "relic-wind-prism"
   ],
   "issues": []

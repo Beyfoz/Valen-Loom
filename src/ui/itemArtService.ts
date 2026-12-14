@@ -6,7 +6,7 @@ import { getServerCapabilities } from '../services/serverCapabilities';
  */
 import { useEffect, useState } from 'react';
 import { Item } from '../types';
-import { getItemIllustration } from './itemIllustrations';
+import { getItemIllustration, getLocalItemPlate } from './itemIllustrations';
 
 const DB_NAME = 'vaelen_item_art_db';
 const DB_VERSION = 1;
@@ -147,10 +147,11 @@ class ItemArtServiceClass {
     worldId: string,
     artStylePrompt?: string
   ): { artUrl: string; isGenerating: boolean; isGenerated: boolean } {
-    // 1. If explicit illustrationUrl is present on item, prioritize it directly
-    if (item.illustrationUrl && item.illustrationUrl.length > 5) {
+    const localPlate = getLocalItemPlate(item.id);
+    // A shipped canonical painting replaces older saved placeholders.
+    if (localPlate || (item.illustrationUrl && item.illustrationUrl.length > 5)) {
       return {
-        artUrl: item.illustrationUrl,
+        artUrl: localPlate || item.illustrationUrl!,
         isGenerating: false,
         isGenerated: true,
       };
@@ -193,7 +194,7 @@ class ItemArtServiceClass {
     if (!item?.id) return;
 
     // If explicit illustrationUrl is set, no need to call API
-    if (item.illustrationUrl && item.illustrationUrl.length > 5) return;
+    if (getLocalItemPlate(item.id) || (item.illustrationUrl && item.illustrationUrl.length > 5)) return;
 
     const prompt = buildItemArtPrompt(item, artStylePrompt);
     const cacheKey = getItemArtCacheKey(worldId, item.id, prompt);
