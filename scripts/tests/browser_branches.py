@@ -93,6 +93,21 @@ def workshop(game):
     game.reload("vesp_workshop_scene", "vespera")
     check(not game.control("explore").is_visible(), "workshop can be looted twice")
 
+    # Esc must close the nested detail first, not its parent inventory.
+    game.activate(game.button("Инвентарь"))
+    tube = game.button("Выбрать Тубус Алистера Стерлинга")
+    detail = game.button("Закрыть осмотр")
+    game.activate(tube)
+    detail.wait_for()
+    page.wait_for_function("""() => [...document.images].some(i =>
+        i.src.includes('/items/item-father-tube.webp') && i.complete && i.naturalWidth > 0)""")
+    page.keyboard.press("Escape")
+    detail.wait_for(state="hidden")
+    check(tube.is_visible(), "first Escape also closed the inventory")
+    page.keyboard.press("Escape")
+    tube.wait_for(state="hidden")
+    game.report["checks"].append("Esc: opened tube detail -> inventory -> workshop")
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

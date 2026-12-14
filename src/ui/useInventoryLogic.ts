@@ -137,12 +137,18 @@ export function useInventoryLogic({
   // Keyboard navigation: arrows, Enter, U, Esc
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      const overlay = useGameStore.getState();
+      if (e.defaultPrevented || overlay.inspectedItemDetail || overlay.showCodex ||
+          overlay.activeSkillCheck || overlay.activeCG) return;
+
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
         return;
       }
 
       if (e.key === 'Escape') {
+        // App handles the compact drawer, below any modal opened from it.
+        if (isCompactDrawer) return;
         if (onClose) {
           e.preventDefault();
           onClose();
@@ -195,7 +201,7 @@ export function useInventoryLogic({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [sortedItems, activeItem, selectedItemId, state, onUseItem, onClose, onInspectItem]);
+  }, [sortedItems, activeItem, selectedItemId, state, onUseItem, onClose, onInspectItem, isCompactDrawer]);
 
   return {
     invTab,
