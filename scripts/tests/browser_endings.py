@@ -202,6 +202,7 @@ def main():
     mode.add_argument("--defeat", action="store_true", help="only the separate defeat routes")
     mode.add_argument("--zero-hour", action="store_true", help="Vespera's alternate sabotage resolution")
     parser.add_argument("--size", default="1366x768")
+    parser.add_argument("--only", nargs="+", help="limit to exact ending IDs within the selected mode")
     parser.add_argument("--check-plates", action="store_true",
                         help="check ending illustrations only load after the matching ending (worker blocked)")
     args = parser.parse_args()
@@ -209,6 +210,11 @@ def main():
     worlds = args.worlds or list(branches)
     if not set(worlds).issubset(branches):
         parser.error(f"this mode supports only: {', '.join(branches)}")
+    if args.only:
+        available = {branch[-1][1] for world in worlds for branch in branches[world]}
+        unknown = set(args.only) - available
+        if unknown:
+            parser.error(f"ending IDs not in selected worlds or mode: {sorted(unknown)}")
     if args.out == Path("test-results/endings"):
         if args.defeat:
             args.out = Path("test-results/defeat")
@@ -232,6 +238,8 @@ def main():
             checkpoint = None
             for branch in branches[world]:
                 ending = branch[-1][1]
+                if args.only and ending not in args.only:
+                    continue
                 game = Playthrough(browser, args, args.size, reduced=True, storage_state=checkpoint)
                 game.report.update(world=world, expected=ending, fromCheckpoint=bool(checkpoint))
                 try:

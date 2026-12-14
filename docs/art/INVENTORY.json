@@ -1,12 +1,12 @@
 {
   "summary": {
     "scenes": 105,
-    "readyFiles": 33,
+    "readyFiles": 40,
     "sharedScenes": 2,
     "uniqueFallbacks": 13,
     "itemFiles": 2,
-    "rasterFiles": 46,
-    "rasterBytes": 21111204,
+    "rasterFiles": 53,
+    "rasterBytes": 24593918,
     "cgScenes": 2,
     "reusedCg": 0
   },
@@ -124,6 +124,46 @@
       "file": "/scenes/astral_ending_beacon.webp",
       "bytes": 440212,
       "sha256": "8e61b35c544fe938f90028f8cb420af592377866754970216c69fcab2c28909f",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/astral_ending_constellations.webp",
+      "bytes": 442730,
+      "sha256": "8a501e870748ea11589410e7c411b26573969ef79ad861d1a1ef951e3d20ec57",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/astral_ending_fleet.webp",
+      "bytes": 510178,
+      "sha256": "d7cdb9471e820a9e5cd3b641afe6ce014e1114ca424c48c1dd83c26494037b44",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/astral_ending_free_sky.webp",
+      "bytes": 486632,
+      "sha256": "55dd065a389816dfc0bec60a1486e9a979353091277e6b4a86f19f7d76e18174",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/astral_ending_merge.webp",
+      "bytes": 457830,
+      "sha256": "1bccd16fa05b15a567f465a5d0064230590bdb1d29a86728d5fb4a4d1591767e",
       "dimensions": [
         1600,
         900
@@ -251,6 +291,16 @@
       "version": 1
     },
     {
+      "file": "/scenes/v_ending_dam_break.webp",
+      "bytes": 582380,
+      "sha256": "c6362b5444d14cb1ed0cdec5d17700411977de202e48b7027e3c7be5827c97b5",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
       "file": "/scenes/v_ending_new_sentinel.webp",
       "bytes": 554972,
       "sha256": "11c1d9a426b9d08dcf8defbd270153248a1d7fe27fcbd928c28e2eed3bf359ea",
@@ -269,6 +319,26 @@
         1000
       ],
       "version": 2
+    },
+    {
+      "file": "/scenes/v_ending_seal_ward.webp",
+      "bytes": 586698,
+      "sha256": "673aea7579c352c4a08c9e957445671741248cc3b93ad2da326cc4cdee4338c0",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/v_ending_tide_lord.webp",
+      "bytes": 416266,
+      "sha256": "52364db7ac1a5587346ad422a3845e38efe2863f4f39e0aaac52370be1b0f2ec",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
     },
     {
       "file": "/scenes/v_gate_echo_oyvin.webp",
@@ -643,21 +713,21 @@
           "id": "v_ending_tide_lord",
           "location": "Трон Вечного Прилива",
           "fallback": "/images/preset_world_eldoria_1791455431121.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/v_ending_tide_lord.webp",
           "priority": "ending"
         },
         {
           "id": "v_ending_dam_break",
           "location": "Рушащийся Тронный Зал",
           "fallback": "/images/preset_world_eldoria_1791453485261.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/v_ending_dam_break.webp",
           "priority": "ending"
         },
         {
           "id": "v_ending_seal_ward",
           "location": "Запечатанный Рубеж Велена",
           "fallback": "/images/preset_world_eldoria_1791455431121.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/v_ending_seal_ward.webp",
           "priority": "ending"
         },
         {
@@ -1046,14 +1116,14 @@
           "id": "astral_ending_merge",
           "location": "Старый причал Небесного Предела",
           "fallback": "/images/preset_world_astral_1791453508871.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/astral_ending_merge.webp",
           "priority": "ending"
         },
         {
           "id": "astral_ending_constellations",
           "location": "Верхний причал Селестии",
           "fallback": "/images/preset_world_astral_1791455452771.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/astral_ending_constellations.webp",
           "priority": "ending"
         },
         {
@@ -1193,14 +1263,14 @@
           "id": "astral_ending_fleet",
           "location": "Нижние доки Гавани Шпиля",
           "fallback": "/images/preset_world_astral_1791453508871.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/astral_ending_fleet.webp",
           "priority": "ending"
         },
         {
           "id": "astral_ending_free_sky",
           "location": "Над движущимися островами",
           "fallback": "/images/preset_world_astral_1791453508871.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/astral_ending_free_sky.webp",
           "priority": "ending"
         }
       ]

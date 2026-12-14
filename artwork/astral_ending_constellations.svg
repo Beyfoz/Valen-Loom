@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>Новые созвездия — старый лист над Селестией</title>
+<defs>
+<linearGradient id="sky" x2=".28" y2="1"><stop stop-color="#1b2451"/><stop offset=".48" stop-color="#46446f"/><stop offset=".78" stop-color="#8f6c94"/><stop offset="1" stop-color="#e7a795"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#fff5c8" stop-opacity=".85"/><stop offset=".29" stop-color="#ffe2aa" stop-opacity=".47"/><stop offset="1" stop-color="#f8c39c" stop-opacity="0"/></radialGradient>
+<linearGradient id="rock" x2=".24" y2="1"><stop stop-color="#575774"/><stop offset=".45" stop-color="#3c3a60"/><stop offset="1" stop-color="#222346"/></linearGradient>
+<linearGradient id="paper" x2=".68" y2="1"><stop stop-color="#f2d6ae"/><stop offset=".4" stop-color="#bca0a0"/><stop offset="1" stop-color="#827991"/></linearGradient>
+<linearGradient id="coat" x2=".51" y2="1"><stop stop-color="#788091"/><stop offset=".48" stop-color="#42466c"/><stop offset="1" stop-color="#282740"/></linearGradient>
+<pattern id="scratches" width="71" height="28" patternUnits="userSpaceOnUse"><path d="M1 4h15m17 3h7M14 14h20m15 6h13m-49 5h9" fill="none" stroke="#ffe8be" stroke-opacity=".35" stroke-width=".58"/></pattern>
+<g id="star"><circle r="69" fill="url(#lamp)"/><circle r="17" opacity=".31" fill="#fff4cc"/><path d="M0-29Q2-3 20 0 2 2 0 29-3 4-21 0-2-2 0-29z" fill="#fff9de"/><circle r="4" fill="#fffdf3"/></g>
+<g id="houses">
+<path d="M-83 5v-24l8-5 9 2v26m6-4v-41l10-11 13 12v35m4 3v-27l12-12 15 16v22m3 2v-36l18-11 12 13v34m4 0v-52l8-8 9 10v50m4 4v-34l12-9 10 11v27m5 5v-22l13-10 15 9v32" fill="#565271" stroke="#2b2b4d" stroke-width="2"/>
+<path d="M-64-39l15-14 15 14m2 12 11-14 17 16m2-14 17-11 16 15m-4-10 12-17 13 15m-2 16 14-10 13 10m1 18 15-13 18 10" stroke="#cca6b0" stroke-width="3" fill="none"/>
+<path d="M-74-13v5m22-27v7m9-7v7m17 6v6m12-6v6m23-17v8m9-5v7m23-21v7m-1 5v6m20 6v7m8-6v6m20 2v5m8-7v5" stroke="#ffe6aa" stroke-width="2.35"/>
+<path d="M-82 3q82-10 185 5" stroke="#ba8fa1" stroke-width="2" fill="none"/></g>
+<g id="isle"><path d="M-153 5q58-38 133-30 65 8 103 6l86 27-44 24-37 16-21 57-53 34-32-37-64-29-18-32z" fill="url(#rock)" stroke="#615980" stroke-width="2"/><use href="#houses" transform="translate(-13 -8)"/><path d="M-153 5q64-26 132-15 80 10 190 18m-264 8 67 21 47-5 67 19m-145-15 48 30 39 5 31-17m-53 33 23 22 17-14m48-61 36-14" stroke="#bc91a1" stroke-opacity=".65" fill="none" stroke-width="2"/><path d="M-99 31l98 21 29 28-32-10m58-34-5 40-28 33m56-57 43-16" stroke="#9180a2" stroke-opacity=".8" fill="none" stroke-width="1.3"/></g>
+</defs>
+<path d="M0 0h1600v900H0z" fill="url(#sky)"/>
+<path d="M0 275q269 101 541-41 190-78 433-48 322 27 626-139v233q-252 109-501 96-252-15-482 73Q343 562 0 388z" fill="#b594b2" opacity=".16"/>
+<path d="M0 413q151 72 341 42 233-16 444-81 173-66 365-53 244 1 450-53v207q-199 69-515 13-145-20-365 102Q376 743 0 656z" fill="#b78cae" opacity=".28"/>
+<path d="M0 705q317-58 515-71 158-8 311-73 218-104 414-83 207 30 360-46v468H0z" fill="#a882a4" opacity=".48"/>
+<g fill="none" stroke="#e3b8bd" opacity=".45">
+<path d="M0 413q159 83 293 68m132-25q177-17 396-111m237-14 218-14m73-17 251-72M154 716q302-78 489-97m330-90q102-31 247-29m159-17 221-58" stroke-width="2"/>
+<path d="M44 434q120 61 235 62m733-155 305-17M669 632q165-17 362-109M405 670l192-38" stroke-width=".9"/>
+</g>
+<!-- One white star over the home port, two smaller ones for the two harbors of Selestia. -->
+<use href="#star" transform="translate(487 205) scale(1.34)"/><use href="#star" transform="translate(976 266) scale(.73)"/><use href="#star" transform="translate(1221 228) scale(.78)"/>
+<use href="#isle" transform="translate(507 365) scale(1.19)"/><use href="#isle" transform="translate(984 410) scale(.81)"/><use href="#isle" transform="translate(1229 381) scale(.86)"/>
+<path d="M1056 428q67 46 145-32" stroke="#d7aabd" stroke-width="2" opacity=".52" fill="none"/>
+<g opacity=".7">
+<use href="#isle" transform="translate(821 610) scale(.26)"/><use href="#isle" transform="translate(952 594) scale(.19)"/><use href="#isle" transform="translate(1083 654) scale(.24)"/><use href="#isle" transform="translate(1191 602) scale(.16)"/><use href="#isle" transform="translate(1319 575) scale(.22)"/>
+<use href="#star" transform="translate(821 568) scale(.25)"/><use href="#star" transform="translate(952 560) scale(.2)"/><use href="#star" transform="translate(1083 608) scale(.25)"/><use href="#star" transform="translate(1191 575) scale(.19)"/><use href="#star" transform="translate(1319 539) scale(.23)"/>
+</g>
+<path d="M0 781q160-45 460-72 301-23 548 20l592 108v63H0z" fill="#3f3c59" stroke="#8f7790" stroke-width="6"/>
+<path d="M0 799q359-108 815-83m14 21 511 76m-4 18 264 25" stroke="#cab097" stroke-opacity=".7" stroke-width="3" fill="none"/>
+<!-- The reader looks over the navigator's shoulder at the old, folded chart. -->
+<path d="M0 900V569l23-105 50-42 177 55q106 82 164 289l-18 134z" fill="url(#coat)" stroke="#303052" stroke-width="5"/>
+<path d="M65 469Q182 602 249 816m-205-209q-37 111-11 284m153-368q93 160 105 371m-198-272q14 64 41 93" fill="none" stroke="#c3a9ae" stroke-width="2.6" opacity=".61"/>
+<path d="M0 396q24-61 119-42 42 2 67 36l1 48-21 41-24 34-59-5L0 475z" fill="#282a46" stroke="#6b6283" stroke-width="3"/>
+<path d="M0 393q37-39 95-32 73 5 87 36l-33 11-24-9-56 17L0 441zm21 56q67-32 111-12l36-14-2 24-32 15-13 37-41-10z" fill="#3b3a5b" stroke="#8d7e9d" stroke-width="2"/>
+<path d="M155 435l10 15-13 4-10 22-18-1 1-16z" fill="#b58a91"/>
+<path d="M227 580q89 1 206 130l-30 58q-112-39-183-106z" fill="url(#coat)" stroke="#343455" stroke-width="4"/>
+<path d="M316 655q53 21 101 73m-136-132q64 12 133 89" fill="none" stroke="#8c88a3" stroke-width="2"/>
+<path d="m391 700 31 10 23 26-30 23-38-27z" fill="#a9959c" stroke="#645c7c" stroke-width="3"/>
+<g transform="translate(448 679) rotate(-12)">
+<path d="m-31-26 35-30 67 12 68-14 79 42 33 91-75-22-81 14-44-11-71 17z" fill="url(#paper)" stroke="#625777" stroke-width="4"/>
+<path d="m4-56 16 57 31 55m20-100 24 111m44-125 37 111m30-74 26 86" stroke="#594d71" stroke-width="1.55" fill="none" opacity=".8"/>
+<path d="M0-9q20-25 43-20l23 18-21 8-11 12-15 4zM97 22q20-16 28-8l21 8 16-4 9 8-13 9-28 5-18-7zM179-19l20 9 7 11 13 11-30-10-19-14z" fill="#8d8899" stroke="#6e6380" stroke-width="1.3"/>
+<path d="M29-8q42 31 96 29m31 6 36-28" fill="none" stroke="#744d72" stroke-width="2" stroke-dasharray="3 5"/>
+<path d="M-12 46v-20m-10 11h20" stroke="#8d5c7e" stroke-width="1.5"/>
+<path d="m-51 54 18-7 12-13 17 6 2 4-13 9 22-3 2 5-14 10-17 2-17 9z" fill="#bd9292" stroke="#6b5977" stroke-width="2.5"/>
+</g>
+<path d="M0 0h1600v900H0z" fill="url(#scratches)" opacity=".55"/>
+</svg>

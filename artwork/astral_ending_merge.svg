@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>Песнь Левиафанов — ветер изнутри</title>
+<defs>
+<linearGradient id="sky" x2=".25" y2="1"><stop stop-color="#292e54"/><stop offset=".43" stop-color="#657d93"/><stop offset=".75" stop-color="#d5989b"/><stop offset="1" stop-color="#eec9a3"/></linearGradient>
+<linearGradient id="sail" x2="1" y2=".71"><stop stop-color="#effae6" stop-opacity=".85"/><stop offset=".4" stop-color="#9cdedf" stop-opacity=".55"/><stop offset="1" stop-color="#e7a9be" stop-opacity=".04"/></linearGradient>
+<linearGradient id="cloth" x2=".5" y2="1"><stop stop-color="#476b86"/><stop offset=".5" stop-color="#233951"/><stop offset="1" stop-color="#171b34"/></linearGradient>
+<linearGradient id="brass" x2=".42" y2="1"><stop stop-color="#f8d29b"/><stop offset=".31" stop-color="#b48368"/><stop offset=".45" stop-color="#ffd8a1"/><stop offset="1" stop-color="#5a404b"/></linearGradient>
+<linearGradient id="ground" x2=".5" y2="1"><stop stop-color="#6f8890"/><stop offset="1" stop-color="#272b48"/></linearGradient>
+<pattern id="lines" width="69" height="24" patternUnits="userSpaceOnUse"><path d="M1 4h23m17 5h17M9 17h17m21 2h13" stroke="#fff1d2" fill="none" stroke-opacity=".27" stroke-width=".66"/></pattern>
+<g id="tree"><path d="M-25 20q4-33 26-28 25-11 38 14 10 18-11 30-7 12-29 6-33-2-24-22z" fill="#789894"/><path d="M-23 23q18 5 31-6 10-10 26-9M4 28 1 54m1-15-9-9" fill="none" stroke="#3b646e" stroke-width="2.8"/><path d="M-13 13h3M3 19h2M23 15h3M12 32h3" stroke="#e0a57f" stroke-linecap="round" stroke-width="3.4"/></g>
+<g id="boat" fill="#393e61"><path d="M-32 19 34 15 16 31-21 29z"/><path d="M1 23v-65l5-3v67z"/><path d="M8-37q31 18 26 44l-27 4z" fill="#d3aab1"/><path d="M-1-26-26 8l25 1z" fill="#9999ad"/><path d="M-27 19l46-3" stroke="#fdd4a4" stroke-width="2"/></g>
+</defs>
+<path d="M0 0h1600v900H0z" fill="url(#sky)"/>
+<path d="M0 270q240-55 433-13t368-19q161-74 313-48 233 33 486-49v276H0z" fill="#a5a9ae" opacity=".34"/>
+<path d="M0 423q240-109 460-61 258 26 421-54 189-70 350-29 197 29 369-35v368H0z" fill="#c59fa8" opacity=".49"/>
+<path d="M0 649q238-101 499-63 249 71 498-111 268-133 603-7v432H0z" fill="#796f8f" opacity=".76"/>
+<path d="M0 764q250-128 516-51 258 57 443-18 280-86 641-11v216H0z" fill="#d1aead" opacity=".49"/>
+<path d="M0 762Q177 680 381 722l47 27-48 68-96 30-42 45-137-27L0 834z" fill="url(#ground)" stroke="#6b8c91" stroke-width="2"/>
+<path d="m43 771 60-25 254-13 23 19-77 30-200 36-92-7z" fill="#88998a"/>
+<use href="#tree" transform="translate(88 738) scale(.8)"/><use href="#tree" transform="translate(151 727) scale(.68)"/><use href="#tree" transform="translate(208 742) scale(.78)"/><use href="#tree" transform="translate(276 721) scale(.65)"/><use href="#tree" transform="translate(328 733) scale(.55)"/>
+<path d="M104 796q124-73 281-56m-287 70q122-36 254-35" stroke="#d8c49b" stroke-width="2" fill="none" opacity=".8"/>
+<use href="#boat" transform="translate(1139 635) scale(1.02)"/><use href="#boat" transform="translate(1305 699) scale(.77)"/><use href="#boat" transform="translate(954 750) scale(.77)"/><use href="#boat" transform="translate(1488 604) scale(.58)"/>
+<!-- The corvette's two masts and sail seams dissolve into the wind. -->
+<path d="M1036 11l-38 571m249-519-19 410M832 261l456-145m-363 219 480-105m-529 218 547-117" stroke="#d9e8dd" stroke-width="5" opacity=".69" fill="none"/>
+<path d="M1033 45q157 73 378 28-77 66-123 162-123 37-277 92 18-163 22-282zM989 333q211-66 415-101-49 61-89 149-198 68-347 112 20-93 21-160zM1246 126q131-52 251-72-45 71-53 118l-201 76z" fill="url(#sail)" stroke="#e7eddf" stroke-opacity=".38" stroke-width="2"/>
+<path d="M1031 92q133 81 321 31m-333 106q129-39 298-67m-191 188 214-80m7-92 113-49M1037 52l-296 481m512-407 329 307" stroke="#f0e2d5" stroke-width="1.3" opacity=".67" fill="none"/>
+<!-- The openwork deck exposes the orchard and fleet; perspective converges at the bows. -->
+<path d="M0 639Q489 599 810 510q323-44 746-120L1281 573 787 900H0z" fill="#6ba6ad" opacity=".22"/>
+<path d="M0 639Q512 596 781 522q393-70 775-132-159 122-327 231L773 900M0 665q574-59 1556-275" stroke="#e4ecce" opacity=".77" stroke-width="4" fill="none"/>
+<path d="M0 721q572-94 1556-331M0 784 1556 390M284 900 1556 390M555 900 1556 390M179 616l137 140m108-185 229 135m53-182 216 85m66-135 163 39m108-90 116 25" stroke="#d6e5d7" stroke-width="1.55" opacity=".55" fill="none"/>
+<path d="M3 570q261 1 626-73m-626 93q261-2 640-75m-563 52 5 86m107-100 11 86m111-104 7 87m111-105 6 79m94-92 4 73" fill="none" stroke="#bfd9d0" opacity=".63" stroke-width="6"/>
+<!-- Lyra, three-quarter rear: one bare hand catches the wheel, the other is out of frame. -->
+<path d="M594 678q23-97 15-149l23-40 92-8 43 23 54 88 16 100-44 83 21 125H523l26-83z" fill="url(#cloth)" stroke="#18283f" stroke-width="6"/>
+<path d="M586 797q93-67 109-104m-92-99q-5 89 51 129m17 32q34 61 38 145m58-233q19 41 9 94" fill="none" stroke="#7ea1a0" stroke-opacity=".72" stroke-width="3"/>
+<path d="M640 487 655 458 730 459 748 493 692 522z" fill="#1c2b43" stroke="#b48b75" stroke-width="3"/>
+<path d="M662 460l-10-63 15-32 51-12 34 27 5 38 13 14-13 8-2 22-29 21-26-7z" fill="#bc8b82" stroke="#503e54" stroke-width="3"/>
+<path d="M643 424q-20-26-18-48 7-51 61-52 42-1 67 52l-28 2-17 37-10 37-33 25-41-21z" fill="#32314c" stroke="#252840" stroke-width="4"/>
+<path d="M632 414q4-46 37-63m-19 89q14-18 21-48m16 53q19-22 20-49m-72-26 35-26 39 5" stroke="#be969b" stroke-width="2" opacity=".7" fill="none"/>
+<path d="M662 459q-38 9-69 31l-49 21 45 4-49 25 72-13 45-21 46-37z" fill="#393550" stroke="#61516c" stroke-width="2"/>
+<path d="M754 512q24 6 42 46l71 28 23-19 29 30-26 44-106-30-49-33" fill="url(#cloth)" stroke="#26354e" stroke-width="4"/>
+<path d="M862 589l21-19 25 22-21 15z" fill="url(#brass)"/>
+<!-- Opaque wheel remains the visual anchor; the cloth pouch is knotted to the lower spoke. -->
+<g transform="translate(935 647) rotate(-17)">
+<circle r="111" fill="none" stroke="#352c40" stroke-width="17"/><circle r="110" fill="none" stroke="url(#brass)" stroke-width="12"/>
+<path d="M-131 0H131M0-131V131m-92-92 184 184m0-184L-92 92" stroke="#514153" stroke-width="12" stroke-linecap="round"/>
+<path d="M-127 0H127M0-129V129m-90-90 180 180m0-180L-90 90" stroke="url(#brass)" stroke-width="6"/>
+<circle r="25" fill="url(#brass)" stroke="#6a4e56" stroke-width="5"/><circle r="10" fill="#615061"/>
+<path d="M15 66q15-9 13 9L17 91m1-23q-23-8-19 2l9 23" fill="none" stroke="#edcd9c" stroke-width="3"/>
+<path d="m4 89 16-1q8 11 7 26 12 33-15 35-24 0-22-20 1-24 14-40z" fill="#9d878f" stroke="#40384e" stroke-width="3"/>
+<path d="M2 91h18m-19 8 16-1m-21 36 16 8m5-25 4 16" stroke="#dcc5b0" stroke-width="2" fill="none"/>
+</g>
+<path d="m891 585 7-11 14-6 4 5-7 9 15-6 5 5-13 12 3 6-9 10-15-5-12-10z" fill="#be8a7b" stroke="#644e5d" stroke-width="2"/>
+<path d="M0 0h1600v900H0z" fill="url(#lines)" opacity=".4"/>
+<path d="M0 177q363 24 721-76m90 16q205-71 431-67m-995 371q201-42 422-114m-578 577q270 15 515-60m699-335q142-47 295-103" fill="none" stroke="#ffe6cb" stroke-width="2.4" opacity=".44"/>
+</svg>

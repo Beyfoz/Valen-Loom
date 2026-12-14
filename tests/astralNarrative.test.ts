@@ -96,7 +96,12 @@ test('Archipelago: the Fleet needs real negotiations. A rumour grants neither a 
   const bypass = go(start(), ...shortCrossing);
   for (const entry of ['cx_idris_solis', 'cx_vyarel', 'cx_orion_siel', 'cx_harpoon_star', 'cx_admiral_vor'])
     assert.ok(!knows(bypass, entry), entry);
-  assert.ok(!ids(go(bypass, 'c_beyond_direct_ascent')).includes('c_end_fleet_pact'));
+  const ascent = go(bypass, 'c_beyond_direct_ascent');
+  assert.ok(!ids(ascent).includes('c_end_fleet_pact'));
+  assert.ok(knows(ascent, 'cx_silver_fleet') && !knows(ascent, 'cx_admiral_vor'));
+  const fleet = world.codex!.find(entry => entry.id === 'cx_silver_fleet')!.content;
+  assert.doesNotMatch(fleet, /переселенц|эвакуаци|тысяч/i);
+  assert.match(fleet, /«Вектор».*последним/);
   const promised = go(bypass, 'c_beyond_admiral_parley', 'c_admiral_deal_trade');
   assert.ok(ids(promised).includes('c_end_fleet_pact') && owns(promised, 'relic-comet-shard'));
   const rumour = go(start(), ...toLotus, 'c_feast_question_lotus', 'c_dream_break_vision', 'c_siren_hold_orion',

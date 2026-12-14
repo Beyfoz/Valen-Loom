@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>Владыка Застывших Вод: первая черта</title>
+<defs>
+ <linearGradient id="stone" x2="1" y2=".8"><stop stop-color="#161d2a"/><stop offset=".4" stop-color="#555965"/><stop offset="1" stop-color="#181d2b"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#253245"/><stop offset=".63" stop-color="#687985"/><stop offset="1" stop-color="#a79880"/></linearGradient>
+ <linearGradient id="sea" x2=".28" y2="1"><stop stop-color="#415163"/><stop offset=".3" stop-color="#839094"/><stop offset="1" stop-color="#18293b"/></linearGradient>
+ <linearGradient id="map" x2=".55" y2="1"><stop stop-color="#a49175"/><stop offset=".4" stop-color="#c5b495"/><stop offset=".7" stop-color="#9f917b"/><stop offset="1" stop-color="#62596b"/></linearGradient>
+ <linearGradient id="mail" x2=".8" y2=".65"><stop stop-color="#121725"/><stop offset=".4" stop-color="#4f5665"/><stop offset=".55" stop-color="#686875"/><stop offset=".77" stop-color="#212838"/><stop offset="1" stop-color="#111621"/></linearGradient>
+ <linearGradient id="metal" x2=".6" y2="1"><stop stop-color="#ddd0a7"/><stop offset=".36" stop-color="#88755d"/><stop offset=".7" stop-color="#796b68"/><stop offset="1" stop-color="#2a2a3c"/></linearGradient>
+ <linearGradient id="hand" x2="1" y2=".45"><stop stop-color="#9b7f75"/><stop offset=".52" stop-color="#c0a08a"/><stop offset="1" stop-color="#6b6069"/></linearGradient>
+ <radialGradient id="shade" cx=".59" cy=".45" rx=".7"><stop offset=".24" stop-color="#141a26" stop-opacity="0"/><stop offset=".8" stop-color="#111625" stop-opacity=".49"/><stop offset="1" stop-color="#080c17" stop-opacity=".86"/></radialGradient>
+ <clipPath id="window"><path d="M491 484V257Q541 122 803 72q262 49 313 190v219z"/></clipPath>
+</defs>
+<path d="M0 0h1600v1000H0Z" fill="#192130"/>
+<path d="M0 0h462l190 123-240 543L0 852Z" fill="#292c36"/>
+<path d="M1600 0h-491l-149 115 314 603 326 166Z" fill="#282d37"/>
+<path d="M22 111l448 89-25 34L22 158Zm32 171 395 42-9 24-395-40zm1033-80 513-86v40l-488 79zm39 115 474-60v31l-468 59z" fill="#151c27"/>
+<path d="M0 152l429 83M0 311l440 47M1600 161l-475 78m475 56-471 61M0 450l412-19m1188 12-463-12" stroke="#61616a" stroke-width="4" fill="none" opacity=".48"/>
+<g clip-path="url(#window)">
+ <path d="M450 40h690v356H450Z" fill="url(#sky)"/>
+ <path d="M457 305q133-59 244-25t191 4q124-50 248-12v234H457Z" fill="url(#sea)"/>
+ <path d="M465 334q132-29 236 4t135-3q114-32 303 5m-674 21q109-27 226 13t160-4q128-26 289 6m-675 7q107-25 218 16t190-1q116-30 260 19" fill="none" stroke="#cad0c2" stroke-opacity=".29" stroke-width="3"/>
+ <!-- Remote roofs emerge as one curved line along the harbour. -->
+ <path d="m477 324 46-22 31 16 22-41 27 38 40-27 43 20 32-52 20 43 21-4 30 17 58-38 49 28 59-24 34 31 47-49 32 33 32-4v61l-641-2Z" fill="#263346"/>
+ <path d="m498 326 26-9 26 12m29-27 24 24m50-17 20 6m30 7 15-33 10 29m120-23 42 17m65-14 40 22m30-13 25-26 24 24" fill="none" stroke="#929286" stroke-width="3" opacity=".75"/>
+ <g fill="#e1ae6d"><path d="M526 328h5v5h-5zm66 3h7v4h-7zm121-9h6v6h-6zm136-7h6v6h-6zm22 6h6v5h-6zm153 2h7v7h-7zm21 4h6v5h-6z"/></g>
+ <path d="M444 360q179-15 284 40 79 31 153 15 129-26 275 1v95H444Z" fill="#283a4d"/>
+ <path d="M500 370q151 4 247 43t200 0q68-19 169-10" fill="none" stroke="#a9b5b0" stroke-width="3" opacity=".65"/>
+ <path d="M796 75v420M612 175l-21 313m404-315 28 315" fill="none" stroke="#292f3e" stroke-width="17"/>
+ <path d="M807 82v413M621 180l-22 308m405-313 29 312" fill="none" stroke="#747385" stroke-width="3"/>
+</g>
+<path d="M411 503V251Q497 93 803 36q288 57 379 214v253h-67V260Q1050 126 803 72 549 133 488 258v232z" fill="url(#stone)" stroke="#171e2a" stroke-width="9"/>
+<path d="M421 501V258Q510 109 803 48q271 55 363 207v247M446 502V262q82-147 358-201 261 54 336 200v244" fill="none" stroke="#84858c" stroke-width="3" opacity=".55"/>
+<path d="m431 366 48-5m-53-85 58-2m50-131 30 39m108-108 12 41m243-39-15 37m111 35-31 31m107 86-47 4m58 91-50 3" fill="none" stroke="#242b35" stroke-width="6"/>
+<path d="M374 516q405-50 829 4l29 47-876 5z" fill="#262b37" stroke="#444959" stroke-width="7"/>
+<!-- A table with two worn impressions and a map of three harbours. -->
+<path d="m164 638 353-116 561-23 463 237-219 236-964 19Z" fill="#161d2a" stroke="#111723" stroke-width="18"/>
+<path d="m188 640 338-99 552-25 418 212-194 203-918 27Z" fill="url(#stone)" stroke="#777078" stroke-width="6"/>
+<path d="m190 642 199 315 912-27 196-201" fill="none" stroke="#ae9990" stroke-width="4" opacity=".56"/>
+<path d="m726 613 347-69 249 134-238 154-397-103z" fill="url(#map)" stroke="#a69c88" stroke-width="4"/>
+<path d="M749 625l321-61 224 118-212 130-371-94z" fill="none" stroke="#675f66" stroke-width="2"/>
+<path d="M752 646q66-56 107-11 38 43 79 9 44-38 69-5 24 32 56 19 47-22 70 14 43 50 131 15l-185 116-321-84z" fill="#667a83" opacity=".76"/>
+<path d="M740 659q77-53 117-6 28 33 73 12 52-44 78-6 19 30 60 17 42-20 66 8 44 45 110 18" fill="none" stroke="#263b6d" stroke-width="7" stroke-linecap="round"/>
+<path d="M760 663q61-35 92 1 43 33 83 11 44-31 66-3 23 30 72 13 32-14 57 10t94 14" fill="none" stroke="#e1d6af" stroke-width="2.5" opacity=".67"/>
+<g fill="#302b3d" stroke="#c3a97a" stroke-width="3"><circle cx="850" cy="622" r="13"/><circle cx="984" cy="623" r="13"/><circle cx="1115" cy="650" r="13"/></g>
+<path d="m841 619 9-5 8 6-1 6h-15zM976 618l8-5 7 6-2 6h-13zm130 28 9-5 8 6-1 6h-15z" fill="#bc9b70"/>
+<path d="m1035 613 24-23 56-9m-225 30 21-22 55-10m112 175 36-19m-211 6 41 11 20-7m-2 13 31 7" fill="none" stroke="#5d505f" stroke-width="3"/>
+<!-- Thumb-worn hand impressions are stone, not lit runes. -->
+<path d="m534 641 54-41 73-16 51 9-13 24-32 24-32 13-84 30-28-18zm102 54 61-28 55-8 43 15-9 26-40 24-68 5-49-16z" fill="#212b3c" stroke="#827579" stroke-width="4"/>
+<path d="m550 644 34-32 26-9m62 1 29-8m-55 102 53-18m52-12 25 8" fill="none" stroke="#a69b90" stroke-width="3" opacity=".7"/>
+<!-- Kaylen's young shoulder and hands seen from behind. No crown. -->
+<path d="M0 352q65-89 173-111l126 35 89 92 12 131 109 89-57 96-131-46-40 130L0 884Z" fill="url(#mail)" stroke="#121a28" stroke-width="8"/>
+<path d="M199 255q-30-30-31-90l34-57q45-31 95-5l46 40 13 74-21 84-87 1z" fill="#37313e" stroke="#1b1e2b" stroke-width="6"/>
+<path d="M179 179q15-88 84-89 48 4 84 54l2 60-27-48-40-21-46 6-31 37-3 48z" fill="#2a2935"/>
+<path d="m218 142 47-18 40 12 21 24m-91-46 58-2 27 14m-135 52 24-36" fill="none" stroke="#77717b" stroke-width="4" opacity=".6"/>
+<path d="m309 196 23-26 18 42-8 34-18 22-12-11 7-35z" fill="url(#hand)"/>
+<path d="M42 356q76-93 169-82l81 39 26 81-131 44-140-39Z" fill="url(#metal)" stroke="#2e303c" stroke-width="9"/>
+<path d="M58 353q74-65 144-62l79 42 21 49-120 36-113-31z" fill="none" stroke="#c0a77e" stroke-width="4" opacity=".58"/>
+<path d="M0 466l119-53 106 40 68 110-28 199L0 926Z" fill="#222637"/>
+<path d="m5 496 109-65 82 44 41 114-22 142L35 846" fill="none" stroke="#4e4b59" stroke-width="5"/>
+<path d="M282 375q43-38 105 13l65 99 100 48-16 63-112-23-90-58-47-51Z" fill="url(#mail)" stroke="#1d2332" stroke-width="6"/>
+<path d="M425 505l113 43 22-18 46 5 54-1 12 11-27 12 33-1 4 10-42 14 24 0 4 9-59 19-44 18-61-26-92-31z" fill="url(#hand)" stroke="#625461" stroke-width="4"/>
+<path d="m538 540-15 54 29 16 21-46 5-19-19 0z" fill="#171f30" stroke="#383747" stroke-width="4"/>
+<path d="m559 549-23 48m13 8 23-40m47-9 22-4m-25 18 27-6m-31 20 26-6" fill="none" stroke="#c0a089" stroke-width="2.5" opacity=".64"/>
+<path d="M271 581l94-37 110 72 164 59-12 73-172-24-150-53z" fill="url(#mail)" stroke="#343742" stroke-width="7"/>
+<path d="m595 665 34-13 38 15 62-4 12 12-40 14 44 0 9 14-50 12 35 3 2 11-81 17-44-13-36-14z" fill="url(#hand)" stroke="#695764" stroke-width="5"/>
+<path d="m580 666 29-6 27 18-12 57-28-11-18-35z" fill="url(#metal)" stroke="#443c4b" stroke-width="4"/>
+<path d="m654 690 48-8m-42 19 42-8m-38 21 43-8" fill="none" stroke="#ddbf9e" stroke-width="2.5" opacity=".72"/>
+<g fill="#a29484" opacity=".63"><circle cx="89" cy="352" r="4"/><circle cx="122" cy="336" r="4"/><circle cx="162" cy="323" r="4"/><circle cx="213" cy="324" r="4"/><circle cx="251" cy="346" r="4"/><circle cx="274" cy="374" r="4"/><circle cx="335" cy="456" r="4"/><circle cx="372" cy="480" r="4"/><circle cx="404" cy="517" r="4"/></g>
+<path d="M0 0h1600v1000H0Z" fill="url(#shade)"/>
+</svg>

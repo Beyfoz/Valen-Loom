@@ -1140,3 +1140,51 @@
     object-position: center;
   }
 }
+
+/* These seven epilogues have independent artwork. Keep whole compositions
+   above the story; do not treat the generic fallback as an earned plate. */
+.loom-backdrop:is(
+  [data-scene="v_ending_tide_lord"], [data-scene="v_ending_dam_break"],
+  [data-scene="v_ending_seal_ward"], [data-scene="astral_ending_fleet"],
+  [data-scene="astral_ending_free_sky"], [data-scene="astral_ending_merge"],
+  [data-scene="astral_ending_constellations"]
+):has(> img[src*="/scenes/"]) {
+  position: relative;
+  grid-area: 2 / 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background: radial-gradient(ellipse at 50% 62%, #464751, #171d2d 86%);
+}
+.loom-backdrop:is(
+  [data-scene="v_ending_tide_lord"], [data-scene="v_ending_dam_break"],
+  [data-scene="v_ending_seal_ward"], [data-scene="astral_ending_fleet"],
+  [data-scene="astral_ending_free_sky"], [data-scene="astral_ending_merge"],
+  [data-scene="astral_ending_constellations"]
+):has(> img[src*="/scenes/"])::after { opacity: .14; }
+.loom-backdrop:is(
+  [data-scene="v_ending_tide_lord"], [data-scene="v_ending_dam_break"],
+  [data-scene="v_ending_seal_ward"], [data-scene="astral_ending_fleet"],
+  [data-scene="astral_ending_free_sky"], [data-scene="astral_ending_merge"],
+  [data-scene="astral_ending_constellations"]
+) > img[src*="/scenes/"] {
+  max-width: 290cqh;
+  max-height: 89cqw;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+@media (max-height: 450px) and (orientation: landscape) {
+  .loom-backdrop:is(
+    [data-scene="v_ending_tide_lord"], [data-scene="v_ending_dam_break"],
+    [data-scene="v_ending_seal_ward"], [data-scene="astral_ending_fleet"],
+    [data-scene="astral_ending_free_sky"], [data-scene="astral_ending_merge"],
+    [data-scene="astral_ending_constellations"]
+  ) ~ .loom-toast {
+    justify-self: start;
+    margin-inline: max(.375rem, env(safe-area-inset-left)) 0;
+    max-width: min(29vw, 22rem);
+    overflow-wrap: anywhere;
+  }
+}

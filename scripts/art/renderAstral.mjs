@@ -23,8 +23,11 @@ const originals = {
   song_dawn: ['astral_song_dawn', 'astral_ending_return'],
   graveyard: ['astral_graveyard', 'astral_whale_graveyard'],
   vector_chart: ['astral_vector_chart', 'astral_admiral_final'],
+  song_merge: ['astral_ending_merge', 'astral_ending_merge'],
+  constellations: ['astral_ending_constellations', 'astral_ending_constellations'],
   sluices: ['velen_sluices', 'v_sluice_antechamber'],
   apple: ['velen_apple', 'v_ending_return'],
+  tide_lord: ['velen_tide_lord', 'v_ending_tide_lord'],
   cover: ['astral_cover', 'cover_astral', 'images'],
 };
 async function dryInk(png, seed) {
