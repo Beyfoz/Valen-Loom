@@ -1,12 +1,12 @@
 {
   "summary": {
     "scenes": 105,
-    "readyFiles": 43,
+    "readyFiles": 47,
     "sharedScenes": 2,
     "uniqueFallbacks": 14,
     "itemFiles": 2,
-    "rasterFiles": 56,
-    "rasterBytes": 25999716,
+    "rasterFiles": 60,
+    "rasterBytes": 28059252,
     "cgScenes": 2,
     "reusedCg": 0
   },
@@ -231,6 +231,16 @@
       "version": 5
     },
     {
+      "file": "/scenes/astral_selestia_garden.webp",
+      "bytes": 418230,
+      "sha256": "7bb1333dbe21d9d59711037fae28a9e51ebaca00ab2eb8aebb060ea89ef9583a",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "version": 1
+    },
+    {
       "file": "/scenes/astral_spire_aligned.webp",
       "bytes": 410368,
       "sha256": "43b272d9be05d2090e01c4843c0096f17aef518b251277275f6298e4720dc5cc",
@@ -351,6 +361,16 @@
       "version": 1
     },
     {
+      "file": "/scenes/v_forgotten_crypt.webp",
+      "bytes": 622140,
+      "sha256": "95d2619b2d2e1406718fe8e8732db8ff879e6723aae427fc6ac582d43c4d5155",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
       "file": "/scenes/v_gate_echo_oyvin.webp",
       "bytes": 639858,
       "sha256": "577656a404ded081d99c8379332a9191c9b9dba91b0fab2373c3fe971ce57741",
@@ -411,6 +431,16 @@
       "version": 1
     },
     {
+      "file": "/scenes/v_scriptorium_entry.webp",
+      "bytes": 411386,
+      "sha256": "260ecf2f186e941b1716ae113bd26b114ffa0ff3ff389bee6404292f44a6ed86",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
       "file": "/scenes/v_sluice_antechamber.webp",
       "bytes": 480722,
       "sha256": "659a89a48e0eb51e5c52ddb519574d32fd3461d5b309016fc5ff2c591be78186",
@@ -424,6 +454,16 @@
       "file": "/scenes/v_throne_prima.webp",
       "bytes": 546008,
       "sha256": "8df98cc0f39f01b0ec118e90c24ba319173e678ae5bfffab7eb86be00eca34ca",
+      "dimensions": [
+        1600,
+        1000
+      ],
+      "version": 1
+    },
+    {
+      "file": "/scenes/vesp_catacombs_entry.webp",
+      "bytes": 607780,
+      "sha256": "693aab9fd27ad7707603e8f44d420b6aebcfea52b06e471c21c4b19bfbf4b9fd",
       "dimensions": [
         1600,
         1000
@@ -650,7 +690,7 @@
           "id": "v_scriptorium_entry",
           "location": "Затопленный Скрипторий",
           "fallback": "/images/preset_world_eldoria_1791453485261.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/v_scriptorium_entry.webp",
           "priority": "sequence"
         },
         {
@@ -664,7 +704,7 @@
           "id": "v_forgotten_crypt",
           "location": "Забытая Крипта Командора",
           "fallback": "/images/preset_world_eldoria_1791453485261.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/v_forgotten_crypt.webp",
           "priority": "sequence"
         },
         {
@@ -948,7 +988,7 @@
           "id": "vesp_catacombs_entry",
           "location": "Паровые катакомбы, трамвайное кольцо · 21:18",
           "fallback": "/images/preset_world_neoverse_1791453496951.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/vesp_catacombs_entry.webp",
           "priority": "sequence"
         },
         {
@@ -1237,7 +1277,7 @@
           "id": "astral_selestia_garden",
           "location": "Сад звёздных имён",
           "fallback": "/images/preset_world_astral_1791453508871.webp",
-          "dedicated": null,
+          "dedicated": "/scenes/astral_selestia_garden.webp",
           "priority": "sequence"
         },
         {

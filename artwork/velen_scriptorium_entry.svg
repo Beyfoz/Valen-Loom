@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>Затопленный Скрипторий: развилка между дверями</title>
+<defs>
+ <linearGradient id="stone" x2="1" y2="1"><stop stop-color="#232d3b"/><stop offset=".46" stop-color="#555e60"/><stop offset="1" stop-color="#222b37"/></linearGradient>
+ <linearGradient id="stairs" x2=".28" y2="1"><stop stop-color="#a4977c"/><stop offset=".25" stop-color="#746e64"/><stop offset=".74" stop-color="#3d4850"/><stop offset="1" stop-color="#232e3b"/></linearGradient>
+ <linearGradient id="flood" x2=".4" y2="1"><stop stop-color="#686d6e"/><stop offset=".35" stop-color="#3b5560"/><stop offset=".66" stop-color="#243b4b"/><stop offset="1" stop-color="#1b2737"/></linearGradient>
+ <linearGradient id="lead" x2=".7" y2="1"><stop stop-color="#a5a294"/><stop offset=".31" stop-color="#7c827d"/><stop offset=".76" stop-color="#464d59"/><stop offset="1" stop-color="#242b3d"/></linearGradient>
+ <linearGradient id="oak" x2=".22" y2="1"><stop stop-color="#5a4940"/><stop offset=".49" stop-color="#74605a"/><stop offset="1" stop-color="#2a2934"/></linearGradient>
+ <radialGradient id="warm" cx=".49" cy=".35"><stop stop-color="#e1c4a0" stop-opacity=".73"/><stop offset="1" stop-color="#b49772" stop-opacity="0"/></radialGradient>
+ <radialGradient id="vignette" cx=".53" cy=".53" rx=".7"><stop offset=".34" stop-color="#0b1521" stop-opacity="0"/><stop offset="1" stop-color="#10121f" stop-opacity=".8"/></radialGradient>
+ <clipPath id="window"><path d="M732 582V389q18-98 163-158 146 60 163 158v193z"/></clipPath>
+</defs>
+<path d="M0 0h1600v1000H0Z" fill="#222b37"/>
+<path d="M0 0h1600v313L978 231l-229 26L0 373Z" fill="#303941"/>
+<path d="M0 28q570 43 894 200 302-102 706-165m-1600 24q509 51 896 151 307-68 704-109" fill="none" stroke="#181f2c" stroke-width="23"/>
+<path d="M0 20q570 43 894 200 302-102 706-165m-1600 24q509 51 896 151 307-68 704-109" fill="none" stroke="#6b6a6d" stroke-width="4" opacity=".58"/>
+<path d="M35 681V345q94-150 294-179 212 51 264 207v302Z" fill="url(#stone)" stroke="#212735" stroke-width="12"/>
+<path d="M70 677V355q111-150 260-158 160 39 230 179v292Z" fill="#252c38" stroke="#666b6b" stroke-width="6"/>
+<path d="M129 652V410q67-93 196-132 107 37 168 141v245Z" fill="#222734" stroke="#343d49" stroke-width="9"/>
+<path d="M142 420l178-130 155 129v25l-326 13zm0 90 336-40v36l-330 52zm-4 93 347-69v34l-343 72z" fill="#50555b" opacity=".67"/>
+<g fill="url(#lead)" stroke="#272a34" stroke-width="3">
+<path d="m175 407 51-15 17 58-62 7zM241 391l83-30 20 73-86 12zm101-33 34-8 29 69-49 14zm61 36 42-9 24 24-19 23-38 2z"/>
+<path d="m170 491 68-11 13 54-75 9zm92-17 108-18 25 54-121 18zm139-25 43-7 12 55-41 10z"/>
+<path d="m185 576 121-29 5 41-123 33zm132-34 61-16 13 42-69 17Z"/>
+</g>
+<path d="M1130 600V359q93-139 276-122 115 24 188 89v373z" fill="url(#stone)" stroke="#222939" stroke-width="12"/>
+<path d="M1180 612V365q68-100 225-103 119 23 182 83v336z" fill="#26313d" stroke="#6b6b70" stroke-width="6"/>
+<path d="M1213 617V407q86-105 191-109 109 23 166 75v325Z" fill="#3c444b" stroke="#252934" stroke-width="13"/>
+<path d="m1261 413 112-66 136 51v260l-245-61z" fill="url(#oak)" stroke="#252936" stroke-width="12"/>
+<path d="m1291 430-3 167m39-192 2 202m40-231 3 247m41-229-2 225m43-206 2 219" stroke="#8c7770" stroke-width="3" opacity=".79"/>
+<path d="m1366 492 41 13-1 48-40-14z" fill="#6a636c" stroke="#ada599" stroke-width="3"/>
+<path d="m1383 509 9 2 5 8-7 10-10-6 2-9z" fill="#171c28"/>
+<!-- Light stair and its opposing submerged passage. -->
+<path d="M706 605V382q36-128 188-175 153 48 190 173v229z" fill="url(#stone)" stroke="#252b38" stroke-width="14"/>
+<path d="M732 582V389q18-98 163-158 146 60 163 158v193z" fill="url(#stairs)" stroke="#77746f" stroke-width="6"/>
+<g clip-path="url(#window)">
+<path d="M749 548l88-171 106-11 110 169 89 153H651Z" fill="url(#stairs)"/>
+<path d="M812 394l148 1m-167 29 182 0m-197 30 213 1m-232 33 263-3m-290 39 321-3m-351 51 386-7m-417 61 464-6" fill="none" stroke="#383f49" stroke-width="6"/>
+<path d="M807 388l154-1m-164 34 182-1m-202 30 220 0m-242 32 270-1m-297 36 329-1" fill="none" stroke="#c7b38f" stroke-width="3" opacity=".6"/>
+<ellipse cx="898" cy="391" rx="150" ry="161" fill="url(#warm)"/>
+</g>
+<path d="m615 480 96-36 66 66-29 120-177 115-133-52 27-102z" fill="#1b2736" stroke="#434e59" stroke-width="8"/>
+<path d="m513 676 189-128m-214 102 216-123m-196 97 189-108m-172 90 166-99m-154 84 150-87" fill="none" stroke="#62717a" stroke-width="5" opacity=".74"/>
+<path d="M0 660q266-55 432-28l105 40q93-37 204-39l285-11q248 31 574 121v257H0Z" fill="url(#flood)"/>
+<g fill="none" stroke="#92a5a4" stroke-width="3" opacity=".36">
+<path d="M0 745q234-58 421-38l172 17m204 6q189-27 352 40m-407 18q275-45 612 46m-627 12q299-32 778 38m-1203-12q195-48 351-19m-274 50q219-58 569-6m-513 25q250-37 599 18m-272 10q173-17 368 16m-249 9 471 10"/>
+</g>
+<!-- Reading stand is closed: it does not reveal the optional note. -->
+<path d="m758 714 188-18 75 58-239 27z" fill="#1b2b3c" opacity=".6"/>
+<path d="m800 565 102 11 133 58-218 4-77-48z" fill="url(#oak)" stroke="#292b37" stroke-width="9"/>
+<path d="m831 632 31-4 1 124-57 24-16-25 40-5zm115-3 37 2 10 104 46 16-15 26-61-21z" fill="url(#oak)" stroke="#2d2b37" stroke-width="7"/>
+<path d="m798 582 75-16 91 19-69 21-70-6z" fill="url(#lead)" stroke="#6f7473" stroke-width="4"/>
+<path d="m833 585 47-8 56 10m-91 4 41-6 32 7" fill="none" stroke="#c6bfaa" stroke-width="2.5" opacity=".6"/>
+<!-- Foreground table and a single practical pair of page tongs. -->
+<path d="M0 716q168-17 381 25l332 115-83 144H0Z" fill="#151d2b" stroke="#262b37" stroke-width="12"/>
+<path d="M0 694q156-10 327 24l351 134-76 92-353-72L0 812Z" fill="url(#oak)" stroke="#766b68" stroke-width="7"/>
+<path d="M0 731q167-8 319 29l247 100M0 760q168-2 323 42l222 75m-493-90 386 92" fill="none" stroke="#90796c" stroke-width="3" opacity=".66"/>
+<path d="m122 745 134-18 159 56-153 12z" fill="url(#lead)" stroke="#363744" stroke-width="5"/>
+<path d="m135 764 120 33 158-15-8 13-148 20-122-37z" fill="#4a4b55" stroke="#777979" stroke-width="3"/>
+<path d="m215 780 115-20 77 17m-155 11 78-14 40 11" fill="none" stroke="#d3bf9e" stroke-width="2.5" opacity=".58"/>
+<path d="m351 814 87 27 120 34m-204-30 83-4 120 34" fill="none" stroke="#242832" stroke-width="11" stroke-linecap="round"/>
+<path d="m349 810 89 28 118 36m-206-32 88-4 118 36" fill="none" stroke="#9e8d7e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="439" cy="839" r="8" fill="#b3a180" stroke="#52494e" stroke-width="3"/>
+<path d="M0 0h1600v1000H0Z" fill="url(#vignette)"/>
+</svg>

@@ -42,6 +42,10 @@
     "astral_ending_free_sky": 1,
     "v_king_echo": 1,
     "astral_spire_aligned": 1,
-    "vesp_guards_firefight": 1
+    "vesp_guards_firefight": 1,
+    "v_scriptorium_entry": 1,
+    "v_forgotten_crypt": 1,
+    "vesp_catacombs_entry": 1,
+    "astral_selestia_garden": 1
   }
 }

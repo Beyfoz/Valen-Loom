@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<title>The first voice in Fael's garden</title><desc>Three stone bowls on terraces below the observatory. A small funnel stirs only in the first. The copper owl replaces one of his metal feathers. The navigator waits in an upper doorway.</desc>
+<defs>
+<linearGradient id="sky" x2=".12" y2="1"><stop stop-color="#232a45"/><stop offset=".62" stop-color="#606b82"/><stop offset="1" stop-color="#9b8998"/></linearGradient>
+<linearGradient id="stone" x2=".2" y2="1"><stop stop-color="#9f978c"/><stop offset=".43" stop-color="#66677e"/><stop offset="1" stop-color="#352f47"/></linearGradient>
+<linearGradient id="copper" x2="1" y2=".42"><stop stop-color="#604455"/><stop offset=".45" stop-color="#d0a47b"/><stop offset=".71" stop-color="#a76b53"/><stop offset="1" stop-color="#4f4056"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#f8d3a0" stop-opacity=".68"/><stop offset="1" stop-color="#eaba8c" stop-opacity="0"/></radialGradient>
+<g id="bowl"><ellipse cx="0" cy="116" rx="132" ry="15" fill="#222537" opacity=".54"/><path d="M-23 32h46l18 57 42 13v13H-83v-13l40-13Z" fill="url(#stone)" stroke="#4a465c" stroke-width="4"/><path d="M-128 0Q-104 77 0 80 104 77 128 0Z" fill="url(#stone)" stroke="#544e60" stroke-width="4"/><ellipse rx="128" ry="32" fill="#aca39a"/><ellipse rx="111" ry="24" fill="#46475a"/><path d="M-101 10q101 23 202 0M-85 29q90 39 168 1" fill="none" stroke="#c1b2a1" opacity=".45"/></g>
+<g id="eye"><circle r="39" fill="#514052" stroke="#d8ae7e" stroke-width="4"/><circle r="29" fill="#ab856a" stroke="#724e59" stroke-width="4"/><circle r="19" fill="#363246" stroke="#e1be8f" stroke-width="3"/><circle r="9" fill="#23253a"/><path d="m-18-17 8-6" stroke="#f1dab9" stroke-width="3"/></g>
+<g id="feather"><path d="M0 0Q-9-28 1-59q10-25 23-26 13 13 9 44Q29-14 0 0Z" fill="url(#copper)" stroke="#514556" stroke-width="3"/><path d="M0 0Q14-41 24-77M7-23l18-13M13-43 4-55m13 1 11-9" fill="none" stroke="#ead1a0" stroke-width="2"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+<path fill="#ded4ce" opacity=".27" d="M0 386Q123 341 289 392q137 40 315 5t303 38q47 19 284 15t409 35v169H0Z"/>
+<path fill="#b5acb5" opacity=".5" d="M0 462q226-20 354 36t338 11q212-43 342 10t566 35v347H0Z"/>
+<path fill="#655c72" d="m908 385 206-68 166 32-41 46-139 38-183-19Zm-844 24 171-51 138 19-44 47-180 28z"/>
+<path fill="url(#stone)" d="M100 619 962 442l329 6 309 217v235H0V674z"/>
+<g fill="none" stroke="#b3a5a4" opacity=".36" stroke-width="3"><path d="M0 713Q694 546 1600 692M0 774Q694 601 1600 745M0 844Q664 663 1600 803M664 905 911 490m216 410-71-407M204 901 706 523"/><path d="m683 540 38-10 26 7 19-11 38 3m371 227-45 11 17 20-40 13M291 831l39-16 29 6 24-13"/></g>
+<path fill="url(#stone)" stroke="#b1a697" stroke-width="3" d="M1234 421V178q0-110 126-142 115 38 115 144v276l-118-29z"/>
+<path fill="#323249" stroke="#8f8790" stroke-width="10" d="M1295 399V185q0-69 64-106 62 32 62 106v229Z"/>
+<path fill="#4a475e" d="m1265 423 193 21 41 32-191-10-118-13zm-41 40 266 29 29 21-318-27z"/>
+<ellipse cx="1361" cy="272" rx="118" ry="163" fill="url(#lamp)" opacity=".34"/>
+<!-- Orion waits at the upper door, no reveal or artefact -->
+<g transform="translate(1349 284)"><path d="M-12 23q-21 26-21 80l-9 23 66 8-3-54 1-43-14-14Z" fill="#b9aaba" stroke="#66617d" stroke-width="3"/><path d="M-13 29q13 35 33 45l3 58-23-8q8-56-20-86Z" fill="#696080"/><path d="M-9 0q1-17 18-13 19 5 13 18L11 25-2 21z" fill="#af8e82"/><path d="M-11 2q18-17 33-3" stroke="#c39b72" fill="none" stroke-width="4"/></g>
+<!-- Backlit trees and patterned leaf canopy frame the terrace -->
+<g fill="#283747" stroke="#3d4c55" stroke-width="3"><path d="M0 0h516l-78 85-82 15-88-9-61 50-69-9-55 71L0 202Z"/><path d="m114 559 34-156-8-153-30-94 21-98 17 123 51 86 82-100 35-77 9 69-103 145-16 65 9 188-51 26z"/><path d="M1600 0h-372l23 37 99 4 25 31 69 14 29 81 127 36z"/></g>
+<g fill="none" stroke="#778480" opacity=".72"><path d="M20 111q128-100 341-65M129 194q60-98 233-117m-69 1 35-34M190 82l56-48M157 465l18-108-8-89m38 10 54-57m1200-202 114 87"/></g>
+<g opacity=".8"><use href="#bowl" transform="translate(1039 540) scale(.71)"/><use href="#bowl" transform="translate(904 611) scale(.91)"/></g>
+<use href="#bowl" transform="translate(674 685) scale(1.13)"/>
+<ellipse cx="684" cy="652" rx="156" ry="122" fill="url(#lamp)" opacity=".32"/>
+<g fill="none" stroke="#b9d1c2" stroke-linecap="round"><path d="M668 690q34-4 22-18-24-11-40-16-16-6-4-16t49-11q36-8 22-16t-52-12q-25-3-17-12" stroke-width="4"/><path d="M652 685q66-6 28-21t-20-22q15-1 48-15t-15-26q-50-14-11-27m-33 58q44 12 74 1m-68-47q30 10 55 7" stroke-width="2" opacity=".74"/></g>
+<!-- Foreground rail; copper Fael replaces a jointed feather -->
+<path fill="#53516a" stroke="#888596" stroke-width="4" d="m0 600 506-144 63 21-551 162-18-5z"/><path d="m102 610 10 226 27-9 11-231m268-75 7 176 25-3 7-185" fill="#4b4c5d" stroke="#706b7a" stroke-width="12"/>
+<g transform="translate(233 252)">
+<path d="m36 102 2-63 25 29 58 2 28-29 8 57q19 29 1 70l-3 75-56 33-58-28-13-84z" fill="url(#copper)" stroke="#4a394c" stroke-width="5"/>
+<path d="M44 161q-45 3-49 57l23 47 29-34 20-67m87 24q43-38 49-82l-22-12q-15 38-38 49l-12 61z" fill="url(#copper)" stroke="#4a394c" stroke-width="5"/>
+<path d="m58 170 34 21 37-19 8 46-37 34-42-21z" fill="#806365" stroke="#bd936e" stroke-width="3"/>
+<use href="#eye" transform="translate(65 120) scale(.83)"/><use href="#eye" transform="translate(127 122) scale(.83)"/>
+<path d="m89 133 20 1-10 30-15-17z" fill="#cfa77e" stroke="#66495d" stroke-width="3"/>
+<path d="m73 254-9 24-18 6m23-8 14 2m39-20 6 18 21 1m-20 2-9 5" fill="none" stroke="#be9a78" stroke-width="6" stroke-linecap="round"/>
+<circle cx="156" cy="167" r="13" fill="#513b50" stroke="#bf9674" stroke-width="4"/>
+<circle cx="180" cy="124" r="9" fill="#614554" stroke="#cead82" stroke-width="3"/>
+<use href="#feather" transform="translate(180 107) rotate(25)"/>
+<path d="m11 211 25-8m-19 24 20-8m120-70 25-17m-124-56 18 7m55-12 11-13" stroke="#e4b987" stroke-width="2" fill="none"/>
+</g>
+<g fill="#d2c1a8" opacity=".53"><circle cx="661" cy="635" r="2"/><circle cx="713" cy="628" r="2"/><circle cx="707" cy="652" r="1.8"/><circle cx="646" cy="588" r="2"/><circle cx="463" cy="361" r="2"/><circle cx="756" cy="402" r="2.4"/></g>
+</svg>
