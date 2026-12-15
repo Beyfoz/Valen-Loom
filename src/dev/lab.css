@@ -96,6 +96,8 @@
 .lab-art { display:block; width:100%; aspect-ratio: 16/9; object-fit: cover; background: #090f10; margin:.6rem 0 1rem; }
 .lab-prose { font: 16px/1.7 var(--font-prose); max-width: 74ch; margin-inline:auto; color:#f2eade; }
 .lab-prose p { margin: 1rem 0; }
+.lab-prose .lab-cut img { display: block; width: 100%; height: auto; margin-block: .6rem; }
+.lab-prose :is(.lab-cut summary, small) { color: var(--lit); font: .9rem/1.5 system-ui, sans-serif; }
 .lab-prose strong { color: var(--lit); }
 .lab-outcome { color: var(--dim); }
 .lab-outcome p { margin: .1rem 0 .5rem; }

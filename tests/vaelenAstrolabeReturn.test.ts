@@ -20,6 +20,9 @@ function go(state: Save, ...ids: string[]): Save {
   return state;
 }
 const currentPages = (s: Save) => getScenePages(world.scenes[s.currentSceneId], s).map(p => p.text);
+const pageKeys = (s: Save) => getScenePages(world.scenes[s.currentSceneId], s).map(p => p.sourceKey);
+const shardCounts = (s: Save) => ['shard-lullaby', 'shard-oath', 'shard-name']
+  .map(id => s.inventory.find(item => item.id === id)?.quantity ?? 0);
 const choices = (s: Save) => availableSteps(world, s).filter(p => p.id.startsWith('c_')).map(p => p.id);
 const opening = ['c_vault_trust_silent', 'c_crossing_talk_rules', 'c_causeway_open_seal'];
 const returnToDais = (s: Save) => go(s, 'c_dais_consult_king', 'c_king_heard');
@@ -36,10 +39,14 @@ test('Velen: the king returns a prepared party to the rings without replaying th
     'c_sanctum_to_prima', 'c_prima_let_sera_answer');
   assert.equal(first.currentSceneId, 'v_astrolabe_dais');
   const openingPages = currentPages(first);
-  assert.match(openingPages[0], /синей чертой/);
+  assert.deepEqual(pageKeys(first), ['r0', 'r1', 'r5', 'r6', 'r8', 'r9']);
+  assert.deepEqual(shardCounts(first), [1, 1, 1]);
+  assert.match(openingPages[0], /под синей чертой, мой дом.*попросите Кейлена сами/);
   assert.match(openingPages[1], /пропускает вас/);
   assert.match(openingPages[2], /скелет в венце/);
-  assert.match(openingPages.join(' '), /запаять кольца.*тонкий тяж/);
+  assert.match(openingPages[3], /внутреннем кольце.*ладони Держатель.*внешнего обода.*губы короля/);
+  assert.match(openingPages[4], /запаять кольца.*Гавани переживут прилив/);
+  assert.match(openingPages[5], /гонгу на мосту.*бронзовый трос.*сменить брата.*памятью/);
   const oldChoices = choices(first);
   assert.ok(oldChoices.includes('c_dais_consult_king'));
   assert.ok(!oldChoices.includes('c_dais_true_return'));
@@ -48,13 +55,18 @@ test('Velen: the king returns a prepared party to the rings without replaying th
   assert.ok(back.flags.heard_king);
   const backPages = currentPages(back);
   assert.equal(backPages.length, 2);
-  assert.match(backPages[0], /Голос стихает.*первый оборот/);
+  assert.deepEqual(pageKeys(back), ['r10', 'r11']);
+  assert.deepEqual(shardCounts(back), [1, 1, 1]);
+  assert.match(backPages[0], /Голос короля стихает.*первый оборот.*всё прошлое/);
   assert.match(backPages[1], /Три осколка.*противовес/);
   assert.ok(backPages.every(p => !openingPages.includes(p)));
   const newChoices = choices(back);
   for (const option of establishedOptions) assert.ok(oldChoices.includes(option) && newChoices.includes(option), option);
   assert.ok(!newChoices.includes('c_dais_consult_king'));
   assert.ok(newChoices.includes('c_dais_true_return'));
+  const ending = go(back, 'c_dais_true_return');
+  assert.equal(ending.currentSceneId, 'v_ending_return');
+  assert.deepEqual(shardCounts(ending), [0, 0, 0]);
 });
 
 test('Velen: an unprepared party still sees the initial clue and a single return page', () => {
@@ -62,10 +74,13 @@ test('Velen: an unprepared party still sees the initial clue and a single return
     'c_chasm_call_eirik_name', 'c_recall_to_resolution', 'c_defeated_proceed_sanctum',
     'c_sanctum_to_prima', 'c_prima_sway');
   assert.equal(first.currentSceneId, 'v_astrolabe_dais');
-  assert.match(currentPages(first).join(' '), /скелет в венце.*шевелятся чьи-то губы/);
+  assert.deepEqual(shardCounts(first), [0, 0, 0]);
+  assert.match(currentPages(first).join(' '), /скелет в венце.*внешнего обода.*шевелящиеся губы короля/);
   const back = returnToDais(first);
   assert.equal(currentPages(back).length, 1);
-  assert.match(currentPages(back)[0], /Голос стихает/);
+  assert.deepEqual(pageKeys(back), ['r10']);
+  assert.match(currentPages(back)[0], /Голос короля стихает.*внешнего обода/);
+  assert.ok(!currentPages(first).includes(currentPages(back)[0]));
   assert.ok(!choices(back).includes('c_dais_true_return'));
   assert.ok(!choices(back).includes('c_dais_consult_king'));
 });

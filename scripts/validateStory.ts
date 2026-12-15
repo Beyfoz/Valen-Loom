@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WORLDS } from '../src/worlds';
+import { validatePageArt } from './pageArtValidation';
 import { vaelenStory } from '../src/worlds/vaelen.story';
 import { astralStory } from '../src/worlds/astral.story';
 import { vaelenWorld } from '../src/worlds/vaelen';
@@ -164,9 +165,10 @@ const scope = [
 
 export function collectReports(options: SearchOptions = {}) {
   const worlds = Object.entries(WORLDS).map(([id, world]) => auditWorld(world, options, overlays[id], id));
-  const issues: Diagnostic[] = worlds.flatMap(r => r.issues);
+  const artIssues = validatePageArt(Object.values(WORLDS));
+  const issues: Diagnostic[] = [...worlds.flatMap(r => r.issues), ...artIssues];
   const errors = issues.filter(x => x.level === 'error').length;
-  return { schema: 1, scope, errors, warnings: issues.length - errors, worlds };
+  return { schema: 1, scope, errors, warnings: issues.length - errors, worlds, artIssues };
 }
 
 type Reports = ReturnType<typeof collectReports>;
@@ -197,6 +199,7 @@ export function markdown(report: Reports, detailed = true): string {
       for (const r of s.rewardsOnRepeat) lines.push(`- Повторная награда ${r.item}: ${cited(r.route)}`);
     }
   }
+  for (const issue of report.artIssues) lines.push(`- **${issue.code} / ${issue.source}**: ${issue.message}`);
   lines.push('', `Ошибок: ${report.errors}. Предупреждений: ${report.warnings}.`, '');
   return lines.join('\n');
 }

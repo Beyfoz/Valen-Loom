@@ -192,6 +192,27 @@ def check_hidden_hall(game):
     game.report["checks"].append("Locked ending hall: no art or hints, keyboard stays in dialog, Esc returns")
 
 
+def check_earned_hall_plate(game, expected):
+    page = game.page
+    settings = game.button("Настройки")
+    if not settings.is_visible():
+        game.activate(game.button("Дополнительное меню"))
+    game.activate(settings)
+    game.activate(game.button("Все концовки"))
+    hall = page.get_by_role("dialog", name="Зал Судеб и Концовок:", exact=False)
+    images = hall.locator("img")
+    check(images.count() == 1, "The hall must display only the earned plate")
+    images.first.scroll_into_view_if_needed()
+    page.wait_for_function(
+        """([expected]) => {
+          const image = document.querySelector('[aria-labelledby=ending-hall-title] img');
+          return image?.complete && image.naturalWidth > 0 && new URL(image.src).pathname === expected;
+        }""", arg=[expected])
+    page.keyboard.press("Escape")
+    hall.wait_for(state="hidden")
+    game.report["checks"].append({"hallArt": expected})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dist", type=Path, default=Path("dist"))
@@ -272,6 +293,8 @@ def main():
                         check(loaded == expected, f"ending art isolation: loaded {sorted(loaded)}, expected {sorted(expected)}")
                         game.report["checks"].append({"endingArt": sorted(loaded), "unselectedPrefetch": False})
                     game.snapshot(ending)
+                    if args.check_plates and ending in illustrations:
+                        check_earned_hall_plate(game, illustrations[ending])
                     game.reload(ending, world)
                     check(ending in game.save(world)["unlockedEndings"], f"ending lost: {ending}")
                 except Exception as exc:

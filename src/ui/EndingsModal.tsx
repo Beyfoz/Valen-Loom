@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { X, Trophy, Lock, CheckCircle2 } from 'lucide-react';
 import { WorldModule } from '../types';
+import { getSceneArtUrl } from '../services/sceneArtManifest';
 
 interface EndingsModalProps {
   world: WorldModule;
@@ -87,7 +88,7 @@ export const EndingsModal: React.FC<EndingsModalProps> = ({
                   <div className="relative aspect-[16/9] w-full bg-slate-900 overflow-hidden">
                     {isUnlocked ? (
                       <img
-                        src={ending.cgUrl || world.coverImage}
+                        src={getSceneArtUrl({ id: ending.id, localImage: ending.cgUrl }, world)}
                         alt={ending.title}
                         loading="lazy"
                         decoding="async"

@@ -239,6 +239,15 @@ try:
             worlds.select_option(world)
             expect(page.locator(".lab")).to_have_attribute("data-world",world)
             resolved()
+            if world == "vespera":
+                choose("vesp_workshop_scene")
+                cut = page.locator(".lab-cut").filter(has_text="латунную стрелку")
+                cut.locator("summary").click()
+                expect(cut.locator("img")).to_be_visible()
+                page.wait_for_function("document.querySelector('.lab-cut img')?.naturalWidth > 100")
+                expect(page.locator(".lab-prose")).to_contain_text("Кадр продолжается")
+                expect(page.locator(".lab-prose")).to_contain_text("Возврат к общему плану")
+                snap("04-lab-gesture")
             if world != "vaelen":
                 assert active() != "v_ending_new_sentinel"
                 page.get_by_label("Тип сцены").select_option("ending")

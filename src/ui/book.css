@@ -468,6 +468,18 @@
 .loom-options [data-choice-id]:focus-visible { outline-offset: -2px; }
 .loom-options [data-choice-id] p { overflow-wrap: anywhere; line-height: 1.45; }
 .loom-numeral { color: var(--etched); min-width: 1.8rem; font: 1.15rem/1.35 var(--font-heading); }
+.loom-costs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .8rem;
+  margin-top: .2rem;
+  font: .85rem/1.35 var(--utility);
+  font-variant-numeric: tabular-nums;
+}
+.loom-costs > span { display: flex; align-items: center; gap: .3rem; overflow-wrap: anywhere; }
+.loom-costs [data-cost="health"] { color: #ffaba2; }
+.loom-costs [data-cost="sanity"] { color: #b7c8ff; }
+.loom-costs svg { width: 14px; height: 14px; flex-shrink: 0; }
 .loom-glyphs { color: var(--etched); padding-left: .4rem; }
 .loom-glyphs > span svg { color: currentColor; stroke-width: 1.7; }
 .loom-glyphs > div > span { font-size: .8rem; }

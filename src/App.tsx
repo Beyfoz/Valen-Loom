@@ -33,6 +33,7 @@ export default function App() {
     worldId,
     state,
     currentArtUrl,
+    sceneResetCounter,
     isArtLoading,
     artFailedNotice,
     screenShake,
@@ -220,7 +221,7 @@ export default function App() {
         <HUD />
 
         {/* LAYER 5: Classic Visual Novel Bottom Dialogue Plate */}
-        <DialogueBox />
+        <DialogueBox key={sceneResetCounter} />
 
         {/* LAYER 6: Pop-up Notifications (Damage, Loot, Quests) */}
         <Toasts />

@@ -6,7 +6,11 @@ export interface ParsedSpeaker {
   avatarUrl?: string;
 }
 
+/** Stable authored slot. Filtering, insertion and reader pagination must never renumber it. */
+export type PageKey = `n${number}` | `r${number}`;
+
 export interface ScenePage {
+  sourceKey?: PageKey;
   text: string;
   rawText: string;
   speaker?: ParsedSpeaker;
@@ -123,27 +127,17 @@ export function getScenePages(
     return [{ text: '...', rawText: '...' }];
   }
 
-  const baseNarrative: string[] =
-    scene.narrative && scene.narrative.length > 0 ? [...scene.narrative] : [];
+  const baseNarrative: { raw: string; sourceKey: PageKey }[] = (scene.narrative ?? [])
+    .map((raw, index) => ({ raw, sourceKey: `n${index}` as const }));
 
-  // If there are reactive pages, filter active ones and insert them
-  if (scene.reactivePages && scene.reactivePages.length > 0) {
-    const activeReactive = scene.reactivePages.filter((rp) =>
-      isReactivePageActive(rp, state)
-    );
-
-    for (const rp of activeReactive) {
-      if (
-        rp.at !== undefined &&
-        rp.at !== 'end' &&
-        typeof rp.at === 'number' &&
-        rp.at >= 0 &&
-        rp.at <= baseNarrative.length
-      ) {
-        baseNarrative.splice(rp.at, 0, rp.text);
-      } else {
-        baseNarrative.push(rp.text);
-      }
+  // Retain original positions, including inactive slots and identical lines.
+  for (const [index, rp] of (scene.reactivePages ?? []).entries()) {
+    if (!isReactivePageActive(rp, state)) continue;
+    const page = { raw: rp.text, sourceKey: `r${index}` as const };
+    if (typeof rp.at === 'number' && rp.at >= 0 && rp.at <= baseNarrative.length) {
+      baseNarrative.splice(rp.at, 0, page);
+    } else {
+      baseNarrative.push(page);
     }
   }
 
@@ -151,11 +145,12 @@ export function getScenePages(
     return [{ text: '...', rawText: '...' }];
   }
 
-  return baseNarrative.map((raw) => {
+  return baseNarrative.map(({ raw, sourceKey }) => {
     const parsed = parseSpeakerTag(raw, scene.activeSpeaker);
     return {
       text: parsed.text,
       rawText: raw,
+      sourceKey,
       speaker: parsed.speaker,
     };
   });
@@ -171,4 +166,47 @@ export function getSceneFullText(
   return getScenePages(scene, state)
     .map((p) => p.text)
     .join(' ');
+}
+
+/**
+ * Splits long text chunks into readable pages by sentence boundaries
+ * if it exceeds 5 visual lines (~300 characters / 55-60 words).
+ */
+export function splitTextIntoSentences(text: string, maxChars = 320): string[] {
+  if (!text || text.length <= maxChars) {
+    return [text];
+  }
+
+  const regex = /([^.!?…\n]+[.!?…]+|[^.!?…\n]+$)/g;
+  const rawSentences: string[] = [];
+  let m: RegExpExecArray | null;
+
+  while ((m = regex.exec(text)) !== null) {
+    const s = m[0].trim();
+    if (s) rawSentences.push(s);
+  }
+
+  if (rawSentences.length <= 1) {
+    return [text];
+  }
+
+  const chunks: string[] = [];
+  let current = '';
+
+  for (const sentence of rawSentences) {
+    if (!current) {
+      current = sentence;
+    } else if ((current + ' ' + sentence).length <= maxChars) {
+      current += ' ' + sentence;
+    } else {
+      chunks.push(current);
+      current = sentence;
+    }
+  }
+
+  if (current) {
+    chunks.push(current);
+  }
+
+  return chunks.length > 0 ? chunks : [text];
 }

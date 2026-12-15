@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Check, Dices, LockKeyhole, X } from 'lucide-react';
 import { canMakeChoice } from '../engine/gameEngine';
 import { canInspectHotspot } from '../engine/hotspotAvailability';
-import { getReactivePageBlock, getScenePages, type ReactivePageBlock } from '../engine/pages';
+import { getReactivePageBlock, getScenePages, splitTextIntoSentences, type ReactivePageBlock } from '../engine/pages';
+import { getPageArt } from '../data/pageArt';
 import { passesCheck, resolveSkillChoice } from '../engine/skillCheck';
 import { getSceneArtUrl, initSceneArtManifest } from '../services/sceneArtManifest';
 import { ATTRIBUTE_NAMES } from '../ui/tags';
@@ -91,7 +92,11 @@ export function ScenePreview({ world, state, live, execute, select, reactiveOpen
   setReactiveOpen: (open: boolean) => void;
 }) {
   const scene: SceneNode = world.scenes[state.currentSceneId];
-  const pages = getScenePages(scene, state);
+  const pages = getScenePages(scene, state).flatMap(page =>
+    splitTextIntoSentences(page.text).map(text => ({
+      ...page, text, shot: getPageArt(scene.id, page.sourceKey, text),
+    }))
+  );
   const steps = availableSteps(world, state);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState('');
@@ -102,10 +107,21 @@ export function ScenePreview({ world, state, live, execute, select, reactiveOpen
       ? <img className="lab-art" alt={scene.location} src={art} onError={() => setFailed(art)} />
       : <p>Локальная иллюстрация не загрузилась</p>}
     <div className="lab-prose">
-      {pages.map((page, i) => <p key={i}>
-        {page.speaker && page.rawText.trim().startsWith('[') && <strong>{page.speaker.name} · </strong>}
-        {page.text}
-      </p>)}
+      {pages.map((page, i) => <div key={scene.id + '/' + page.sourceKey + '/' + i}>
+        {page.shot ? (
+          page.shot.src === pages[i - 1]?.shot?.src
+            ? <small>Кадр продолжается · {page.sourceKey}</small>
+            : <details className="lab-cut" data-beat={page.sourceKey}>
+                <summary>Кадр · {page.sourceKey} · {page.shot.reveal === 'page' ? 'с начала страницы' : 'после слов «' + page.shot.cue + '»'}</summary>
+                <img loading="lazy" src={page.shot.src} alt={page.shot.alt} />
+                <small>{page.shot.alt}</small>
+              </details>
+        ) : pages[i - 1]?.shot && <small>Возврат к общему плану · {page.sourceKey}</small>}
+        <p>
+          {page.speaker && page.rawText.trim().startsWith('[') && <strong>{page.speaker.name} · </strong>}
+          {page.text}
+        </p>
+      </div>)}
       {scene.endingEpilogue && <p>{scene.endingEpilogue}</p>}
     </div>
     {!!scene.reactivePages?.length && <details open={reactiveOpen} onToggle={event => {

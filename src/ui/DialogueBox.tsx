@@ -29,7 +29,10 @@ import {
 import { useGameStore } from '../store/gameStore';
 import { getWorld } from '../worlds';
 import { canMakeChoice, getItemHumanName } from '../engine/gameEngine';
-import { getScenePages } from '../engine/pages';
+import { getScenePages, splitTextIntoSentences, type PageKey } from '../engine/pages';
+import { getPageArt } from '../data/pageArt';
+import { PageIllustration } from './PageIllustration';
+import { getChoiceCosts } from './choiceCosts';
 import { canInspectHotspot } from '../engine/hotspotAvailability';
 import { NewGamePlusModal } from './NewGamePlusModal';
 import { SceneChoice, CodexEntry } from '../types';
@@ -383,49 +386,6 @@ function renderFormattedText(
   return tokens;
 }
 
-/**
- * Splits long text chunks into readable pages by sentence boundaries
- * if it exceeds 5 visual lines (~300 characters / 55-60 words).
- */
-function splitTextIntoSentences(text: string, maxChars = 320): string[] {
-  if (!text || text.length <= maxChars) {
-    return [text];
-  }
-
-  const regex = /([^.!?…\n]+[.!?…]+|[^.!?…\n]+$)/g;
-  const rawSentences: string[] = [];
-  let m: RegExpExecArray | null;
-
-  while ((m = regex.exec(text)) !== null) {
-    const s = m[0].trim();
-    if (s) rawSentences.push(s);
-  }
-
-  if (rawSentences.length <= 1) {
-    return [text];
-  }
-
-  const chunks: string[] = [];
-  let current = '';
-
-  for (const sentence of rawSentences) {
-    if (!current) {
-      current = sentence;
-    } else if ((current + ' ' + sentence).length <= maxChars) {
-      current += ' ' + sentence;
-    } else {
-      chunks.push(current);
-      current = sentence;
-    }
-  }
-
-  if (current) {
-    chunks.push(current);
-  }
-
-  return chunks.length > 0 ? chunks : [text];
-}
-
 const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 export const DialogueBox: React.FC = () => {
@@ -446,7 +406,7 @@ export const DialogueBox: React.FC = () => {
     isEnriching,
     typewriterSpeedMs,
     fontSize,
-    sceneResetCounter,
+    showHotspots,
     autoPlay,
     toggleAutoPlay,
     canRewind,
@@ -498,6 +458,7 @@ export const DialogueBox: React.FC = () => {
       rawText: string;
       speaker?: { name: string; emotion: string; avatarUrl?: string };
       isSceneStart?: boolean;
+      sourceKey?: PageKey;
     }> = [];
 
     basePages.forEach((page, pIdx) => {
@@ -506,13 +467,14 @@ export const DialogueBox: React.FC = () => {
         res.push({
           text: subText,
           rawText: page.rawText,
+          sourceKey: page.sourceKey,
           speaker: page.speaker,
           isSceneStart: pIdx === 0 && sIdx === 0,
         });
       });
     });
 
-    return res.length > 0 ? res : [{ text: '...', rawText: '...', isSceneStart: true }];
+    return res; // getScenePages always returns at least one entry.
   }, [basePages]);
 
   // Local chunk index for refined pagination
@@ -526,14 +488,8 @@ export const DialogueBox: React.FC = () => {
   // Time when typewriter finished to protect against accidental double tap (200ms)
   const typewriterCompletedAtRef = useRef<number>(0);
 
-  // Sync / Reset choicesOpen in false only on genuine scene transitions or campaign resets
-  useEffect(() => {
-    rereading.current = false;
-    setSubChunkIndex(0);
-    setShowBadgeHelp(false);
-    setChoicesOpen(false);
-  }, [worldId, state.currentSceneId, sceneResetCounter]);
-
+  // App keys the reader by scene reset. There is no render of a new scene
+  // with the previous scene's page cursor, even when resuming the same save.
   // Keep in bounds
   const clampedIndex = Math.min(subChunkIndex, expandedPages.length - 1);
   const currentPage = expandedPages[clampedIndex] || expandedPages[0];
@@ -556,7 +512,13 @@ export const DialogueBox: React.FC = () => {
   const [localTypewriterDone, setLocalTypewriterDone] = useState(false);
   const [showNGPlus, setShowNGPlus] = useState(false);
 
-  const isModalBlocked = isAnyModalOpen() || showNGPlus;
+  const [viewingArt, setViewingArt] = useState(false);
+  // The reader can split a long declared page into several screenfuls. Match
+  // the *visible* one, not the store cursor or the unsplit narrative string.
+  const plate = !showWorldSelect && !showHotspots
+    ? getPageArt(currentScene.id, currentPage.sourceKey, currentChunkText, displayedText)
+    : undefined;
+  const isModalBlocked = isAnyModalOpen() || showNGPlus || (viewingArt && !!plate);
   const isModalBlockedRef = useRef(isModalBlocked);
   isModalBlockedRef.current = isModalBlocked;
 
@@ -614,7 +576,7 @@ export const DialogueBox: React.FC = () => {
   }, []);
 
   // Main Typewriter Effect with ref management & 0ms instant mode (pauses cleanly while modals are open)
-  useEffect(() => {
+  useLayoutEffect(() => {
     stopTypewriter();
 
     // If speed is 0 ("Мгновенно"), complete immediately without animation
@@ -647,7 +609,7 @@ export const DialogueBox: React.FC = () => {
     return () => {
       stopTypewriter();
     };
-  }, [currentChunkText, typewriterSpeedMs, skipTypewriter]);
+  }, [currentChunkText, clampedIndex, typewriterSpeedMs, skipTypewriter]);
 
   // Choices mode is active only when on the last page, typewriter finished, and choicesOpen is true (Пункт 1)
   // or if setting is 'auto', automatically open unless skipped manually
@@ -1016,34 +978,19 @@ export const DialogueBox: React.FC = () => {
     return null;
   };
 
-  /**
-   * Price tags for negative healthDelta or sanityDelta in choice effect
-   */
+  // Keep the resource name beside its price: hover hints are unavailable
+  // on touch screens and the eye icon alone is ambiguous for a new reader.
   const renderChoiceCosts = (choice: SceneChoice) => {
-    const hasHpCost = choice.effect?.healthDelta && choice.effect.healthDelta < 0;
-    const hasSanCost = choice.effect?.sanityDelta && choice.effect.sanityDelta < 0;
-    if (!hasHpCost && !hasSanCost) return null;
-
+    const costs = getChoiceCosts(choice);
+    if (!costs.length) return null;
     return (
-      <div className="flex items-center gap-1.5 shrink-0 select-none">
-        {hasHpCost && (
-          <span
-            className="inline-flex items-center gap-0.5 text-[11px] text-[#F87171] font-mono font-semibold"
-            title={`Урон здоровью: ${choice.effect!.healthDelta}`}
-          >
-            <Droplet className="w-3 h-3 text-[#EF4444]" />
-            {choice.effect!.healthDelta}
+      <div className="loom-costs">
+        {costs.map(({ stat, label }) => (
+          <span key={stat} data-cost={stat}>
+            {stat === 'health' ? <Droplet aria-hidden /> : <Eye aria-hidden />}
+            {label}
           </span>
-        )}
-        {hasSanCost && (
-          <span
-            className="inline-flex items-center gap-0.5 text-[11px] text-[#818CF8] font-mono font-semibold"
-            title={`Урон рассудку: ${choice.effect!.sanityDelta}`}
-          >
-            <Eye className="w-3 h-3 text-[#6366F1]" />
-            {choice.effect!.sanityDelta}
-          </span>
-        )}
+        ))}
       </div>
     );
   };
@@ -1079,6 +1026,15 @@ export const DialogueBox: React.FC = () => {
   };
 
   return (
+    <>
+    {plate && (
+      <PageIllustration
+        key={plate.src}
+        art={plate}
+        pageKey={currentPage.sourceKey!}
+        onViewingChange={setViewingArt}
+      />
+    )}
     <div className="loom-dialogue relative z-30 pointer-events-none flex flex-col justify-end items-center px-2 sm:px-4 pb-2.5 sm:pb-4 w-full overflow-visible">
       <div
         className="w-full flex flex-col items-end overflow-visible relative"
@@ -1112,6 +1068,7 @@ export const DialogueBox: React.FC = () => {
           ref={frameRef}
           data-expanded={expandedMaxHeight}
           data-choices={isChoiceMode}
+          data-page={currentPage.sourceKey}
           className="loom-frame pointer-events-auto relative w-full flex flex-col"
           onClick={() => {
             if (isChoiceMode || window.getSelection()?.toString()) return;
@@ -1424,6 +1381,8 @@ export const DialogueBox: React.FC = () => {
                                 {choice.text}
                               </p>
 
+                              {renderChoiceCosts(choice)}
+
                               {/* Locked Reason */}
                               {!isAllowed && availability.reason && (
                                 <p className="font-prose italic text-[13px] text-[#e2a691] mt-1">
@@ -1432,15 +1391,12 @@ export const DialogueBox: React.FC = () => {
                               )}
                             </div>
 
-                            {/* Right Glyphs & Tooltip (ЧАСТЬ B: метки цены + единый значок справа) */}
+                            {/* Right glyph and approach hint */}
                             <div
                               className="loom-glyphs shrink-0 pt-0.5 flex items-center gap-2"
                               title={tooltip}
                               aria-label={tooltip}
                             >
-                              {/* Price tags for negative health / sanity */}
-                              {renderChoiceCosts(choice)}
-
                               {/* Right Badge: Lock for restricted, or specific approach / skill check badge */}
                               {!isAllowed && !choice.condition?.hasItem ? (
                                 <Lock className="w-3.5 h-3.5 text-[#bdb7aa]" />
@@ -1532,5 +1488,6 @@ export const DialogueBox: React.FC = () => {
         />
       )}
     </div>
+    </>
   );
 };
